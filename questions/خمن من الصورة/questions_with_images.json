@@ -1,803 +1,740 @@
 {
-  "category": "Guess the Diagnosis (With Images)",
+  "category": "spot diagnosis",
   "questions": [
     {
       "points": 200,
       "desc": "Clubbing of fingers",
       "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Dedos_con_acropaquia.jpg",
-      "q": "ما هو التشخيص الموضح؟",
+      "q": "ما هي هذه العلامة السريرية؟",
       "a": "Clubbing (تبقرط الأصابع)"
     },
     {
       "points": 200,
-      "desc": "Kayser–Fleischer ring",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Kayser-Fleischer_ring.jpg",
+      "desc": "Jaundice yellow sclera eye",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/Sclera.PNG",
+      "q": "ما هي هذه العلامة السريرية؟",
+      "a": "Jaundice / Icterus (اليرقان/الصفراء)"
+    },
+    {
+      "points": 200,
+      "desc": "Central cyanosis blue lips",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Cynosis.JPG",
+      "q": "ما هي هذه العلامة السريرية؟",
+      "a": "Central Cyanosis (زرقة مركزية)"
+    },
+    {
+      "points": 200,
+      "desc": "Exophthalmos proptosis eyes Graves disease",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Proptosis_and_lid_retraction_from_Graves%27_Disease.jpg",
+      "q": "ما هي هذه العلامة، وفي أي مرض تظهر؟",
+      "a": "Exophthalmos (جحوظ العينين) - Graves' disease"
+    },
+    {
+      "points": 200,
+      "desc": "Moon face Cushing syndrome",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/60/CushingsFace.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Wilson's disease (داء ويلسون)"
+      "a": "Cushing's Syndrome (متلازمة كوشينغ)"
     },
     {
       "points": 200,
-      "desc": "Goitre",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Thyroid%2C_Diffuse_Hyperplasia.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Goitre (تضخم الغدة الدرقية)"
-    },
-    {
-      "points": 200,
-      "desc": "Exophthalmos",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Girl_aged_17_years_with_marked_proptosis_Wellcome_L0062481.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Graves' disease (داء غريفز)"
-    },
-    {
-      "points": 200,
-      "desc": "Herpes zoster",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Herpes_zoster_neck.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Herpes zoster (الحزام الناري)"
-    },
-    {
-      "points": 200,
-      "desc": "Jaundice in eye",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Jaundice08.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Jaundice (الصفراء)"
-    },
-    {
-      "points": 200,
-      "desc": "Acromegaly face",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/Bitempvf_labelled.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Acromegaly (ضخامة الأطراف)"
-    },
-    {
-      "points": 200,
-      "desc": "Pitting edema",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Combinpedal.jpg",
-      "q": "ما هو الوصف الطبي لهذه العلامة؟",
-      "a": "Pitting edema (وذمة انطباعية)"
-    },
-    {
-      "points": 200,
-      "desc": "Xanthelasma",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Xanthelasma.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Xanthelasma (لويحة صفراء)"
-    },
-    {
-      "points": 200,
-      "desc": "Ascites clinical",
+      "desc": "Ascites distended abdomen",
       "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Hepaticfailure.jpg",
       "q": "ما هو التشخيص الموضح؟",
       "a": "Ascites (الاستسقاء)"
     },
     {
       "points": 200,
-      "desc": "Gynaecomastia",
+      "desc": "Gynaecomastia male breast enlargement",
       "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Gynaecomastia.jpeg",
-      "q": "ما هو التشخيص الموضح؟",
+      "q": "ما هي هذه العلامة السريرية؟",
       "a": "Gynaecomastia (تثدي الرجال)"
     },
     {
       "points": 200,
-      "desc": "Eczema on hand",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Handekzem_dyshidrosiform.jpg",
+      "desc": "Alopecia areata bald patches scalp",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Allopecia_areata.JPG",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Eczema (الأكزيما)"
+      "a": "Alopecia Areata (الثعلبة البقعية)"
     },
     {
       "points": 200,
-      "desc": "Vitiligo on face",
+      "desc": "Vitiligo depigmentation skin hands",
       "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/Vitiligo2.JPG",
       "q": "ما هو التشخيص الموضح؟",
       "a": "Vitiligo (البهاق)"
     },
     {
       "points": 200,
-      "desc": "Alopecia areata",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Allopecia_areata.JPG",
+      "desc": "Herpes zoster shingles rash dermatome",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/Herpes_zoster_ophthalmicus.2.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Alopecia areata (الثعلبة)"
+      "a": "Herpes Zoster / Shingles (الحزام الناري)"
     },
     {
       "points": 200,
-      "desc": "Varicose veins legs",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Leg_Before_1.jpg",
+      "desc": "Urticaria hives wheals skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Cold_Urticaria.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Varicose veins (الدوالي)"
+      "a": "Urticaria / Hives (الأرتيكاريا/الشرى)"
     },
     {
       "points": 200,
-      "desc": "Urticaria rash",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/EMminor2010.JPG",
+      "desc": "Oral thrush white pseudomembranous candidiasis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Oral_pseudomembranous_candidiasis_on_the_dorsum_of_the_tongue_of_a_59-year-old_male_%28third_week_of_RT_for_a_squamous_cell_carcinoma_of_the_floor_of_the_mouth%2C_T3N0M0%2C_daily_dose_1.8_Gy%29.png",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Urticaria (الأرتيكاريا)"
+      "a": "Oral Candidiasis / Thrush (قلاع الفم)"
     },
     {
       "points": 200,
-      "desc": "Pterygium eye",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pterygium_%28from_Michigan_Uni_site%2C_CC-BY%29.jpg",
-      "q": "ما هو التشخيص الموضح؟",
+      "desc": "Angular cheilitis stomatitis mouth corner",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Angular_cheilitis1.jpg",
+      "q": "ما هي هذه العلامة السريرية؟",
+      "a": "Angular Cheilitis (التهاب الشفة الزاوي)"
+    },
+    {
+      "points": 200,
+      "desc": "Pterygium conjunctiva over cornea eye",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/Pterygium_Slitlamp.jpg",
+      "q": "ما هو التشخيص الموضح في العين؟",
       "a": "Pterygium (الظفرة)"
     },
     {
       "points": 200,
-      "desc": "Tinea corporis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ringworm_on_the_arm%2C_or_tinea_corporis_due_to_Trichophyton_mentagrophytes_PHIL_2938_lores.jpg",
+      "desc": "Hordeolum stye eyelid",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Stye02.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Tinea (القوباء الحلقية)"
+      "a": "Hordeolum / Stye (شحاذ العين)"
     },
     {
       "points": 200,
-      "desc": "Hemangioma on skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Hemangioma.JPG",
+      "desc": "Strawberry capillary hemangioma infant skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Capillary_haemangioma.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Hemangioma (ورم وعائي)"
+      "a": "Capillary Hemangioma (ورم وعائي دموي)"
     },
     {
       "points": 200,
-      "desc": "Psoriasis of nails",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/NailPsoriasis.JPG",
+      "desc": "Tinea corporis ringworm annular skin lesion",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Fox_Plate_LXXXIX.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Nail Psoriasis (صدفية الأظافر)"
+      "a": "Tinea Corporis (القوباء الحلقية)"
     },
     {
       "points": 200,
-      "desc": "Leukonychia",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/48/Leukonychia.jpg",
-      "q": "ما هو الوصف الطبي لهذه البقع البيضاء؟",
-      "a": "Leukonychia"
+      "desc": "Heberden nodes DIP joint osteoarthritis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Heberden-Arthrose.JPG",
+      "q": "ما اسم هذه العقد، وما المرض المرتبط بها؟",
+      "a": "Heberden's Nodes - Osteoarthritis"
     },
     {
       "points": 200,
-      "desc": "Inguinal hernia clinical",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Inguinalhernia.gif",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Inguinal hernia (فتق إربي)"
-    },
-    {
-      "points": 200,
-      "desc": "Onychomycosis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Oncymycosis.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Onychomycosis (فطريات الأظافر)"
-    },
-    {
-      "points": 200,
-      "desc": "Scabies rash",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Scabies-burrow.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Scabies (الجرب)"
-    },
-    {
-      "points": 400,
-      "desc": "Erythema migrans Lyme",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Bullseye_Lyme_Disease_Rash.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Lyme disease (داء لايم)"
-    },
-    {
-      "points": 400,
-      "desc": "Terry's nails liver",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Terry%27s_nails.jpg",
-      "q": "هذه العلامة تشير لفشل أي عضو؟",
-      "a": "Liver failure (تليف الكبد)"
-    },
-    {
-      "points": 400,
-      "desc": "Target cell blood film",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Target_cells_and_spherocytes.jpg",
-      "q": "هذه الخلايا تميز أي مرض؟",
-      "a": "Thalassemia (الثلاسيميا)"
-    },
-    {
-      "points": 400,
-      "desc": "Left bundle branch block ECG",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Left_bundle_branch_block_ECG_characteristics.svg/960px-Left_bundle_branch_block_ECG_characteristics.svg.png",
-      "q": "ما هو التشخيص الموضح في الـ ECG؟",
-      "a": "LBBB"
-    },
-    {
-      "points": 400,
-      "desc": "Pneumothorax X-ray",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Blausen_0742_Pneumothorax.png",
-      "q": "ما هو التشخيص الموضح بالأشعة؟",
-      "a": "Pneumothorax (استرواح الصدر)"
-    },
-    {
-      "points": 400,
-      "desc": "Polycystic kidney disease CT",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Polycystic_kidneys%2C_gross_pathology_CDC_PHIL.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Polycystic kidney disease"
-    },
-    {
-      "points": 400,
-      "desc": "Reed-Sternberg cell",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Reed-Sternberg_lymphocyte_nci-vol-7172-300.jpg",
-      "q": "هذه الخلية (عين البومة) تشخص أي ورم؟",
-      "a": "Hodgkin's Lymphoma"
-    },
-    {
-      "points": 400,
-      "desc": "Negri bodies Rabies",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Histopathology_of_Negri_bodies_in_rabies_encephalitis.png",
-      "q": "هذه الأجسام في الدماغ تشخص أي مرض؟",
-      "a": "Rabies (السعار)"
-    },
-    {
-      "points": 400,
-      "desc": "Mallory bodies liver pathology",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Mallory_body_high_mag_cropped.jpg",
-      "q": "هذه الأجسام تشير لأي نوع من التليف؟",
-      "a": "Alcoholic liver disease"
-    },
-    {
-      "points": 400,
-      "desc": "Cerebellar atrophy MRI",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg/960px-Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg.png",
-      "q": "ما هو العضو المتأثر الموضح بالأشعة؟",
-      "a": "Cerebellum (المخيخ)"
-    },
-    {
-      "points": 400,
-      "desc": "Pleural effusion X-ray",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Diagram_showing_a_build_up_of_fluid_in_the_lining_of_the_lungs_%28pleural_effusion%29_CRUK_054.svg/960px-Diagram_showing_a_build_up_of_fluid_in_the_lining_of_the_lungs_%28pleural_effusion%29_CRUK_054.svg.png",
-      "q": "ما هو التشخيص الموضح بالأشعة؟",
-      "a": "Pleural effusion (ارتشاح رئوي)"
-    },
-    {
-      "points": 400,
-      "desc": "Gallstones ultrasound",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gallstones.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Gallstones (حصوات المرارة)"
-    },
-    {
-      "points": 400,
-      "desc": "Diverticulitis CT scan",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Diverticula%2C_sigmoid_colon.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Diverticulitis"
-    },
-    {
-      "points": 400,
-      "desc": "Strawberry tongue Scarlet fever",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Skarlatina.jpg",
-      "q": "هذا اللسان يميز أي مرض؟",
-      "a": "Scarlet fever / Kawasaki"
-    },
-    {
-      "points": 600,
-      "desc": "Koplik's spots measles",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Koplik_spots%2C_measles_6111_lores.jpg",
-      "q": "هذه النقاط تشخص أي مرض فيروسي؟",
-      "a": "Measles (الحصبة)"
-    },
-    {
-      "points": 600,
-      "desc": "Lisch nodules Iris",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lisch_nodules.JPG",
-      "q": "هذه العلامة تشخص أي مرض وراثي؟",
-      "a": "Neurofibromatosis type 1"
-    },
-    {
-      "points": 600,
-      "desc": "Homer Wright rosette neuroblastoma",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Ameloblastoma_-_high_mag.jpg",
-      "q": "هذا الشكل المجهري يميز أي ورم؟",
-      "a": "Neuroblastoma"
-    },
-    {
-      "points": 600,
-      "desc": "Psammoma body pathology",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Meningioma_showing_Psammoma_body.jpg",
-      "q": "ما اسم هذه الأجسام الكلسية؟",
-      "a": "Psammoma bodies"
-    },
-    {
-      "points": 600,
-      "desc": "Lewy bodies brain pathology",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Lewy_bodies_%28alpha_synuclein_inclusions%29.svg/960px-Lewy_bodies_%28alpha_synuclein_inclusions%29.svg.png",
-      "q": "هذه الأجسام تشخص أي مرض عصبي؟",
-      "a": "Parkinson's / Lewy body dementia"
-    },
-    {
-      "points": 600,
-      "desc": "Schiller-Duval body",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Yolk_sac_tumor_schiller_duval_body.jpg",
-      "q": "هذا الشكل المجهري يشخص أي ورم؟",
-      "a": "Yolk sac tumor"
-    },
-    {
-      "points": 600,
-      "desc": "Acanthocytes Abetalipoproteinemia",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Acanthocytes%2C_Peripheral_Blood_%283884092551%29.jpg",
-      "q": "هذه الخلايا تميز أي مرض؟",
-      "a": "Abetalipoproteinemia"
-    },
-    {
-      "points": 400,
-      "desc": "Atrial fibrillation ECG",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Afib_ecg.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Atrial fibrillation (رجفان أذيني)"
-    },
-    {
-      "points": 400,
-      "desc": "Ventricular tachycardia ECG",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Lead_II_rhythm_ventricular_tachycardia_Vtach_VT_%28cropped%29.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Ventricular tachycardia (VT)"
-    },
-    {
-      "points": 400,
-      "desc": "Abdominal aortic aneurysm CT",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/AneurysmAortaWithArrows.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Abdominal aortic aneurysm (AAA)"
-    },
-    {
-      "points": 400,
-      "desc": "Renal stone X-ray",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Nefrolit.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Nephrolithiasis (حصوات كلى)"
-    },
-    {
-      "points": 400,
-      "desc": "Optic disc edema",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Retinography.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Papilledema (وذمة حليمة العصب البصري)"
-    },
-    {
-      "points": 400,
-      "desc": "Deep vein thrombosis ultrasound",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Deep_vein_thrombosis_distally_to_the_great_saphenous_vein%2C_labeled.jpg/500px-Deep_vein_thrombosis_distally_to_the_great_saphenous_vein%2C_labeled.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "DVT"
-    },
-    {
-      "points": 400,
-      "desc": "Intracranial hemorrhage CT",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Intracerebral_hemorrage_%28CT_scan%29.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Intracerebral hemorrhage"
-    },
-    {
-      "points": 400,
-      "desc": "Gallbladder stones ultrasound",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Abdominal_Ultrasound_Full_Exam_10.jpg/500px-Abdominal_Ultrasound_Full_Exam_10.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Cholelithiasis (حصوات مرارة)"
-    },
-    {
-      "points": 400,
-      "desc": "Rheumatoid nodules hands",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Histopathology_of_a_rheumatoid_nodule.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Rheumatoid arthritis"
-    },
-    {
-      "points": 400,
-      "desc": "Psoriasis plaques skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Aberrant_interplay_of_keratinocytes_and_immune_cells_in_psoriasis.jpg/960px-Aberrant_interplay_of_keratinocytes_and_immune_cells_in_psoriasis.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Psoriasis (صدفية)"
-    },
-    {
-      "points": 400,
-      "desc": "Lichen planus purple papules",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/An_introduction_to_the_study_of_diseases_of_the_skin_%28electronic_resource%29_%28IA_b20416751%29.pdf/page1-500px-An_introduction_to_the_study_of_diseases_of_the_skin_%28electronic_resource%29_%28IA_b20416751%29.pdf.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Lichen planus"
-    },
-    {
-      "points": 400,
-      "desc": "Vitiligo hands",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/Vitiligo2.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Vitiligo (بهاق)"
-    },
-    {
-      "points": 400,
-      "desc": "Kaposi sarcoma lesions",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/A_case_report_of_the_rapid_dissemination_of_Kaposi%E2%80%99s_sarcoma.pdf/page1-960px-A_case_report_of_the_rapid_dissemination_of_Kaposi%E2%80%99s_sarcoma.pdf.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Kaposi sarcoma"
-    },
-    {
-      "points": 400,
-      "desc": "Ascites ultrasound",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Hepaticfailure.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Ascites (استسقاء)"
-    },
-    {
-      "points": 400,
-      "desc": "Left bundle branch block ECG",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/ECG-LBBB.jpg/960px-ECG-LBBB.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "LBBB"
-    },
-    {
-      "points": 400,
-      "desc": "Right bundle branch block ECG",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Right_bundle_branch_block_%28RBBB%29_of_the_human_heart.svg/960px-Right_bundle_branch_block_%28RBBB%29_of_the_human_heart.svg.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "RBBB"
-    },
-    {
-      "points": 400,
-      "desc": "Third degree heart block ECG",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/3rd_degree_heart_block.PNG/330px-3rd_degree_heart_block.PNG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Complete Heart Block"
-    },
-    {
-      "points": 400,
-      "desc": "Pleural effusion X-ray",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Diagram_showing_a_build_up_of_fluid_in_the_lining_of_the_lungs_%28pleural_effusion%29_CRUK_054.svg/960px-Diagram_showing_a_build_up_of_fluid_in_the_lining_of_the_lungs_%28pleural_effusion%29_CRUK_054.svg.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Pleural effusion"
-    },
-    {
-      "points": 400,
-      "desc": "Osteosarcoma X-ray",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/American_X-ray_journal_%281904%29_%2814753878761%29.jpg/960px-American_X-ray_journal_%281904%29_%2814753878761%29.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Osteosarcoma"
-    },
-    {
-      "points": 400,
-      "desc": "Diverticulitis CT",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Diverticula%2C_sigmoid_colon.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Diverticulitis"
-    },
-    {
-      "points": 600,
-      "desc": "Waterhouse Friderichsen adrenal",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Adrenal_WaterhouseFriderichse_EColiSepsis_LP_PA.JPG/960px-Adrenal_WaterhouseFriderichse_EColiSepsis_LP_PA.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Adrenal hemorrhage (Meningococcemia)"
-    },
-    {
-      "points": 600,
-      "desc": "Lisch nodules iris",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lisch_nodules.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Neurofibromatosis type 1"
-    },
-    {
-      "points": 600,
-      "desc": "Strawberry tongue tongue",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/A_collection_of_words_and_phrases_taken_from_the_Passamaquoddy_tongue_%28microform%29_%28IA_cihm_06030%29.pdf/page1-960px-A_collection_of_words_and_phrases_taken_from_the_Passamaquoddy_tongue_%28microform%29_%28IA_cihm_06030%29.pdf.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Scarlet fever / Kawasaki"
-    },
-    {
-      "points": 600,
-      "desc": "Blue sclera eye",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/Sclera.PNG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Osteogenesis imperfecta"
-    },
-    {
-      "points": 600,
-      "desc": "Bamboo spine X-ray",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/A_new_system_of_domestic_cookery%2C_formed_upon_principles_of_economy%2C_and_adapted_to_the_use_of_private_families_%28IA_b22024682%29.pdf/page1-500px-A_new_system_of_domestic_cookery%2C_formed_upon_principles_of_economy%2C_and_adapted_to_the_use_of_private_families_%28IA_b22024682%29.pdf.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Ankylosing spondylitis"
-    },
-    {
-      "points": 600,
-      "desc": "Terry's nails fingers",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Muehrcke%27s_lines.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Liver cirrhosis"
-    },
-    {
-      "points": 600,
-      "desc": "Gottron papules hands",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Dermatomyositis15.jpg/960px-Dermatomyositis15.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Dermatomyositis"
-    },
-    {
-      "points": 200,
-      "desc": "Pellagra dermatitis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Pellagra2.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Pellagra (البلاغرا)"
-    },
-    {
-      "points": 200,
-      "desc": "Tinea versicolor skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/1801_Tinea_Versicolor.jpg/960px-1801_Tinea_Versicolor.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Tinea versicolor"
-    },
-    {
-      "points": 200,
-      "desc": "Oral candidiasis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Oral_pseudomembranous_candidiasis_on_the_dorsum_of_the_tongue_of_a_59-year-old_male_%28third_week_of_RT_for_a_squamous_cell_carcinoma_of_the_floor_of_the_mouth%2C_T3N0M0%2C_daily_dose_1.8_Gy%29.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Oral thrush"
-    },
-    {
-      "points": 200,
-      "desc": "Rheumatoid arthritis hands",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Rheumatoid_Arthritis.JPG/960px-Rheumatoid_Arthritis.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Rheumatoid arthritis"
-    },
-    {
-      "points": 200,
-      "desc": "Raynaud's phenomenon fingers",
+      "desc": "Raynaud's phenomenon white blue fingertips",
       "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Raynaud_syndrome_on_female_airman%27s_hand.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Raynaud's phenomenon"
+      "q": "ما اسم هذه الظاهرة؟",
+      "a": "Raynaud's Phenomenon (ظاهرة رينود)"
     },
     {
       "points": 200,
-      "desc": "Impetigo skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Bullous_Impetigo_my_own._edited_JPG.JPG",
+      "desc": "Psoriasis silvery scales erythematous plaque skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Psoriasis_on_back1.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Impetigo (القوباء)"
+      "a": "Plaque Psoriasis (الصدفية)"
     },
     {
       "points": 200,
-      "desc": "Atopic dermatitis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Atopy2010.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Atopic dermatitis"
+      "desc": "Kayser-Fleischer ring slit lamp examination eye",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Kayser-Fleischer_ring.jpg",
+      "q": "ما اسم هذه الحلقة، وفي أي مرض تظهر؟",
+      "a": "Kayser-Fleischer Ring - Wilson's Disease"
     },
     {
       "points": 200,
-      "desc": "Ecthyma gangrenosum",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/An_introduction_to_dermatology_%281905%29_ecthyma.jpg/960px-An_introduction_to_dermatology_%281905%29_ecthyma.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Ecthyma gangrenosum"
+      "desc": "Tinea capitis ringworm scalp",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Teigne_tondante_enfant.jpg",
+      "q": "ما هو التشخيص الموضح في فروة الرأس؟",
+      "a": "Tinea Capitis (سعفة الرأس)"
     },
     {
       "points": 200,
-      "desc": "Kaposi sarcoma skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kaposis_sarcoma_01.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Kaposi sarcoma"
+      "desc": "Tinea pedis athlete foot",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/FeetFungal.JPG",
+      "q": "ما هو التشخيص الموضح في القدم؟",
+      "a": "Tinea Pedis (القدم الرياضي)"
     },
     {
       "points": 200,
-      "desc": "Basal cell carcinoma skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Basal_Cell_Carcinoma%2C_Right_cheek.jpg/500px-Basal_Cell_Carcinoma%2C_Right_cheek.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "BCC"
-    },
-    {
-      "points": 200,
-      "desc": "Malignant melanoma",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Melanoma.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Melanoma"
-    },
-    {
-      "points": 200,
-      "desc": "Porphyria cutanea tarda",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/6%C3%A8me_Congr%C3%A8s_Ordinaire_de_PCT_12.jpg/960px-6%C3%A8me_Congr%C3%A8s_Ordinaire_de_PCT_12.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Porphyria"
-    },
-    {
-      "points": 200,
-      "desc": "Scleroderma hands",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/71/MercMorphea.JPG",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Systemic Sclerosis"
-    },
-    {
-      "points": 200,
-      "desc": "Systemic lupus erythematosus malar rash",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Clinical_Update_Vol._36%2C_No._5_%28IA_2014005DynamicsOfOralLichenPlanusAndLichenoidMucositis%29.pdf/page1-960px-Clinical_Update_Vol._36%2C_No._5_%28IA_2014005DynamicsOfOralLichenPlanusAndLichenoidMucositis%29.pdf.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "SLE (الذئبة الحمراء)"
-    },
-    {
-      "points": 200,
-      "desc": "Stevens-Johnson syndrome",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Stevens-johnson-syndrome.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "SJS"
-    },
-    {
-      "points": 200,
-      "desc": "Toxic epidermal necrolysis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Day_4_of_Calvin_Lock%2C_after_suffering_a_severe_allergic_reaction_to_Ibuprofen.jpg/500px-Day_4_of_Calvin_Lock%2C_after_suffering_a_severe_allergic_reaction_to_Ibuprofen.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "TEN"
-    },
-    {
-      "points": 200,
-      "desc": "Bullous pemphigoid",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/Legs_Bullous_Pemphigoid.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Bullous pemphigoid"
-    },
-    {
-      "points": 200,
-      "desc": "Pemphigus vulgaris",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Pemphagius_vulgaris_rare_in_this_age_%2Cphoto_to_help_in_diagnosis.jpg/500px-Pemphagius_vulgaris_rare_in_this_age_%2Cphoto_to_help_in_diagnosis.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Pemphigus vulgaris"
-    },
-    {
-      "points": 200,
-      "desc": "Dermatitis herpetiformis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Dermatitis-herpetiformis.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Dermatitis herpetiformis"
-    },
-    {
-      "points": 200,
-      "desc": "Lichen planus skin",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Arm_of_a_man_with_an_unusual_form_of_lichen_planus_Wellcome_L0061913.jpg/960px-Arm_of_a_man_with_an_unusual_form_of_lichen_planus_Wellcome_L0061913.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Lichen planus"
+      "desc": "Seborrheic dermatitis cradle cap infant",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Seborrhoeic_dermatitis_highres.jpg",
+      "q": "ما هو التشخيص الموضح في فروة رأس الرضيع؟",
+      "a": "Seborrheic Dermatitis (قرف اللبن / التهاب جلدي دهني)"
     },
     {
       "points": 200,
       "desc": "Pityriasis rosea herald patch",
       "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Pityriasisrosa.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Pityriasis rosea"
+      "q": "ما اسم هذه البقعة الأولية التي تسبق انتشار الطفح الجلدي؟",
+      "a": "Herald Patch - Pityriasis Rosea"
     },
     {
       "points": 200,
-      "desc": "Molluscum contagiosum",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/An_introduction_to_dermatology_%281905%29_Molluscum_Contagiosum_section.png/960px-An_introduction_to_dermatology_%281905%29_Molluscum_Contagiosum_section.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Molluscum contagiosum"
+      "desc": "Keloid scar hypertrophic skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Keloid%2C_Post_Surgical.JPG",
+      "q": "ما هو التشخيص الطبي لهذه الندبة المتضخمة؟",
+      "a": "Keloid Scar (ندبة جدرية)"
     },
     {
       "points": 200,
-      "desc": "Common wart verruca",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Will_you_marry_me_warts_and_all%3F.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Verruca vulgaris"
+      "desc": "Rosacea facial erythema telangiectasia",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Rosacea.jpg",
+      "q": "ما هو التشخيص الموضح في الوجه؟",
+      "a": "Rosacea (الوردية)"
     },
     {
       "points": 200,
-      "desc": "Hand foot and mouth disease",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Characteristic_rash_of_hand%2C_foot%2C_and_mouth_disease%2C_on_a_human_foot.jpg/960px-Characteristic_rash_of_hand%2C_foot%2C_and_mouth_disease%2C_on_a_human_foot.jpg",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "HFMD"
+      "desc": "Cherry angioma red skin papule",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Cherry_angioma.jpg",
+      "q": "ما هو التشخيص لهذه الحبة الحمراء الشائعة؟",
+      "a": "Cherry Angioma (ورم وعائي كرزي)"
     },
     {
       "points": 200,
-      "desc": "Scarlet fever tongue",
+      "desc": "Lipoma subcutaneous back",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Lipoma_02.jpg",
+      "q": "ما هو التشخيص لهذا الورم الحميد تحت الجلد؟",
+      "a": "Lipoma (ورم شحمي)"
+    },
+    {
+      "points": 200,
+      "desc": "Folliculitis infected hair follicles skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Isolated_folliculitis.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Folliculitis (التهاب الجريبات)"
+    },
+    {
+      "points": 200,
+      "desc": "Tinea cruris jock itch groin rash",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Tinea_cruris.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Tinea Cruris (سعفة الأرفاغ)"
+    },
+    {
+      "points": 200,
+      "desc": "Clubfoot Talipes equinovarus infant",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/Pied_bot%2C_varus_%C3%A9quin_%28bilateral%29.jpg",
+      "q": "ما هو التشخيص لهذا التشوه في القدم؟",
+      "a": "Clubfoot / Talipes Equinovarus (حنف القدم)"
+    },
+    {
+      "points": 200,
+      "desc": "Polydactyly extra digits hand",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Wanitetlefthand.jpg",
+      "q": "ما هو الوصف الطبي لهذه الحالة؟",
+      "a": "Polydactyly (كثرة الأصابع)"
+    },
+    {
+      "points": 200,
+      "desc": "Cleft lip infant face",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cleftlipandpalate.JPG",
+      "q": "ما هو العيب الخلقي الموضح؟",
+      "a": "Cleft Lip (الشفة المشقوقة / الأرنبية)"
+    },
+    {
+      "points": 200,
+      "desc": "Strabismus crossed eyes child",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/StrabismusVL2.jpg",
+      "q": "ما هو التشخيص الطبي الموضح في العينين؟",
+      "a": "Strabismus (الحول)"
+    },
+    {
+      "points": 200,
+      "desc": "Cataract cloudy white lens eye",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Cataract_in_human_eye.png",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Cataract (المياه البيضاء / الساد)"
+    },
+    {
+      "points": 200,
+      "desc": "Subconjunctival hemorrhage eye",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/SubconjunctivalHaemorrhage.jpeg",
+      "q": "ما هو التشخيص الموضح في العين؟",
+      "a": "Subconjunctival Hemorrhage (نزيف تحت الملتحمة)"
+    },
+    {
+      "points": 200,
+      "desc": "Gingival hyperplasia swollen gums",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/17/Gingivitis_%28crop%29.jpg",
+      "q": "ما هي هذه العلامة التي قد يسببها دواء الفينيتوين (Phenytoin)؟",
+      "a": "Gingival Hyperplasia (تضخم اللثة)"
+    },
+    {
+      "points": 200,
+      "desc": "Geographic tongue",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Landkartenzunge_005.jpg",
+      "q": "ما هو الوصف الطبي لهذا المظهر في اللسان؟",
+      "a": "Geographic Tongue (اللسان الجغرافي)"
+    },
+    {
+      "points": 200,
+      "desc": "Erythema infectiosum slapped cheek child",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Fifth_disease.jpg",
+      "q": "ما هو اسم هذا الطفح المميز، أو اسم المرض؟",
+      "a": "Slapped Cheek - Erythema Infectiosum (Fifth Disease)"
+    },
+    {
+      "points": 200,
+      "desc": "Herpetic whitlow finger herpes simplex",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Herpetic_whitlow_in_young_child.jpg",
+      "q": "ما هو التشخيص لهذه العدوى الفيروسية في الإصبع؟",
+      "a": "Herpetic Whitlow"
+    },
+    {
+      "points": 200,
+      "desc": "Herpes labialis cold sore lip",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Herpes%28PHIL_1573_lores%29.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Herpes Labialis / Cold Sore (قرحة البرد)"
+    },
+    {
+      "points": 200,
+      "desc": "Aphthous ulcer canker sore oral mucosa",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Aphtha2.jpg",
+      "q": "ما هو التشخيص لهذه القرحة الفموية المؤلمة؟",
+      "a": "Aphthous Ulcer (القرحة القلاعية)"
+    },
+    {
+      "points": 200,
+      "desc": "Oral leukoplakia white patch tongue",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Leukoplakia02-04-06.jpg",
+      "q": "ما هي هذه البقعة البيضاء التي لا يمكن كشطها؟",
+      "a": "Oral Leukoplakia (الطلاوة الفموية)"
+    },
+    {
+      "points": 200,
+      "desc": "Black hairy tongue",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Black_tongue.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Black Hairy Tongue (اللسان المشعر الأسود)"
+    },
+    {
+      "points": 200,
+      "desc": "Actinic keratosis scaly lesion skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/SolarAcanthosis.jpg",
+      "q": "ما هو التشخيص لهذه الآفة الجلدية التي تسبق السرطان؟",
+      "a": "Actinic Keratosis (التقران السفعي)"
+    },
+    {
+      "points": 400,
+      "desc": "Acanthosis nigricans hyperpigmentation neck skin fold",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Acanthosis-nigricans4.jpg",
+      "q": "ما هي هذه العلامة المرتبطة بمقاومة الإنسولين؟",
+      "a": "Acanthosis Nigricans (الشواك الأسود)"
+    },
+    {
+      "points": 400,
+      "desc": "Koilonychia spoon shaped nails",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Koilonychia_iron_deficiency_anemia.jpg",
+      "q": "ما اسم هذه العلامة، وإلى ماذا تشير؟",
+      "a": "Koilonychia (Spoon nails) - Iron deficiency"
+    },
+    {
+      "points": 400,
+      "desc": "Janeway lesions painless macules palms endocarditis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Janeway_lesion.JPG",
+      "q": "ما اسم هذه البقع (غير المؤلمة)؟",
+      "a": "Janeway Lesions"
+    },
+    {
+      "points": 400,
+      "desc": "Malar butterfly rash face SLE patient",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Lupusfoto.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Malar Rash (Butterfly Rash) - SLE"
+    },
+    {
+      "points": 400,
+      "desc": "Erythema migrans bulls eye target rash Lyme disease",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Bullseye_Lyme_Disease_Rash.jpg",
+      "q": "ما اسم هذا الطفح، وفي أي مرض يظهر؟",
+      "a": "Erythema Migrans - Lyme Disease"
+    },
+    {
+      "points": 400,
+      "desc": "Gowers sign muscular dystrophy child standing up sequence",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Duchenne-muscular-dystrophy.jpg",
+      "q": "ما اسم هذه العلامة السريرية؟",
+      "a": "Gowers' Sign - Duchenne Muscular Dystrophy"
+    },
+    {
+      "points": 400,
+      "desc": "Chancre painless genital ulcer primary syphilis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/Fox_Plate_LXXVII.jpg",
+      "q": "ما هو التشخيص لهذه القرحة الغير مؤلمة؟",
+      "a": "Chancre - Primary Syphilis"
+    },
+    {
+      "points": 400,
+      "desc": "Condyloma acuminatum genital warts",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/SOA-Condylomata-acuminata-around-anus.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Condylomata Acuminata (Genital Warts)"
+    },
+    {
+      "points": 400,
+      "desc": "Koplik spots white lesions buccal mucosa measles",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Koplik_spots%2C_measles_6111_lores.jpg",
+      "q": "ما اسم هذه البقع، وفي أي مرض تظهر؟",
+      "a": "Koplik's Spots - Measles (الحصبة)"
+    },
+    {
+      "points": 400,
+      "desc": "Strawberry tongue scarlet fever child mouth",
       "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Skarlatina.jpg",
+      "q": "ما اسم هذه العلامة السريرية؟",
+      "a": "Strawberry Tongue"
+    },
+    {
+      "points": 400,
+      "desc": "Xanthelasma palpebrarum yellowish plaques eyelids",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Xanthelasma.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Scarlet fever"
+      "a": "Xanthelasma"
     },
     {
       "points": 400,
-      "desc": "Gallstone ileus radiology",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Galleinsteinperforation_mit_Duendarmnekrose_-_CT_-_axial_-_018.jpg/500px-Galleinsteinperforation_mit_Duendarmnekrose_-_CT_-_axial_-_018.jpg",
+      "desc": "Tuberous xanthoma yellowish nodules elbows",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Xanthoma.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Gallstone ileus"
+      "a": "Tuberous Xanthoma"
     },
     {
       "points": 400,
-      "desc": "Marfan syndrome arachnodactyly",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/1998_clinical_studies_at_the_National_Institutes_of_Health_%28IA_1998clinicalstud00gall%29.pdf/page1-500px-1998_clinical_studies_at_the_National_Institutes_of_Health_%28IA_1998clinicalstud00gall%29.pdf.jpg",
-      "q": "ما هو التشخيص المرجح؟",
-      "a": "Marfan syndrome"
+      "desc": "Erysipelas sharply demarcated red swollen skin face leg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Facial_erysipelas.jpg",
+      "q": "ما هو التشخيص الموضح؟",
+      "a": "Erysipelas (الحمرة)"
     },
     {
       "points": 400,
-      "desc": "Neurofibromatosis type 1 cafe au lait spots",
+      "desc": "Livedo reticularis mottled purplish skin discoloration",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Livedo_reticularis_of_left_leg.jpg",
+      "q": "ما اسم هذه العلامة السريرية الجلدية؟",
+      "a": "Livedo Reticularis"
+    },
+    {
+      "points": 400,
+      "desc": "Erythema ab igne toasted skin syndrome reticular hyperpigmentation",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/Hotbottlerash.JPG",
+      "q": "ما هو التشخيص الناتج عن التعرض المزمن للحرارة المعتدلة؟",
+      "a": "Erythema Ab Igne"
+    },
+    {
+      "points": 400,
+      "desc": "Melanoma irregular border mole skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Skin_Tumors-171.jpg",
+      "q": "ما هو التشخيص المرجح لهذه الشامة غير المنتظمة؟",
+      "a": "Malignant Melanoma (سرطان الجلد الميلانيني)"
+    },
+    {
+      "points": 400,
+      "desc": "Squamous cell carcinoma ulcerated skin lesion",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Squamous_Cell_Carcinoma.jpg",
+      "q": "ما هو نوع سرطان الجلد الموضح؟",
+      "a": "Squamous Cell Carcinoma (SCC)"
+    },
+    {
+      "points": 400,
+      "desc": "Seborrheic keratosis stuck on appearance skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Seborrheic_keratosis_on_human_back.jpg",
+      "q": "ما هو التشخيص لهذه الآفة الجلدية الحميدة؟",
+      "a": "Seborrheic Keratosis (التقران المثي)"
+    },
+    {
+      "points": 400,
+      "desc": "Neurofibroma skin tumor NF1",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Neurofibroma02.jpg",
+      "q": "ما اسم هذا الورم الحميد الموضح؟",
+      "a": "Neurofibroma"
+    },
+    {
+      "points": 400,
+      "desc": "Tophaceous gout tophi fingers",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Gout_Signs_and_Symptoms.jpg",
+      "q": "ما هي هذه التراكمات الموضحة في الأصابع؟",
+      "a": "Gouty Tophi (النقرس التوفي)"
+    },
+    {
+      "points": 400,
+      "desc": "Dupuytren's contracture palmar fascia hand",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Morbus_dupuytren_1_%28fcm%29.jpg",
+      "q": "ما هو التشخيص الموضح في راحة اليد؟",
+      "a": "Dupuytren's Contracture (تقفّع دوبويتران)"
+    },
+    {
+      "points": 400,
+      "desc": "Prepatellar bursitis housemaid knee swelling",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Prepatellar_bursitis.JPG",
+      "q": "ما هو التشخيص لهذا التورم أمام الرضفة؟",
+      "a": "Prepatellar Bursitis (التهاب الجراب أمام الرضفة)"
+    },
+    {
+      "points": 400,
+      "desc": "Olecranon bursitis student elbow swelling",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Bursitis_Elbow_WC.JPG",
+      "q": "ما هو التشخيص الموضح في الكوع؟",
+      "a": "Olecranon Bursitis (التهاب الجراب الزجي)"
+    },
+    {
+      "points": 400,
+      "desc": "Pemphigus vulgaris flaccid bullae ruptured skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Pemphigus_vulgaris_-_intermed_mag.jpg",
+      "q": "ما هو المرض المناعي المسبب لهذه الفقاعات الرخوة (Flaccid)؟",
+      "a": "Pemphigus Vulgaris (الفقاع الشائع)"
+    },
+    {
+      "points": 400,
+      "desc": "Bullous pemphigoid tense bullae intact skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/Legs_Bullous_Pemphigoid.jpg",
+      "q": "ما هو المرض المناعي المسبب لهذه الفقاعات المشدودة (Tense)؟",
+      "a": "Bullous Pemphigoid (الشبيه بالفقاع)"
+    },
+    {
+      "points": 400,
+      "desc": "Dermatitis herpetiformis grouped vesicles elbows celiac",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Dermatitis-herpetiformis.jpg",
+      "q": "ما اسم هذا الطفح الجلدي المرتبط بمرض السيلياك؟",
+      "a": "Dermatitis Herpetiformis (التهاب الجلد هربسي الشكل)"
+    },
+    {
+      "points": 400,
+      "desc": "Wickham striae oral lichen planus mucosa",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Lichen_planus.jpg",
+      "q": "ما اسم هذه الخطوط البيضاء، وفي أي مرض تظهر؟",
+      "a": "Wickham Striae - Lichen Planus"
+    },
+    {
+      "points": 400,
+      "desc": "Acrochordon skin tags neck",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1d/NeckAcrochordons.jpg",
+      "q": "ما هو الوصف الطبي لهذه الزوائد الجلدية؟",
+      "a": "Acrochordons (Skin Tags)"
+    },
+    {
+      "points": 400,
+      "desc": "Lupus pernio sarcoidosis nose purplish lesion",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Lupus_pernio_01.jpg",
+      "q": "ما اسم هذه الآفة الجلدية، وفي أي مرض تظهر؟",
+      "a": "Lupus Pernio - Sarcoidosis"
+    },
+    {
+      "points": 400,
+      "desc": "Pretibial myxedema Graves disease leg skin",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Myxedema.jpg",
+      "q": "ما هي هذه العلامة الجلدية المرتبطة بفرط نشاط الغدة الدرقية؟",
+      "a": "Pretibial Myxedema"
+    },
+    {
+      "points": 400,
+      "desc": "Horner syndrome ptosis miosis unilateral eye",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Miosis.jpg",
+      "q": "ما اسم المتلازمة الموضحة في العين اليسرى؟",
+      "a": "Horner's Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Bilateral facial palsy Moebius syndrome",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Infant_with_M%C3%B6bius_syndrome.jpg",
+      "q": "ما هو التشخيص (أو المتلازمة) الموضح في الوجه؟",
+      "a": "Bilateral Facial Palsy / Moebius Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Macroglossia enlarged tongue amyloidosis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Macroglossia_with_crenations_along_the_margins_and_loss_of_papillae_on_dorsum_surface_of_the_tongue.png",
+      "q": "ما هو الوصف الطبي لتضخم اللسان الموضح؟",
+      "a": "Macroglossia (ضخامة اللسان)"
+    },
+    {
+      "points": 400,
+      "desc": "Beau's lines transverse grooves nails",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Beau%27s_line_on_left%2C_middle_fingernail.jpg",
+      "q": "ما اسم هذه الخطوط العرضية الغائرة في الأظافر؟",
+      "a": "Beau's Lines"
+    },
+    {
+      "points": 600,
+      "desc": "Lisch nodules iris slit lamp neurofibromatosis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lisch_nodules.JPG",
+      "q": "ما اسم هذه العقد في القزحية، وفي أي مرض تظهر؟",
+      "a": "Lisch Nodules - Neurofibromatosis Type 1"
+    },
+    {
+      "points": 600,
+      "desc": "Cafe au lait macule spots hyperpigmented skin NF1",
       "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/CALSpot.jpg",
+      "q": "ما اسم هذه البقع السريرية؟",
+      "a": "Café au lait Spots"
+    },
+    {
+      "points": 600,
+      "desc": "Ash leaf spot hypopigmented macule tuberous sclerosis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Symptoms_and_signs_of_tuberous_sclerosis.png",
+      "q": "ما اسم هذه البقعة، وفي أي مرض تظهر؟",
+      "a": "Ash-leaf Spot - Tuberous Sclerosis"
+    },
+    {
+      "points": 600,
+      "desc": "Port wine stain nevus flammeus Sturge Weber syndrome face",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/eb/PortWineStainHand.jpg",
+      "q": "ما هو التشخيص، وإلى أي متلازمة قد يشير؟",
+      "a": "Port-wine Stain - Sturge-Weber Syndrome"
+    },
+    {
+      "points": 600,
+      "desc": "Hutchinson teeth notched incisors congenital syphilis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Hutchinson_teeth_congenital_syphilis_PHIL_2385.rsh.jpg",
+      "q": "ما اسم هذه العلامة في الأسنان، وما سببها؟",
+      "a": "Hutchinson's Teeth - Congenital Syphilis"
+    },
+    {
+      "points": 600,
+      "desc": "Sabre shins anterior bowing tibia congenital syphilis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Congenital_syphilis_saber_shin.jpg",
+      "q": "ما اسم هذا التشوه في عظمة الساق؟",
+      "a": "Sabre Shins (تحدب الساق) - Congenital Syphilis"
+    },
+    {
+      "points": 600,
+      "desc": "Ecthyma gangrenosum necrotic black eschar pseudomonas lesion",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/An_introduction_to_dermatology_%281905%29_ecthyma.jpg",
       "q": "ما هو التشخيص الموضح؟",
-      "a": "Neurofibromatosis"
-    },
-    {
-      "points": 400,
-      "desc": "Sturge Weber syndrome port wine stain",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Port_wine_stains_of_an_8-year-old_female_with_Sturge-Weber_Syndrome.png/330px-Port_wine_stains_of_an_8-year-old_female_with_Sturge-Weber_Syndrome.png",
-      "q": "ما هو التشخيص الموضح؟",
-      "a": "Sturge Weber syndrome"
-    },
-    {
-      "points": 400,
-      "desc": "Wilson disease brain MRI",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Wilson%27s_Disease_4.jpg",
-      "q": "ما هو التشخيص الموضح بالأشعة؟",
-      "a": "Wilson disease"
-    },
-    {
-      "points": 400,
-      "desc": "Multiple sclerosis MRI plaques",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Annual_report_-_National_Institute_of_Neurological_Disorders_and_Stroke_%28IA_annualreportnati1993nat%29.pdf/page1-500px-Annual_report_-_National_Institute_of_Neurological_Disorders_and_Stroke_%28IA_annualreportnati1993nat%29.pdf.jpg",
-      "q": "ما هو التشخيص الموضح بالأشعة؟",
-      "a": "Multiple sclerosis (MS)"
-    },
-    {
-      "points": 400,
-      "desc": "Meningioma MRI",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Huge_Meningioma.jpg",
-      "q": "ما هو نوع الورم الموضح بالأشعة؟",
-      "a": "Meningioma"
-    },
-    {
-      "points": 400,
-      "desc": "Pituitary adenoma MRI",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Acromegaly_pituitary_macroadenoma.JPEG/500px-Acromegaly_pituitary_macroadenoma.JPEG",
-      "q": "ما هو نوع الورم الموضح بالأشعة؟",
-      "a": "Pituitary adenoma"
+      "a": "Ecthyma Gangrenosum"
     },
     {
       "points": 600,
-      "desc": "Owl's eye inclusion CMV",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/Orange_eye_%286959548877%29.jpg",
-      "q": "ما هو الفيروس المسبب لهذا الشكل؟",
-      "a": "Cytomegalovirus (CMV)"
+      "desc": "Swan neck deformity PIP hyperextension DIP flexion rheumatoid hands",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Swan_neck_deformity_in_a_65_year_old_Rheumatoid_Arthritis_patient-_2014-05-27_01-49.jpg",
+      "q": "ما اسم هذا التشوه في الأصابع؟",
+      "a": "Swan Neck Deformity"
     },
     {
       "points": 600,
-      "desc": "Reed Sternberg cell lymphoma",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Hodgkin%27s_lymphoma_with_RS_cell_10x.jpg/960px-Hodgkin%27s_lymphoma_with_RS_cell_10x.jpg",
-      "q": "ما هو نوع الورم الموضح؟",
-      "a": "Hodgkin's Lymphoma"
+      "desc": "Boutonniere deformity PIP flexion DIP hyperextension rheumatoid hands",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/89/RA_hand_deformity.JPG",
+      "q": "ما اسم هذا التشوه في الأصابع؟",
+      "a": "Boutonnière Deformity"
     },
     {
       "points": 600,
-      "desc": "Pelger Huet anomaly",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Hypogranular_neutrophil_with_a_pseudo-Pelger-Huet_nucleus_in_MDS.jpg",
-      "q": "ما اسم هذا الشذوذ في كريات الدم البيضاء؟",
-      "a": "Pelger Huet anomaly"
+      "desc": "Arachnodactyly long slender spider fingers Marfan syndrome",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Aracnodactilia.jpg",
+      "q": "ما هو الوصف الطبي لهذه الأصابع؟",
+      "a": "Arachnodactyly (العنكبوتية) - Marfan Syndrome"
     },
     {
       "points": 600,
-      "desc": "Burkitt lymphoma starry sky",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Microscopic_panel_showing_intermediate-sized_atypical_lymphoid_cells_arranged_in_sheets_with_numerous_tingible-body_macrophages%2C_creating_a_starry-sky_pattern_%28H%26E%2C_%C3%97200%29.jpg/960px-thumbnail.jpg",
-      "q": "ما هو نوع الورم الموضح؟",
-      "a": "Burkitt lymphoma"
+      "desc": "Pes cavus high arch foot Charcot Marie Tooth Friedreich ataxia",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Charcot-marie-tooth_foot.jpg",
+      "q": "ما هو الوصف الطبي لهذه القدم؟",
+      "a": "Pes Cavus (High Arch)"
     },
     {
       "points": 600,
-      "desc": "Mallory Denk bodies",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Mallory_body_high_mag_cropped.jpg",
-      "q": "ما اسم هذه الأجسام في خلايا الكبد؟",
-      "a": "Mallory bodies"
+      "desc": "Dendritic ulcer cornea fluorescein staining herpes simplex keratitis",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Dendritic_corneal_ulcer.jpg",
+      "q": "ما هو التشخيص الموضح بصبغة الفلورسين؟",
+      "a": "Dendritic Ulcer - HSV Keratitis"
     },
     {
       "points": 600,
-      "desc": "Pick bodies histology",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/A_manual_of_human_physiology%2C_including_histology_and_microscopical_anatomy%2C_with_special_reference_to_the_requirements_of_practical_medicine_%28IA_manualofhumanphy00landrich%29.pdf/page1-500px-thumbnail.pdf.jpg",
-      "q": "ما هو التشخيص الموضح مجهرياً؟",
-      "a": "Pick disease"
+      "desc": "Leukocoria white pupillary reflex child eye retinoblastoma",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Rb_whiteeye.PNG",
+      "q": "ما اسم هذه العلامة، وما أخطر تشخيص لها في الأطفال؟",
+      "a": "Leukocoria - Retinoblastoma"
     },
     {
       "points": 600,
-      "desc": "Schaumann body sarcoidosis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Chest_X-ray_of_sarcoidosis_nodules.png",
-      "q": "ما اسم هذه الأجسام الموضحة؟",
-      "a": "Schaumann bodies"
+      "desc": "Battle's sign retroauricular ecchymosis mastoid basilar skull fracture",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Depressed_skull_fracture.jpg",
+      "q": "ما اسم هذه العلامة، وإلى ماذا تشير؟",
+      "a": "Battle's Sign - Basilar Skull Fracture"
     },
     {
       "points": 600,
-      "desc": "Asteroid body sarcoidosis",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Asteroid_Body_in_Sarcoidosis.jpg/960px-Asteroid_Body_in_Sarcoidosis.jpg",
-      "q": "ما اسم هذه الأجسام الموضحة؟",
-      "a": "Asteroid bodies"
+      "desc": "Lindsay's nails half and half nails renal failure",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Lindsays_Nails_1.jpg",
+      "q": "ما اسم هذه الأظافر (نصف ونصف)، وإلى ماذا تشير؟",
+      "a": "Lindsay's Nails (Half and half nails) - Renal Failure"
     },
     {
       "points": 600,
-      "desc": "Flexner Wintersteiner rosette",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Ameloblastoma_-_high_mag.jpg",
-      "q": "ما اسم هذا الترتيب الخلوي؟",
-      "a": "Flexner Wintersteiner rosette"
+      "desc": "Yellow nail syndrome lymphedema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Yns.jpg",
+      "q": "ما هي المتلازمة المرتبطة بهذه الأظافر؟",
+      "a": "Yellow Nail Syndrome"
+    },
+    {
+      "points": 600,
+      "desc": "Pterygium inversum unguis lichen planus nail",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Lehman%2C_2009_Fig11.tiff",
+      "q": "ما هو التشخيص الموضح في ظفر المريض؟",
+      "a": "Pterygium Inversum Unguis - Lichen Planus"
+    },
+    {
+      "points": 600,
+      "desc": "Trachyonychia rough nails twenty nail dystrophy",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/36/Lichen_planus_in_finger_nails.JPG",
+      "q": "ما هو الوصف الطبي لخشونة الأظافر الموضحة؟",
+      "a": "Trachyonychia (Rough nails)"
+    },
+    {
+      "points": 600,
+      "desc": "Peutz Jeghers syndrome mucocutaneous pigmentation lips",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Manifestations_of_Peutz-Jeghers_syndrome.png",
+      "q": "ما هي المتلازمة المرتبطة بهذا التصبغ على الشفاه؟",
+      "a": "Peutz-Jeghers Syndrome"
+    },
+    {
+      "points": 600,
+      "desc": "Osler Weber Rendu hereditary hemorrhagic telangiectasia lips",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Case_115.jpg",
+      "q": "ما هي المتلازمة الوراثية الموضحة؟",
+      "a": "Osler-Weber-Rendu (Hereditary Hemorrhagic Telangiectasia)"
+    },
+    {
+      "points": 600,
+      "desc": "Sweet's syndrome acute febrile neutrophilic dermatosis skin plaques",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Sweet-syndrome_skin.png",
+      "q": "ما هو التشخيص (متلازمة سويت)؟",
+      "a": "Sweet's Syndrome (Acute Febrile Neutrophilic Dermatosis)"
+    },
+    {
+      "points": 600,
+      "desc": "Kussmaul's sign JVP distention inspiration neck veins",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Elevated_JVP.JPG",
+      "q": "ما اسم هذه العلامة (انتفاخ أوردة الرقبة أثناء الشهيق)؟",
+      "a": "Kussmaul's Sign"
+    },
+    {
+      "points": 600,
+      "desc": "Carpopedal spasm Trousseau sign hypocalcemia hand",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Trousseau%27s_Sign_of_Latent_Tetany.jpg",
+      "q": "ما اسم هذه العلامة، وإلى ماذا تشير؟",
+      "a": "Trousseau's Sign of Tetany - Hypocalcemia"
+    },
+    {
+      "points": 600,
+      "desc": "Setting sun eyes hydrocephalus infant",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Hydrocephalus_%28cropped%29.jpg",
+      "q": "ما اسم هذه العلامة في العين، وبأي حالة ترتبط؟",
+      "a": "Setting Sun Sign (عيون غروب الشمس) - Hydrocephalus"
+    },
+    {
+      "points": 600,
+      "desc": "Myelomeningocele spina bifida infant back",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Spina-bifida.jpg",
+      "q": "ما هو التشخيص الموضح في ظهر الرضيع؟",
+      "a": "Myelomeningocele (Spina Bifida)"
     }
   ]
 }
