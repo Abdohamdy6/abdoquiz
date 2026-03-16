@@ -1,0 +1,1573 @@
+{
+  "category": "خمن اللاعب ",
+  "questions": [
+    {
+      "points": 200,
+      "desc": "Erling Haaland",
+      "image": "static/images/player_001.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيرلينج هالاند"
+    },
+    {
+      "points": 200,
+      "desc": "Jude Bellingham",
+      "image": "static/images/player_003.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جود بيلينجهام"
+    },
+    {
+      "points": 200,
+      "desc": "Phil Foden",
+      "image": "static/images/player_005.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيل فودين"
+    },
+    {
+      "points": 200,
+      "desc": "Son Heung-min",
+      "image": "static/images/player_007.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "هيونغ مين سون"
+    },
+    {
+      "points": 200,
+      "desc": "Harry Kane",
+      "image": "static/images/player_008.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "هاري كين"
+    },
+    {
+      "points": 200,
+      "desc": "Robert Lewandowski",
+      "image": "static/images/player_009.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "روبرت ليفاندوفسكي"
+    },
+    {
+      "points": 200,
+      "desc": "Karim Benzema",
+      "image": "static/images/player_010.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كريم بنزيما"
+    },
+    {
+      "points": 200,
+      "desc": "Antoine Griezmann",
+      "image": "static/images/player_011.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أنطوان جريزمان"
+    },
+    {
+      "points": 200,
+      "desc": "Neymar",
+      "image": "static/images/player_012.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نيمار دا سيلفا"
+    },
+    {
+      "points": 200,
+      "desc": "Luis Suarez",
+      "image": "static/images/player_013.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لويس سواريز"
+    },
+    {
+      "points": 200,
+      "desc": "Luka Modric",
+      "image": "static/images/player_014.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لوكا مودريتش"
+    },
+    {
+      "points": 200,
+      "desc": "Toni Kroos",
+      "image": "static/images/player_015.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "توني كروس"
+    },
+    {
+      "points": 200,
+      "desc": "Manuel Neuer",
+      "image": "static/images/player_016.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مانويل نوير"
+    },
+    {
+      "points": 200,
+      "desc": "Thibaut Courtois",
+      "image": "static/images/player_017.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "تيبو كورتوا"
+    },
+    {
+      "points": 200,
+      "desc": "Alisson Becker",
+      "image": "static/images/player_018.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أليسون بيكر"
+    },
+    {
+      "points": 200,
+      "desc": "Ederson Moraes",
+      "image": "static/images/player_019.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيدرسون مورايس"
+    },
+    {
+      "points": 200,
+      "desc": "Virgil van Dijk",
+      "image": "static/images/player_020.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيرجيل فان دايك"
+    },
+    {
+      "points": 200,
+      "desc": "Trent Alexander-Arnold",
+      "image": "static/images/player_023.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ترينت ألكسندر أرنولد"
+    },
+    {
+      "points": 200,
+      "desc": "Andrew Robertson",
+      "image": "static/images/player_024.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أندرو روبرتسون"
+    },
+    {
+      "points": 200,
+      "desc": "Achraf Hakimi",
+      "image": "static/images/player_025.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أشرف حكيمي"
+    },
+    {
+      "points": 200,
+      "desc": "Alphonso Davies",
+      "image": "static/images/player_026.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ألفونسو ديفيز"
+    },
+    {
+      "points": 200,
+      "desc": "Rodri",
+      "image": "static/images/player_027.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رودري"
+    },
+    {
+      "points": 200,
+      "desc": "Pedri",
+      "image": "static/images/player_029.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "بيدري"
+    },
+    {
+      "points": 200,
+      "desc": "Federico Valverde",
+      "image": "static/images/player_030.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيديريكو فالفيردي"
+    },
+    {
+      "points": 200,
+      "desc": "Nicolo Barella",
+      "image": "static/images/player_031.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نيكولو باريلا"
+    },
+    {
+      "points": 200,
+      "desc": "Lautaro Martinez",
+      "image": "static/images/player_032.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لاوتارو مارتينيز"
+    },
+    {
+      "points": 200,
+      "desc": "Rafael Leao",
+      "image": "static/images/player_033.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رافائيل لياو"
+    },
+    {
+      "points": 200,
+      "desc": "Khvicha Kvaratskhelia",
+      "image": "static/images/player_035.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "خفيتشا كفاراتسخيليا"
+    },
+    {
+      "points": 200,
+      "desc": "Jamal Musiala",
+      "image": "static/images/player_036.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جمال موسيالا"
+    },
+    {
+      "points": 200,
+      "desc": "Florian Wirtz",
+      "image": "static/images/player_037.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فلوريان فيرتز"
+    },
+    {
+      "points": 200,
+      "desc": "Kingsley Coman",
+      "image": "static/images/player_040.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كينغسلي كومان"
+    },
+    {
+      "points": 200,
+      "desc": "Casemiro",
+      "image": "static/images/player_041.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كاسيميرو"
+    },
+    {
+      "points": 200,
+      "desc": "Bruno Fernandes",
+      "image": "static/images/player_042.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "برونو فيرنانديز"
+    },
+    {
+      "points": 200,
+      "desc": "Martin Odegaard",
+      "image": "static/images/player_043.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مارتن أوديغارد"
+    },
+    {
+      "points": 200,
+      "desc": "Marcus Rashford",
+      "image": "static/images/player_044.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماركوس راشفورد"
+    },
+    {
+      "points": 200,
+      "desc": "Ollie Watkins",
+      "image": "static/images/player_045.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أولي واتكينز"
+    },
+    {
+      "points": 200,
+      "desc": "Alexander Isak",
+      "image": "static/images/player_046.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ألكسندر إيساك"
+    },
+    {
+      "points": 200,
+      "desc": "Gabriel Jesus",
+      "image": "static/images/player_047.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جابرييل جيسوس"
+    },
+    {
+      "points": 200,
+      "desc": "Gabriel Martinelli",
+      "image": "static/images/player_048.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جابرييل مارتينيلي"
+    },
+    {
+      "points": 200,
+      "desc": "Luis Diaz",
+      "image": "static/images/player_049.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لويس دياز"
+    },
+    {
+      "points": 200,
+      "desc": "Diogo Jota",
+      "image": "static/images/player_050.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ديوجو جوتا"
+    },
+    {
+      "points": 200,
+      "desc": "Darwin Nunez",
+      "image": "static/images/player_051.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "داروين نونيز"
+    },
+    {
+      "points": 200,
+      "desc": "Alexis Mac Allister",
+      "image": "static/images/player_052.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أليكسيس ماك أليستر"
+    },
+    {
+      "points": 200,
+      "desc": "Dominik Szoboszlai",
+      "image": "static/images/player_053.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دومينيك سوبوسلاي"
+    },
+    {
+      "points": 200,
+      "desc": "Anthony Gordon",
+      "image": "static/images/player_057.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أنتوني جوردون"
+    },
+    {
+      "points": 200,
+      "desc": "Jarrod Bowen",
+      "image": "static/images/player_058.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جارود بوين"
+    },
+    {
+      "points": 200,
+      "desc": "Ivan Toney",
+      "image": "static/images/player_059.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيفان توني"
+    },
+    {
+      "points": 200,
+      "desc": "Dominic Solanke",
+      "image": "static/images/player_060.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دومينيك سولانكي"
+    },
+    {
+      "points": 200,
+      "desc": "Zinedine Zidane",
+      "image": "static/images/player_061.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "زين الدين زيدان"
+    },
+    {
+      "points": 200,
+      "desc": "Ronaldinho",
+      "image": "static/images/player_062.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رونالدينيو"
+    },
+    {
+      "points": 200,
+      "desc": "Kaka",
+      "image": "static/images/player_063.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كاكا"
+    },
+    {
+      "points": 200,
+      "desc": "Thierry Henry",
+      "image": "static/images/player_064.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "تيري هنري"
+    },
+    {
+      "points": 200,
+      "desc": "Paolo Maldini",
+      "image": "static/images/player_066.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "باولو مالديني"
+    },
+    {
+      "points": 200,
+      "desc": "Roberto Carlos",
+      "image": "static/images/player_067.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "روبرتو كارلوس"
+    },
+    {
+      "points": 200,
+      "desc": "Cafu",
+      "image": "static/images/player_068.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كافو"
+    },
+    {
+      "points": 200,
+      "desc": "Fabio Cannavaro",
+      "image": "static/images/player_069.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فابيو كانافارو"
+    },
+    {
+      "points": 200,
+      "desc": "Carles Puyol",
+      "image": "static/images/player_070.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كارليس بويول"
+    },
+    {
+      "points": 200,
+      "desc": "Xavi Hernandez",
+      "image": "static/images/player_071.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "تشافي هيرنانديز"
+    },
+    {
+      "points": 200,
+      "desc": "Andres Iniesta",
+      "image": "static/images/player_072.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أندريس إنييستا"
+    },
+    {
+      "points": 200,
+      "desc": "Steven Gerrard",
+      "image": "static/images/player_073.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ستيفن جيرارد"
+    },
+    {
+      "points": 200,
+      "desc": "Wayne Rooney",
+      "image": "static/images/player_076.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "واين روني"
+    },
+    {
+      "points": 200,
+      "desc": "Didier Drogba",
+      "image": "static/images/player_077.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ديدييه دروغبا"
+    },
+    {
+      "points": 200,
+      "desc": "Yaya Toure",
+      "image": "static/images/player_079.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "يحيى توريه"
+    },
+    {
+      "points": 200,
+      "desc": "Sergio Aguero",
+      "image": "static/images/player_080.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيرجيو أغويرو"
+    },
+    {
+      "points": 200,
+      "desc": "Iker Casillas",
+      "image": "static/images/player_081.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيكر كاسياس"
+    },
+    {
+      "points": 200,
+      "desc": "Gianluigi Buffon",
+      "image": "static/images/player_082.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جانلويجي بوفون"
+    },
+    {
+      "points": 200,
+      "desc": "Petr Cech",
+      "image": "static/images/player_083.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "بيتر تشيك"
+    },
+    {
+      "points": 200,
+      "desc": "Nemanja Vidic",
+      "image": "static/images/player_084.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نيمانيا فيديتش"
+    },
+    {
+      "points": 200,
+      "desc": "Rio Ferdinand",
+      "image": "static/images/player_085.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ريو فرديناند"
+    },
+    {
+      "points": 200,
+      "desc": "Patrice Evra",
+      "image": "static/images/player_088.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "باتريس إيفرا"
+    },
+    {
+      "points": 200,
+      "desc": "Philipp Lahm",
+      "image": "static/images/player_089.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيليب لام"
+    },
+    {
+      "points": 200,
+      "desc": "Franck Ribery",
+      "image": "static/images/player_092.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فرانك ريبيري"
+    },
+    {
+      "points": 200,
+      "desc": "Gareth Bale",
+      "image": "static/images/player_094.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جاريث بيل"
+    },
+    {
+      "points": 200,
+      "desc": "Eden Hazard",
+      "image": "static/images/player_095.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيدين هازارد"
+    },
+    {
+      "points": 200,
+      "desc": "Thiago Silva",
+      "image": "static/images/player_097.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "تياجو سيلفا"
+    },
+    {
+      "points": 200,
+      "desc": "Sergio Ramos",
+      "image": "static/images/player_098.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيرجيو راموس"
+    },
+    {
+      "points": 200,
+      "desc": "Sergio Busquets",
+      "image": "static/images/player_100.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيرجيو بوسكيتس"
+    },
+    {
+      "points": 400,
+      "desc": "Roberto Firmino",
+      "image": "static/images/player_105.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "روبرتو فيرمينو"
+    },
+    {
+      "points": 400,
+      "desc": "Raheem Sterling",
+      "image": "static/images/player_106.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رحيم ستيرلينج"
+    },
+    {
+      "points": 400,
+      "desc": "Ilkay Gundogan",
+      "image": "static/images/player_107.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيلكاي جوندوجان"
+    },
+    {
+      "points": 400,
+      "desc": "David Silva",
+      "image": "static/images/player_108.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ديفيد سيلفا"
+    },
+    {
+      "points": 400,
+      "desc": "Christian Eriksen",
+      "image": "static/images/player_109.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كريستيان إريكسن"
+    },
+    {
+      "points": 400,
+      "desc": "Hugo Lloris",
+      "image": "static/images/player_110.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "هوجو لوريس"
+    },
+    {
+      "points": 400,
+      "desc": "Pierre-Emerick Aubameyang",
+      "image": "static/images/player_111.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "بيير إيميريك أوباميانج"
+    },
+    {
+      "points": 400,
+      "desc": "Granit Xhaka",
+      "image": "static/images/player_112.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جرانيت تشاكا"
+    },
+    {
+      "points": 400,
+      "desc": "Reece James",
+      "image": "static/images/player_113.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ريس جيمس"
+    },
+    {
+      "points": 400,
+      "desc": "Cesar Azpilicueta",
+      "image": "static/images/player_114.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيزار أزبيليكويتا"
+    },
+    {
+      "points": 400,
+      "desc": "Jack Grealish",
+      "image": "static/images/player_116.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جاك جريليش"
+    },
+    {
+      "points": 400,
+      "desc": "Wilfried Zaha",
+      "image": "static/images/player_117.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ويلفريد زاها"
+    },
+    {
+      "points": 400,
+      "desc": "Jordi Alba",
+      "image": "static/images/player_120.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جوردي ألبا"
+    },
+    {
+      "points": 400,
+      "desc": "Ivan Rakitic",
+      "image": "static/images/player_121.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيفان راكيتيتش"
+    },
+    {
+      "points": 400,
+      "desc": "Dani Carvajal",
+      "image": "static/images/player_122.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "داني كارفاخال"
+    },
+    {
+      "points": 400,
+      "desc": "Marcelo",
+      "image": "static/images/player_123.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مارسيلو"
+    },
+    {
+      "points": 400,
+      "desc": "Keylor Navas",
+      "image": "static/images/player_124.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كيلور نافاس"
+    },
+    {
+      "points": 400,
+      "desc": "Saul Niguez",
+      "image": "static/images/player_128.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ساؤول نيغيز"
+    },
+    {
+      "points": 400,
+      "desc": "Diego Godin",
+      "image": "static/images/player_129.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دييغو جودين"
+    },
+    {
+      "points": 400,
+      "desc": "Jose Maria Gimenez",
+      "image": "static/images/player_130.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "خوسيه ماريا خيمينيز"
+    },
+    {
+      "points": 400,
+      "desc": "Iago Aspas",
+      "image": "static/images/player_131.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ياجو أسباس"
+    },
+    {
+      "points": 400,
+      "desc": "Gerard Moreno",
+      "image": "static/images/player_132.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جيرارد مورينو"
+    },
+    {
+      "points": 400,
+      "desc": "Jesus Navas",
+      "image": "static/images/player_133.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "خيسوس نافاس"
+    },
+    {
+      "points": 400,
+      "desc": "Dani Parejo",
+      "image": "static/images/player_134.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "داني باريخو"
+    },
+    {
+      "points": 400,
+      "desc": "Nabil Fekir",
+      "image": "static/images/player_135.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نبيل فقير"
+    },
+    {
+      "points": 400,
+      "desc": "Mikel Oyarzabal",
+      "image": "static/images/player_136.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ميكيل أويارزابال"
+    },
+    {
+      "points": 400,
+      "desc": "Inaki Williams",
+      "image": "static/images/player_137.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إينياكي ويليامز"
+    },
+    {
+      "points": 400,
+      "desc": "Ciro Immobile",
+      "image": "static/images/player_138.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "تشيرو إيموبيلي"
+    },
+    {
+      "points": 400,
+      "desc": "Dries Mertens",
+      "image": "static/images/player_140.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دريس ميرتنز"
+    },
+    {
+      "points": 400,
+      "desc": "Kalidou Koulibaly",
+      "image": "static/images/player_141.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "خاليدو كوليبالي"
+    },
+    {
+      "points": 400,
+      "desc": "Sergej Milinkovic-Savic",
+      "image": "static/images/player_142.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيرجي ميلينكوفيتش سافيتش"
+    },
+    {
+      "points": 400,
+      "desc": "Luis Alberto",
+      "image": "static/images/player_143.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لويس ألبرتو"
+    },
+    {
+      "points": 400,
+      "desc": "Edin Dzeko",
+      "image": "static/images/player_144.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إدين دجيكو"
+    },
+    {
+      "points": 400,
+      "desc": "Radja Nainggolan",
+      "image": "static/images/player_145.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رادجا ناينجولان"
+    },
+    {
+      "points": 400,
+      "desc": "Leonardo Bonucci",
+      "image": "static/images/player_147.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ليوناردو بونوتشي"
+    },
+    {
+      "points": 400,
+      "desc": "Alessandro Bastoni",
+      "image": "static/images/player_149.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أليساندرو باستوني"
+    },
+    {
+      "points": 400,
+      "desc": "Marcelo Brozovic",
+      "image": "static/images/player_150.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مارسيلو بروزوفيتش"
+    },
+    {
+      "points": 400,
+      "desc": "Hakan Calhanoglu",
+      "image": "static/images/player_151.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "هاكان تشالهان أوغلو"
+    },
+    {
+      "points": 400,
+      "desc": "Theo Hernandez",
+      "image": "static/images/player_152.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ثيو هيرنانديز"
+    },
+    {
+      "points": 400,
+      "desc": "Mike Maignan",
+      "image": "static/images/player_153.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مايك ماينان"
+    },
+    {
+      "points": 400,
+      "desc": "Olivier Giroud",
+      "image": "static/images/player_154.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أوليفييه جيرو"
+    },
+    {
+      "points": 400,
+      "desc": "Zlatan Ibrahimovic",
+      "image": "static/images/player_155.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "زلاتان إبراهيموفيتش"
+    },
+    {
+      "points": 400,
+      "desc": "Juan Cuadrado",
+      "image": "static/images/player_159.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "خوان كوادرادو"
+    },
+    {
+      "points": 400,
+      "desc": "Mats Hummels",
+      "image": "static/images/player_161.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماتس هوملز"
+    },
+    {
+      "points": 400,
+      "desc": "Jerome Boateng",
+      "image": "static/images/player_162.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جيروم بواتينج"
+    },
+    {
+      "points": 400,
+      "desc": "Marco Reus",
+      "image": "static/images/player_163.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماركو رويس"
+    },
+    {
+      "points": 400,
+      "desc": "Julian Brandt",
+      "image": "static/images/player_165.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "يوليان براندت"
+    },
+    {
+      "points": 400,
+      "desc": "Raphael Guerreiro",
+      "image": "static/images/player_166.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رافائيل جيريرو"
+    },
+    {
+      "points": 400,
+      "desc": "Robin van Persie",
+      "image": "static/images/player_169.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "روبن فان بيرسي"
+    },
+    {
+      "points": 400,
+      "desc": "Carlos Tevez",
+      "image": "static/images/player_172.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كارلوس تيفيز"
+    },
+    {
+      "points": 400,
+      "desc": "Radamel Falcao",
+      "image": "static/images/player_174.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "راداميل فالكاو"
+    },
+    {
+      "points": 400,
+      "desc": "Edinson Cavani",
+      "image": "static/images/player_175.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إدينسون كافاني"
+    },
+    {
+      "points": 400,
+      "desc": "Thiago Alcantara",
+      "image": "static/images/player_176.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "تياجو ألكانتارا"
+    },
+    {
+      "points": 400,
+      "desc": "Philippe Coutinho",
+      "image": "static/images/player_177.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيليبي كوتينيو"
+    },
+    {
+      "points": 400,
+      "desc": "Arturo Vidal",
+      "image": "static/images/player_178.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أرتورو فيدال"
+    },
+    {
+      "points": 400,
+      "desc": "Alexis Sanchez",
+      "image": "static/images/player_179.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ألكسيس سانشيز"
+    },
+    {
+      "points": 400,
+      "desc": "Mesut Ozil",
+      "image": "static/images/player_180.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مسعود أوزيل"
+    },
+    {
+      "points": 400,
+      "desc": "Xherdan Shaqiri",
+      "image": "static/images/player_181.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "شيردان شاكيري"
+    },
+    {
+      "points": 400,
+      "desc": "Nemanja Matic",
+      "image": "static/images/player_182.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نيمانيا ماتيتش"
+    },
+    {
+      "points": 400,
+      "desc": "Dusan Tadic",
+      "image": "static/images/player_183.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دوشان تاديتش"
+    },
+    {
+      "points": 400,
+      "desc": "Lucas Moura",
+      "image": "static/images/player_184.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لوكاس مورا"
+    },
+    {
+      "points": 400,
+      "desc": "Felipe Anderson",
+      "image": "static/images/player_185.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيليبي أندرسون"
+    },
+    {
+      "points": 400,
+      "desc": "Jose Fonte",
+      "image": "static/images/player_187.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جوزيه فونتي"
+    },
+    {
+      "points": 400,
+      "desc": "Rui Patricio",
+      "image": "static/images/player_188.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "روي باتريسيو"
+    },
+    {
+      "points": 400,
+      "desc": "Anthony Lopes",
+      "image": "static/images/player_189.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أنتوني لوبيز"
+    },
+    {
+      "points": 400,
+      "desc": "Andrej Kramaric",
+      "image": "static/images/player_190.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أندري كراماريتش"
+    },
+    {
+      "points": 400,
+      "desc": "Wout Weghorst",
+      "image": "static/images/player_191.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فوت فيغورست"
+    },
+    {
+      "points": 400,
+      "desc": "Suso",
+      "image": "static/images/player_193.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سوسو"
+    },
+    {
+      "points": 400,
+      "desc": "Sergio Canales",
+      "image": "static/images/player_194.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيرجيو كاناليس"
+    },
+    {
+      "points": 400,
+      "desc": "Raul Garcia",
+      "image": "static/images/player_195.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "راؤول غارسيا"
+    },
+    {
+      "points": 400,
+      "desc": "Hector Herrera",
+      "image": "static/images/player_197.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "هكتور هيريرا"
+    },
+    {
+      "points": 400,
+      "desc": "Maximilian Arnold",
+      "image": "static/images/player_198.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماكسيميليان أرنولد"
+    },
+    {
+      "points": 400,
+      "desc": "Vincenzo Grifo",
+      "image": "static/images/player_199.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فينتشينزو غريفو"
+    },
+    {
+      "points": 400,
+      "desc": "Kasper Schmeichel",
+      "image": "static/images/player_200.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كاسبر شمايكل"
+    },
+    {
+      "points": 600,
+      "desc": "Ben Johnson",
+      "image": "static/images/player_201.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "بين جونسون"
+    },
+    {
+      "points": 600,
+      "desc": "James McAtee",
+      "image": "static/images/player_202.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جيمس ماكاتي"
+    },
+    {
+      "points": 600,
+      "desc": "Sasa Kalajdzic",
+      "image": "static/images/player_205.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ساسا كالادزيتش"
+    },
+    {
+      "points": 600,
+      "desc": "Toti Gomes",
+      "image": "static/images/player_206.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "توتي جوميز"
+    },
+    {
+      "points": 600,
+      "desc": "Enes Unal",
+      "image": "static/images/player_207.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أنيس أونال"
+    },
+    {
+      "points": 600,
+      "desc": "Dango Ouattara",
+      "image": "static/images/player_208.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دانغو واتارا"
+    },
+    {
+      "points": 600,
+      "desc": "Alex Scott",
+      "image": "static/images/player_209.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أليكس سكوت"
+    },
+    {
+      "points": 600,
+      "desc": "Romain Perraud",
+      "image": "static/images/player_211.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رومان بيرو"
+    },
+    {
+      "points": 600,
+      "desc": "Armando Broja",
+      "image": "static/images/player_212.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أرماندو برويا"
+    },
+    {
+      "points": 600,
+      "desc": "Vitaliy Mykolenko",
+      "image": "static/images/player_213.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيتالي ميكولينكو"
+    },
+    {
+      "points": 600,
+      "desc": "Nathan Collins",
+      "image": "static/images/player_214.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ناثان كولينز"
+    },
+    {
+      "points": 600,
+      "desc": "Kristoffer Ajer",
+      "image": "static/images/player_216.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كريستوفر آجر"
+    },
+    {
+      "points": 600,
+      "desc": "Antonee Robinson",
+      "image": "static/images/player_221.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أنتوني روبنسون"
+    },
+    {
+      "points": 600,
+      "desc": "Carlos Vinicius",
+      "image": "static/images/player_222.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كارلوس فينيسيوس"
+    },
+    {
+      "points": 600,
+      "desc": "Harry Toffolo",
+      "image": "static/images/player_223.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "هاري توفولو"
+    },
+    {
+      "points": 600,
+      "desc": "Ryan Yates",
+      "image": "static/images/player_224.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "رايان ياتس"
+    },
+    {
+      "points": 600,
+      "desc": "Ola Aina",
+      "image": "static/images/player_225.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أولا أينا"
+    },
+    {
+      "points": 600,
+      "desc": "Chris Richards",
+      "image": "static/images/player_228.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كريس ريتشاردز"
+    },
+    {
+      "points": 600,
+      "desc": "Jefferson Lerma",
+      "image": "static/images/player_229.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جيفرسون ليرما"
+    },
+    {
+      "points": 600,
+      "desc": "Matheus Franca",
+      "image": "static/images/player_230.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماتيوس فرانكا"
+    },
+    {
+      "points": 600,
+      "desc": "Ibrahima Kone",
+      "image": "static/images/player_231.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إبراهيما كوني"
+    },
+    {
+      "points": 600,
+      "desc": "Largie Ramazani",
+      "image": "static/images/player_232.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لارجي رامازاني"
+    },
+    {
+      "points": 600,
+      "desc": "Lucas Robertone",
+      "image": "static/images/player_233.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لوكاس روبرتوني"
+    },
+    {
+      "points": 600,
+      "desc": "Samu Costa",
+      "image": "static/images/player_234.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سامو كوستا"
+    },
+    {
+      "points": 600,
+      "desc": "Vedat Muriqi",
+      "image": "static/images/player_235.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فيدات موريكي"
+    },
+    {
+      "points": 600,
+      "desc": "Cyle Larin",
+      "image": "static/images/player_236.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كايل لارين"
+    },
+    {
+      "points": 600,
+      "desc": "Abdon Prats",
+      "image": "static/images/player_237.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أبدون براتس"
+    },
+    {
+      "points": 600,
+      "desc": "Jon Moncayola",
+      "image": "static/images/player_238.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جون مونكايولا"
+    },
+    {
+      "points": 600,
+      "desc": "Aimar Oroz",
+      "image": "static/images/player_240.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أيمار أوروز"
+    },
+    {
+      "points": 600,
+      "desc": "Alejandro Catena",
+      "image": "static/images/player_241.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أليخاندرو كاتينا"
+    },
+    {
+      "points": 600,
+      "desc": "Isi Palazon",
+      "image": "static/images/player_242.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيسي بالازون"
+    },
+    {
+      "points": 600,
+      "desc": "Alvaro Garcia",
+      "image": "static/images/player_243.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ألفارو غارسيا"
+    },
+    {
+      "points": 600,
+      "desc": "Sergio Camello",
+      "image": "static/images/player_245.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سيرجيو كاميلو"
+    },
+    {
+      "points": 600,
+      "desc": "Luis Milla",
+      "image": "static/images/player_246.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لويس ميا"
+    },
+    {
+      "points": 600,
+      "desc": "Nemanja Maksimovic",
+      "image": "static/images/player_248.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نيمانيا ماكسيموفيتش"
+    },
+    {
+      "points": 600,
+      "desc": "Mauro Arambarri",
+      "image": "static/images/player_249.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماورو أرامباري"
+    },
+    {
+      "points": 600,
+      "desc": "Dani Vivian",
+      "image": "static/images/player_252.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "داني فيفيان"
+    },
+    {
+      "points": 600,
+      "desc": "Yeray Alvarez",
+      "image": "static/images/player_253.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "يراي ألفاريز"
+    },
+    {
+      "points": 600,
+      "desc": "Javi Guerra",
+      "image": "static/images/player_257.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "خافي غيرا"
+    },
+    {
+      "points": 600,
+      "desc": "Cristhian Mosquera",
+      "image": "static/images/player_258.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "كريستيان موسكيرا"
+    },
+    {
+      "points": 600,
+      "desc": "Fran Perez",
+      "image": "static/images/player_259.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فران بيريز"
+    },
+    {
+      "points": 600,
+      "desc": "Johnny Cardoso",
+      "image": "static/images/player_261.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "جوني كاردوسو"
+    },
+    {
+      "points": 600,
+      "desc": "Marc Roca",
+      "image": "static/images/player_262.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مارك روكا"
+    },
+    {
+      "points": 600,
+      "desc": "Willian Jose",
+      "image": "static/images/player_264.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ويليان جوزيه"
+    },
+    {
+      "points": 600,
+      "desc": "Yaser Asprilla",
+      "image": "static/images/player_265.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ياسر أسبريا"
+    },
+    {
+      "points": 600,
+      "desc": "Ivan Martin",
+      "image": "static/images/player_266.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيفان مارتن"
+    },
+    {
+      "points": 600,
+      "desc": "Miguel Gutierrez",
+      "image": "static/images/player_267.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ميغيل غوتيريز"
+    },
+    {
+      "points": 600,
+      "desc": "Daley Blind",
+      "image": "static/images/player_268.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دالي بليند"
+    },
+    {
+      "points": 600,
+      "desc": "Paulo Gazzaniga",
+      "image": "static/images/player_269.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "باولو غازانيغا"
+    },
+    {
+      "points": 600,
+      "desc": "Lorenzo Lucca",
+      "image": "static/images/player_271.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لورينزو لوكا"
+    },
+    {
+      "points": 600,
+      "desc": "Lazar Samardzic",
+      "image": "static/images/player_272.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "لازار ساماردزيتش"
+    },
+    {
+      "points": 600,
+      "desc": "Morten Frendrup",
+      "image": "static/images/player_274.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مورتن فريندروب"
+    },
+    {
+      "points": 600,
+      "desc": "Ruslan Malinovskyi",
+      "image": "static/images/player_275.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "روسلان مالينوفسكي"
+    },
+    {
+      "points": 600,
+      "desc": "Johan Vasquez",
+      "image": "static/images/player_276.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "يوهان فاسكيز"
+    },
+    {
+      "points": 600,
+      "desc": "Milan Badelj",
+      "image": "static/images/player_277.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ميلان باديلي"
+    },
+    {
+      "points": 600,
+      "desc": "Andrea Pinamonti",
+      "image": "static/images/player_278.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أندريا بينامونتي"
+    },
+    {
+      "points": 600,
+      "desc": "Nedim Bajrami",
+      "image": "static/images/player_280.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "نديم بايرامي"
+    },
+    {
+      "points": 600,
+      "desc": "Matheus Henrique",
+      "image": "static/images/player_281.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ماتيوس هنريك"
+    },
+    {
+      "points": 600,
+      "desc": "Martin Erlic",
+      "image": "static/images/player_282.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مارتن إيرليك"
+    },
+    {
+      "points": 600,
+      "desc": "Ivan Ilic",
+      "image": "static/images/player_284.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "إيفان إيليتش"
+    },
+    {
+      "points": 600,
+      "desc": "Samuele Ricci",
+      "image": "static/images/player_285.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "سامويل ريتشي"
+    },
+    {
+      "points": 600,
+      "desc": "Antonio Sanabria",
+      "image": "static/images/player_287.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أنطونيو سانابريا"
+    },
+    {
+      "points": 600,
+      "desc": "Michael Folorunsho",
+      "image": "static/images/player_288.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "مايكل فولورونشو"
+    },
+    {
+      "points": 600,
+      "desc": "Tomas Suslov",
+      "image": "static/images/player_289.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "توماس سوسلوف"
+    },
+    {
+      "points": 600,
+      "desc": "Darko Lazovic",
+      "image": "static/images/player_290.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "داركو لازوفيتش"
+    },
+    {
+      "points": 600,
+      "desc": "Pawel Dawidowicz",
+      "image": "static/images/player_291.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "بافل دافيدوفيتش"
+    },
+    {
+      "points": 600,
+      "desc": "Ondrej Duda",
+      "image": "static/images/player_292.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أوندري دودا"
+    },
+    {
+      "points": 600,
+      "desc": "Woyo Coulibaly",
+      "image": "static/images/player_293.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "ويو كوليبالي"
+    },
+    {
+      "points": 600,
+      "desc": "Dennis Man",
+      "image": "static/images/player_294.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "دينيس مان"
+    },
+    {
+      "points": 600,
+      "desc": "Valentin Mihaila",
+      "image": "static/images/player_295.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "فالنتين ميهايلا"
+    },
+    {
+      "points": 600,
+      "desc": "Adrian Bernabe",
+      "image": "static/images/player_296.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "أدريان برنابي"
+    },
+    {
+      "points": 600,
+      "desc": "Pontus Almqvist",
+      "image": "static/images/player_299.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "بونتوس ألمكويست"
+    },
+    {
+      "points": 600,
+      "desc": "Zion Suzuki",
+      "image": "static/images/player_300.jpg",
+      "q": "من هو هذا اللاعب؟",
+      "a": "زيون سوزوكي"
+    }
+  ]
+}
