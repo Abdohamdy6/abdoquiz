@@ -807,22 +807,24 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
   .power-divider { height: 55px; }
 }
 cg-board { box-sizing: content-box; }
-/* توضيح وتكبير حروف وأرقام الرقعة وضبط محاذاتها */
+/* توضيح وتكبير حروف وأرقام الرقعة وضبط محاذاتها (Lichess Style) */
 .cg-wrap coords {
   font-family: Arial, sans-serif;
   font-size: 11px;
   font-weight: 900;
   pointer-events: none;
 }
-/* أرقام الصفوف (1-8) */
+/* أرقام الصفوف (1-8) - فوق على الشمال */
 .cg-wrap coords.ranks {
-  right: 2px !important; /* نلزق الأرقام يمين المربع */
-  top: 2px !important;   /* نلزقها فوق شوية */
+  left: 3px !important;   /* نقلناها للشمال */
+  right: auto !important; /* نلغي أي تأثير من اليمين */
+  top: 3px !important;    /* مسافة بسيطة من فوق */
 }
-/* حروف الأعمدة (a-h) */
+/* حروف الأعمدة (a-h) - تحت على اليمين */
 .cg-wrap coords.files {
-  bottom: 0px !important; /* نلزق الحروف تحت في المربع */
-  right: 2px !important;  /* نلزقها يمين المربع */
+  right: 3px !important;  /* في اليمين */
+  left: auto !important;  /* نلغي أي تأثير من الشمال */
+  bottom: 1px !important; /* مسافة بسيطة من تحت */
 }
 </style>
 </head>
