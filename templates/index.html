@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Hamdy Quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/chessground@8.3.1/assets/chessground.base.css">
+<link rel="stylesheet" href="https://unpkg.com/chessground@8.3.1/assets/chessground.brown.css">
+<link rel="stylesheet" href="https://unpkg.com/chessground@8.3.1/assets/chessground.cburnett.css">
+<script src="https://unpkg.com/chessground@8.3.1/chessground.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
 :root {
@@ -1037,7 +1038,7 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
         <div style="flex:1;">
           <div class="modal-question-text" id="modal-q-text">السؤال</div>
           <img id="modal-q-image" src="" alt="صورة السؤال" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid var(--border); object-fit: contain;">
-          <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; margin: 15px auto 0;"></div>
+          <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0;"></div>
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
       </div>
@@ -2353,9 +2354,9 @@ function showPage(name) {
 }
 function goBack(to){showPage(to);}
 // ============================================================
-// CHESS INTERACTIVE LOGIC
+// CHESS INTERACTIVE LOGIC (LICHESS STYLE)
 // ============================================================
-let board = null;
+let cg = null;
 let game = null;
 
 function renderInteractiveChess(fen, correctAns, turnChar) {
@@ -2365,52 +2366,69 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
   imgEl.style.display = 'none';
   boardEl.style.display = 'block';
 
-  // تأخير بسيط جداً (50 ملي ثانية) عشان الـ Modal يفتح والرقعة تاخد مساحتها الصح ومتبقاش مضغوطة
   setTimeout(() => {
     game = new Chess(fen);
+    const color = turnChar === 'b' ? 'black' : 'white';
     
-    const config = {
-      // السطر الجاي ده هو اللي هيجيب صور القطع من سيرفر المكتبة عشان متطلعش مكسورة
-      pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
-      draggable: true,
-      position: fen,
-      orientation: turnChar === 'b' ? 'black' : 'white',
-      onDragStart: onDragStart,
-      onDrop: (source, target) => onDrop(source, target, correctAns),
-      onSnapEnd: onSnapEnd
-    };
-    
-    if (board !== null) board.destroy();
-    board = Chessboard('interactive-board', config);
-  }, 50);
-}
+    // 1. حساب النقلات المتاحة عشان اللوحة تظهر النقط الخضراء وتمنع أي نقلة غير قانونية
+    const dests = new Map();
+    game.SQUARES.forEach(s => {
+      const ms = game.moves({square: s, verbose: true});
+      if (ms.length) dests.set(s, ms.map(m => m.to));
+    });
 
-function onDragStart(source, piece, position, orientation) {
-  if (game.game_over()) return false;
-  if ((game.turn() === 'w' && piece.search(/^b/) !== -1) ||
-      (game.turn() === 'b' && piece.search(/^w/) !== -1)) {
-    return false;
-  }
+    if (cg !== null) cg.destroy();
+    
+    // 2. إعدادات مكتبة Chessground (Lichess)
+    cg = Chessground(boardEl, {
+      fen: fen,
+      orientation: color,
+      turnColor: color,
+      movable: {
+        color: color,
+        free: false,
+        dests: dests,
+        showDests: true // إظهار النقاط على المربعات المتاحة للنقلة
+      },
+      drawable: {
+        enabled: true, // تفعيل رسم الأسهم والدوائر (كليك يمين)
+        visible: true
+      },
+      events: {
+        move: (orig, dest) => {
+          onDrop(orig, dest, correctAns);
+        }
+      }
+    });
+  }, 50);
 }
 
 function onDrop(source, target, correctAns) {
   const move = game.move({
     from: source,
     to: target,
-    promotion: 'q'
+    promotion: 'q' // ترقية لوزير افتراضياً
   });
 
-  if (move === null) return 'snapback';
+  if (move === null) return;
 
   if (move.san === correctAns) {
+    // إجابة صح!
     setTimeout(() => {
       SFX.play('score');
       skipToReveal(); 
     }, 250);
   } else {
+    // إجابة غلط!
     game.undo(); 
     SFX.play('red'); 
     
+    // إعادة الرقعة لِلشكل الصحيح قبل النقلة الغلط
+    cg.set({
+        fen: game.fen(),
+        turnColor: game.turn() === 'b' ? 'black' : 'white'
+    });
+
     if (state.timerPhase === 'main') {
       showToast('نقلة خاطئة! الفرصة للفريق الآخر', 'var(--accent2)');
       passToTeam2();
@@ -2418,12 +2436,7 @@ function onDrop(source, target, correctAns) {
       showToast('نقلة خاطئة! محدش هياخد النقط', 'var(--accent2)');
       skipToReveal();
     }
-    return 'snapback'; 
   }
-}
-
-function onSnapEnd() {
-  board.position(game.fen());
 }
 </script>
 </body>
