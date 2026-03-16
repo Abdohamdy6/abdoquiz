@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@8.3.1/assets/chessground.base.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@8.3.1/assets/chessground.brown.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@8.3.1/assets/chessground.cburnett.css">
-<script src="https://cdn.jsdelivr.net/npm/chessground@8.3.1/dist/chessground.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
 :root {
@@ -2354,7 +2353,7 @@ function showPage(name) {
 }
 function goBack(to){showPage(to);}
 // ============================================================
-// CHESS INTERACTIVE LOGIC (LICHESS STYLE)
+// CHESS INTERACTIVE LOGIC (LICHESS STYLE - DYNAMIC IMPORT)
 // ============================================================
 let cg = null;
 let game = null;
@@ -2370,7 +2369,7 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
     game = new Chess(fen);
     const color = turnChar === 'b' ? 'black' : 'white';
     
-    // 1. حساب النقلات المتاحة عشان اللوحة تظهر النقط الخضراء وتمنع أي نقلة غير قانونية
+    // حساب المربعات المتاحة للنقلات عشان النقط الخضراء
     const dests = new Map();
     game.SQUARES.forEach(s => {
       const ms = game.moves({square: s, verbose: true});
@@ -2379,27 +2378,34 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
 
     if (cg !== null) cg.destroy();
     
-    // 2. إعدادات مكتبة Chessground (Lichess)
-    cg = Chessground(boardEl, {
-      fen: fen,
-      orientation: color,
-      turnColor: color,
-      movable: {
-        color: color,
-        free: false,
-        dests: dests,
-        showDests: true // إظهار النقاط على المربعات المتاحة للنقلة
-      },
-      drawable: {
-        enabled: true, // تفعيل رسم الأسهم والدوائر (كليك يمين)
-        visible: true
-      },
-      events: {
-        move: (orig, dest) => {
-          onDrop(orig, dest, correctAns);
+    // استيراد المكتبة ديناميكياً (عشان نحل مشكلة is not defined نهائياً)
+    import('https://cdn.jsdelivr.net/npm/chessground@8.3.1/+esm').then(module => {
+      const Chessground = module.Chessground;
+      
+      cg = Chessground(boardEl, {
+        fen: fen,
+        orientation: color,
+        turnColor: color,
+        movable: {
+          color: color,
+          free: false,
+          dests: dests,
+          showDests: true
+        },
+        drawable: {
+          enabled: true,
+          visible: true
+        },
+        events: {
+          move: (orig, dest) => {
+            onDrop(orig, dest, correctAns);
+          }
         }
-      }
+      });
+    }).catch(err => {
+      console.error("حدث خطأ في تحميل مكتبة الشطرنج: ", err);
     });
+    
   }, 50);
 }
 
