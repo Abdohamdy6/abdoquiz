@@ -807,12 +807,22 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
   .power-divider { height: 55px; }
 }
 cg-board { box-sizing: content-box; }
-/* توضيح وتكبير حروف وأرقام الرقعة */
+/* توضيح وتكبير حروف وأرقام الرقعة وضبط محاذاتها */
 .cg-wrap coords {
   font-family: Arial, sans-serif;
   font-size: 11px;
   font-weight: 900;
   pointer-events: none;
+}
+/* أرقام الصفوف (1-8) */
+.cg-wrap coords.ranks {
+  right: 2px !important; /* نلزق الأرقام يمين المربع */
+  top: 2px !important;   /* نلزقها فوق شوية */
+}
+/* حروف الأعمدة (a-h) */
+.cg-wrap coords.files {
+  bottom: 0px !important; /* نلزق الحروف تحت في المربع */
+  right: 2px !important;  /* نلزقها يمين المربع */
 }
 </style>
 </head>
