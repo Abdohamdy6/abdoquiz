@@ -806,6 +806,7 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
   .power-card .pc-name { font-size: 9px; }
   .power-divider { height: 55px; }
 }
+cg-board { box-sizing: content-box; }
 </style>
 </head>
 <body>
@@ -2353,7 +2354,7 @@ function showPage(name) {
 }
 function goBack(to){showPage(to);}
 // ============================================================
-// CHESS INTERACTIVE LOGIC (LICHESS STYLE - DYNAMIC IMPORT)
+// CHESS INTERACTIVE LOGIC (LICHESS STYLE - FINAL FIX)
 // ============================================================
 let cg = null;
 let game = null;
@@ -2365,11 +2366,11 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
   imgEl.style.display = 'none';
   boardEl.style.display = 'block';
 
+  // استنينا 300 ملي ثانية عشان الـ Modal يفتح بالكامل واللوحة ترسم القطع في أماكنها الصح 100%
   setTimeout(() => {
     game = new Chess(fen);
     const color = turnChar === 'b' ? 'black' : 'white';
     
-    // حساب المربعات المتاحة للنقلات عشان النقط الخضراء
     const dests = new Map();
     game.SQUARES.forEach(s => {
       const ms = game.moves({square: s, verbose: true});
@@ -2378,7 +2379,6 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
 
     if (cg !== null) cg.destroy();
     
-    // استيراد المكتبة ديناميكياً (عشان نحل مشكلة is not defined نهائياً)
     import('https://cdn.jsdelivr.net/npm/chessground@8.3.1/+esm').then(module => {
       const Chessground = module.Chessground;
       
@@ -2406,17 +2406,21 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
       console.error("حدث خطأ في تحميل مكتبة الشطرنج: ", err);
     });
     
-  }, 50);
+  }, 300); 
 }
 
 function onDrop(source, target, correctAns) {
   const move = game.move({
     from: source,
     to: target,
-    promotion: 'q' // ترقية لوزير افتراضياً
+    promotion: 'q' 
   });
 
-  if (move === null) return;
+  // لو النقلة غير قانونية خالص، رجع القطعة مكانها
+  if (move === null) {
+    cg.set({ fen: game.fen() });
+    return;
+  }
 
   if (move.san === correctAns) {
     // إجابة صح!
@@ -2426,13 +2430,27 @@ function onDrop(source, target, correctAns) {
     }, 250);
   } else {
     // إجابة غلط!
-    game.undo(); 
+    game.undo(); // نرجع النقلة من ذاكرة الشطرنج
     SFX.play('red'); 
     
-    // إعادة الرقعة لِلشكل الصحيح قبل النقلة الغلط
+    // --- التعديل هنا: نحسب المربعات المتاحة من تاني عشان نفتح اللوحة للفريق التاني يلعب ---
+    const dests = new Map();
+    game.SQUARES.forEach(s => {
+      const ms = game.moves({square: s, verbose: true});
+      if (ms.length) dests.set(s, ms.map(m => m.to));
+    });
+    const color = game.turn() === 'b' ? 'black' : 'white';
+
+    // نحدث اللوحة ونفتحها (movable) من جديد
     cg.set({
         fen: game.fen(),
-        turnColor: game.turn() === 'b' ? 'black' : 'white'
+        turnColor: color,
+        movable: {
+          color: color,
+          free: false,
+          dests: dests,
+          showDests: true
+        }
     });
 
     if (state.timerPhase === 'main') {
@@ -2447,4 +2465,6 @@ function onDrop(source, target, correctAns) {
 </script>
 </body>
 </html>
+
+
 
