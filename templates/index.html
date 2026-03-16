@@ -807,6 +807,13 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
   .power-divider { height: 55px; }
 }
 cg-board { box-sizing: content-box; }
+/* توضيح وتكبير حروف وأرقام الرقعة */
+.cg-wrap coords {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -1038,7 +1045,7 @@ cg-board { box-sizing: content-box; }
         <div style="flex:1;">
           <div class="modal-question-text" id="modal-q-text">السؤال</div>
           <img id="modal-q-image" src="" alt="صورة السؤال" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid var(--border); object-fit: contain;">
-          <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0;"></div>
+          <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0; direction: ltr !important;"></div>
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
       </div>
@@ -2465,6 +2472,9 @@ function onDrop(source, target, correctAns) {
 </script>
 </body>
 </html>
+
+
+
 
 
 
