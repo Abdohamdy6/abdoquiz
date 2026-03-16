@@ -2365,19 +2365,24 @@ function renderInteractiveChess(fen, correctAns, turnChar) {
   imgEl.style.display = 'none';
   boardEl.style.display = 'block';
 
-  game = new Chess(fen);
-  
-  const config = {
-    draggable: true,
-    position: fen,
-    orientation: turnChar === 'b' ? 'black' : 'white',
-    onDragStart: onDragStart,
-    onDrop: (source, target) => onDrop(source, target, correctAns),
-    onSnapEnd: onSnapEnd
-  };
-  
-  if (board !== null) board.destroy();
-  board = Chessboard('interactive-board', config);
+  // تأخير بسيط جداً (50 ملي ثانية) عشان الـ Modal يفتح والرقعة تاخد مساحتها الصح ومتبقاش مضغوطة
+  setTimeout(() => {
+    game = new Chess(fen);
+    
+    const config = {
+      // السطر الجاي ده هو اللي هيجيب صور القطع من سيرفر المكتبة عشان متطلعش مكسورة
+      pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
+      draggable: true,
+      position: fen,
+      orientation: turnChar === 'b' ? 'black' : 'white',
+      onDragStart: onDragStart,
+      onDrop: (source, target) => onDrop(source, target, correctAns),
+      onSnapEnd: onSnapEnd
+    };
+    
+    if (board !== null) board.destroy();
+    board = Chessboard('interactive-board', config);
+  }, 50);
 }
 
 function onDragStart(source, piece, position, orientation) {
@@ -2423,3 +2428,4 @@ function onSnapEnd() {
 </script>
 </body>
 </html>
+
