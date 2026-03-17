@@ -1,0 +1,905 @@
+{
+  "category": "Zoomed in",
+  "questions": [
+    {
+      "points": 200,
+      "desc": "red apple skin texture macro close up water drops",
+      "image": "https://pixabay.com/get/g722588f02a8e1d96bc5f663552bf997ec54797f77b6a8e4f78b51d93fe4b6cd21cbd74a99fa5e8240fbaa50d30dd3d6e314aeb3454bd712ff61914ffdd8298f0_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة تفاحة",
+      "original_image_path": "original_images/img_1.jpg",
+      "zoomed_image_path": "zoomed_images/img_1_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "metal coin edge ridges macro close up money",
+      "image": "https://pixabay.com/get/g30baae331f219c51b52e1009a3af462c4ff199b245879a603540bc1a93562a5c58e4df35acd8d7c1614a0b7f07d9b18692ba8fd62a3db2f81770848324b00c6c_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حافة عملة معدنية",
+      "original_image_path": "original_images/img_2.jpg",
+      "zoomed_image_path": "zoomed_images/img_2_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "blue denim jeans fabric texture macro close up",
+      "image": "https://pixabay.com/get/g6c939f845bb0db51aa79b32f7421254980dbcefddc48cf75e461ace3b9d1efe86e834671ccf46524bbe5f41a9747b7fd098d96b2a1ae7640bab5738d2770db51_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قماش جينز",
+      "original_image_path": "original_images/img_3.jpg",
+      "zoomed_image_path": "zoomed_images/img_3_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "roasted coffee bean surface texture macro",
+      "image": "https://pixabay.com/get/g4c731ca932a959c97dcee975a7a07cceddc803bc321a6c4994cf86619bc772839d1df7949757a711d15dd7948ea2eb75a9094fb8eda5bebb553fd8b5ef9c678d_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حبة قهوة",
+      "original_image_path": "original_images/img_4.jpg",
+      "zoomed_image_path": "zoomed_images/img_4_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "toothbrush bristles macro close up nylon",
+      "image": "https://pixabay.com/get/g5d994a7b7e261821458491faab96c9c3c8994ef486a446e7644ce93a2487e5505604583ca4c905713ebbe4da0b81b007_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "شعيرات فرشاة أسنان",
+      "original_image_path": "original_images/img_5.jpg",
+      "zoomed_image_path": "zoomed_images/img_5_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "yellow kitchen sponge texture macro pores",
+      "image": "https://pixabay.com/get/ga13780894e31176e5902066b4a007500849adc678f5d0926c5bd593481ea48a72f2a95d66c8be48394a0793d09813c95914050529e6a39fd98005cb26cc0cbce_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "إسفنجة مطبخ",
+      "original_image_path": "original_images/img_6.jpg",
+      "zoomed_image_path": "zoomed_images/img_6_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "metal key teeth macro close up brass",
+      "image": "https://pixabay.com/get/g6b397bd27c2c57c662c5e66b918acb456bb11180b96835696e7729201ee15a627d5e53e2a30e93cd848563becff24d9d337379f4daf62de439693a59c37233e8_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "أسنان مفتاح",
+      "original_image_path": "original_images/img_7.jpg",
+      "zoomed_image_path": "zoomed_images/img_7_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "toilet paper roll texture macro white",
+      "image": "https://pixabay.com/get/g9aa9a0654213abd93a55944118f4920f21088b9fb082b07e49d51d374e4811ece6c60d14da2aee69b260e3ad55872a47147ec699dab05095dc3c1fd476cc55f4_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "ورق تواليت",
+      "original_image_path": "original_images/img_8.jpg",
+      "zoomed_image_path": "zoomed_images/img_8_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "strawberry skin texture macro seeds red",
+      "image": "https://pixabay.com/get/gc2e7b73f639dcda2f060dcbfc270c8be8acf2a0ec8111e9f08d4bf5f0b1581a79044d428b5e57ed8f86800e68200767f05e697008ad5f85e2fedf563093cb3d0_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة فراولة",
+      "original_image_path": "original_images/img_9.jpg",
+      "zoomed_image_path": "zoomed_images/img_9_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "dark chocolate bar square texture macro",
+      "image": "https://pixabay.com/get/gb36bf917d6c215c4217a67159890c2e9b6bb30cd9b02bc5e0282b99a5a0eb7e8e880002262293f437689aaae45efc65e_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "مكعب شوكولاتة",
+      "original_image_path": "original_images/img_10.jpg",
+      "zoomed_image_path": "zoomed_images/img_10_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "graphite pencil tip wood macro close up",
+      "image": "https://pixabay.com/get/g7dfddf60ec1c56bcb2aadfac2fe9c355d1ddeaa72c234b38c3ab8cb853844808fdc8994c4338074d1b8cc735233b6e5eb73206b5f66d2713b97ca38afbe94fd2_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سن قلم رصاص",
+      "original_image_path": "original_images/img_11.jpg",
+      "zoomed_image_path": "zoomed_images/img_11_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "computer keyboard key plastic macro close up",
+      "image": "https://pixabay.com/get/g3184457be4da5c1a9dff2cea7dadaad40065fd91312dabdd7015fda401f208119d4f52aa705077a853bee64fcbe78bde_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "زر لوحة مفاتيح (كيبورد)",
+      "original_image_path": "original_images/img_12.jpg",
+      "zoomed_image_path": "zoomed_images/img_12_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "red matchstick head unburnt macro close up",
+      "image": "https://pixabay.com/get/gfeefb9a8849a0d63a43609843f6fe6fb85cae68a071d736cda3be3bf66bd092037d6062c545fb3eda5911a09128d4e35_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "رأس عود كبريت",
+      "original_image_path": "original_images/img_13.jpg",
+      "zoomed_image_path": "zoomed_images/img_13_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "metal zipper teeth macro close up fabric",
+      "image": "https://pixabay.com/get/ge198e096c7422c601e3596cf5db15de43cd00f3a9b624b95a4c4825d9d707b620ae0e23d30a0c65c51ce2982eb67dffabeb5e51596cc9991845d424e009303b9_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سوستة ملابس",
+      "original_image_path": "original_images/img_14.jpg",
+      "zoomed_image_path": "zoomed_images/img_14_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "stainless steel fork prongs macro close up",
+      "image": "https://pixabay.com/get/g9321d33e407afbd62b35a11e89e3a2e52c6bd5e123a1f6fad75c2476ee51b46f1480a72219942ef928ec12696098136e01b9aee8458b482e41bdf5838b1ab990_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "أسنان شوكة طعام",
+      "original_image_path": "original_images/img_15.jpg",
+      "zoomed_image_path": "zoomed_images/img_15_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "metal scissors blades crossing macro close up",
+      "image": "https://pixabay.com/get/g469f3722552bc36e5e6845c1327ca6eb3c5dd6353b8b1f0bb73954956129b8fff010385f82c24d1e76d2b27d3d0e2028608bbcfc3c29335bf35fc9d921d3f88d_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "شفرات مقص",
+      "original_image_path": "original_images/img_16.jpg",
+      "zoomed_image_path": "zoomed_images/img_16_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "plastic hair comb teeth macro close up",
+      "image": "https://pixabay.com/get/g94fa9a60b8e80e4cd30eda6f821d6825140e7eaf997d9bf9907f5300c15b85c4e08bb9f45a7bca69429477ee505e63587bc9ffed98905597cfdbf0535bcd4b2c_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "أسنان مشط شعر",
+      "original_image_path": "original_images/img_17.jpg",
+      "zoomed_image_path": "zoomed_images/img_17_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "baked bread crust texture macro close up",
+      "image": "https://pixabay.com/get/g6a70e27139b84100f8b2607a445ec22131d98a0a47460bb1dc072d098c12393ca49c79683defb1aa67588abad17a55f8d945b7f3caa9d21173d08e945176a9b4_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة خبز (عيش)",
+      "original_image_path": "original_images/img_18.jpg",
+      "zoomed_image_path": "zoomed_images/img_18_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "orange peel pores texture macro orange skin",
+      "image": "https://pixabay.com/get/ga456040f198823254b1f8d6973ad083e26ce400659bcc972976e5c95e0b11920c5472c465d7126f4931eafe226d29945521f6999877385fd4c1727fd31f85c26_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة برتقال",
+      "original_image_path": "original_images/img_19.jpg",
+      "zoomed_image_path": "zoomed_images/img_19_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "white egg shell texture macro close up",
+      "image": "https://pixabay.com/get/g340645065a437fbc5c7f6785c64bdee33aa324debc24ad183a53fe941f4702c1612a4613bcee0c85b187662ff5f39b43857256595e297e0aee46bcd4da320a71_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة بيضة",
+      "original_image_path": "original_images/img_20.jpg",
+      "zoomed_image_path": "zoomed_images/img_20_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "dry soap bar surface cracks macro close up",
+      "image": "https://pixabay.com/get/gc4b1bd085bc28be91551d384c1b7bc60bfc3ec2e80c0fbaa91a9b1ce868590f5c8669e883a4b641fca713af69f004bd159d852b94412abd0d2c1ffa1ccb7fda7_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سطح قطعة صابون",
+      "original_image_path": "original_images/img_21.jpg",
+      "zoomed_image_path": "zoomed_images/img_21_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "cotton terry towel fabric texture macro",
+      "image": "https://pixabay.com/get/g3d4e8f62eafce01dc016092cbb86cf048ee965b4e0577cf2d47bd6d9bc673c11b760a2d9ec0b5b4f7426c1c5d4cf8b9834fe322eaa6e440cc41e9bc98cc88133_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "نسيج فوطة (منشفة)",
+      "original_image_path": "original_images/img_22.jpg",
+      "zoomed_image_path": "zoomed_images/img_22_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "plastic water bottle cap ridges macro close up",
+      "image": "https://pixabay.com/get/g5903a406d75f7cef008e0219faf5291e3f05ec8cdb6279e533d5b3eb37316e81505b52da0ed32cc7f68413fda1bcaed57bc707c85b35cccb6a321d819566b678_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "غطاء زجاجة مياه",
+      "original_image_path": "original_images/img_23.jpg",
+      "zoomed_image_path": "zoomed_images/img_23_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "gold wedding ring metal curve macro close up",
+      "image": "https://pixabay.com/get/gcc9d2070bb8a0333156c187ecada06a9cbd505a1198fe79e4d1f2e9e2a5f0f67a0a0c74ba74d8d6d641f96bfd5ef37ff_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "خاتم ذهب",
+      "original_image_path": "original_images/img_24.jpg",
+      "zoomed_image_path": "zoomed_images/img_24_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "woven fabric shoelace texture macro close up",
+      "image": "https://pixabay.com/get/g1753c8c95fc129cbfae43a958f21983e65119ca1f6e04dee1d0ca73f580146dcc9886665b8bc2c65bf582d72d36e9c93c09b96a9b9639902df3d8cb272e0df84_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "رباط حذاء",
+      "original_image_path": "original_images/img_25.jpg",
+      "zoomed_image_path": "zoomed_images/img_25_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "eyeglasses lens edge glass macro close up",
+      "image": "https://pixabay.com/get/gd16ef06a044ddead6c6eb76ed10430eb9df6a7b235eeb58954e8d17ef579fab81f93b1831578a13aa4821d22229d1c8b_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "عدسة نظارة",
+      "original_image_path": "original_images/img_26.jpg",
+      "zoomed_image_path": "zoomed_images/img_26_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "metal nail clipper jaws macro close up",
+      "image": "https://pixabay.com/get/g91eb3daf763842d0f60540dec9e655d47653c369b35d5100b270aa7053ed863ca329c3395b291da38e9c27082a25474b4fdacdeee914eb06754579af3c79d670_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قصافة أظافر",
+      "original_image_path": "original_images/img_27.jpg",
+      "zoomed_image_path": "zoomed_images/img_27_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "metal paper clip bent wire macro close up",
+      "image": "https://pixabay.com/get/g2d86e2ed316b4dccc4e393aeae8c96aadc0302c34e72d4ceda6b87030aa5696888fe13813c2e6c55396de3cc3c5a7c1557ed0dcb766cb6b3428304abee133a28_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "مشبك ورق",
+      "original_image_path": "original_images/img_28.jpg",
+      "zoomed_image_path": "zoomed_images/img_28_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "ceramic tea cup rim edge macro close up",
+      "image": "https://pixabay.com/get/g0b7ef2a6cf02ab228432039c3837dc716030a1453bf8b7d5901b1a1231c7ad00788b2598e96c07e6899833f76678f83018592116aacbcfe4cfdf3a6e4c888adf_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حافة فنجان شاي",
+      "original_image_path": "original_images/img_29.jpg",
+      "zoomed_image_path": "zoomed_images/img_29_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "wristwatch dial hands macro close up time",
+      "image": "https://pixabay.com/get/ge16f2c4f31b0fdaeeade92f421e2144fdc240f4df6555758ec2fb751b242a8ce2fcd3c7ea6ecc3d29727358e64d31954_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "عقارب ساعة يد",
+      "original_image_path": "original_images/img_30.jpg",
+      "zoomed_image_path": "zoomed_images/img_30_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "brown leather wallet texture macro stitching",
+      "image": "https://pixabay.com/get/g8623b2acd4f357afc731ad91ac488b8cff7cbdc760f28d9978698b8edfc42371242ae36cdb6adc4962682b7a24d7f70d67ff18161d6376b7fd025a8efeea7c3d_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "جلد محفظة وخياطة",
+      "original_image_path": "original_images/img_31.jpg",
+      "zoomed_image_path": "zoomed_images/img_31_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "usb charging cable plug metal macro close up",
+      "image": "https://pixabay.com/get/g268686526b22f06c188a19a49625c94da97357b555ccf0f5ea7ac66179da37a430e4f3645d35f74650c5f403c239f8fc5f915ddfe7c59db4f41f8fcf0be8591e_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "رأس كابل شاحن",
+      "original_image_path": "original_images/img_32.jpg",
+      "zoomed_image_path": "zoomed_images/img_32_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "rubber remote control button macro close up",
+      "image": "https://pixabay.com/get/g577896a3f59e0723febc700c12b307f0569eb62b123e6471cd6e89f3f909ff12971e033db8b11a282afe0a7184bd42ff641b9efb9a43a4c4210cc23a3740cdc6_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "زر ريموت كنترول",
+      "original_image_path": "original_images/img_33.jpg",
+      "zoomed_image_path": "zoomed_images/img_33_zoomed.jpg"
+    },
+    {
+      "points": 200,
+      "desc": "lined notebook paper blue lines macro close up",
+      "image": "https://pixabay.com/get/g1c14917eb7bd28b87cadb95c72eed4cfa4ed2f5bcf77be6352da129aaabc4341d894402bf45e5478dd57f53e45a3308ca1e537e7275d0ef07742744739402a06_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سطور ورق كراسة",
+      "original_image_path": "original_images/img_34.jpg",
+      "zoomed_image_path": "zoomed_images/img_34_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "velcro hook and loop fastener macro close up",
+      "image": "https://pixabay.com/get/gf43141c5420465cbbe1b1e082a109870f7c3f917747c1cb01f4bfd2aa1087283343bce1709fb96b87f1ce423d866a42a4eca416229e4699699a538f9b184f425_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "شريط لاصق (كوتشي / فيلكرو)",
+      "original_image_path": "original_images/img_35.jpg",
+      "zoomed_image_path": "zoomed_images/img_35_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "tea bag mesh fabric dry leaves macro close up",
+      "image": "https://pixabay.com/get/g11a3796a87c03516fc1532c7b242acce86f928a65b2d63d02663024aa27168a2d0efeb2caf72fe286826838c30011236c65d86c86f50af6fdd64032b95ddf9a0_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "نسيج كيس شاي (فتلة)",
+      "original_image_path": "original_images/img_36.jpg",
+      "zoomed_image_path": "zoomed_images/img_36_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "corrugated cardboard edge wavy paper macro",
+      "image": "https://pixabay.com/get/g1a7e3b0a438d61038873b0fd6a837845f6b28f86f47895be8c6cca83c81c317d5dd1178a3366b52552560e656f371df471030a5a3a932ce96c23903ba3c6ce1c_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حافة كرتون مقوى (مموج)",
+      "original_image_path": "original_images/img_37.jpg",
+      "zoomed_image_path": "zoomed_images/img_37_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "ballpoint pen tip metal ball macro close up",
+      "image": "https://pixabay.com/get/gc6f00076c055cd01a20ca56e6b06ece8bf08e286138de5f07cf30440e155568d57b4f7bf77a17460455ef0685f9862913c807aeab23e7e8b80c17392202e8b54_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سن قلم جاف (الكورة المعدنية)",
+      "original_image_path": "original_images/img_38.jpg",
+      "zoomed_image_path": "zoomed_images/img_38_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "sponge cake pores yellow texture macro close up",
+      "image": "https://pixabay.com/get/g8cbb9595c538eab113a09c43e21bf7ecae052595320ccc46adf3dc6650318ee178addf7a9f1424e8c957c814b7466b8961e9c7d9c347e5d4b7bd68f76118ea74_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "مسام كيكة إسفنجية",
+      "original_image_path": "original_images/img_39.jpg",
+      "zoomed_image_path": "zoomed_images/img_39_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "raw spaghetti pasta sticks texture macro",
+      "image": "https://pixabay.com/get/gb7893c0651f38215837ab2ffe595bb946d63d93fb1669ff88ccb3462665bb6462e908e99391f784b5b1c67dd26891d289d6adfee6155aca03f1f8718ca616e37_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "مكرونة سباغيتي نيئة",
+      "original_image_path": "original_images/img_40.jpg",
+      "zoomed_image_path": "zoomed_images/img_40_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "walnut shell wrinkled texture macro close up",
+      "image": "https://pixabay.com/get/g93243cd1b4964b1766a65bb08861392d47e2dc7ea8954e16237ef36e4989e90cb167e424eae4239c94bb28171dd65eac381c8799855d141214cac49405a78a7f_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة عين جمل (جوز)",
+      "original_image_path": "original_images/img_41.jpg",
+      "zoomed_image_path": "zoomed_images/img_41_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "peanut shell rough texture macro close up",
+      "image": "https://pixabay.com/get/gf10bf0362b0c95420559ac02c59d4440bc47be7249af4dbd4fe36c27062310e77da047eb7ab8829323af92043c480c17db08f6b7afd6e4c1e0467b5d3b7f1e34_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة فول سوداني",
+      "original_image_path": "original_images/img_42.jpg",
+      "zoomed_image_path": "zoomed_images/img_42_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "garlic clove dry white skin macro close up",
+      "image": "https://pixabay.com/get/g6e81b5e00e07cdd220a6f766a407f76509e279ffac32f3cbf39b558ba2209ffe1b1fff4e04c4ce95957821dd8d65358d64df2ed57f09db3edd6c5b26841a8a0b_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة فص ثوم",
+      "original_image_path": "original_images/img_43.jpg",
+      "zoomed_image_path": "zoomed_images/img_43_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "red onion papery dry skin macro close up",
+      "image": "https://pixabay.com/get/g4db4e63e1775332efc4527a0b4ef723bf1b9197f5b8f7804d9f989e864cfc4b327391f79abd1a8ede01d8aff67948444e92f6cd5ee2f32262b4190dab114fa57_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة بصلة حمراء",
+      "original_image_path": "original_images/img_44.jpg",
+      "zoomed_image_path": "zoomed_images/img_44_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "kiwi fruit brown hairy skin macro close up",
+      "image": "https://pixabay.com/get/ga94e7feea265d38b9145a6f9bc367cf10b372b352b5ec3a365677d066c4f9c962411b38135278c952db4de07ac525bab160258e7f59b7424e40c287084cc4a5e_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "قشرة كيوي",
+      "original_image_path": "original_images/img_45.jpg",
+      "zoomed_image_path": "zoomed_images/img_45_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "lemon slice pulp citrus macro close up",
+      "image": "https://pixabay.com/get/g2e2171fdd595cdfa68d2e2735d0379d9b09892fd97f76b74074d6f40592c6cb636952d9f62df527c01d3f35ffb447ea6b8ea27ce7cd801327d84625c05687e16_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "شريحة ليمون (من الداخل)",
+      "original_image_path": "original_images/img_46.jpg",
+      "zoomed_image_path": "zoomed_images/img_46_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "white salt crystals macro close up",
+      "image": "https://pixabay.com/get/g55bf4c6e615bd1d69bc6a4fe20400af9be6b8eb8120260b39ab4fd129f20ba736c80f55651d6ecf925ff14c17f50e71e07e6a10c7626ac4e1ca33194664013d0_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حبيبات ملح",
+      "original_image_path": "original_images/img_47.jpg",
+      "zoomed_image_path": "zoomed_images/img_47_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "white sugar crystals macro close up sweet",
+      "image": "https://pixabay.com/get/g94ad819635ecbb1acd0d0bd799a4021e8c3f85853e5585aabe69ee003e566414f311fa06322829354f9dadd8e959f981a7f5fc6a7b7c0ba8a178dd2e1c32eb2c_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حبيبات سكر",
+      "original_image_path": "original_images/img_48.jpg",
+      "zoomed_image_path": "zoomed_images/img_48_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "ground black pepper texture macro close up",
+      "image": "https://pixabay.com/get/g3c74bdae7a52afb9546c7193ba2c78cbfed5c9cc78fe7dad1b66ed07df5227a459837bc5b8d5e419332d6fd62c3cd80d_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "فلفل أسود مطحون",
+      "original_image_path": "original_images/img_49.jpg",
+      "zoomed_image_path": "zoomed_images/img_49_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "raw white rice grains macro close up",
+      "image": "https://pixabay.com/get/g954f44e6100b889d208613472a403a04343719241d6ab280488d2639f7e151055a4bcf14d0efed3b5ea3ddb6b4df035f_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حبات أرز نيئة",
+      "original_image_path": "original_images/img_50.jpg",
+      "zoomed_image_path": "zoomed_images/img_50_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "popped popcorn kernel yellow macro close up",
+      "image": "https://pixabay.com/get/ga3daec97556045794a4702ec739e82ca523182a5fa5ce98cb71029f50a174be388545c2f6b2b322767abf6aa8b62a210_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حبة فشار",
+      "original_image_path": "original_images/img_51.jpg",
+      "zoomed_image_path": "zoomed_images/img_51_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "potato chip crispy surface texture macro close up",
+      "image": "https://pixabay.com/get/g90cf382cef55bfba728cb03b25e4c26821ab2474f2d9e5d72fda46e3ec3e3d003f1b7532393b3d49f805ba18e810809f5e6ee957b8d80ed795bcf913923f77b8_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "شريحة شيبسي (بطاطس مقلية)",
+      "original_image_path": "original_images/img_52.jpg",
+      "zoomed_image_path": "zoomed_images/img_52_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "cotton swab fuzzy tip macro close up",
+      "image": "https://pixabay.com/get/gf43e0ce281d50758d5ad6c9720d289dbea667556c7620b5681e17cb7aa276902c324da048650f6551dbfa2fe79c176b6a897fedc34fd2945c0884a96247f571c_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "رأس عود قطن (سلاكة أذن)",
+      "original_image_path": "original_images/img_53.jpg",
+      "zoomed_image_path": "zoomed_images/img_53_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "razor blade sharp metal edge macro close up",
+      "image": "https://pixabay.com/get/ge978b59da3831ee8bf119785bfcc41bdbd673466051d8e500977c6cdb189c0b33ffe7341473a33760757044cf06f270c1f4e18aa8fb43b0fe31013d00f99acbd_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "حافة شفرة حلاقة (موس)",
+      "original_image_path": "original_images/img_54.jpg",
+      "zoomed_image_path": "zoomed_images/img_54_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "band-aid fabric plaster texture macro pores",
+      "image": "https://pixabay.com/get/g81a14a53265cac99279dcc70e09833b6c06ccc7072c8b6080ec7f1663844491a0f3724fffb456dd47f0824223d8ed8b68fcfa2b0d45df5e52587d151141e5f23_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "بلاستر جروح (لاصق طبي)",
+      "original_image_path": "original_images/img_55.jpg",
+      "zoomed_image_path": "zoomed_images/img_55_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "pink rubber eraser texture macro close up",
+      "image": "https://pixabay.com/get/g8dae887d28fcfbe56a4573ee2e9bf5a8c39675ea744897f495f16a85e450767c6ae49ddd4522d650f2b835c2194e5dbef933631fe83b67415b9b0971a36238ca_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "أستيكة (ممحاة)",
+      "original_image_path": "original_images/img_56.jpg",
+      "zoomed_image_path": "zoomed_images/img_56_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "white chalk stick tip macro close up porous",
+      "image": "https://pixabay.com/get/gda3734c54d6d075c9c500a6e0d80d664f4466e2e893ff5bc58ce12fee79eb34b1f7272c281d96c2281feda629247f32e15e2bfb7d12556275f96741afb6d877a_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سن إصبع طباشير",
+      "original_image_path": "original_images/img_57.jpg",
+      "zoomed_image_path": "zoomed_images/img_57_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "wooden table grain timber texture macro",
+      "image": "https://pixabay.com/get/g1cb2b320beef7011b2fedbff93f420e85d09511ce2984027cd729d7476e07bbe9b6c3cdb990d79007fb519bd9f0470d637c5a9fd68e06a524b41ec830e082e0b_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "ألياف خشب (طاولة)",
+      "original_image_path": "original_images/img_58.jpg",
+      "zoomed_image_path": "zoomed_images/img_58_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "metal doorknob brass round macro close up",
+      "image": "https://pixabay.com/get/g607d5327f5270376b8596bb18075f7be37504c01489dce0ff1b19a6919449da5ed31a80875422b9fde03cc4091c6fea17739e4d8e9660f39347d5057026c8026_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "مقبض باب معدني",
+      "original_image_path": "original_images/img_59.jpg",
+      "zoomed_image_path": "zoomed_images/img_59_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "shower head water holes macro close up metal",
+      "image": "https://pixabay.com/get/g542c005f8bcff1f74d5c9b4c24072c865447f93bdc7923d045b2ef47302b626aac1713dc4f5319864ea68789b2991e5fcf9774b5e425fb5fa1d78e5f4d1ae41e_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "ثقوب رأس الدش",
+      "original_image_path": "original_images/img_60.jpg",
+      "zoomed_image_path": "zoomed_images/img_60_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "usb flash drive connector gold pins macro",
+      "image": "https://pixabay.com/get/g27ffe1230c0ab10300627edcc858a074ed8b8267761193eeaed7f24645ab1121869fddf6ee49575deda69c43558c6aab056c05ea020030d3b13ca11680fa05ae_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "دبابيس مدخل فلاشة USB",
+      "original_image_path": "original_images/img_61.jpg",
+      "zoomed_image_path": "zoomed_images/img_61_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "aa battery positive terminal nub macro close up",
+      "image": "https://pixabay.com/get/g261fc9d8dd9d91662e496886e2148bed458282a21fb312b838d96d83dcb675b889458baf486d97314760de3476792e260694c954a715a6c242331b1537e8524c_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "القطب الموجب لبطارية (حجر قلم)",
+      "original_image_path": "original_images/img_62.jpg",
+      "zoomed_image_path": "zoomed_images/img_62_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "vending machine coin slot metal macro close up",
+      "image": "https://pixabay.com/get/gc148427dac847baf0428607637dde6af7f9d35df64ad100f23ca146433969648b3e9ca13ef0c1ec7550e57fce5073a576362850a8bd996f0cd935f4c789bbe2a_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "فتحة إدخال العملات (بماكينة البيع)",
+      "original_image_path": "original_images/img_63.jpg",
+      "zoomed_image_path": "zoomed_images/img_63_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "metal staple wire folded macro close up",
+      "image": "https://pixabay.com/get/ge69f61179efaaa1689e744768013cebc5f0d975f76610439f1bffaef38d03368e03b025b691058b3241047e5f15ab41ff89faf246649df8fa131b6cde7919ad0_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "دبوس دباسة",
+      "original_image_path": "original_images/img_64.jpg",
+      "zoomed_image_path": "zoomed_images/img_64_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "clear lightbulb glass curve macro close up",
+      "image": "https://pixabay.com/get/g65bc165086f07b2585b00623029c9efc3904a93e094771a4cda8df3adecfb193e825e5f926d345798cff7583a408bc04_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "زجاج لمبة إضاءة",
+      "original_image_path": "original_images/img_65.jpg",
+      "zoomed_image_path": "zoomed_images/img_65_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "yellow measuring tape black numbers macro close up",
+      "image": "https://pixabay.com/get/ge055c47e6e2ad439c1927836011991ff303b27d6232476f2ea7d886bb59e38a897fc8abdd9a9d8bdfd4cdaf7e43592c61a00447fe19e56a5d9149e2c9228f4d7_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "شريط قياس (مازورة)",
+      "original_image_path": "original_images/img_66.jpg",
+      "zoomed_image_path": "zoomed_images/img_66_zoomed.jpg"
+    },
+    {
+      "points": 400,
+      "desc": "metal thumbtack pin point macro close up",
+      "image": "https://pixabay.com/get/g20a414a5bb0b3cb304b62f18619ad8dd559bd0564a753cc5a939845e61ed4618081f1a08a139635a27cb31160fd70ed1054b53ebbecfd0e487eb40120cf6d3d8_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة؟",
+      "a": "سن دبوس ضغط (دبوس مكتب)",
+      "original_image_path": "original_images/img_67.jpg",
+      "zoomed_image_path": "zoomed_images/img_67_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "incandescent lightbulb tungsten filament macro close up",
+      "image": "https://pixabay.com/get/ge573a28647979752c73ed6020965e399aa7ea11d3c64b3b2131be599745ae1246e8f8da636c1d870f4ba70741a58e6ce_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "فتيلة لمبة إضاءة (تنجستين)",
+      "original_image_path": "original_images/img_68.jpg",
+      "zoomed_image_path": "zoomed_images/img_68_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "sewing needle eye with thread macro close up",
+      "image": "https://pixabay.com/get/g6b1a45a22e63ae01ecbd70349e3806b85195d4b894394d914e7f945d81f2f4c67664649451a284728b4fcda1a5a1b4327a6e0fccd89af04ee0e764dae45cb16e_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "ثقب إبرة خياطة بداخلها خيط",
+      "original_image_path": "original_images/img_69.jpg",
+      "zoomed_image_path": "zoomed_images/img_69_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "wound metal guitar string macro close up texture",
+      "image": "https://pixabay.com/get/g7aa6dd2bfb1191728fd3649420ba750ada30f0cb7129d0c85db81e6a31e293f9c1ff4664198dd67885b64ee071318ce374b76c3f02f67b38ce13bcc464173f93_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "وتر جيتار معدني",
+      "original_image_path": "original_images/img_70.jpg",
+      "zoomed_image_path": "zoomed_images/img_70_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "vinyl record black grooves macro close up lines",
+      "image": "https://pixabay.com/get/gc0acf21cd8f21d0a3dfdbc298bf2630220e00d54bb0dc600faa8727feed84b3192a30178c3b236fbb2ce9a3d14c448f945eeecc28cdbf1e0cbe773936a0bc557_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "أخاديد أسطوانة موسيقى قديمة (فينيل)",
+      "original_image_path": "original_images/img_71.jpg",
+      "zoomed_image_path": "zoomed_images/img_71_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "cpu processor gold pins macro close up computer",
+      "image": "https://pixabay.com/get/g4ba7e52223e18979cb5d80c6d78d388ed32cd77e01337456ca9bd3a59e1be558b219da11c3f8f22d93d3a204eb6f6e17dc95c137861b0377ed52ac563e0b79c1_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "دبابيس معالج كمبيوتر (CPU)",
+      "original_image_path": "original_images/img_72.jpg",
+      "zoomed_image_path": "zoomed_images/img_72_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "rough sandpaper grit texture macro close up",
+      "image": "https://pixabay.com/get/g573c8fd2d04eeae6e23ae9e2e11d53776ecffefafdb39430f64bdafab135d555513459b4731693def65a89c7818280a46a5c3049bc9af52d9c654f67e76b0827_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "حبيبات ورق صنفرة",
+      "original_image_path": "original_images/img_73.jpg",
+      "zoomed_image_path": "zoomed_images/img_73_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "steel wool wire sponge texture macro close up",
+      "image": "https://pixabay.com/get/ge3878705c66e787cf6077ceb63b9a3622828cdf23adbeb7c8d584ffdb15894595699b7f84cdfd2036544be46db27f21c1136d228673b4f5ea0b94f928deed091_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "سلك تنظيف الأواني (سلك مواعين)",
+      "original_image_path": "original_images/img_74.jpg",
+      "zoomed_image_path": "zoomed_images/img_74_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "crumpled aluminum foil shiny texture macro",
+      "image": "https://pixabay.com/get/g8eb6f0670cd12eb06fff2fa56fcf29ec3b90247b80a68aca4f691d540836fc9b1271395c77ad38f8f2c423861e3c6b64d453519297dd08210225e99316dc55df_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "ورق ألومنيوم مجعد (فويل)",
+      "original_image_path": "original_images/img_75.jpg",
+      "zoomed_image_path": "zoomed_images/img_75_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "plastic bubble wrap texture macro close up circles",
+      "image": "https://pixabay.com/get/g4de516d33cd3a6dff5bf0d842814fba7571c052f7f2c3bc7449d1770d35a4f822ceaf010c62ce4fb522c0c811cc55af0a116cdcd5b2605b480bf52f2411db710_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "بلاستيك فقاعات التغليف (Bubble wrap)",
+      "original_image_path": "original_images/img_76.jpg",
+      "zoomed_image_path": "zoomed_images/img_76_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "cd dvd optical disc rainbow reflection macro close up",
+      "image": "https://pixabay.com/get/g6fc819b88d80f48de2ab1da8e3fbb3521c26b7b0fb110cce1b898c4e945fc8656b5088aec66273367fd1e10038078187445c8c17f746ecc2e6a453dd68ccfb65_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "سطح أسطوانة (CD/DVD) وانعكاس الألوان",
+      "original_image_path": "original_images/img_77.jpg",
+      "zoomed_image_path": "zoomed_images/img_77_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "microfiber cleaning cloth fabric macro texture",
+      "image": "https://pixabay.com/get/g80bfe6217f3a793499d8a5991b6c64f0f1d25f51cc6b63e3ea16897a804c2e04e954dfd925b241f6e107e2db72cde0a719ad52487e8af1db19cdd5b9e5d64fcc_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "قماش مايكروفايبر (فوطة تلميع)",
+      "original_image_path": "original_images/img_78.jpg",
+      "zoomed_image_path": "zoomed_images/img_78_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "burlap sack jute woven fabric macro texture",
+      "image": "https://pixabay.com/get/g5604d79322b929d0c7d5649ce885716ace60ebc4944b640725fba05e7aca4e2bf0c1a6cd728de04f9cf079c5070b6dda8a9b58200918dc7e7ef6c91ad25c81fc_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "قماش شوال خيش",
+      "original_image_path": "original_images/img_79.jpg",
+      "zoomed_image_path": "zoomed_images/img_79_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "canvas painting cloth rough texture macro",
+      "image": "https://pixabay.com/get/gbdbf41d08971969c28189c4753b2c163aa6f370b45632ee2e809a983f8144becbaf2308e999d92b4c3e90200242b678b7a8779f92e3cc5319626d3c4dc728b06_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "قماش لوحة رسم (كانفاس)",
+      "original_image_path": "original_images/img_80.jpg",
+      "zoomed_image_path": "zoomed_images/img_80_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "tennis racket nylon strings grid macro close up",
+      "image": "https://pixabay.com/get/g7ae4cab8e40e5073f394d663a9b342b62186cd4f1dce30f71d645616d1077a5661377da1eefa3487ac8ee73fc6f068790a0896f63e12d974099e03e567913373_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "أوتار مضرب تنس (متقاطعة)",
+      "original_image_path": "original_images/img_81.jpg",
+      "zoomed_image_path": "zoomed_images/img_81_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "soap bubbles foam rainbow texture macro",
+      "image": "https://pixabay.com/get/gca029daa4cb53230f9fa14c975b0182d94c77cdd4ec8e2d79586b76fadb2ef7658f2b7f0156164886a59657059d0f214892aeeff21a731268a769152f9e1ce17_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "رغوة فقاعات صابون",
+      "original_image_path": "original_images/img_82.jpg",
+      "zoomed_image_path": "zoomed_images/img_82_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "burnt matchstick head black charcoal macro close up",
+      "image": "https://pixabay.com/get/g31c85505e3f5353587648b8504e4145c76b65e12a694e2f7912693d4e3b2d899869a51d096f8abd3f029d4d38732b6a4_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "رأس عود كبريت محترق",
+      "original_image_path": "original_images/img_83.jpg",
+      "zoomed_image_path": "zoomed_images/img_83_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "cigarette ash grey powder macro close up",
+      "image": "https://pixabay.com/get/g3a9a556044b8da08364fd2e035a68545600f0ac6502143944b4dfd74cf9b57b7f7bb617cdb8705bd0e84d879c786bb38dfeb0a121a421520ea3618dda68a90ff_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "رماد سيجارة",
+      "original_image_path": "original_images/img_84.jpg",
+      "zoomed_image_path": "zoomed_images/img_84_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "frost ice crystals on glass window macro close up",
+      "image": "https://pixabay.com/get/g6e0d8295b32f10c89b8015af76bd1ae7a011d7c617a0443d896c68dd15368fdd88c5bf4cb84187a5dbf1613773eadda2b3d47c4db0c55aa3b51d4746b2e500b9_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "صقيع (جليد) على زجاج نافذة",
+      "original_image_path": "original_images/img_85.jpg",
+      "zoomed_image_path": "zoomed_images/img_85_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "white chalk dust powder on blackboard macro",
+      "image": "https://pixabay.com/get/gb0669c78124363045a7e438af24ccb6186cea4092b7e9058a02fa0ea1aeee9a7922be3b1dde97790df2de7af2de3c873_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "غبار طباشير على سبورة",
+      "original_image_path": "original_images/img_86.jpg",
+      "zoomed_image_path": "zoomed_images/img_86_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "pink makeup sponge beauty blender pores macro",
+      "image": "https://pixabay.com/get/g3384c8269a8cd708ba58536d40c6fcc0ae63a81ed1f7bce548072bc0ac78183eabc0d838b12d2ea7c659ceaf0ef67b5412834a4dc5122cd405841ad1a4720f2e_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "مسام إسفنجة مكياج (بيوتي بلندر)",
+      "original_image_path": "original_images/img_87.jpg",
+      "zoomed_image_path": "zoomed_images/img_87_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "mascara brush bristles black makeup macro close up",
+      "image": "https://pixabay.com/get/gc4055588aa4e597c8b632fcd28ddc47ded253baf5dfdb941d94bfeaa67b529b8e8976c7da6d4ed8380329db964a7b4990c818b0a82fe7aa8e71046e8c72d2325_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "فرشاة ماسكارا",
+      "original_image_path": "original_images/img_88.jpg",
+      "zoomed_image_path": "zoomed_images/img_88_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "nail polish brush bristles macro close up wet",
+      "image": "https://pixabay.com/get/gc286032004d989c4e1c88d14d0f0d91f8bd616b4ffef159832eccb03ab9414a4b623793eb28974e5162c4a3781173fe0213c21bd222497fe9ca54c2015b92e6f_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "فرشاة طلاء أظافر (مانيكير)",
+      "original_image_path": "original_images/img_89.jpg",
+      "zoomed_image_path": "zoomed_images/img_89_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "red lipstick surface waxy macro close up makeup",
+      "image": "https://pixabay.com/get/g217c9e6f4b6d9156692fb2d06635a6a3afe6f1fde575dcb17a92e536b354d6825be011a3e14eca0d81145ec588bccb5c20cd01ae2af67b6a814656cbff4b8d38_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "سطح قلم روج (أحمر شفاه)",
+      "original_image_path": "original_images/img_90.jpg",
+      "zoomed_image_path": "zoomed_images/img_90_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "artist paintbrush bristles macro close up dry",
+      "image": "https://pixabay.com/get/g6ad523c301bdc0baa4ef22a99d21fc68524db7a683484e97735df3a9829fbfb1d644f7c36acd00aae6bf18c54c79fe09c1ba9ccafb60659e5e0417a551242ef2_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "شعيرات فرشاة ألوان",
+      "original_image_path": "original_images/img_91.jpg",
+      "zoomed_image_path": "zoomed_images/img_91_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "piano key ivory plastic edge macro close up",
+      "image": "https://pixabay.com/get/g6591c475e56cef686b5a16ea7ab5fad16a68244a49139ae12efc573741f5df25e1e01ed14d716f9e11cc9a68637b7dc2bdb8485411a7598661842436438df54b_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "حافة مفتاح بيانو",
+      "original_image_path": "original_images/img_92.jpg",
+      "zoomed_image_path": "zoomed_images/img_92_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "ziploc plastic bag seal tracks macro close up",
+      "image": "https://pixabay.com/get/gbd42660a64b5369f4676b41122ffc9c5b83fabbe2a320963f9386473a12aee711cbeb24fa82a3d79d3861ce3d0c8163ddd587bc764028d4d73b5d8b32d461834_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "سحاب كيس بلاستيك (Ziploc)",
+      "original_image_path": "original_images/img_93.jpg",
+      "zoomed_image_path": "zoomed_images/img_93_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "wine cork stopper porous texture macro close up",
+      "image": "https://pixabay.com/get/gb3b2e1be4248c26afad395c37570d09f221d4c474055e31e3c9f0cdf459d2d1aacf34ff3ab39ce1c4c43bcb1b00f89368111301690cb51b952f3665cf50e287d_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "سدادة فلين",
+      "original_image_path": "original_images/img_94.jpg",
+      "zoomed_image_path": "zoomed_images/img_94_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "plastic shoelace aglet tip macro close up",
+      "image": "https://pixabay.com/get/g1f1dc2b393d863602df397a92f979183f64de06250c4121d47f53a8df483386e1aebdd7742d575b88a4f78bbe9b642b2c09b2adc965d79b1a4913c80756c1f63_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "القطعة البلاستيكية بنهاية رباط الحذاء",
+      "original_image_path": "original_images/img_95.jpg",
+      "zoomed_image_path": "zoomed_images/img_95_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "book pages edge stacked paper macro close up",
+      "image": "https://pixabay.com/get/g738093518cc80a5f7b6826012bd60ce42c1b01700d08eba6b84b98e4d252b6e85c39b4be9877cb219487515ba71de3587ecf8e5e2514f74dd077e734e8e76ad5_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "حافة صفحات كتاب متراصة",
+      "original_image_path": "original_images/img_96.jpg",
+      "zoomed_image_path": "zoomed_images/img_96_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "waffle weave towel fabric texture macro close up",
+      "image": "https://pixabay.com/get/g7dcf8d198a4db229718d3455319dad46bccf3e57a3497af70dfcb5f55d14fa1c19bb2b8bfad3d5c95ba02650a3214a8f6cfd8f6fdb4d126df27738f74c196f57_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "نسيج منشفة قطنية (على شكل وافل)",
+      "original_image_path": "original_images/img_97.jpg",
+      "zoomed_image_path": "zoomed_images/img_97_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "metal sieve mesh grid wire macro close up",
+      "image": "https://pixabay.com/get/g0d37e5d9788eb6fcf5a3f16429a4ad3ae5d5e5b79928bebffd83ed4a878bb9a2be6df7465a89866d206929ac6a0f8f2d94a9e9724d2a8ff8c9b86f9fcb291edd_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "شبكة مصفاة سلك",
+      "original_image_path": "original_images/img_98.jpg",
+      "zoomed_image_path": "zoomed_images/img_98_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "tea strainer metal mesh ball macro close up",
+      "image": "https://pixabay.com/get/g04eb34e44536f7a7c6c46f33c0e2f2d6610b85a79d1e8cbc0dd5ca95542fe3f94782bde8e4174329eec0b82685fcd4763c5eb26330123a276768a271b563d3b3_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "مصفاة شاي كروية",
+      "original_image_path": "original_images/img_99.jpg",
+      "zoomed_image_path": "zoomed_images/img_99_zoomed.jpg"
+    },
+    {
+      "points": 600,
+      "desc": "plastic fly swatter mesh grid macro close up",
+      "image": "https://pixabay.com/get/g666f71ff791ad7d3cbb74bf01ef6b1dd3ae7484c5baf9855d055744dc2e9ea9e803323be0706c2aaba671874e9f4c4b1d920d5693f605303c8177cbef6c8eec8_640.jpg",
+      "q": "خمن ما هذا الشيء من الصورة المقربة جداً؟",
+      "a": "شبكة مضرب ذباب (منشة ذباب)",
+      "original_image_path": "original_images/img_100.jpg",
+      "zoomed_image_path": "zoomed_images/img_100_zoomed.jpg"
+    }
+  ]
+}
