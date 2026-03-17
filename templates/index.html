@@ -1121,6 +1121,7 @@ cg-board { box-sizing: content-box; }
       <div class="answer-section" id="answer-section">
         <div class="answer-label">الإجابة الصحيحة</div>
         <div class="answer-text" id="answer-text">-</div>
+        <img id="answer-original-image" src="" alt="الصورة الأصلية" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid rgba(0,212,170,.3); object-fit: contain; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
       </div>
 
       <div class="scoring-section" id="scoring-section">
@@ -2006,13 +2007,29 @@ function _openQuestionModal(isDouble, q, cat) {
     renderInteractiveChess(fen, q.a, color);
   } else {
     if(boardEl) boardEl.style.display = 'none';
-    if (q.image) {
-      imgEl.src = q.image.startsWith('http') ? q.image : '/' + q.image;
+    
+    // --- 1. عرض صورة السؤال (يا إما الزووم لو موجودة، أو العادية) ---
+    const questionImgUrl = q.zoomed_image_path || q.image;
+    if (questionImgUrl) {
+      imgEl.src = questionImgUrl.startsWith('http') ? questionImgUrl : '/' + questionImgUrl;
       imgEl.style.display = 'block';
     } else {
       imgEl.style.display = 'none';
       imgEl.src = '';
     }
+  }
+
+  // --- 2. تجهيز صورة الإجابة (الصورة الأصلية اللي مش زوومد) ---
+  const ansImgEl = document.getElementById('answer-original-image');
+  const originalImgUrl = q.original_image_path || q.original_image;
+  
+  if (originalImgUrl) {
+    ansImgEl.src = originalImgUrl.startsWith('http') ? originalImgUrl : '/' + originalImgUrl;
+    // هتفضل مخفية لحد ما تضغط "إظهار الإجابة"
+    ansImgEl.style.display = 'block'; 
+  } else {
+    ansImgEl.style.display = 'none';
+    ansImgEl.src = '';
   }
 
   const doubleBadge = document.getElementById('double-badge');
@@ -2484,6 +2501,13 @@ function onDrop(source, target, correctAns) {
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
 
 
