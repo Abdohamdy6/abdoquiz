@@ -292,40 +292,76 @@ def refund_questions():
 
 @app.route("/api/final-wager-question", methods=["POST"])
 def final_wager_question():
-    """Get a 600pt question from a randomly chosen played category for Final Wager"""
+    """Get a 600pt question from selected categories first, fallback to any category in DB"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
     data = request.json
     played_categories = data.get("played_categories", [])
+    in_game_indices = data.get("in_game_indices", {})
     if not played_categories:
         return jsonify({"error": "لا توجد كاتيجوريز متاحة"}), 400
-    random.shuffle(played_categories)
+
     used_doc = used_q_col.find_one({"user_id": user["_id"]})
     used = used_doc.get("used", {}) if used_doc else {}
-    for cat in played_categories:
-        file_key = cat.get("file", "").replace("\\", "/")
+
+    def try_get_question(file_key, cat_display_name):
         full_path = BASE_DIR / file_key
         try:
             cat_data = smart_load_json(full_path)
             all_q = cat_data.get("questions", [])
             used_indices = set(used.get(file_key, []))
-            available_600 = [q for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
+            game_indices = set(in_game_indices.get(file_key, []))
+            excluded = used_indices | game_indices
+            available_600 = [
+                (i, q) for i, q in enumerate(all_q)
+                if q.get("points") == 600 and i not in excluded
+            ]
             if available_600:
-                q = random.choice(available_600)
-                # Mark as used
+                idx, q = random.choice(available_600)
+                q = q.copy()
+                q["index"] = idx
                 used.setdefault(file_key, [])
-                used[file_key].append(q.get("index", all_q.index(q)))
+                used[file_key].append(idx)
                 used_q_col.update_one({"user_id": user["_id"]}, {"$set": {"used": used}}, upsert=True)
-                return jsonify({
+                return {
                     "question": q,
-                    "category": cat_data.get("category", cat.get("name", "")),
+                    "category": cat_data.get("category", cat_display_name),
                     "file": file_key
-                })
+                }
         except Exception as e:
-            print(f"Error in final_wager_question: {e}")
-            continue
-    return jsonify({"error": "لا توجد أسئلة ٦٠٠ متاحة للرهان"}), 400
+            print(f"Error in final_wager_question for {file_key}: {e}")
+        return None
+
+    # 1st pass: try selected categories
+    cats_shuffled = list(played_categories)
+    random.shuffle(cats_shuffled)
+    for cat in cats_shuffled:
+        file_key = cat.get("file", "").replace("\\", "/")
+        result = try_get_question(file_key, cat.get("name", ""))
+        if result:
+            return jsonify(result)
+
+    # Fallback: any 600pt question from selected categories not in THIS game (even if played before)
+    for cat in cats_shuffled:
+        file_key = cat.get("file", "").replace("\\", "/")
+        full_path = BASE_DIR / file_key
+        try:
+            cat_data = smart_load_json(full_path)
+            all_q = cat_data.get("questions", [])
+            game_indices = set(in_game_indices.get(file_key, []))
+            available_600 = [(i, q) for i, q in enumerate(all_q) if q.get("points") == 600 and i not in game_indices]
+            if available_600:
+                idx, q = random.choice(available_600)
+                q = q.copy(); q["index"] = idx
+                used.setdefault(file_key, [])
+                if idx not in used[file_key]: used[file_key].append(idx)
+                used_q_col.update_one({"user_id": user["_id"]}, {"$set": {"used": used}}, upsert=True)
+                return jsonify({"question": q, "category": cat_data.get("category", cat.get("name", "")), "file": file_key})
+        except Exception as e:
+            print(f"Error in final_wager_question fallback: {e}")
+
+    return jsonify({"error": "لا توجد أسئلة ٦٠٠ متاحة للرهان في الكاتيجوريز المختارة"}), 400
 
 
 if __name__ == "__main__":
