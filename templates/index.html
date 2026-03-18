@@ -2450,6 +2450,8 @@ function refreshBoardPowers() {
       if (cfg.teamRole === 'other' && !isMyTurn && state.shieldActive[cur] > 0) disabled = true;
       // Shield is now reactive only — cannot be manually activated
       if (pType === 'shield') disabled = true;
+      // Endgame powers shown only — triggered automatically at game end
+      if (pType === 'finalWager' || pType === 'wheel') disabled = true;
       // red card → only in modal scoring phase
       if (pType === 'red') disabled = true;
 
@@ -2614,27 +2616,6 @@ function confirmModalPower(type, bypassShield = false) {
     return;
   }
 
-  // finalWager: just mark as available, will trigger at game end
-  if (type === 'finalWager') {
-    SFX.play('double');
-    flashScreen(colorMap[type]);
-    spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
-    showToast(`${names[type]} — سيُفعَّل بعد انتهاء الأسئلة!`, colorMap[type]);
-    refreshBoardPowers();
-    updatePowerBanners();
-    return;
-  }
-
-  // wheel: triggers at game end for losing team
-  if (type === 'wheel') {
-    SFX.play('fanfare');
-    flashScreen('#f59e0b');
-    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#f59e0b', 25);
-    showToast(`${names[type]} — سيُفعَّل في نهاية الجيم!`, '#f59e0b');
-    refreshBoardPowers();
-    updatePowerBanners();
-    return;
-  }
   if (type === 'fog') {
     state.fogActive = resolvedTeam === 1 ? 2 : 1; // the team whose board is fogged
     applyFogToBoard();
@@ -3168,50 +3149,95 @@ function checkGameOver() {
   const allDone = Array.from(document.querySelectorAll('.q-btn')).every(b=>b.classList.contains('done'));
   if (allDone) {
     clearGameState();
-    const hasFinalWager = (state.powers[1].finalWager || state.powers[2].finalWager) && !state.finalWagerDone;
-    const hasWheel = (state.powers[1].wheel || state.powers[2].wheel) && !state.wheelDone;
-    if (hasFinalWager) {
-      setTimeout(showFinalWagerChoice, 800);
-    } else if (hasWheel) {
-      setTimeout(showWheelOrEnd, 800);
-    } else {
-      setTimeout(showEndGame, 800);
-    }
+    setTimeout(showEndgameSequence, 800);
   }
 }
 
-function showWheelOrEnd() {
-  const losingTeam = state.scores[1] < state.scores[2] ? 1 : state.scores[2] < state.scores[1] ? 2 : null;
-  // Only show if the losing team has the wheel power
-  if (losingTeam && state.powers[losingTeam].wheel) {
-    startWheelOfDestiny(losingTeam);
+function showEndgameSequence() {
+  const losingTeam  = state.scores[1] < state.scores[2] ? 1 : state.scores[2] < state.scores[1] ? 2 : null;
+  const winningTeam = losingTeam === 1 ? 2 : losingTeam === 2 ? 1 : null;
+  const isDraw      = losingTeam === null;
+
+  const loserHasWager  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('finalWager')  && !state.finalWagerDone;
+  const loserHasWheel  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('wheel')        && !state.wheelDone;
+  const winnerHasWager = winningTeam && state.teamPowerPool[winningTeam]?.includes('finalWager')  && !state.finalWagerDone;
+  const winnerHasWheel = winningTeam && state.teamPowerPool[winningTeam]?.includes('wheel')       && !state.wheelDone;
+
+  // If both teams have endgame powers → ask LOSER only (about their power)
+  // Losing team's power takes priority
+  const bothHaveEndgame = (loserHasWager || loserHasWheel) && (winnerHasWager || winnerHasWheel);
+
+  if (isDraw) {
+    // In a draw, if any team has finalWager, ask them (wheel is pointless in draw)
+    const t1Wager = state.teamPowerPool[1]?.includes('finalWager') && !state.finalWagerDone;
+    const t2Wager = state.teamPowerPool[2]?.includes('finalWager') && !state.finalWagerDone;
+    if (t1Wager || t2Wager) {
+      const askTeam = t1Wager ? 1 : 2;
+      showEndgameChoice(askTeam, 'finalWager');
+    } else {
+      showEndGame();
+    }
+    return;
+  }
+
+  // Determine who to ask and about what
+  if (loserHasWager || loserHasWheel) {
+    // Ask loser about their power (wager preferred over wheel if they have both)
+    const power = loserHasWager ? 'finalWager' : 'wheel';
+    showEndgameChoice(losingTeam, power);
+  } else if (winnerHasWager) {
+    // Winner has wager — ask them (could be interesting even for winner)
+    showEndgameChoice(winningTeam, 'finalWager');
   } else {
+    // Winner only has wheel — don't ask (prizes favor loser, useless for winner)
     showEndGame();
   }
 }
 
-function showFinalWagerChoice() {
+function showEndgameChoice(teamNum, power) {
+  // Use existing fw-choice-overlay for both wager and wheel prompts
   const ov = document.getElementById('fw-choice-overlay');
   const teamsDiv = document.getElementById('fw-choice-teams');
   teamsDiv.innerHTML = '';
-  [1,2].forEach(t => {
-    if (state.powers[t].finalWager) {
-      const badge = document.createElement('div');
-      badge.className = 'fw-choice-team-badge';
-      badge.style.cssText = `background:${t===1?'rgba(79,142,247,.15)':'rgba(247,97,79,.15)'};border:1px solid ${t===1?'rgba(79,142,247,.4)':'rgba(247,97,79,.4)'};color:${t===1?'var(--team1)':'var(--team2)'};`;
-      badge.textContent = `💸 ${state.teams[t].name}`;
-      teamsDiv.appendChild(badge);
-    }
-  });
+
+  const badge = document.createElement('div');
+  badge.className = 'fw-choice-team-badge';
+  badge.style.cssText = `background:${teamNum===1?'rgba(79,142,247,.15)':'rgba(247,97,79,.15)'};border:1px solid ${teamNum===1?'rgba(79,142,247,.4)':'rgba(247,97,79,.4)'};color:${teamNum===1?'var(--team1)':'var(--team2)'};padding:8px 18px;border-radius:20px;font-weight:700;font-size:14px;`;
+  const icon = power === 'finalWager' ? '💸' : '🎡';
+  const powerName = power === 'finalWager' ? 'الرهان الأخير' : 'عجلة المصير';
+  badge.textContent = `${icon} ${state.teams[teamNum].name}`;
+  teamsDiv.appendChild(badge);
+
+  // Update button labels
+  document.querySelector('.fw-choice-yes').textContent = `نعم، نلعب ${powerName}! ${icon}`;
+  document.querySelector('.fw-choice-no').textContent = 'لا، روح للنتيجة ⬅';
+
+  // Store what to do on yes
+  ov._pendingTeam = teamNum;
+  ov._pendingPower = power;
+
   ov.classList.add('active');
   SFX.play('fanfare');
-  flashScreen('#ec4899');
-  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ec4899', 35);
+  flashScreen(power === 'finalWager' ? '#ec4899' : '#f59e0b');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, power === 'finalWager' ? '#ec4899' : '#f59e0b', 35);
+
+  // Update title
+  document.querySelector('.fw-choice-title').textContent = power === 'finalWager' ? '💸 الرهان الأخير' : '🎡 عجلة المصير';
+  document.querySelector('.fw-choice-subtitle').textContent = `${state.teams[teamNum].name} — عايز تفعّل خاصيتك؟`;
 }
 
 function fwChoiceYes() {
-  document.getElementById('fw-choice-overlay').classList.remove('active');
-  setTimeout(startFinalWager, 400);
+  const ov = document.getElementById('fw-choice-overlay');
+  const power = ov._pendingPower;
+  const team  = ov._pendingTeam;
+  ov.classList.remove('active');
+  if (power === 'finalWager') {
+    state.finalWagerDone = false; // reset so startFinalWager can run
+    setTimeout(startFinalWager, 400);
+  } else {
+    state.wheelDone = false;
+    setTimeout(() => startWheelOfDestiny(team), 400);
+  }
 }
 
 function fwChoiceNo() {
