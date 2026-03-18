@@ -1008,6 +1008,63 @@ cg-board { box-sizing: content-box; }
   left: auto !important;  /* نلغي أي تأثير من الشمال */
   bottom: 1px !important; /* مسافة بسيطة من تحت */
 }
+/* WHEEL OF DESTINY */
+.power-card.wheel-p { border-color: #f59e0b; color: #f59e0b; }
+.power-card.wheel-p::before { background: rgba(245,158,11,.18); }
+.power-card.wheel-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(245,158,11,.55); }
+
+#wheel-overlay {
+  display:none; position:fixed; inset:0; z-index:1400;
+  background:radial-gradient(ellipse at center, #0d0d1a 0%, #050508 100%);
+  flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:20px; overflow-y:auto;
+}
+#wheel-overlay.active { display:flex; }
+.wheel-title { font-family:'Tajawal',sans-serif; font-size:clamp(24px,5vw,42px); font-weight:900;
+  background:linear-gradient(135deg,#f59e0b,#ffd700,#ff6b9d); -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent; background-clip:text; text-align:center; }
+.wheel-subtitle { color:var(--text-dim); font-size:13px; text-align:center; }
+
+.wheel-wrap { position:relative; width:min(320px,80vw); height:min(320px,80vw); flex-shrink:0; }
+.wheel-canvas { width:100%; height:100%; border-radius:50%;
+  box-shadow:0 0 0 6px rgba(245,158,11,.4), 0 0 40px rgba(245,158,11,.25), 0 0 80px rgba(255,107,157,.15);
+  transition:transform 4s cubic-bezier(.17,.67,.12,.99); }
+.wheel-pointer {
+  position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+  width:0; height:0;
+  border-left:14px solid transparent; border-right:14px solid transparent;
+  border-top:28px solid #ffd700;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.8));
+  z-index:2;
+}
+.wheel-prize-reveal {
+  display:none; text-align:center; padding:16px 24px;
+  background:var(--surface); border-radius:18px; border:2px solid; max-width:380px; width:100%;
+  animation:modal-in .4s cubic-bezier(.34,1.56,.64,1);
+}
+.wheel-prize-reveal.shown { display:block; }
+.wheel-prize-icon { font-size:42px; display:block; margin-bottom:6px; }
+.wheel-prize-name { font-size:20px; font-weight:900; margin-bottom:6px; }
+.wheel-prize-desc { color:var(--text-dim); font-size:13px; margin-bottom:14px; line-height:1.6; }
+
+.wheel-question-box { width:100%; max-width:420px; background:var(--surface);
+  border-radius:16px; padding:16px; border:2px solid rgba(245,158,11,.4);
+  display:none; animation:modal-in .4s cubic-bezier(.34,1.56,.64,1); }
+.wheel-question-box.shown { display:block; }
+.wheel-q-text { font-size:17px; font-weight:700; line-height:1.5; margin-bottom:12px; }
+.wheel-answer-box { background:rgba(0,212,170,.08); border:1px solid rgba(0,212,170,.2);
+  border-radius:10px; padding:10px 14px; display:none; }
+.wheel-answer-box.shown { display:block; animation:fade-up .3s ease; }
+.wheel-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+.wheel-btn { padding:11px 22px; border-radius:12px; border:none; font-family:'Cairo',sans-serif;
+  font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+.wheel-btn:hover:not(:disabled) { filter:brightness(1.15); transform:translateY(-2px); }
+.wheel-btn-spin { background:linear-gradient(135deg,#f59e0b,#ffd700); color:#000; }
+.wheel-btn-reveal { background:var(--surface2); border:1px solid var(--border); color:var(--text); }
+.wheel-judge-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:420px; }
+.wheel-judge-btn { padding:13px; border-radius:12px; border:2px solid; background:transparent;
+  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; cursor:pointer; transition:all .2s; }
+.wheel-judge-btn:hover { transform:scale(1.03); filter:brightness(1.2); }
+
 </style>
 </head>
 <body>
@@ -1201,6 +1258,52 @@ cg-board { box-sizing: content-box; }
     </div>
   </div>
   <button class="btn-primary" onclick="newGame()">لعبة جديدة 🎮</button>
+</div>
+
+<!-- WHEEL MODAL -->
+<div class="power-modal" id="wheel-modal">
+  <div class="power-modal-box" style="border-color:#f59e0b; box-shadow:0 0 40px rgba(245,158,11,.3);">
+    <div class="power-modal-icon">🎡</div>
+    <div class="power-modal-title" style="color:#f59e0b">عجلة المصير</div>
+    <div class="power-modal-desc">تُفعَّل بعد انتهاء البورد للفريق الخاسر<br>لفّ العجلة واكسب ميزة ضخمة — بشرط تجيب السؤال صح!</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#f59e0b;color:#000;" onclick="confirmModalPower('wheel')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHEEL OF DESTINY OVERLAY -->
+<div id="wheel-overlay">
+  <div class="wheel-title">🎡 عجلة المصير 🎡</div>
+  <div class="wheel-subtitle" id="wheel-subtitle">الفريق الخاسر يلف العجلة</div>
+  <div class="wheel-wrap">
+    <div class="wheel-pointer"></div>
+    <canvas class="wheel-canvas" id="wheel-canvas" width="320" height="320"></canvas>
+  </div>
+  <div class="wheel-prize-reveal" id="wheel-prize-reveal">
+    <span class="wheel-prize-icon" id="wheel-prize-icon">🎁</span>
+    <div class="wheel-prize-name" id="wheel-prize-name">الجائزة</div>
+    <div class="wheel-prize-desc" id="wheel-prize-desc">الوصف</div>
+  </div>
+  <div class="wheel-actions" id="wheel-actions-spin">
+    <button class="wheel-btn wheel-btn-spin" onclick="spinWheel()">🎡 لف العجلة!</button>
+  </div>
+  <div class="wheel-question-box" id="wheel-question-box">
+    <div style="font-size:11px;color:#f59e0b;letter-spacing:2px;margin-bottom:6px;">❓ السؤال الحاسم</div>
+    <div class="wheel-q-text" id="wheel-q-text">السؤال</div>
+    <div class="wheel-answer-box" id="wheel-answer-box">
+      <div style="font-size:11px;color:var(--accent3);letter-spacing:2px;margin-bottom:4px;">الإجابة الصحيحة</div>
+      <div style="font-size:17px;font-weight:700;color:var(--accent3);" id="wheel-answer-text">-</div>
+    </div>
+    <div class="wheel-actions">
+      <button class="wheel-btn wheel-btn-reveal" onclick="wheelRevealAnswer()">إظهار الإجابة</button>
+    </div>
+    <div class="wheel-judge-row" id="wheel-judge-row" style="display:none;margin-top:10px;">
+      <button class="wheel-judge-btn" style="border-color:var(--accent3);color:var(--accent3);" onclick="wheelJudge(true)">✅ أجاب صح — نفّذ الجائزة!</button>
+      <button class="wheel-judge-btn" style="border-color:var(--card-red);color:var(--card-red);" onclick="wheelJudge(false)">❌ أجاب غلط — الجائزة تنلغي</button>
+    </div>
+  </div>
 </div>
 
 <!-- FINAL WAGER CHOICE OVERLAY -->
@@ -1721,19 +1824,20 @@ let state = {
   gameData: null,
   doubleInfo: null,
   powers: {
-    1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false},
-    2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false}
+    1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false,wheel:false},
+    2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false,wheel:false}
   },
   teamPowerPool: { 1:[], 2:[] },
   activePower: null,
   pendingModalPower: null,
   mutedPlayer: null,
   dictatorPending: null,
-  shieldActive: {1:false, 2:false},
+  shieldActive: {1:0, 2:0},
   fogActive: null,
   deadlyCountdownActive: false,
   deadlyTimeLeft: 60,
   finalWagerDone: false,
+  wheelDone: false,
   currentQ: null,
   timerInterval: null,
   timerPhase: null,
@@ -1858,11 +1962,12 @@ function loadGameState() {
       state.teamPowerPool = state.teamPowerPool || {1:[],2:[]};
       state.mutedPlayer = state.mutedPlayer || null;
       state.dictatorPending = state.dictatorPending || null;
-      state.shieldActive = state.shieldActive || {1:false,2:false};
+      state.shieldActive = state.shieldActive || {1:0,2:0};
       state.fogActive = state.fogActive || null;
       state.deadlyCountdownActive = state.deadlyCountdownActive || false;
       state.deadlyTimeLeft = state.deadlyTimeLeft || 60;
       state.finalWagerDone = state.finalWagerDone || false;
+      state.wheelDone = state.wheelDone || false;
       buildGameBoard(!!state.fogActive);
       updateGameHeader();
       updatePowerBanners();
@@ -2113,17 +2218,18 @@ async function startGame() {
     state.playerScores={}; state.playerAnswers={}; state.questionAnswers={};
     [...state.teams[1].players,...state.teams[2].players].forEach(p=>{state.playerScores[p]=0;state.playerAnswers[p]=0;});
     state.powers = {
-      1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false},
-      2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false}
+      1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false,wheel:false},
+      2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false,wheel:false}
     };
     state.activePower = null;
     state.mutedPlayer = null;
     state.dictatorPending = null;
-    state.shieldActive = {1:false,2:false};
+    state.shieldActive = {1:0,2:0};
     state.fogActive = null;
     state.deadlyCountdownActive = false;
     state.deadlyTimeLeft = 60;
     state.finalWagerDone = false;
+    state.wheelDone = false;
     assignRandomPowers();
     
     buildGameBoard(); 
@@ -2193,9 +2299,14 @@ function buildGameBoard(fogMode) {
 
 function openFogQuestion(catIndex) {
   const cat = state.gameData[catIndex];
-  const available = cat.questions.map((q,qi)=>({q,qi})).filter(({q})=>!q.isDone);
+  // Shuffle available questions explicitly to ensure true randomness
+  const available = cat.questions
+    .map((q, qi) => ({ q, qi }))
+    .filter(({ q }) => !q.isDone)
+    .sort(() => Math.random() - 0.5);  // shuffle
   if (available.length === 0) return;
-  const {q, qi} = available[Math.floor(Math.random() * available.length)];
+  // Pick from shuffled list — equally random across 200/400/600
+  const { q, qi } = available[Math.floor(Math.random() * available.length)];
   const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qi;
 
   // Clear dictator if pending
@@ -2273,7 +2384,7 @@ function refreshBoardPowers() {
     mute:       { icon:'🤐', name:'الكاتم',       cls:'mute-p',       teamRole:'other'   },
     dictator:   { icon:'👉', name:'الديكتاتور',  cls:'dictator-p',   teamRole:'other'   },
     deadly:     { icon:'⏳', name:'عد تنازلي',    cls:'deadly-p',     teamRole:'other'   },
-    fog:        { icon:'🌫️', name:'ضبابية',       cls:'fog-p',        teamRole:'other'   },
+    wheel:      { icon:'🎡', name:'عجلة المصير',  cls:'wheel-p',      teamRole:'current' },
   };
 
   // Build each team's power group
@@ -2310,7 +2421,7 @@ function refreshBoardPowers() {
       // 'other' attack powers → only usable DURING OPPONENT's turn
       if (cfg.teamRole === 'other' && isMyTurn) disabled = true;
       // Shield active on current team → lock ALL attack powers for the other team completely
-      if (cfg.teamRole === 'other' && !isMyTurn && state.shieldActive[cur]) disabled = true;
+      if (cfg.teamRole === 'other' && !isMyTurn && state.shieldActive[cur] > 0) disabled = true;
       // red card → only in modal scoring phase
       if (pType === 'red') disabled = true;
 
@@ -2374,7 +2485,7 @@ function updatePowerBanners() {
     const colorMap = {
       hole:'var(--hole)', yellow:'var(--card-yellow)', red:'var(--card-red)', doubleAns:'var(--accent3)',
       mute:'#a855f7', dictator:'#f97316', shield:'#22d3ee', bomb:'#ef4444',
-      extraTurn:'#fbbf24', finalWager:'#ec4899', deadly:'#dc2626', fog:'#64748b'
+      extraTurn:'#fbbf24', finalWager:'#ec4899', deadly:'#dc2626', fog:'#64748b', wheel:'#f59e0b'
     };
     const text = `${names[type] || type} — ${state.teams[team].name}`;
     [boardBanner, modalBanner].forEach(b => {
@@ -2415,11 +2526,11 @@ function useModalPower(teamRole, type, explicitTeam) {
   }
 
   // Shield blocks opponent attacks (attack powers have teamRole 'other')
-  if (teamRole === 'other' && state.shieldActive[cur]) {
+  if (teamRole === 'other' && state.shieldActive[cur] > 0) {
     showToast('🛡️ الدرع يحمي الفريق الحالي!','#22d3ee');
     flashScreen('#22d3ee');
     spawnParticles(window.innerWidth/2, window.innerHeight/2, '#22d3ee', 20);
-    state.shieldActive[cur] = false;
+    state.shieldActive[cur] = 0;  // Shield consumed by attack
     state.powers[resolvedTeam].shield = true; // mark shield as consumed
     refreshBoardPowers();
     return;
@@ -2455,12 +2566,12 @@ function confirmModalPower(type) {
   const colorMap = {
     hole:'var(--hole)', yellow:'var(--card-yellow)', red:'var(--card-red)', doubleAns:'var(--accent3)',
     mute:'#a855f7', dictator:'#f97316', shield:'#22d3ee', bomb:'#ef4444', extraTurn:'#fbbf24', finalWager:'#ec4899',
-    deadly:'#dc2626', fog:'#64748b'
+    deadly:'#dc2626', fog:'#64748b', wheel:'#f59e0b'
   };
   const names = {
     hole:'🕳️ الحفرة مفعّلة', yellow:'🟨 الكارت الأصفر مفعّل', red:'🟥 الكارت الأحمر مفعّل', doubleAns:'💬 إجابة مرتين مفعّلة',
     mute:'🤐 الكاتم مفعّل', dictator:'👉 الديكتاتور مفعّل', shield:'🛡️ الدرع مفعّل', bomb:'💣 القنبلة مفعّلة', extraTurn:'⚡ الدور الإضافي مفعّل', finalWager:'💸 الرهان الأخير مفعّل',
-    deadly:'⏳ العد التنازلي القاتل مفعّل', fog:'🌫️ الضبابية مفعّلة'
+    deadly:'⏳ العد التنازلي القاتل مفعّل', fog:'🌫️ الضبابية مفعّلة', wheel:'🎡 عجلة المصير مفعّلة'
   };
 
   // Dictator: sets pending state instead of activePower
@@ -2477,7 +2588,7 @@ function confirmModalPower(type) {
 
   // Shield: mark active for current team, don't set activePower
   if (type === 'shield') {
-    state.shieldActive[resolvedTeam] = true;
+    state.shieldActive[resolvedTeam] = 2; // protects for 2 questions
     SFX.play('double');
     flashScreen(colorMap[type]);
     spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
@@ -2498,7 +2609,16 @@ function confirmModalPower(type) {
     return;
   }
 
-  // FOG: shuffle board display and hide pts for opponent
+  // wheel: triggers at game end for losing team
+  if (type === 'wheel') {
+    SFX.play('fanfare');
+    flashScreen('#f59e0b');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#f59e0b', 25);
+    showToast(`${names[type]} — سيُفعَّل في نهاية الجيم!`, '#f59e0b');
+    refreshBoardPowers();
+    updatePowerBanners();
+    return;
+  }
   if (type === 'fog') {
     state.fogActive = resolvedTeam === 1 ? 2 : 1; // the team whose board is fogged
     applyFogToBoard();
@@ -2550,7 +2670,7 @@ function confirmMute(resolvedTeam, playerName) {
 }
 
 function cancelModalPower() {
-  ['hole-modal','yellow-modal','red-modal','doubleAns-modal','mute-modal','dictator-modal','shield-modal','bomb-modal','extraTurn-modal','finalWager-modal','deadly-modal','fog-modal'].forEach(id=>document.getElementById(id)?.classList.remove('open'));
+  ['hole-modal','yellow-modal','red-modal','doubleAns-modal','mute-modal','dictator-modal','shield-modal','bomb-modal','extraTurn-modal','finalWager-modal','deadly-modal','fog-modal','wheel-modal'].forEach(id=>document.getElementById(id)?.classList.remove('open'));
   state.pendingModalPower = null;
 }
 
@@ -2993,6 +3113,15 @@ function confirmScore() {
     if (!currentQ.isFog) markBtnNobody(currentQ.btnEl);
   }
 
+  // Decrement shield counter for the team that just answered
+  const answeringTeam = state.currentTurn; // still current before switch
+  if (state.shieldActive[answeringTeam] > 0) {
+    state.shieldActive[answeringTeam]--;
+    if (state.shieldActive[answeringTeam] === 0) {
+      showToast(`🛡️ انتهى الدرع — ${state.teams[answeringTeam].name}`, '#22d3ee');
+    }
+  }
+
   if (!skipTurnSwitch) state.currentTurn = state.currentTurn===1?2:1;
 
   state.mutedPlayer = null;
@@ -3022,13 +3151,25 @@ function checkGameOver() {
   const allDone = Array.from(document.querySelectorAll('.q-btn')).every(b=>b.classList.contains('done'));
   if (allDone) {
     clearGameState();
-    const t1Has = state.powers[1].finalWager;
-    const t2Has = state.powers[2].finalWager;
-    if ((t1Has || t2Has) && !state.finalWagerDone) {
+    const hasFinalWager = (state.powers[1].finalWager || state.powers[2].finalWager) && !state.finalWagerDone;
+    const hasWheel = (state.powers[1].wheel || state.powers[2].wheel) && !state.wheelDone;
+    if (hasFinalWager) {
       setTimeout(showFinalWagerChoice, 800);
+    } else if (hasWheel) {
+      setTimeout(showWheelOrEnd, 800);
     } else {
       setTimeout(showEndGame, 800);
     }
+  }
+}
+
+function showWheelOrEnd() {
+  const losingTeam = state.scores[1] < state.scores[2] ? 1 : state.scores[2] < state.scores[1] ? 2 : null;
+  // Only show if the losing team has the wheel power
+  if (losingTeam && state.powers[losingTeam].wheel) {
+    startWheelOfDestiny(losingTeam);
+  } else {
+    showEndGame();
   }
 }
 
@@ -3157,10 +3298,10 @@ function showEndGame() {
 function newGame() {
   state.scores={1:0,2:0}; state.playerScores={}; state.playerAnswers={}; state.questionAnswers={};
   state.selectedCategories=[]; state.activePower=null; state.currentTurn=1;
-  state.powers={1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false},2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false}};
+  state.powers={1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false,wheel:false},2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false,wheel:false}};
   state.teamPowerPool={1:[],2:[]};
-  state.mutedPlayer=null; state.dictatorPending=null; state.shieldActive={1:false,2:false};
-  state.fogActive=null; state.deadlyCountdownActive=false; state.deadlyTimeLeft=60; state.finalWagerDone=false;
+  state.mutedPlayer=null; state.dictatorPending=null; state.shieldActive={1:0,2:0};
+  state.fogActive=null; state.deadlyCountdownActive=false; state.deadlyTimeLeft=60; state.finalWagerDone=false; state.wheelDone=false;
   showPage('setup');
 }
 
@@ -3168,7 +3309,7 @@ function newGame() {
 // RANDOM POWER ASSIGNMENT
 // ============================================================
 function assignRandomPowers() {
-  const ALL_POWERS = ['hole','doubleAns','yellow','red','mute','dictator','shield','bomb','extraTurn','finalWager','deadly','fog'];
+  const ALL_POWERS = ['hole','doubleAns','yellow','red','mute','dictator','shield','bomb','extraTurn','finalWager','deadly','fog','wheel'];
   function shuffle(arr) { return [...arr].sort(()=>Math.random()-.5); }
   state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0,4);
   state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0,4);
@@ -3188,7 +3329,7 @@ const POWER_DISPLAY = {
   bomb:       { icon:'💣', name:'القنبلة',       color:'#ef4444' },
   extraTurn:  { icon:'⚡', name:'دور إضافي',     color:'#fbbf24' },
   deadly:     { icon:'⏳', name:'عد تنازلي قاتل', color:'#dc2626' },
-  fog:        { icon:'🌫️', name:'ضبابية السؤال',  color:'#64748b' },
+  wheel:      { icon:'🎡', name:'عجلة المصير',    color:'#f59e0b' },
 };
 
 function showPowerReveal(callback) {
@@ -3399,14 +3540,291 @@ function fwJudge(result) {
 
   setTimeout(() => {
     ov.classList.remove('active');
-    setTimeout(showEndGame, 400);
+    const hasWheel = (state.powers[1].wheel || state.powers[2].wheel) && !state.wheelDone;
+    setTimeout(hasWheel ? showWheelOrEnd : showEndGame, 400);
   }, 1800);
 }
 
 
 // ============================================================
-// FOG BOARD
+// WHEEL OF DESTINY
 // ============================================================
+const WHEEL_PRIZES = [
+  { icon:'🔄', name:'بدّل الأرقام!',
+    color:'#6c63ff',
+    desc:'نقاط الفريقين تتبادل — الخاسر يبقى فائز والفائز يبقى خاسر!',
+    result: (t) => { const w=t===1?2:1; return `${state.teams[t].name} بدّل نقاطه مع ${state.teams[w].name}`; },
+    action: () => { const s=state.scores[1]; state.scores[1]=state.scores[2]; state.scores[2]=s; } },
+
+  { icon:'✖️', name:'ضاعف نقاطك!',
+    color:'#00d4aa',
+    desc:'نقاط الفريق الخاسر تتضاعف ×٢ — قد يكفيها للفوز!',
+    result: (t) => `نقاط ${state.teams[t].name} أصبحت ${state.scores[t]}`,
+    action: (t) => { state.scores[t] *= 2; } },
+
+  { icon:'🥷', name:'اسرق 500!',
+    color:'#f97316',
+    desc:'يُسرق ٥٠٠ نقطة من الفريق الفائز وتُضاف للخاسر!',
+    result: (t) => { const w=t===1?2:1; return `سُرق ٥٠٠ من ${state.teams[w].name} → ${state.teams[t].name}`; },
+    action: (t) => { const w=t===1?2:1; const s=Math.min(500,state.scores[w]); state.scores[w]-=s; state.scores[t]+=s; } },
+
+  { icon:'💣', name:'انفجار الفائز!',
+    color:'#ef4444',
+    desc:'نقاط الفريق الفائز تنقص للنص — الفرق يتقلص!',
+    result: (t) => { const w=t===1?2:1; return `نقاط ${state.teams[w].name} أصبحت ${state.scores[w]}`; },
+    action: (t) => { const w=t===1?2:1; state.scores[w]=Math.floor(state.scores[w]/2); } },
+
+  { icon:'🌟', name:'+600 نقطة!',
+    color:'#ffd700',
+    desc:'الفريق الخاسر يكسب ٦٠٠ نقطة مجاناً — هدية من القدر!',
+    result: (t) => `${state.teams[t].name} ربح ٦٠٠ نقطة، إجماليه ${state.scores[t]}`,
+    action: (t) => { state.scores[t]+=600; } },
+
+  { icon:'⚡', name:'اللعبة من الأول!',
+    color:'#8b5cf6',
+    desc:'نقاط الفريق الخاسر تصبح مساوية للفائز — تعادل تام!',
+    result: (t) => { const w=t===1?2:1; return `${state.teams[t].name} لحق بـ ${state.teams[w].name}! التعادل على ${state.scores[w]}`; },
+    action: (t) => { const w=t===1?2:1; state.scores[t]=state.scores[w]; } },
+
+  { icon:'🎯', name:'النص!',
+    color:'#ec4899',
+    desc:'نقاط الفريق الفائز تنقص للنص، ونقاط الخاسر تتضاعف — انقلاب حقيقي!',
+    result: (t) => { const w=t===1?2:1; return `${state.teams[w].name}: ${state.scores[w]} | ${state.teams[t].name}: ${state.scores[t]}`; },
+    action: (t) => { const w=t===1?2:1; state.scores[w]=Math.floor(state.scores[w]/2); state.scores[t]*=2; } },
+
+  { icon:'🎲', name:'الرهان الأخير!',
+    color:'#22d3ee',
+    desc:'الفريق الخاسر يختار يراهن بكل نقاطه على هذا السؤال — كل شيء أو لا شيء!',
+    result: (t) => `${state.teams[t].name} راهن بكل نقاطه وفاز! إجماليه ${state.scores[t]}`,
+    action: (t) => { state.scores[t] *= 2; } },
+];
+
+let wheelState = { losingTeam: null, prizeIndex: null, question: null, spinning: false };
+
+function drawWheel(rotationDeg) {
+  const canvas = document.getElementById('wheel-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
+  const n = WHEEL_PRIZES.length;
+  const arc = (Math.PI * 2) / n;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  WHEEL_PRIZES.forEach((p, i) => {
+    const start = arc * i + (rotationDeg * Math.PI / 180);
+    const end = start + arc;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = i % 2 === 0 ? p.color + 'cc' : p.color + '88';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.4)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Icon + text
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = 'center';
+    ctx.font = '20px serif';
+    ctx.fillText(p.icon, r * 0.65, 6);
+    ctx.font = 'bold 10px Cairo, sans-serif';
+    ctx.fillStyle = '#fff';
+    ctx.shadowColor = 'rgba(0,0,0,.7)';
+    ctx.shadowBlur = 3;
+    const words = p.name.split(' ');
+    words.forEach((w, wi) => ctx.fillText(w, r * 0.38, -4 + wi * 13));
+    ctx.restore();
+  });
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+  ctx.fillStyle = '#0a0a0f';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(245,158,11,.6)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = '#ffd700';
+  ctx.font = 'bold 14px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🎡', cx, cy);
+}
+
+async function startWheelOfDestiny(losingTeam) {
+  state.wheelDone = true;
+  wheelState.losingTeam = losingTeam;
+  wheelState.prizeIndex = null;
+  wheelState.spinning = false;
+
+  const ov = document.getElementById('wheel-overlay');
+  document.getElementById('wheel-subtitle').textContent =
+    `${state.teams[losingTeam].name} — الفريق الخاسر — لف العجلة!`;
+  document.getElementById('wheel-prize-reveal').classList.remove('shown');
+  document.getElementById('wheel-question-box').classList.remove('shown');
+  document.getElementById('wheel-answer-box').classList.remove('shown');
+  document.getElementById('wheel-judge-row').style.display = 'none';
+  document.getElementById('wheel-actions-spin').style.display = 'flex';
+
+  drawWheel(0);
+  ov.classList.add('active');
+  SFX.play('fanfare');
+  flashScreen('#f59e0b');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#f59e0b', 40);
+}
+
+function spinWheel() {
+  if (wheelState.spinning) return;
+  wheelState.spinning = true;
+  document.getElementById('wheel-actions-spin').style.display = 'none';
+
+  const n = WHEEL_PRIZES.length;
+  const prizeIdx = Math.floor(Math.random() * n);
+  wheelState.prizeIndex = prizeIdx;
+
+  const arc = 360 / n;
+  // Target rotation: spin 5+ full rounds then land on prize
+  // Prize center is at prizeIdx * arc + arc/2 from start
+  const extraSpins = (5 + Math.floor(Math.random() * 3)) * 360;
+  // We want pointer (top = 270deg from canvas 0) to land on prize center
+  const prizeCenter = prizeIdx * arc + arc / 2;
+  const targetDeg = extraSpins + (360 - prizeCenter + 270) % 360;
+
+  const canvas = document.getElementById('wheel-canvas');
+  const duration = 4000;
+  const start = performance.now();
+  let lastDeg = 0;
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const deg = eased * targetDeg;
+    lastDeg = deg;
+    drawWheel(deg);
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      SFX.play('score');
+      showWheelPrize(prizeIdx);
+    }
+  }
+  SFX.play('double');
+  requestAnimationFrame(animate);
+}
+
+async function showWheelPrize(prizeIdx) {
+  const prize = WHEEL_PRIZES[prizeIdx];
+  const reveal = document.getElementById('wheel-prize-reveal');
+  reveal.style.borderColor = prize.color;
+  document.getElementById('wheel-prize-icon').textContent = prize.icon;
+  document.getElementById('wheel-prize-name').textContent = prize.name;
+  document.getElementById('wheel-prize-name').style.color = prize.color;
+  document.getElementById('wheel-prize-desc').textContent = prize.desc;
+  reveal.classList.add('shown');
+  flashScreen(prize.color);
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, prize.color, 35);
+  SFX.play('fanfare');
+
+  // Fetch a hard 600pt question for the losing team to answer
+  const losingTeam = wheelState.losingTeam;
+  const playedCats = state.selectedCategories.map(c => ({ file: c.file, name: c.name }));
+  const inGameIndices = {};
+  state.gameData.forEach((cat, ci) => {
+    const fk = state.selectedCategories[ci]?.file;
+    if (fk) inGameIndices[fk] = cat.questions.map(q => q.index).filter(i => i !== undefined);
+  });
+
+  let qData = null;
+  try {
+    const res = await fetch('/api/final-wager-question', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':authData.token},
+      body: JSON.stringify({ played_categories: playedCats, in_game_indices: inGameIndices })
+    });
+    qData = await res.json();
+  } catch(e) {}
+
+  setTimeout(() => {
+    if (!qData || qData.error) {
+      showToast('مفيش سؤال متاح — الجائزة تُنفَّذ مجاناً!','#f59e0b');
+      wheelJudge(true);
+      return;
+    }
+    wheelState.question = qData.question;
+    document.getElementById('wheel-q-text').textContent = qData.question.q || qData.question.question || '';
+    document.getElementById('wheel-answer-text').textContent = qData.question.a || qData.question.answer || '';
+    document.getElementById('wheel-question-box').classList.add('shown');
+  }, 1800);
+}
+
+function wheelRevealAnswer() {
+  document.getElementById('wheel-answer-box').classList.add('shown');
+  document.getElementById('wheel-judge-row').style.display = 'grid';
+}
+
+function wheelJudge(correct) {
+  const ov = document.getElementById('wheel-overlay');
+  const prize = WHEEL_PRIZES[wheelState.prizeIndex];
+  const losingTeam = wheelState.losingTeam;
+
+  if (correct) {
+    // Capture scores before applying
+    const before1 = state.scores[1], before2 = state.scores[2];
+    prize.action(losingTeam);
+    // Update header scores immediately
+    document.getElementById('score-team1').textContent = state.scores[1];
+    document.getElementById('score-team2').textContent = state.scores[2];
+    animateScoreEl(1); animateScoreEl(2);
+
+    const resultText = prize.result(losingTeam);
+    // Show dramatic result overlay inside wheel overlay
+    const resultDiv = document.createElement('div');
+    resultDiv.style.cssText = `text-align:center;padding:18px;background:var(--surface);border:2px solid ${prize.color};border-radius:18px;max-width:400px;width:100%;animation:modal-in .4s cubic-bezier(.34,1.56,.64,1);`;
+    resultDiv.innerHTML = `
+      <div style="font-size:36px;margin-bottom:8px;">${prize.icon}</div>
+      <div style="font-size:20px;font-weight:900;color:${prize.color};margin-bottom:8px;">تم التنفيذ!</div>
+      <div style="color:var(--text-dim);font-size:13px;margin-bottom:14px;">${resultText}</div>
+      <div style="display:flex;justify-content:space-around;gap:12px;margin-bottom:10px;">
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:var(--team1);font-weight:700;">${state.teams[1].name}</div>
+          <div style="font-size:11px;color:var(--text-dim);">${before1} → </div>
+          <div style="font-size:28px;font-weight:900;color:var(--team1);">${state.scores[1]}</div>
+        </div>
+        <div style="font-size:24px;color:var(--border);align-self:center;">VS</div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:var(--team2);font-weight:700;">${state.teams[2].name}</div>
+          <div style="font-size:11px;color:var(--text-dim);">${before2} → </div>
+          <div style="font-size:28px;font-weight:900;color:var(--team2);">${state.scores[2]}</div>
+        </div>
+      </div>
+    `;
+    ov.appendChild(resultDiv);
+    // Hide question box and judge row
+    document.getElementById('wheel-question-box').classList.remove('shown');
+    document.getElementById('wheel-prize-reveal').classList.remove('shown');
+
+    flashScreen(prize.color);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, prize.color, 50);
+    SFX.play('fanfare');
+  } else {
+    SFX.play('nobody');
+    flashScreen('var(--card-red)');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 20);
+    showToast('❌ إجابة غلط — الجائزة انلغت!', 'var(--card-red)');
+  }
+
+  setTimeout(() => {
+    ov.classList.remove('active');
+    // Remove any appended result divs
+    ov.querySelectorAll('div[style*="modal-in"]').forEach(el=>el.remove());
+    saveGameState();
+    setTimeout(showEndGame, 400);
+  }, 2800);
+}
+
+
 function applyFogToBoard() {
   // Rebuild board in fog mode — one neutral button per category
   buildGameBoard(true);
@@ -3454,7 +3872,7 @@ const GUIDE_DATA = [
   { icon:'⚡', name:'الدور الإضافي',      color:'#fbbf24', timing:'في دورك', desc:'صح ✅ → نقاطك + دور مجاني إضافي. غلط ❌ → الدور يروح للخصم عادي.', risk:'متوسط — مكافأة للثقة بالنفس', riskColor:'rgba(251,191,36,.2)' },
   { icon:'💸', name:'الرهان الأخير',      color:'#ec4899', timing:'بعد انتهاء البورد', desc:'جولة خاصة بسؤال ٦٠٠. كل فريق يراهن (حد أقصى ٥٠٠) بشكل سري. قد يقلب النتيجة!', risk:'درامي جداً — ممكن يقلب اللعبة', riskColor:'rgba(236,72,153,.2)' },
   { icon:'⏳', name:'العد التنازلي القاتل',color:'#dc2626', timing:'في دور الخصم (قبل ما يبدأ وقته)', desc:'كل ثانية تعدّي تقلل ١.٦٦٪ من النقاط. في الثانية الأخيرة = صفر نقطة تماماً!', risk:'قاتل — يعاقب التأخير في الإجابة', riskColor:'rgba(220,38,38,.2)' },
-  { icon:'🌫️', name:'ضبابية السؤال',     color:'#64748b', timing:'في دور الخصم', desc:'تخفي قيم النقاط وتخلط ترتيب الأسئلة — الخصم مش هيعرف بيختار ٢٠٠ ولا ٦٠٠!', risk:'نفسي — يزيد التوتر والأخطاء', riskColor:'rgba(100,116,139,.2)' },
+  { icon:'🎡', name:'عجلة المصير',      color:'#f59e0b', timing:'بعد انتهاء البورد (للفريق الخاسر فقط)', desc:'٨ جوائز ممكنة: 🔄 تبادل النقاط | ✖️ ضاعف نقاطك | 🥷 اسرق ٥٠٠ | 💣 انفجار نقاط الفائز | 🌟 +٦٠٠ مجاناً | ⚡ تعادل فوري | 🎯 انقلاب كامل | 🎲 راهن بكل نقاطك. لتنفيذ الجائزة لازم تجيب سؤال ٦٠٠ صح!', risk:'مقلب — قد يقلب النتيجة كلياً', riskColor:'rgba(245,158,11,.2)' },
 ];
 
 let _guidePrevPage = 'categories';
@@ -3600,3 +4018,16 @@ function onDrop(source, target, correctAns) {
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
