@@ -2409,6 +2409,10 @@ function useModalPower(teamRole, type, explicitTeam) {
   if (state.powers[resolvedTeam][type]) { showToast('هذه الخاصية استُخدمت من قبل!','var(--accent2)'); return; }
   if (state.activePower) { showToast('هناك خاصية مفعّلة بالفعل!','var(--card-yellow)'); return; }
   if (state.dictatorPending && type !== 'dictator') { showToast('الديكتاتور مفعّل — اختر السؤال أولاً!','#f97316'); return; }
+  // Red card guard — only usable if team actually has it in their pool
+  if (type === 'red' && !(state.teamPowerPool[resolvedTeam] && state.teamPowerPool[resolvedTeam].includes('red'))) {
+    showToast('الكارت الأحمر غير موجود في خواصك!','var(--accent2)'); return;
+  }
 
   // Shield blocks opponent attacks (attack powers have teamRole 'other')
   if (teamRole === 'other' && state.shieldActive[cur]) {
@@ -2707,17 +2711,27 @@ function _openQuestionModal(isDouble, q, cat) {
 function refreshModalPowers() {
   const cur = state.currentTurn;
   const other = cur === 1 ? 2 : 1;
+
+  const redSection = document.getElementById('powers-red');
+  const redBtn = document.getElementById('mred-other');
+
+  // Red card: only show if the OTHER team has it in their pool
+  const otherHasRed = state.teamPowerPool[other] && state.teamPowerPool[other].includes('red');
+
+  if (!otherHasRed) {
+    if (redSection) redSection.style.display = 'none';
+    return;
+  }
+
+  // Show the section
+  if (redSection) redSection.style.display = '';
   document.getElementById('red-powers-label').textContent = `🟥 كارت أحمر (${state.teams[other].name}):`;
 
-  const redBtn = document.getElementById('mred-other');
-  
-  if (state.powers[other].red || (state.activePower && state.activePower.type !== 'red')) {
-    redBtn.disabled = true;
-  } else {
-    redBtn.disabled = false;
-  }
-  
-  redBtn.classList.toggle('used', state.powers[other].red);
+  const alreadyUsed = state.powers[other].red;
+  const otherPowerActive = !!(state.activePower && state.activePower.type !== 'red');
+
+  redBtn.disabled = alreadyUsed || otherPowerActive;
+  redBtn.classList.toggle('used', alreadyUsed);
 }
 
 // ============================================================
@@ -3156,8 +3170,8 @@ function newGame() {
 function assignRandomPowers() {
   const ALL_POWERS = ['hole','doubleAns','yellow','red','mute','dictator','shield','bomb','extraTurn','finalWager','deadly','fog'];
   function shuffle(arr) { return [...arr].sort(()=>Math.random()-.5); }
-  state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0,3);
-  state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0,3);
+  state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0,4);
+  state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0,4);
 }
 
 // ============================================================
@@ -3231,14 +3245,23 @@ async function startFinalWager() {
   spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ec4899', 45);
   SFX.play('doubledrama');
 
-  // Get a 600pt question from played categories
-  const playedCats = state.gameData.map(c => ({ file: c.file || '', name: c.category }));
+  // Use selectedCategories which contains the actual file paths
+  const playedCats = state.selectedCategories.map(c => ({ file: c.file, name: c.name }));
+
+  // Build map of in-game question indices per file to exclude them
+  const inGameIndices = {};
+  state.gameData.forEach((cat, ci) => {
+    const fileKey = state.selectedCategories[ci]?.file;
+    if (fileKey) {
+      inGameIndices[fileKey] = cat.questions.map(q => q.index).filter(i => i !== undefined);
+    }
+  });
   let questionData = null;
   try {
     const res = await fetch('/api/final-wager-question', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':authData.token},
-      body: JSON.stringify({ played_categories: playedCats })
+      body: JSON.stringify({ played_categories: playedCats, in_game_indices: inGameIndices })
     });
     questionData = await res.json();
   } catch(e) {
