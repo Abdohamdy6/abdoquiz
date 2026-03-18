@@ -1277,20 +1277,44 @@ cg-board { box-sizing: content-box; }
 <div id="wheel-overlay">
   <div class="wheel-title">🎡 عجلة المصير 🎡</div>
   <div class="wheel-subtitle" id="wheel-subtitle">الفريق الخاسر يلف العجلة</div>
-  <div class="wheel-wrap">
-    <div class="wheel-pointer"></div>
-    <canvas class="wheel-canvas" id="wheel-canvas" width="320" height="320"></canvas>
+
+  <!-- Phase 1: Prize wheel -->
+  <div id="wheel-phase-prize">
+    <div class="wheel-wrap">
+      <div class="wheel-pointer"></div>
+      <canvas class="wheel-canvas" id="wheel-canvas" width="320" height="320"></canvas>
+    </div>
+    <div class="wheel-prize-reveal" id="wheel-prize-reveal">
+      <span class="wheel-prize-icon" id="wheel-prize-icon">🎁</span>
+      <div class="wheel-prize-name" id="wheel-prize-name">الجائزة</div>
+      <div class="wheel-prize-desc" id="wheel-prize-desc">الوصف</div>
+    </div>
+    <div class="wheel-actions" id="wheel-actions-spin">
+      <button class="wheel-btn wheel-btn-spin" onclick="spinWheel()">🎡 لف العجلة!</button>
+    </div>
+    <div class="wheel-actions" id="wheel-actions-cat" style="display:none;">
+      <button class="wheel-btn wheel-btn-spin" onclick="spinCatWheel()" style="background:linear-gradient(135deg,#6c63ff,#ff6b9d);">🎯 لف عجلة الكاتيجوري!</button>
+    </div>
   </div>
-  <div class="wheel-prize-reveal" id="wheel-prize-reveal">
-    <span class="wheel-prize-icon" id="wheel-prize-icon">🎁</span>
-    <div class="wheel-prize-name" id="wheel-prize-name">الجائزة</div>
-    <div class="wheel-prize-desc" id="wheel-prize-desc">الوصف</div>
+
+  <!-- Phase 2: Category wheel -->
+  <div id="wheel-phase-cat" style="display:none;flex-direction:column;align-items:center;gap:14px;width:100%;">
+    <div style="font-family:'Tajawal',sans-serif;font-size:22px;font-weight:900;color:#6c63ff;text-align:center;">🎯 عجلة الكاتيجوري</div>
+    <div style="color:var(--text-dim);font-size:13px;text-align:center;">السؤال هيجي من أي كاتيجوري؟</div>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer"></div>
+      <canvas class="wheel-canvas" id="cat-wheel-canvas" width="320" height="320"></canvas>
+    </div>
+    <div id="cat-wheel-result" style="display:none;text-align:center;padding:14px 22px;background:var(--surface);border:2px solid #6c63ff;border-radius:16px;max-width:360px;width:100%;animation:modal-in .4s cubic-bezier(.34,1.56,.64,1);">
+      <div style="font-size:13px;color:var(--text-dim);margin-bottom:4px;">الكاتيجوري المختارة</div>
+      <div id="cat-wheel-name" style="font-size:20px;font-weight:900;color:#6c63ff;">-</div>
+    </div>
   </div>
-  <div class="wheel-actions" id="wheel-actions-spin">
-    <button class="wheel-btn wheel-btn-spin" onclick="spinWheel()">🎡 لف العجلة!</button>
-  </div>
+
+  <!-- Phase 3: Question -->
   <div class="wheel-question-box" id="wheel-question-box">
     <div style="font-size:11px;color:#f59e0b;letter-spacing:2px;margin-bottom:6px;">❓ السؤال الحاسم</div>
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;" id="wheel-q-cat-label"></div>
     <div class="wheel-q-text" id="wheel-q-text">السؤال</div>
     <div class="wheel-answer-box" id="wheel-answer-box">
       <div style="font-size:11px;color:var(--accent3);letter-spacing:2px;margin-bottom:4px;">الإجابة الصحيحة</div>
@@ -3663,11 +3687,20 @@ async function startWheelOfDestiny(losingTeam) {
   const ov = document.getElementById('wheel-overlay');
   document.getElementById('wheel-subtitle').textContent =
     `${state.teams[losingTeam].name} — الفريق الخاسر — لف العجلة!`;
+
+  // Reset phase 1
+  document.getElementById('wheel-phase-prize').style.display = 'flex';
+  document.getElementById('wheel-phase-prize').style.flexDirection = 'column';
+  document.getElementById('wheel-phase-prize').style.alignItems = 'center';
+  document.getElementById('wheel-phase-prize').style.gap = '14px';
+  document.getElementById('wheel-phase-cat').style.display = 'none';
   document.getElementById('wheel-prize-reveal').classList.remove('shown');
   document.getElementById('wheel-question-box').classList.remove('shown');
   document.getElementById('wheel-answer-box').classList.remove('shown');
   document.getElementById('wheel-judge-row').style.display = 'none';
   document.getElementById('wheel-actions-spin').style.display = 'flex';
+  document.getElementById('wheel-actions-cat').style.display = 'none';
+  document.getElementById('cat-wheel-result').style.display = 'none';
 
   drawWheel(0);
   ov.classList.add('active');
@@ -3698,10 +3731,9 @@ function spinWheel() {
   const start = performance.now();
   let lastDeg = 0;
 
-  function animate(now) {
+  const animate = (now) => {
     const elapsed = now - start;
     const progress = Math.min(elapsed / duration, 1);
-    // Ease out cubic
     const eased = 1 - Math.pow(1 - progress, 3);
     const deg = eased * targetDeg;
     lastDeg = deg;
@@ -3712,7 +3744,7 @@ function spinWheel() {
       SFX.play('score');
       showWheelPrize(prizeIdx);
     }
-  }
+  };
   SFX.play('double');
   requestAnimationFrame(animate);
 }
@@ -3730,9 +3762,113 @@ async function showWheelPrize(prizeIdx) {
   spawnParticles(window.innerWidth/2, window.innerHeight/2, prize.color, 35);
   SFX.play('fanfare');
 
-  // Fetch a hard 600pt question for the losing team to answer
-  const losingTeam = wheelState.losingTeam;
-  const playedCats = state.selectedCategories.map(c => ({ file: c.file, name: c.name }));
+  // After 1.5s show the category wheel button
+  setTimeout(() => {
+    document.getElementById('wheel-actions-cat').style.display = 'flex';
+    document.getElementById('wheel-subtitle').textContent = 'دلوقتي لف عجلة الكاتيجوري!';
+  }, 1500);
+}
+
+function drawCatWheel(rotationDeg) {
+  const canvas = document.getElementById('cat-wheel-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width/2, cy = canvas.height/2, r = cx - 4;
+  const cats = state.selectedCategories;
+  const n = cats.length;
+  const arc = (Math.PI * 2) / n;
+  const catColors = ['#6c63ff','#00d4aa','#ffd700','#ff6b9d','#4f8ef7','#8b5cf6'];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  cats.forEach((cat, i) => {
+    const start = arc * i + (rotationDeg * Math.PI / 180);
+    const end = start + arc;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = i % 2 === 0 ? catColors[i % catColors.length] + 'cc' : catColors[i % catColors.length] + '77';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 11px Cairo, sans-serif';
+    ctx.fillStyle = '#fff';
+    ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 4;
+    // Wrap long category names
+    const maxW = r * 0.65;
+    const name = cat.name || cat.category || '';
+    const words = name.split(' ');
+    let lines = [], line = '';
+    words.forEach(w => {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    lines.forEach((l, li) => ctx.fillText(l, r * 0.5, (li - (lines.length-1)/2) * 13));
+    ctx.restore();
+  });
+  // Center
+  ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+  ctx.fillStyle = '#0a0a0f'; ctx.fill();
+  ctx.strokeStyle = 'rgba(108,99,255,.6)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#6c63ff'; ctx.font = 'bold 14px serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('🎯', cx, cy);
+}
+
+function spinCatWheel() {
+  // Switch to cat wheel phase
+  document.getElementById('wheel-phase-prize').style.display = 'none';
+  document.getElementById('wheel-actions-cat').style.display = 'none';
+  const catPhase = document.getElementById('wheel-phase-cat');
+  catPhase.style.display = 'flex';
+  document.getElementById('cat-wheel-result').style.display = 'none';
+  document.getElementById('wheel-subtitle').textContent = 'جاري اختيار الكاتيجوري...';
+
+  drawCatWheel(0);
+  SFX.play('start');
+
+  const n = state.selectedCategories.length;
+  const catIdx = Math.floor(Math.random() * n);
+  const arc = 360 / n;
+  const extraSpins = (5 + Math.floor(Math.random() * 3)) * 360;
+  const catCenter = catIdx * arc + arc / 2;
+  const targetDeg = extraSpins + (360 - catCenter + 270) % 360;
+
+  const duration = 4000;
+  const start = performance.now();
+
+  const animate = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    drawCatWheel(eased * targetDeg);
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      SFX.play('score');
+      onCatChosen(catIdx);
+    }
+  };
+  SFX.play('double');
+  requestAnimationFrame(animate);
+}
+
+async function onCatChosen(catIdx) {
+  const chosenCat = state.selectedCategories[catIdx];
+  const catName = chosenCat?.name || chosenCat?.category || '';
+
+  document.getElementById('cat-wheel-name').textContent = catName;
+  document.getElementById('cat-wheel-result').style.display = 'block';
+  document.getElementById('wheel-subtitle').textContent = `الكاتيجوري: ${catName}`;
+
+  flashScreen('#6c63ff');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#6c63ff', 30);
+  SFX.play('fanfare');
+
+  // Fetch a 600pt question from this specific category
   const inGameIndices = {};
   state.gameData.forEach((cat, ci) => {
     const fk = state.selectedCategories[ci]?.file;
@@ -3744,18 +3880,19 @@ async function showWheelPrize(prizeIdx) {
     const res = await fetch('/api/final-wager-question', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':authData.token},
-      body: JSON.stringify({ played_categories: playedCats, in_game_indices: inGameIndices })
+      body: JSON.stringify({ played_categories: [chosenCat], in_game_indices: inGameIndices })
     });
     qData = await res.json();
   } catch(e) {}
 
   setTimeout(() => {
     if (!qData || qData.error) {
-      showToast('مفيش سؤال متاح — الجائزة تُنفَّذ مجاناً!','#f59e0b');
+      showToast('مفيش سؤال متاح في الكاتيجوري دي — الجائزة تُنفَّذ مجاناً!','#f59e0b');
       wheelJudge(true);
       return;
     }
     wheelState.question = qData.question;
+    document.getElementById('wheel-q-cat-label').textContent = `📂 ${catName}`;
     document.getElementById('wheel-q-text').textContent = qData.question.q || qData.question.question || '';
     document.getElementById('wheel-answer-text').textContent = qData.question.a || qData.question.answer || '';
     document.getElementById('wheel-question-box').classList.add('shown');
@@ -4022,3 +4159,16 @@ function onDrop(source, target, correctAns) {
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
