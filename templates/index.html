@@ -2448,6 +2448,8 @@ function refreshBoardPowers() {
       if (cfg.teamRole === 'other' && isMyTurn) disabled = true;
       // Shield active on current team → lock ALL attack powers for the other team completely
       if (cfg.teamRole === 'other' && !isMyTurn && state.shieldActive[cur] > 0) disabled = true;
+      // Shield is now reactive only — cannot be manually activated
+      if (pType === 'shield') disabled = true;
       // red card → only in modal scoring phase
       if (pType === 'red') disabled = true;
 
@@ -2552,15 +2554,6 @@ function useModalPower(teamRole, type, explicitTeam) {
   }
 
   // Shield blocks opponent attacks (attack powers have teamRole 'other')
-  if (teamRole === 'other' && state.shieldActive[cur] > 0) {
-    showToast(`🛡️ الدرع يحمي ${state.teams[cur].name}! (${state.shieldActive[cur]} سؤال متبقي)`,'#22d3ee');
-    flashScreen('#22d3ee');
-    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#22d3ee', 20);
-    // Shield is NOT consumed by attacks — it expires after 2 of the protected team's questions
-    refreshBoardPowers();
-    return;
-  }
-
   // Mute: show player selection modal
   if (type === 'mute') {
     state.pendingModalPower = { resolvedTeam, type };
@@ -2582,9 +2575,19 @@ function useModalPower(teamRole, type, explicitTeam) {
   document.getElementById(`${type}-modal`).classList.add('open');
 }
 
-function confirmModalPower(type) {
+function confirmModalPower(type, bypassShield = false) {
   document.getElementById(`${type}-modal`).classList.remove('open');
   const { resolvedTeam } = state.pendingModalPower;
+
+  // REACTIVE SHIELD: check if target team has unused shield
+  const ATTACK_POWERS = ['yellow', 'red', 'dictator', 'deadly', 'fog', 'mute'];
+  const targetTeam = resolvedTeam === 1 ? 2 : 1;
+  const hasShield = state.teamPowerPool[targetTeam]?.includes('shield') && !state.powers[targetTeam].shield;
+
+  if (!bypassShield && ATTACK_POWERS.includes(type) && hasShield) {
+    triggerShieldPrompt(targetTeam, resolvedTeam, type);
+    return;
+  }
   state.powers[resolvedTeam][type] = true;
   state.pendingModalPower = null;
 
@@ -2603,18 +2606,6 @@ function confirmModalPower(type) {
   if (type === 'dictator') {
     state.dictatorPending = { forcingTeam: resolvedTeam };
     SFX.play('yellow');
-    flashScreen(colorMap[type]);
-    spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
-    showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, colorMap[type]);
-    refreshBoardPowers();
-    updatePowerBanners();
-    return;
-  }
-
-  // Shield: mark active for current team, don't set activePower
-  if (type === 'shield') {
-    state.shieldActive[resolvedTeam] = 2; // protects for 2 questions
-    SFX.play('double');
     flashScreen(colorMap[type]);
     spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
     showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, colorMap[type]);
@@ -2681,8 +2672,18 @@ function confirmModalPower(type) {
   showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, colorMap[type]);
 }
 
-function confirmMute(resolvedTeam, playerName) {
+function confirmMute(resolvedTeam, playerName, bypassShield = false) {
   document.getElementById('mute-modal').classList.remove('open');
+
+  // REACTIVE SHIELD check
+  const targetTeam = resolvedTeam === 1 ? 2 : 1;
+  const hasShield = state.teamPowerPool[targetTeam]?.includes('shield') && !state.powers[targetTeam].shield;
+
+  if (!bypassShield && hasShield) {
+    triggerShieldPrompt(targetTeam, resolvedTeam, 'mute', playerName);
+    return;
+  }
+
   state.pendingModalPower = null;
   state.powers[resolvedTeam].mute = true;
   state.mutedPlayer = { team: resolvedTeam === 1 ? 2 : 1, playerName };
@@ -3136,15 +3137,6 @@ function confirmScore() {
   } else {
     state.questionAnswers[key] = { team: 0, playerName: null };
     if (!currentQ.isFog) markBtnNobody(currentQ.btnEl);
-  }
-
-  // Decrement shield counter for the team that just answered
-  const answeringTeam = state.currentTurn; // still current before switch
-  if (state.shieldActive[answeringTeam] > 0) {
-    state.shieldActive[answeringTeam]--;
-    if (state.shieldActive[answeringTeam] === 0) {
-      showToast(`🛡️ انتهى الدرع — ${state.teams[answeringTeam].name}`, '#22d3ee');
-    }
   }
 
   if (!skipTurnSwitch) state.currentTurn = state.currentTurn===1?2:1;
@@ -4007,7 +3999,7 @@ const GUIDE_DATA = [
   { icon:'🟥', name:'كارت أحمر',           color:'#ef4444', timing:'في دور الخصم (بعد ما يجاوب صح)', desc:'يلغي نقاط السؤال كلها — الخصم لا يأخذ أي شيء رغم الإجابة الصحيحة!', risk:'عالي جداً — السلاح الأقوى', riskColor:'rgba(239,68,68,.2)' },
   { icon:'🤐', name:'الكاتم',              color:'#a855f7', timing:'في دور الخصم', desc:'تختار لاعب معين من الخصم. اسمه يُشطب من قائمة الإجابة في هذا السؤال فقط.', risk:'متوسط — يضرب نقطة قوة الخصم', riskColor:'rgba(168,85,247,.2)' },
   { icon:'👉', name:'الديكتاتور',          color:'#f97316', timing:'في دور الخصم (قبل ما يختار)', desc:'أنت اللي تختار السؤال للخصم من البورد — ادفعهم لأصعب سؤال في أضعف كاتيجوري!', risk:'إستراتيجي — يحتاج معرفة بنقاط ضعف الخصم', riskColor:'rgba(249,115,22,.2)' },
-  { icon:'🛡️', name:'الدرع',              color:'#22d3ee', timing:'في دورك (قبل ما تختار السؤال)', desc:'يحمي فريقك من أي خاصية هجومية من الخصم لمدة سؤالين كاملين من دورك. طول الدرع شغّال، أي هجوم من الخصم ينحرق تلقائياً بدون ما يأثر عليك. الدرع بينتهي لوحده بعد السؤالين.', risk:'دفاعي قوي — يمنع أي هجوم لجولتين', riskColor:'rgba(34,211,238,.2)' },
+  { icon:'🛡️', name:'الدرع',              color:'#22d3ee', timing:'رد فعل (عند تعرضك لهجوم)', desc:'لا يُفعل يدوياً. عندما يهاجمك الخصم بأي خاصية، يظهر تنبيه لمدة ١٠ ثواني. لو وافقت، الدرع يُحرق وخاصية الخصم تنحرق معه في الهواء — لا أحد يستفيد!', risk:'دفاعي قاتل — يحبط خطة الخصم ويصيبه بالصدمة', riskColor:'rgba(34,211,238,.2)' },
   { icon:'💣', name:'القنبلة',             color:'#ef4444', timing:'في دورك', desc:'صح ✅ → ضعف النقاط. غلط ❌ → تُخصم منك ضعف النقاط! ريسك قاتل.', risk:'خطر جداً — تضاعف في الاتجاهين', riskColor:'rgba(239,68,68,.2)' },
   { icon:'⚡', name:'الدور الإضافي',      color:'#fbbf24', timing:'في دورك', desc:'صح ✅ → نقاطك + دور مجاني إضافي. غلط ❌ → الدور يروح للخصم عادي.', risk:'متوسط — مكافأة للثقة بالنفس', riskColor:'rgba(251,191,36,.2)' },
   { icon:'💸', name:'الرهان الأخير',      color:'#ec4899', timing:'بعد انتهاء البورد', desc:'جولة خاصة بسؤال ٦٠٠. كل فريق يراهن (حد أقصى ٥٠٠) بشكل سري. قد يقلب النتيجة!', risk:'درامي جداً — ممكن يقلب اللعبة', riskColor:'rgba(236,72,153,.2)' },
@@ -4041,6 +4033,76 @@ function openGuide() {
 }
 
 function closeGuide() { showPage(_guidePrevPage); }
+
+// ============================================================
+// REACTIVE SHIELD LOGIC (COUNTER-SPELL)
+// ============================================================
+let shieldTimerInt = null;
+let shieldPendingData = null;
+
+function triggerShieldPrompt(defendingTeam, attackingTeam, powerType, extraData = null) {
+  shieldPendingData = { defendingTeam, attackingTeam, powerType, extraData };
+  const names = {
+    yellow:'الكارت الأصفر 🟨', red:'الكارت الأحمر 🟥', mute:'الكاتم 🤐',
+    dictator:'الديكتاتور 👉', deadly:'العد التنازلي القاتل ⏳', fog:'الضبابية 🌫️'
+  };
+
+  document.getElementById('shield-prompt-text').textContent =
+    `فريق "${state.teams[attackingTeam].name}" يهاجمك بـ (${names[powerType] || powerType})!\nهل تريد تفعيل الدرع لصد الهجوم؟`;
+
+  const ov = document.getElementById('shield-prompt-overlay');
+  ov.style.display = 'flex';
+
+  let t = 10;
+  document.getElementById('shield-prompt-timer').textContent = t;
+  document.getElementById('shield-prompt-timer').style.color = '#ef4444';
+  SFX.play('tick');
+
+  shieldTimerInt = setInterval(() => {
+    t--;
+    const timerEl = document.getElementById('shield-prompt-timer');
+    timerEl.textContent = t;
+    if (t <= 3 && t > 0) {
+      SFX.play('tick');
+      timerEl.style.transform = 'scale(1.25)';
+      setTimeout(() => timerEl.style.transform = 'scale(1)', 200);
+    }
+    if (t <= 0) declineShield();
+  }, 1000);
+}
+
+function acceptShield() {
+  clearInterval(shieldTimerInt);
+  document.getElementById('shield-prompt-overlay').style.display = 'none';
+  const { defendingTeam, attackingTeam, powerType } = shieldPendingData;
+
+  // Both powers burn — attacker loses their power, defender burns shield
+  state.powers[defendingTeam].shield = true;
+  state.powers[attackingTeam][powerType] = true;
+  state.pendingModalPower = null;
+
+  SFX.play('doubledrama');
+  flashScreen('#22d3ee');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#22d3ee', 45);
+  showToast(`🛡️ تم صد الهجوم! الخاصيتين اتحرقوا في الهواء!`, '#22d3ee');
+
+  refreshBoardPowers();
+  updatePowerBanners();
+}
+
+function declineShield() {
+  clearInterval(shieldTimerInt);
+  document.getElementById('shield-prompt-overlay').style.display = 'none';
+  const { attackingTeam, powerType, extraData } = shieldPendingData;
+
+  // Attack proceeds — bypass shield check
+  if (powerType === 'mute') {
+    confirmMute(attackingTeam, extraData, true);
+  } else {
+    state.pendingModalPower = { resolvedTeam: attackingTeam, type: powerType };
+    confirmModalPower(powerType, true);
+  }
+}
 
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -4157,18 +4219,15 @@ function onDrop(source, target, correctAns) {
   }
 }
 </script>
+<div id="shield-prompt-overlay" style="display:none; position:fixed; inset:0; z-index:1500; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+  <div style="font-size:70px; margin-bottom:10px; animation:icon-bounce .6s cubic-bezier(.34,1.56,.64,1);">🛡️</div>
+  <div style="font-size:28px; font-weight:900; color:#22d3ee; margin-bottom:12px;">هجوم قادم! ⚠️</div>
+  <div id="shield-prompt-text" style="font-size:18px; color:white; margin-bottom:24px; max-width:450px; line-height:1.6; font-weight:700;">الفريق الآخر يهاجم! هل تريد تفعيل الدرع؟</div>
+  <div style="font-size:50px; font-weight:900; color:#ef4444; margin-bottom:24px; text-shadow:0 0 15px rgba(239,68,68,.5);" id="shield-prompt-timer">10</div>
+  <div style="display:flex; gap:16px; width:100%; max-width:400px;">
+    <button onclick="acceptShield()" style="flex:1; padding:14px; background:linear-gradient(135deg,#22d3ee,#0284c7); color:#fff; border:none; border-radius:12px; font-weight:900; cursor:pointer; font-family:'Cairo'; font-size:16px; transition:transform 0.2s;">تفعيل الدرع للصد 🛡️</button>
+    <button onclick="declineShield()" style="flex:1; padding:14px; background:transparent; color:#94a3b8; border:2px solid #334155; border-radius:12px; cursor:pointer; font-family:'Cairo'; font-size:16px; font-weight:700; transition:background 0.2s;">تلقي الهجوم 💥</button>
+  </div>
+</div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
