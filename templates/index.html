@@ -2384,6 +2384,8 @@ function refreshBoardPowers() {
     mute:       { icon:'🤐', name:'الكاتم',       cls:'mute-p',       teamRole:'other'   },
     dictator:   { icon:'👉', name:'الديكتاتور',  cls:'dictator-p',   teamRole:'other'   },
     deadly:     { icon:'⏳', name:'عد تنازلي',    cls:'deadly-p',     teamRole:'other'   },
+    fog:        { icon:'🌫️', name:'ضبابية',       cls:'fog-p',        teamRole:'other'   },
+    finalWager: { icon:'💸', name:'الرهان',       cls:'finalWager-p', teamRole:'current' },
     wheel:      { icon:'🎡', name:'عجلة المصير',  cls:'wheel-p',      teamRole:'current' },
   };
 
@@ -2527,11 +2529,10 @@ function useModalPower(teamRole, type, explicitTeam) {
 
   // Shield blocks opponent attacks (attack powers have teamRole 'other')
   if (teamRole === 'other' && state.shieldActive[cur] > 0) {
-    showToast('🛡️ الدرع يحمي الفريق الحالي!','#22d3ee');
+    showToast(`🛡️ الدرع يحمي ${state.teams[cur].name}! (${state.shieldActive[cur]} سؤال متبقي)`,'#22d3ee');
     flashScreen('#22d3ee');
     spawnParticles(window.innerWidth/2, window.innerHeight/2, '#22d3ee', 20);
-    state.shieldActive[cur] = 0;  // Shield consumed by attack
-    state.powers[resolvedTeam].shield = true; // mark shield as consumed
+    // Shield is NOT consumed by attacks — it expires after 2 of the protected team's questions
     refreshBoardPowers();
     return;
   }
@@ -3329,6 +3330,8 @@ const POWER_DISPLAY = {
   bomb:       { icon:'💣', name:'القنبلة',       color:'#ef4444' },
   extraTurn:  { icon:'⚡', name:'دور إضافي',     color:'#fbbf24' },
   deadly:     { icon:'⏳', name:'عد تنازلي قاتل', color:'#dc2626' },
+  fog:        { icon:'🌫️', name:'ضبابية السؤال',  color:'#64748b' },
+  finalWager: { icon:'💸', name:'الرهان الأخير',  color:'#ec4899' },
   wheel:      { icon:'🎡', name:'عجلة المصير',    color:'#f59e0b' },
 };
 
@@ -3863,11 +3866,11 @@ function clearFogFromBoard() {
 const GUIDE_DATA = [
   { icon:'🕳️', name:'الحفرة',              color:'#8b5cf6', timing:'في دورك', desc:'لو أجبت صح → تاخد نقاطك وتُخصم من الخصم أيضاً. لو أجبت غلط → لا شيء.', risk:'عالي — يضاعف تأثير كل إجابة صح', riskColor:'rgba(139,92,246,.2)' },
   { icon:'💬', name:'إجابة مرتين',          color:'#00d4aa', timing:'في دورك', desc:'لو أجبت غلط في المرة الأولى تاخد فرصة تانية. لو الثانية صح → تاخد النقاط.', risk:'منخفض — فرصة إضافية بدون عقوبة', riskColor:'rgba(0,212,170,.2)' },
-  { icon:'🟨', name:'كارت أصفر',           color:'#f59e0b', timing:'في دور الخصم (قبل ما يجاوب)', desc:'لو أجاب صح → نص النقاط بس. لو أجاب غلط → ينقص منه نص النقاط.', risk:'متوسط — يقلل مكسب ويزيد خسارة الخصم', riskColor:'rgba(245,158,11,.2)' },
+  { icon:'🟨', name:'كارت أصفر',           color:'#f59e0b', timing:'في دور الخصم (قبل ما يجاوب)', desc:'لو أجاب صح → ياخد نص النقاط بس. لو أجاب غلط → تتخصم منه نص نقاط السؤال. يُستخدم قبل ما الخصم يبدأ وقته.', risk:'متوسط — يقلل مكسب ويزيد خسارة الخصم', riskColor:'rgba(245,158,11,.2)' },
   { icon:'🟥', name:'كارت أحمر',           color:'#ef4444', timing:'في دور الخصم (بعد ما يجاوب صح)', desc:'يلغي نقاط السؤال كلها — الخصم لا يأخذ أي شيء رغم الإجابة الصحيحة!', risk:'عالي جداً — السلاح الأقوى', riskColor:'rgba(239,68,68,.2)' },
   { icon:'🤐', name:'الكاتم',              color:'#a855f7', timing:'في دور الخصم', desc:'تختار لاعب معين من الخصم. اسمه يُشطب من قائمة الإجابة في هذا السؤال فقط.', risk:'متوسط — يضرب نقطة قوة الخصم', riskColor:'rgba(168,85,247,.2)' },
   { icon:'👉', name:'الديكتاتور',          color:'#f97316', timing:'في دور الخصم (قبل ما يختار)', desc:'أنت اللي تختار السؤال للخصم من البورد — ادفعهم لأصعب سؤال في أضعف كاتيجوري!', risk:'إستراتيجي — يحتاج معرفة بنقاط ضعف الخصم', riskColor:'rgba(249,115,22,.2)' },
-  { icon:'🛡️', name:'الدرع',              color:'#22d3ee', timing:'في دورك (قبل ما تختار)', desc:'يحمي سؤالك الجاي من أي خاصية من الخصم. الخاصية تنحرق تلقائياً لو هجموا عليك.', risk:'دفاعي — يلغي هجوم الخصم', riskColor:'rgba(34,211,238,.2)' },
+  { icon:'🛡️', name:'الدرع',              color:'#22d3ee', timing:'في دورك (قبل ما تختار السؤال)', desc:'يحمي فريقك من أي خاصية هجومية من الخصم لمدة سؤالين كاملين من دورك. طول الدرع شغّال، أي هجوم من الخصم ينحرق تلقائياً بدون ما يأثر عليك. الدرع بينتهي لوحده بعد السؤالين.', risk:'دفاعي قوي — يمنع أي هجوم لجولتين', riskColor:'rgba(34,211,238,.2)' },
   { icon:'💣', name:'القنبلة',             color:'#ef4444', timing:'في دورك', desc:'صح ✅ → ضعف النقاط. غلط ❌ → تُخصم منك ضعف النقاط! ريسك قاتل.', risk:'خطر جداً — تضاعف في الاتجاهين', riskColor:'rgba(239,68,68,.2)' },
   { icon:'⚡', name:'الدور الإضافي',      color:'#fbbf24', timing:'في دورك', desc:'صح ✅ → نقاطك + دور مجاني إضافي. غلط ❌ → الدور يروح للخصم عادي.', risk:'متوسط — مكافأة للثقة بالنفس', riskColor:'rgba(251,191,36,.2)' },
   { icon:'💸', name:'الرهان الأخير',      color:'#ec4899', timing:'بعد انتهاء البورد', desc:'جولة خاصة بسؤال ٦٠٠. كل فريق يراهن (حد أقصى ٥٠٠) بشكل سري. قد يقلب النتيجة!', risk:'درامي جداً — ممكن يقلب اللعبة', riskColor:'rgba(236,72,153,.2)' },
