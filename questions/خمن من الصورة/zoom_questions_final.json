@@ -1,5 +1,5 @@
 {
-  "category": "زوم إن (أشياء يومية)",
+  "category": "Zoomed In",
   "questions": [
     { "points": 200, "image": "static/zoomed_images/img_1_zoomed.jpg", "original_image_path": "static/original_images/img_1.jpg", "q": "خمن ما هذا الشيء من الصورة المقربة؟", "a": "قشرة تفاحة" },
     { "points": 200, "image": "static/zoomed_images/img_2_zoomed.jpg", "original_image_path": "static/original_images/img_2.jpg", "q": "خمن ما هذا الشيء من الصورة المقربة؟", "a": "حافة عملة معدنية" },
