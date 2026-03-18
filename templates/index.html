@@ -2192,12 +2192,29 @@ function buildGameBoard(fogMode) {
 }
 
 function openFogQuestion(catIndex) {
-  // Pick a random undone question from this category
   const cat = state.gameData[catIndex];
   const available = cat.questions.map((q,qi)=>({q,qi})).filter(({q})=>!q.isDone);
   if (available.length === 0) return;
-  const {qi} = available[Math.floor(Math.random() * available.length)];
-  openQuestion(catIndex, qi);
+  const {q, qi} = available[Math.floor(Math.random() * available.length)];
+  const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qi;
+
+  // Clear dictator if pending
+  if (state.dictatorPending) {
+    state.dictatorPending = null;
+    updatePowerBanners();
+  }
+
+  // Use a dummy btn object since fog board has no qbtn elements
+  const dummyBtn = { classList: { contains: ()=>false, add: ()=>{}, remove: ()=>{} }, innerHTML: '' };
+  state.currentQ = { catIndex, qIndex: qi, q, cat, isDouble, btnEl: dummyBtn, isFog: true };
+  state.selectedWinner = null;
+
+  if (isDouble) {
+    showDoubleDrama(() => _openQuestionModal(isDouble, q, cat));
+  } else {
+    SFX.play('open');
+    _openQuestionModal(isDouble, q, cat);
+  }
 }
 
 function updateGameHeader() {
@@ -2605,25 +2622,6 @@ function updateMiniScore(bumpTeam) {
 // ============================================================
 // QUESTION MODAL
 // ============================================================
-function openQuestion(catIndex, qIndex) {
-  const btn = document.getElementById(`qbtn-${catIndex}-${qIndex}`);
-  if (btn.classList.contains('done')) return;
-  const cat = state.gameData[catIndex];
-  const q = cat.questions[qIndex];
-  const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qIndex;
-
-  state.currentQ = {catIndex,qIndex,q,cat,isDouble,btnEl:btn};
-  state.selectedWinner = null;
-
-  if (isDouble) {
-    // Show drama first, then open modal
-    showDoubleDrama(() => _openQuestionModal(isDouble, q, cat));
-  } else {
-    SFX.play('open');
-    _openQuestionModal(isDouble, q, cat);
-  }
-}
-
 function _openQuestionModal(isDouble, q, cat) {
   document.getElementById('modal-q-text').textContent = q.q;
   document.getElementById('modal-cat-label').textContent = cat.category;
@@ -2975,26 +2973,27 @@ function confirmScore() {
   const key = `${currentQ.catIndex}-${currentQ.qIndex}`;
   if (winner && winner.team > 0 && winner.playerName) {
     state.questionAnswers[key] = { team: winner.team, playerName: winner.playerName };
-    markBtnAnswered(currentQ.btnEl, winner.team, winner.playerName);
+    if (!currentQ.isFog) markBtnAnswered(currentQ.btnEl, winner.team, winner.playerName);
   } else {
     state.questionAnswers[key] = { team: 0, playerName: null };
-    markBtnNobody(currentQ.btnEl);
+    if (!currentQ.isFog) markBtnNobody(currentQ.btnEl);
   }
 
-  if (!skipTurnSwitch) {
-    state.currentTurn = state.currentTurn===1?2:1;
-  }
+  if (!skipTurnSwitch) state.currentTurn = state.currentTurn===1?2:1;
 
-  // Clear muted player after this question
   state.mutedPlayer = null;
   state.dictatorPending = null;
   state.deadlyCountdownActive = false;
   state.deadlyTimeLeft = 60;
   state.activePower = null;
-  // Clear fog after one full question
+
+  // Clear fog after question — rebuild normal board
   if (state.fogActive !== null) {
     state.fogActive = null;
     clearFogFromBoard();
+  } else if (currentQ.isFog) {
+    // Fog was active, rebuild fog board to update available count
+    buildGameBoard(true);
   }
   saveGameState();
   updateTurnIndicator();
@@ -3578,16 +3577,3 @@ function onDrop(source, target, correctAns) {
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
