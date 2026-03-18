@@ -615,6 +615,188 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
 .power-card.yellow-p::before { background: rgba(245,158,11,.18); }
 .power-card.yellow-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(245,158,11,.55); }
 
+/* New power card colors */
+.power-card.mute-p { border-color: #a855f7; color: #a855f7; }
+.power-card.mute-p::before { background: rgba(168,85,247,.18); }
+.power-card.mute-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(168,85,247,.55); }
+.power-card.dictator-p { border-color: #f97316; color: #f97316; }
+.power-card.dictator-p::before { background: rgba(249,115,22,.18); }
+.power-card.dictator-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(249,115,22,.55); }
+.power-card.shield-p { border-color: #22d3ee; color: #22d3ee; }
+.power-card.shield-p::before { background: rgba(34,211,238,.18); }
+.power-card.shield-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(34,211,238,.55); }
+.power-card.bomb-p { border-color: #ef4444; color: #ef4444; }
+.power-card.bomb-p::before { background: rgba(239,68,68,.18); }
+.power-card.bomb-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(239,68,68,.55); }
+.power-card.extraTurn-p { border-color: #fbbf24; color: #fbbf24; }
+.power-card.extraTurn-p::before { background: rgba(251,191,36,.18); }
+.power-card.extraTurn-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(251,191,36,.55); }
+.power-card.finalWager-p { border-color: #ec4899; color: #ec4899; }
+.power-card.finalWager-p::before { background: rgba(236,72,153,.18); }
+.power-card.finalWager-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(236,72,153,.55); }
+
+/* Power Reveal Overlay */
+#power-reveal-overlay {
+  display:none; position:fixed; inset:0; z-index:1200;
+  background:rgba(0,0,0,.92); backdrop-filter:blur(14px);
+  justify-content:center; align-items:center; flex-direction:column; gap:20px; padding:20px;
+}
+#power-reveal-overlay.active { display:flex; }
+.pr-title { font-family:'Tajawal',sans-serif; font-size:20px; font-weight:900; color:var(--gold); letter-spacing:4px; text-transform:uppercase; text-align:center; }
+.pr-teams-row { display:flex; gap:28px; flex-wrap:wrap; justify-content:center; }
+.pr-team-col { display:flex; flex-direction:column; gap:12px; align-items:center; }
+.pr-team-label { font-size:13px; font-weight:700; letter-spacing:2px; padding:4px 16px; border-radius:20px; }
+.pr-team-label.t1 { background:rgba(79,142,247,.15); color:var(--team1); border:1px solid rgba(79,142,247,.4); }
+.pr-team-label.t2 { background:rgba(247,97,79,.15);  color:var(--team2); border:1px solid rgba(247,97,79,.4); }
+.pr-cards-row { display:flex; gap:10px; }
+.pr-card {
+  width:82px; height:96px; border-radius:14px; border:2px solid;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  background:var(--surface); opacity:0; transform:scale(0) rotateY(90deg);
+  transition:all .55s cubic-bezier(.34,1.56,.64,1);
+}
+.pr-card.revealed { opacity:1; transform:scale(1) rotateY(0deg); }
+.pr-card-icon { font-size:28px; line-height:1; }
+.pr-card-name { font-size:10px; font-weight:700; text-align:center; padding:0 4px; line-height:1.2; }
+.pr-continue-btn { margin-top:8px; padding:10px 32px; border-radius:12px; border:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; font-family:'Cairo',sans-serif; font-size:15px; font-weight:700; cursor:pointer; transition:all .2s; }
+.pr-continue-btn:hover { filter:brightness(1.15); transform:translateY(-2px); }
+
+/* Final Wager Overlay */
+#final-wager-overlay {
+  display:none; position:fixed; inset:0; z-index:1300; overflow-y:auto;
+  background:radial-gradient(ellipse at center, #1a0014 0%, #0a0a0f 75%);
+  flex-direction:column; align-items:center; padding:20px;
+}
+#final-wager-overlay.active { display:flex; }
+.fw-header { text-align:center; margin-bottom:16px; margin-top:10px; }
+.fw-title { font-family:'Tajawal',sans-serif; font-size:clamp(26px,6vw,48px); font-weight:900;
+  background:linear-gradient(135deg,#ec4899,#ffd700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.fw-subtitle { color:var(--text-dim); font-size:13px; margin-top:4px; }
+.fw-cat-reveal { font-size:20px; font-weight:900; color:#ec4899; padding:8px 22px; border:2px solid #ec4899;
+  border-radius:14px; margin-bottom:16px; text-align:center; animation:double-breathe 2s ease-in-out infinite; }
+.fw-teams-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; max-width:580px; margin-bottom:14px; }
+.fw-team-col { background:var(--surface); border-radius:16px; padding:14px; text-align:center; }
+.fw-team-col.t1 { border-top:3px solid var(--team1); }
+.fw-team-col.t2 { border-top:3px solid var(--team2); }
+.fw-team-name { font-size:12px; font-weight:700; margin-bottom:3px; }
+.fw-team-score { font-size:26px; font-weight:900; margin-bottom:10px; }
+.fw-team-col.t1 .fw-team-name, .fw-team-col.t1 .fw-team-score { color:var(--team1); }
+.fw-team-col.t2 .fw-team-name, .fw-team-col.t2 .fw-team-score { color:var(--team2); }
+.fw-wager-label { font-size:11px; color:var(--text-dim); margin-bottom:5px; }
+.fw-wager-input { width:100%; background:var(--surface2); border:2px solid var(--border); border-radius:10px;
+  padding:9px; color:var(--text); font-family:'Cairo',sans-serif; font-size:22px; font-weight:700; text-align:center; outline:none; transition:border-color .3s; }
+.fw-wager-input:focus { border-color:#ec4899; }
+.fw-wager-max { font-size:11px; color:var(--text-dim); margin-top:3px; }
+.fw-question-box { width:100%; max-width:580px; background:var(--surface); border:2px solid #ec4899;
+  border-radius:16px; padding:18px; margin-bottom:14px; display:none; }
+.fw-question-box.shown { display:block; animation:modal-in .4s cubic-bezier(.34,1.56,.64,1); }
+.fw-q-text { font-size:18px; font-weight:700; line-height:1.5; margin-bottom:10px; }
+.fw-answer-box { background:rgba(0,212,170,.08); border:1px solid rgba(0,212,170,.2); border-radius:10px; padding:12px; display:none; }
+.fw-answer-box.shown { display:block; animation:fade-up .3s ease; }
+.fw-answer-label { font-size:11px; color:var(--accent3); letter-spacing:2px; margin-bottom:4px; }
+.fw-answer-text { font-size:18px; font-weight:700; color:var(--accent3); }
+.fw-timer-section { display:flex; align-items:center; gap:14px; background:var(--surface2); border-radius:14px; padding:12px 16px; margin-bottom:12px; width:100%; max-width:580px; }
+.fw-btn { padding:11px 22px; border-radius:12px; border:none; font-family:'Cairo',sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+.fw-btn:hover:not(:disabled) { filter:brightness(1.15); transform:translateY(-2px); }
+.fw-btn:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.fw-btn-primary { background:linear-gradient(135deg,#ec4899,#a855f7); color:white; }
+.fw-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:14px; width:100%; max-width:580px; }
+.fw-judge-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:580px; margin-bottom:14px; }
+.fw-judge-btn { padding:14px; border-radius:12px; border:2px solid; background:transparent; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; cursor:pointer; transition:all .2s; }
+.fw-judge-btn:hover { transform:scale(1.02); filter:brightness(1.2); }
+
+/* Mute power modal extras */
+.mute-players-list { display:flex; flex-direction:column; gap:8px; margin:12px 0; max-height:200px; overflow-y:auto; }
+.mute-player-btn { width:100%; padding:10px 14px; background:var(--surface2); border:1px solid var(--border); border-radius:10px;
+  color:var(--text); font-family:'Cairo',sans-serif; font-size:14px; cursor:pointer; transition:all .2s; text-align:center; }
+.mute-player-btn:hover { border-color:#a855f7; color:#a855f7; background:rgba(168,85,247,.1); }
+
+.power-card.deadly-p { border-color: #dc2626; color: #dc2626; }
+.power-card.deadly-p::before { background: rgba(220,38,38,.18); }
+.power-card.deadly-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(220,38,38,.6); }
+.power-card.fog-p { border-color: #64748b; color: #94a3b8; }
+.power-card.fog-p::before { background: rgba(100,116,139,.18); }
+.power-card.fog-p:hover:not(:disabled):not(.used) { box-shadow: 0 10px 35px rgba(100,116,139,.5); }
+
+/* Deadly countdown pts badge ticking */
+#modal-pts-badge.deadly-ticking {
+  animation: deadly-pts-pulse 1s ease-in-out infinite;
+}
+@keyframes deadly-pts-pulse {
+  0%,100% { filter:brightness(1); transform:scale(1); }
+  50% { filter:brightness(1.4); transform:scale(1.06); color: #ef4444 !important; }
+}
+
+/* FOG board effect - single neutral button per category */
+.fog-active .q-btn:not(.done) .q-btn-pts { 
+  color: transparent !important;
+  text-shadow: 0 0 8px currentColor;
+  filter: blur(4px);
+}
+.fog-active .q-btn:not(.done) {
+  filter: blur(0.5px) brightness(0.7);
+}
+.q-btn-fog {
+  width: 100%; padding: 14px 8px; border-radius: 12px; cursor: pointer;
+  border: 2px dashed rgba(100,116,139,.5);
+  background: rgba(100,116,139,.08);
+  color: #94a3b8; font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 700; text-align: center;
+  transition: all .25s cubic-bezier(.34,1.56,.64,1);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.q-btn-fog:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: rgba(100,116,139,.18);
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 0 8px 24px rgba(100,116,139,.3);
+  color: #cbd5e1;
+}
+.q-btn-fog:disabled {
+  opacity: .35; cursor: not-allowed; transform: none;
+}
+.q-btn-fog .fog-icon { font-size: 20px; line-height: 1; }
+.q-btn-fog .fog-label { font-size: 11px; opacity: .7; }
+.fog-banner {
+  position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+  background: rgba(100,116,139,.2); border: 1px solid #64748b;
+  color: #94a3b8; padding: 6px 18px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; z-index: 100; pointer-events: none;
+  animation: banner-pulse 3s ease-in-out infinite;
+}
+
+/* GUIDE PAGE */
+#guide-page { min-height:100vh; padding:20px; max-width:900px; margin:0 auto; }
+#guide-page.active { display:block !important; }
+.guide-header { text-align:center; margin-bottom:30px; margin-top:20px; }
+.guide-header h2 { font-size:32px; font-weight:900; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; margin-bottom:30px; }
+.guide-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; border-top:3px solid; transition:transform .2s; }
+.guide-card:hover { transform:translateY(-3px); }
+.guide-card-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.guide-card-icon { font-size:28px; line-height:1; }
+.guide-card-name { font-size:16px; font-weight:900; }
+.guide-card-timing { font-size:11px; color:var(--text-dim); margin-bottom:8px; padding:4px 10px; background:var(--surface2); border-radius:8px; display:inline-block; }
+.guide-card-desc { font-size:13px; color:var(--text-dim); line-height:1.7; }
+.guide-card-risk { margin-top:8px; font-size:12px; font-weight:700; padding:5px 10px; border-radius:8px; }
+
+/* Final Wager choice overlay */
+#fw-choice-overlay {
+  display:none; position:fixed; inset:0; z-index:1250;
+  background:rgba(0,0,0,.9); backdrop-filter:blur(12px);
+  flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:20px;
+}
+#fw-choice-overlay.active { display:flex; }
+.fw-choice-title { font-family:'Tajawal',sans-serif; font-size:clamp(24px,5vw,40px); font-weight:900; color:#ec4899; text-align:center; }
+.fw-choice-subtitle { color:var(--text-dim); font-size:14px; text-align:center; max-width:400px; line-height:1.6; }
+.fw-choice-teams { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:10px 0; }
+.fw-choice-team-badge { padding:8px 20px; border-radius:20px; font-size:14px; font-weight:700; }
+.fw-choice-btns { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+.fw-choice-btn { padding:14px 32px; border-radius:14px; border:none; font-family:'Cairo',sans-serif; font-size:16px; font-weight:700; cursor:pointer; transition:all .2s; }
+.fw-choice-btn:hover { filter:brightness(1.15); transform:translateY(-2px); }
+.fw-choice-yes { background:linear-gradient(135deg,#ec4899,#a855f7); color:white; }
+.fw-choice-no { background:var(--surface2); border:1px solid var(--border); color:var(--text-dim); }
+
 /* Active power card pulse */
 @keyframes card-active-pulse {
   0%,100% { box-shadow: 0 0 10px currentColor; filter: brightness(1.1); }
@@ -923,15 +1105,17 @@ cg-board { box-sizing: content-box; }
       <div class="selected-count">تم اختيار <span id="sel-count">0</span> / 6</div>
     </div>
     <div id="categories-container"><p style="text-align:center;color:var(--text-dim)">جاري تحميل الكاتيجوريز...</p></div>
-    <div style="margin-top:32px;text-align:center;">
+    <div style="margin-top:32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
       <button class="btn-primary" id="btn-start-game" onclick="startGame()" disabled>ابدأ اللعبة 🎮</button>
+      <button onclick="openGuide()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:10px;padding:9px 22px;font-family:'Cairo',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-dim)'">📖 دليل الخواص</button>
     </div>
   </div>
 </div>
 
 <div id="game-page" class="page">
-  <div style="max-width:1100px; margin:0 auto; display: flex; justify-content: flex-end;">
+  <div style="max-width:1100px; margin:0 auto; display: flex; justify-content: space-between; align-items:center;">
     <button onclick="forceEndGame()" class="btn-end-game">إنهاء اللعبة مبكراً 🛑</button>
+    <button onclick="openGuide()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:10px;padding:7px 16px;font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;margin-bottom:12px;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-dim)'">📖 الخواص</button>
   </div>
   
   <div class="game-header turn-t1" id="game-header-el">
@@ -965,34 +1149,12 @@ cg-board { box-sizing: content-box; }
     </div>
   </div>
 
-  <!-- REDESIGNED POWERS SECTION -->
+  <!-- REDESIGNED POWERS SECTION - DYNAMIC -->
   <div id="board-powers-section">
-    <div class="powers-container">
-      <div class="power-group-wrap">
-        <div class="power-group-title" id="board-cur-powers-label">⚡ خواص فريقك</div>
-        <div class="power-cards-row">
-          <button class="power-card hole-p" id="b-hole" onclick="useModalPower('current','hole')">
-            <span class="pc-icon">🕳️</span>
-            <span class="pc-name">الحفرة</span>
-          </button>
-          <button class="power-card double-ans-p" id="b-doubleAns" onclick="useModalPower('current','doubleAns')">
-            <span class="pc-icon">💬</span>
-            <span class="pc-name">إجابة ×٢</span>
-          </button>
-        </div>
-      </div>
-      <div class="power-divider"></div>
-      <div class="power-group-wrap">
-        <div class="power-group-title" id="board-other-powers-label">🟨 ضد الخصم</div>
-        <div class="power-cards-row">
-          <button class="power-card yellow-p" id="b-yellow" onclick="useModalPower('other','yellow')">
-            <span class="pc-icon">🟨</span>
-            <span class="pc-name">كارت أصفر</span>
-          </button>
-        </div>
-      </div>
+    <div class="powers-container" id="dynamic-powers-container">
+      <!-- dynamically filled by JS -->
     </div>
-    <div class="active-power-banner" id="board-active-banner" style="margin-top:14px; width:100%; max-width:420px; margin-left:auto; margin-right:auto;"></div>
+    <div class="active-power-banner" id="board-active-banner" style="margin-top:14px; width:100%; max-width:560px; margin-left:auto; margin-right:auto;"></div>
   </div>
 
   <div class="game-board-wrap">
@@ -1039,6 +1201,220 @@ cg-board { box-sizing: content-box; }
     </div>
   </div>
   <button class="btn-primary" onclick="newGame()">لعبة جديدة 🎮</button>
+</div>
+
+<!-- FINAL WAGER CHOICE OVERLAY -->
+<div id="fw-choice-overlay">
+  <div class="fw-choice-title">💸 الرهان الأخير</div>
+  <div class="fw-choice-subtitle">انتهت الأسئلة! عندك خاصية الرهان الأخير — هتستخدمها؟</div>
+  <div class="fw-choice-teams" id="fw-choice-teams"></div>
+  <div class="fw-choice-btns">
+    <button class="fw-choice-btn fw-choice-yes" onclick="fwChoiceYes()">نعم، نلعب الرهان! 💸</button>
+    <button class="fw-choice-btn fw-choice-no" onclick="fwChoiceNo()">لا، روح للنتيجة ⬅</button>
+  </div>
+</div>
+
+<!-- GUIDE PAGE -->
+<div id="guide-page" class="page">
+  <div style="max-width:900px;margin:0 auto;padding:20px;">
+    <button class="btn-back" onclick="closeGuide()">← رجوع</button>
+    <div class="guide-header">
+      <h2>📖 دليل الخواص</h2>
+      <p style="color:var(--text-dim);margin-top:8px;">كل فريق بياخد ٣ خواص عشوائية في بداية كل جيم</p>
+    </div>
+    <div class="guide-grid" id="guide-cards-container"></div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;">
+      <h3 style="color:var(--gold);margin-bottom:12px;font-size:16px;">💡 قواعد عامة</h3>
+      <p style="color:var(--text-dim);font-size:13px;line-height:1.8;">
+        • كل فريق يلعب بـ ٣ خواص فقط طول الجيم<br>
+        • الخواصة بتنحرق بعد ما تستخدمها مرة واحدة<br>
+        • مينفعش تشغّل خاصيتين في نفس الوقت<br>
+        • الدرع بيحمي فريقك من أي خاصية خارجية في السؤال الجاي<br>
+        • الديكتاتور بيخلّيك تختار السؤال للخصم في دوره الجاي<br>
+        • الكاتم بيمنع لاعب معين من إضافة نقاطه لفريقه في السؤال ده
+      </p>
+    </div>
+    <button class="btn-primary" onclick="closeGuide()">فهمت! 👍</button>
+  </div>
+</div>
+
+<!-- POWER REVEAL OVERLAY -->
+<div id="power-reveal-overlay">
+  <div class="pr-title">🎴 خواصك السرية 🎴</div>
+  <div class="pr-teams-row">
+    <div class="pr-team-col">
+      <div class="pr-team-label t1" id="pr-t1-label">الفريق الأول</div>
+      <div class="pr-cards-row" id="pr-cards-t1"></div>
+    </div>
+    <div class="pr-team-col">
+      <div class="pr-team-label t2" id="pr-t2-label">الفريق الثاني</div>
+      <div class="pr-cards-row" id="pr-cards-t2"></div>
+    </div>
+  </div>
+  <button class="pr-continue-btn" onclick="hidePowerReveal()">ابدأ اللعبة! 🎮</button>
+</div>
+
+<!-- MUTE PLAYER MODAL -->
+<div class="power-modal" id="mute-modal">
+  <div class="power-modal-box" style="border-color:#a855f7; box-shadow:0 0 40px rgba(168,85,247,.3);">
+    <div class="power-modal-icon">🤐</div>
+    <div class="power-modal-title" style="color:#a855f7">الكاتم</div>
+    <div class="power-modal-desc">اختار اللاعب اللي هتكتمه من الفريق الخصم</div>
+    <div class="mute-players-list" id="mute-players-list"></div>
+    <div class="power-modal-btns">
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- DICTATOR MODAL -->
+<div class="power-modal" id="dictator-modal">
+  <div class="power-modal-box" style="border-color:#f97316; box-shadow:0 0 40px rgba(249,115,22,.3);">
+    <div class="power-modal-icon">👉</div>
+    <div class="power-modal-title" style="color:#f97316">الديكتاتور</div>
+    <div class="power-modal-desc">في الدور الجاي للخصم، أنت اللي ستختار السؤال بدلاً منهم!</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#f97316;color:white;" onclick="confirmModalPower('dictator')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHIELD MODAL -->
+<div class="power-modal" id="shield-modal">
+  <div class="power-modal-box" style="border-color:#22d3ee; box-shadow:0 0 40px rgba(34,211,238,.3);">
+    <div class="power-modal-icon">🛡️</div>
+    <div class="power-modal-title" style="color:#22d3ee">الدرع</div>
+    <div class="power-modal-desc">يحمي سؤالك التالي من أي خاصية من الخصم تماماً</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#22d3ee;color:#000;" onclick="confirmModalPower('shield')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOMB MODAL -->
+<div class="power-modal" id="bomb-modal">
+  <div class="power-modal-box" style="border-color:#ef4444; box-shadow:0 0 40px rgba(239,68,68,.3);">
+    <div class="power-modal-icon">💣</div>
+    <div class="power-modal-title" style="color:#ef4444">القنبلة</div>
+    <div class="power-modal-desc">صح ✅ — تاخد ضعف النقاط<br>غلط ❌ — تتخصم منك نفس النقاط!</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#ef4444;color:white;" onclick="confirmModalPower('bomb')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXTRA TURN MODAL -->
+<div class="power-modal" id="extraTurn-modal">
+  <div class="power-modal-box" style="border-color:#fbbf24; box-shadow:0 0 40px rgba(251,191,36,.3);">
+    <div class="power-modal-icon">⚡</div>
+    <div class="power-modal-title" style="color:#fbbf24">الدور الإضافي</div>
+    <div class="power-modal-desc">صح ✅ — تاخد النقاط وتلعب دور إضافي مجاناً<br>غلط ❌ — يروح الدور للخصم عادي</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#fbbf24;color:#000;" onclick="confirmModalPower('extraTurn')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEADLY COUNTDOWN MODAL -->
+<div class="power-modal" id="deadly-modal">
+  <div class="power-modal-box" style="border-color:#dc2626; box-shadow:0 0 40px rgba(220,38,38,.3);">
+    <div class="power-modal-icon">⏳</div>
+    <div class="power-modal-title" style="color:#dc2626">العد التنازلي القاتل</div>
+    <div class="power-modal-desc">كل ثانية تعدّي على الخصم = ١.٦٦٪ أقل من النقاط<br>لو جاوب في الثانية الأخيرة = ٠ نقطة!</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#dc2626;color:white;" onclick="confirmModalPower('deadly')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOG MODAL -->
+<div class="power-modal" id="fog-modal">
+  <div class="power-modal-box" style="border-color:#64748b; box-shadow:0 0 40px rgba(100,116,139,.3);">
+    <div class="power-modal-icon">🌫️</div>
+    <div class="power-modal-title" style="color:#94a3b8">ضبابية السؤال</div>
+    <div class="power-modal-desc">تخفّي قيمة النقاط على البورد وتخلط ترتيب الأسئلة — الخصم مش هيعرف بيختار سؤال ٢٠٠ ولا ٦٠٠!</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#475569;color:white;" onclick="confirmModalPower('fog')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL WAGER MODAL -->
+<div class="power-modal" id="finalWager-modal">
+  <div class="power-modal-box" style="border-color:#ec4899; box-shadow:0 0 40px rgba(236,72,153,.3);">
+    <div class="power-modal-icon">💸</div>
+    <div class="power-modal-title" style="color:#ec4899">الرهان الأخير</div>
+    <div class="power-modal-desc">بعد انتهاء كل الأسئلة، تتفتح جولة الرهان الأخير!<br>كل فريق يراهن بنقاط على سؤال ٦٠٠ صعب 🔥</div>
+    <div class="power-modal-btns">
+      <button class="btn-confirm-power" style="background:#ec4899;color:white;" onclick="confirmModalPower('finalWager')">تفعيل</button>
+      <button class="btn-cancel-power" onclick="cancelModalPower()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL WAGER OVERLAY -->
+<div id="final-wager-overlay">
+  <div class="fw-header">
+    <div class="fw-title">💸 الرهان الأخير 💸</div>
+    <div class="fw-subtitle">كل فريق يراهن على سؤال ٦٠٠ نقطة</div>
+  </div>
+  <div class="fw-cat-reveal" id="fw-cat-name">الكاتيجوري</div>
+  <div class="fw-teams-row">
+    <div class="fw-team-col t1">
+      <div class="fw-team-name" id="fw-t1-name">الفريق الأول</div>
+      <div class="fw-team-score" id="fw-t1-score">0</div>
+      <div class="fw-wager-label">رهانك (الحد الأقصى ٥٠٠)</div>
+      <input class="fw-wager-input" id="fw-wager-1" type="number" min="0" max="500" placeholder="0">
+      <div class="fw-wager-max" id="fw-max-1">الحد الأقصى: ٥٠٠</div>
+    </div>
+    <div class="fw-team-col t2">
+      <div class="fw-team-name" id="fw-t2-name">الفريق الثاني</div>
+      <div class="fw-team-score" id="fw-t2-score">0</div>
+      <div class="fw-wager-label">رهانك (الحد الأقصى ٥٠٠)</div>
+      <input class="fw-wager-input" id="fw-wager-2" type="number" min="0" max="500" placeholder="0">
+      <div class="fw-wager-max" id="fw-max-2">الحد الأقصى: ٥٠٠</div>
+    </div>
+  </div>
+  <div class="fw-actions" id="fw-phase-bet">
+    <button class="fw-btn fw-btn-primary" onclick="fwStartQuestion()">عرض السؤال ▶</button>
+  </div>
+  <div class="fw-question-box" id="fw-question-box">
+    <div class="fw-q-text" id="fw-q-text">السؤال</div>
+    <div class="fw-timer-section" id="fw-timer-section">
+      <div class="timer-ring-wrap" style="width:56px;height:56px;">
+        <svg viewBox="0 0 68 68" style="transform:rotate(-90deg);width:100%;height:100%;">
+          <circle class="timer-circle-bg" cx="34" cy="34" r="30"/>
+          <circle class="timer-circle-fg" id="fw-timer-ring" cx="34" cy="34" r="30"/>
+        </svg>
+        <div class="timer-num" id="fw-timer-num" style="font-size:16px;">30</div>
+      </div>
+      <div style="flex:1;">
+        <div class="timer-label" id="fw-timer-label">اضغط لبدأ الوقت</div>
+        <div class="timer-team-indicator" id="fw-timer-team"></div>
+      </div>
+    </div>
+    <div class="fw-actions" id="fw-phase-timers">
+      <button class="fw-btn fw-btn-primary" id="fw-btn-t1-timer" onclick="fwStartTimer(1)">⏱ وقت الفريق الأول</button>
+      <button class="fw-btn fw-btn-primary" id="fw-btn-t2-timer" onclick="fwStartTimer(2)" disabled>⏱ وقت الفريق الثاني</button>
+      <button class="fw-btn" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);" onclick="fwRevealAnswer()">إظهار الإجابة</button>
+    </div>
+    <div class="fw-answer-box" id="fw-answer-box">
+      <div class="fw-answer-label">الإجابة الصحيحة</div>
+      <div class="fw-answer-text" id="fw-answer-text">-</div>
+    </div>
+  </div>
+  <div class="fw-judge-grid" id="fw-judge-section" style="display:none;">
+    <button class="fw-judge-btn" style="border-color:var(--accent3);color:var(--accent3);" onclick="fwJudge('both')">الفريقين صح ✅</button>
+    <button class="fw-judge-btn" style="border-color:var(--card-red);color:var(--card-red);" onclick="fwJudge('none')">الفريقين غلط ❌</button>
+    <button class="fw-judge-btn" id="fw-judge-t1" style="border-color:var(--team1);color:var(--team1);" onclick="fwJudge('t1')">صح الفريق 1 فقط ✅</button>
+    <button class="fw-judge-btn" id="fw-judge-t2" style="border-color:var(--team2);color:var(--team2);" onclick="fwJudge('t2')">صح الفريق 2 فقط ✅</button>
+  </div>
 </div>
 
 <!-- DOUBLE DRAMA OVERLAY -->
@@ -1344,9 +1720,20 @@ let state = {
   selectedCategories: [],
   gameData: null,
   doubleInfo: null,
-  powers: { 1:{hole:false,yellow:false,red:false,doubleAns:false}, 2:{hole:false,yellow:false,red:false,doubleAns:false} },
+  powers: {
+    1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false},
+    2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false}
+  },
+  teamPowerPool: { 1:[], 2:[] },
   activePower: null,
   pendingModalPower: null,
+  mutedPlayer: null,
+  dictatorPending: null,
+  shieldActive: {1:false, 2:false},
+  fogActive: null,
+  deadlyCountdownActive: false,
+  deadlyTimeLeft: 60,
+  finalWagerDone: false,
   currentQ: null,
   timerInterval: null,
   timerPhase: null,
@@ -1467,12 +1854,20 @@ function loadGameState() {
     const parsedState = JSON.parse(saved);
     if (parsedState.gameData) {
       state = parsedState;
-      buildGameBoard();
+      // Ensure new fields exist if loading old save
+      state.teamPowerPool = state.teamPowerPool || {1:[],2:[]};
+      state.mutedPlayer = state.mutedPlayer || null;
+      state.dictatorPending = state.dictatorPending || null;
+      state.shieldActive = state.shieldActive || {1:false,2:false};
+      state.fogActive = state.fogActive || null;
+      state.deadlyCountdownActive = state.deadlyCountdownActive || false;
+      state.deadlyTimeLeft = state.deadlyTimeLeft || 60;
+      state.finalWagerDone = state.finalWagerDone || false;
+      buildGameBoard(!!state.fogActive);
       updateGameHeader();
       updatePowerBanners();
       refreshBoardPowers();
-      
-      state.questionAnswers = state.questionAnswers || {};
+      if (state.fogActive) applyFogToBoard();
       state.gameData.forEach((cat, ci) => {
         cat.questions.forEach((q, qi) => {
           if (q.isDone) {
@@ -1717,8 +2112,19 @@ async function startGame() {
     state.currentTurn = 1;
     state.playerScores={}; state.playerAnswers={}; state.questionAnswers={};
     [...state.teams[1].players,...state.teams[2].players].forEach(p=>{state.playerScores[p]=0;state.playerAnswers[p]=0;});
-    state.powers = {1:{hole:false,yellow:false,red:false,doubleAns:false},2:{hole:false,yellow:false,red:false,doubleAns:false}};
+    state.powers = {
+      1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false},
+      2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false}
+    };
     state.activePower = null;
+    state.mutedPlayer = null;
+    state.dictatorPending = null;
+    state.shieldActive = {1:false,2:false};
+    state.fogActive = null;
+    state.deadlyCountdownActive = false;
+    state.deadlyTimeLeft = 60;
+    state.finalWagerDone = false;
+    assignRandomPowers();
     
     buildGameBoard(); 
     updateGameHeader(); 
@@ -1726,51 +2132,72 @@ async function startGame() {
     refreshBoardPowers();
 
     showPage('game');
-    showCountdown(() => { saveGameState(); });
+    showCountdown(() => { showPowerReveal(() => { saveGameState(); }); });
   } catch(e){alert('خطأ في بدء اللعبة');}
 }
 
 // ============================================================
 // GAME BOARD & POWERS
 // ============================================================
-function buildGameBoard() {
+function buildGameBoard(fogMode) {
   document.getElementById('game-board-row1').innerHTML = '';
   document.getElementById('game-board-row2').innerHTML = '';
 
-  // palette cycles for accent line on pill
   const palettes = [
-    ['#6c63ff','#ff6b9d'],
-    ['#00d4aa','#6c63ff'],
-    ['#ffd700','#ff6b9d'],
-    ['#ff6b9d','#ff9500'],
-    ['#4f8ef7','#00d4aa'],
-    ['#8b5cf6','#ffd700'],
+    ['#6c63ff','#ff6b9d'], ['#00d4aa','#6c63ff'], ['#ffd700','#ff6b9d'],
+    ['#ff6b9d','#ff9500'], ['#4f8ef7','#00d4aa'], ['#8b5cf6','#ffd700'],
   ];
 
   state.gameData.forEach((cat, ci) => {
     const node = document.createElement('div');
     node.className = 'category-node';
     const [ca, cb] = palettes[ci % palettes.length];
-    const q200 = cat.questions.filter(q=>q.points===200);
-    const q400 = cat.questions.filter(q=>q.points===400);
-    const q600 = cat.questions.filter(q=>q.points===600);
-    const pairs = [[q200[0],q200[1]],[q400[0],q400[1]],[q600[0],q600[1]]];
-    let armsHTML = '<div class="q-arms">';
-    pairs.forEach(([qa,qb]) => {
-      if(!qa || !qb) return;
-      const pts = qa.points;
-      const idxA = cat.questions.findIndex(x=>x.index===qa.index);
-      const idxB = cat.questions.findIndex(x=>x.index===qb.index);
-      armsHTML += `<div class="q-pair">
-        <button class="q-btn pts-${pts}" id="qbtn-${ci}-${idxA}" onclick="openQuestion(${ci},${idxA})"><span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span></button>
-        <button class="q-btn pts-${pts}" id="qbtn-${ci}-${idxB}" onclick="openQuestion(${ci},${idxB})"><span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span></button>
-      </div>`;
-    });
-    armsHTML += '</div>';
     const pill = `<div class="cat-glass" style="--cat-color-a:${ca};--cat-color-b:${cb}"><div class="cat-glass-name">${cat.category}</div></div>`;
+
+    let armsHTML = '<div class="q-arms">';
+
+    if (fogMode) {
+      // FOG MODE: single neutral button per category — picks random undone question
+      const available = cat.questions.map((q,qi)=>({q,qi})).filter(({q})=>!q.isDone);
+      const disabled = available.length === 0 ? 'disabled' : '';
+      armsHTML += `<div class="q-pair" style="width:100%">
+        <button class="q-btn-fog" ${disabled} onclick="openFogQuestion(${ci})">
+          <span class="fog-icon">🌫️</span>
+          <span>${cat.category}</span>
+          <span class="fog-label">${available.length > 0 ? available.length + ' سؤال متبقي' : 'لا يوجد أسئلة'}</span>
+        </button>
+      </div>`;
+    } else {
+      // NORMAL MODE: 6 buttons
+      const q200 = cat.questions.filter(q=>q.points===200);
+      const q400 = cat.questions.filter(q=>q.points===400);
+      const q600 = cat.questions.filter(q=>q.points===600);
+      const pairs = [[q200[0],q200[1]],[q400[0],q400[1]],[q600[0],q600[1]]];
+      pairs.forEach(([qa,qb]) => {
+        if(!qa || !qb) return;
+        const pts = qa.points;
+        const idxA = cat.questions.findIndex(x=>x.index===qa.index);
+        const idxB = cat.questions.findIndex(x=>x.index===qb.index);
+        armsHTML += `<div class="q-pair">
+          <button class="q-btn pts-${pts}" id="qbtn-${ci}-${idxA}" onclick="openQuestion(${ci},${idxA})"><span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span></button>
+          <button class="q-btn pts-${pts}" id="qbtn-${ci}-${idxB}" onclick="openQuestion(${ci},${idxB})"><span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span></button>
+        </div>`;
+      });
+    }
+
+    armsHTML += '</div>';
     node.innerHTML = pill + armsHTML;
     document.getElementById(ci < 3 ? 'game-board-row1' : 'game-board-row2').appendChild(node);
   });
+}
+
+function openFogQuestion(catIndex) {
+  // Pick a random undone question from this category
+  const cat = state.gameData[catIndex];
+  const available = cat.questions.map((q,qi)=>({q,qi})).filter(({q})=>!q.isDone);
+  if (available.length === 0) return;
+  const {qi} = available[Math.floor(Math.random() * available.length)];
+  openQuestion(catIndex, qi);
 }
 
 function updateGameHeader() {
@@ -1811,28 +2238,96 @@ function adjustScore(team, delta) {
 function refreshBoardPowers() {
   const cur = state.currentTurn;
   const other = cur === 1 ? 2 : 1;
-  
-  document.getElementById('board-cur-powers-label').textContent = `⚡ خواص ${state.teams[cur].name}`;
-  document.getElementById('board-other-powers-label').textContent = `🟨 كارت أصفر (${state.teams[other].name})`;
-  
-  const btnHole = document.getElementById('b-hole');
-  btnHole.disabled = state.powers[cur].hole || !!state.activePower;
-  btnHole.classList.toggle('used', state.powers[cur].hole);
+  const container = document.getElementById('dynamic-powers-container');
+  container.innerHTML = '';
 
-  const btnDouble = document.getElementById('b-doubleAns');
-  btnDouble.disabled = state.powers[cur].doubleAns || !!state.activePower;
-  btnDouble.classList.toggle('used', state.powers[cur].doubleAns);
+  // Config for all powers
+  // teamRole:'current' = usable ONLY in YOUR turn
+  // teamRole:'other'   = usable ONLY in OPPONENT's turn
+  const POWER_CFG = {
+    hole:       { icon:'🕳️', name:'الحفرة',       cls:'hole-p',       teamRole:'current' },
+    doubleAns:  { icon:'💬', name:'إجابة ×٢',     cls:'double-ans-p', teamRole:'current' },
+    shield:     { icon:'🛡️', name:'الدرع',        cls:'shield-p',     teamRole:'current' },
+    bomb:       { icon:'💣', name:'القنبلة',      cls:'bomb-p',       teamRole:'current' },
+    extraTurn:  { icon:'⚡', name:'دور إضافي',    cls:'extraTurn-p',  teamRole:'current' },
+    finalWager: { icon:'💸', name:'الرهان',       cls:'finalWager-p', teamRole:'current' },
+    yellow:     { icon:'🟨', name:'كارت أصفر',   cls:'yellow-p',     teamRole:'other'   },
+    red:        { icon:'🟥', name:'كارت أحمر',   cls:'red-p',        teamRole:'other'   },
+    mute:       { icon:'🤐', name:'الكاتم',       cls:'mute-p',       teamRole:'other'   },
+    dictator:   { icon:'👉', name:'الديكتاتور',  cls:'dictator-p',   teamRole:'other'   },
+    deadly:     { icon:'⏳', name:'عد تنازلي',    cls:'deadly-p',     teamRole:'other'   },
+    fog:        { icon:'🌫️', name:'ضبابية',       cls:'fog-p',        teamRole:'other'   },
+  };
 
-  const btnYellow = document.getElementById('b-yellow');
-  btnYellow.disabled = state.powers[other].yellow || !!state.activePower;
-  btnYellow.classList.toggle('used', state.powers[other].yellow);
+  // Build each team's power group
+  [1, 2].forEach(teamNum => {
+    const pool = state.teamPowerPool[teamNum];
+    if (!pool || pool.length === 0) return;
 
-  // active glow on active power's button
-  ['b-hole','b-doubleAns','b-yellow'].forEach(id => document.getElementById(id).classList.remove('active-glow'));
-  if (state.activePower) {
-    const typeToBtn = { hole:'b-hole', doubleAns:'b-doubleAns', yellow:'b-yellow' };
-    const btnId = typeToBtn[state.activePower.type];
-    if (btnId) document.getElementById(btnId)?.classList.add('active-glow');
+    const wrap = document.createElement('div');
+    wrap.className = 'power-group-wrap';
+    const isActive = teamNum === cur;
+    const label = document.createElement('div');
+    label.className = 'power-group-title';
+    label.textContent = isActive ? `⚡ خواص ${state.teams[teamNum].name}` : `🎴 ${state.teams[teamNum].name}`;
+    const row = document.createElement('div');
+    row.className = 'power-cards-row';
+
+    pool.forEach(pType => {
+      const cfg = POWER_CFG[pType];
+      if (!cfg) return;
+      const isUsed = state.powers[teamNum][pType];
+      const btn = document.createElement('button');
+      btn.className = `power-card ${cfg.cls}`;
+      btn.id = `b-${teamNum}-${pType}`;
+      btn.innerHTML = `<span class="pc-icon">${cfg.icon}</span><span class="pc-name">${cfg.name}</span>`;
+
+      const isMyTurn = teamNum === cur;
+      const hasActivePower = !!state.activePower;
+      const hasDictatorPending = !!state.dictatorPending;
+
+      let disabled = isUsed || hasActivePower || hasDictatorPending;
+
+      // 'current' powers (hole, bomb, etc.) → only usable on YOUR turn
+      if (cfg.teamRole === 'current' && !isMyTurn) disabled = true;
+      // 'other' attack powers → only usable DURING OPPONENT's turn
+      if (cfg.teamRole === 'other' && isMyTurn) disabled = true;
+      // Shield active on current team → lock ALL attack powers for the other team completely
+      if (cfg.teamRole === 'other' && !isMyTurn && state.shieldActive[cur]) disabled = true;
+      // red card → only in modal scoring phase
+      if (pType === 'red') disabled = true;
+
+      if (isUsed) btn.classList.add('used');
+      btn.disabled = disabled;
+
+      if (state.activePower && state.activePower.type === pType && state.activePower.team === teamNum) {
+        btn.classList.add('active-glow');
+      }
+
+      btn.onclick = () => useModalPower(cfg.teamRole, pType, teamNum);
+      row.appendChild(btn);
+    });
+
+    wrap.appendChild(label);
+    wrap.appendChild(row);
+    container.appendChild(wrap);
+
+    if (teamNum === 1) {
+      const divider = document.createElement('div');
+      divider.className = 'power-divider';
+      container.appendChild(divider);
+    }
+  });
+
+  // Dictator pending banner
+  if (state.dictatorPending) {
+    const forcingTeam = state.dictatorPending.forcingTeam;
+    const banner = document.getElementById('board-active-banner');
+    banner.textContent = `👉 الديكتاتور — ${state.teams[forcingTeam].name} يختار السؤال للخصم!`;
+    banner.className = 'active-power-banner shown';
+    banner.style.background = 'rgba(249,115,22,.15)';
+    banner.style.borderColor = '#f97316';
+    banner.style.color = '#f97316';
   }
 }
 
@@ -1840,33 +2335,92 @@ function updatePowerBanners() {
   const boardBanner = document.getElementById('board-active-banner');
   const modalBanner = document.getElementById('active-power-banner');
   
-  if (state.activePower) {
-    const { team, type } = state.activePower;
-    const names = { hole:'🕳️ الحفرة مفعّلة', yellow:'🟨 الكارت الأصفر مفعّل', red:'🟥 الكارت الأحمر مفعّل', doubleAns:'💬 إجابة مرتين مفعّلة' };
-    const colorMap = { hole:'var(--hole)', yellow:'var(--card-yellow)', red:'var(--card-red)', doubleAns:'var(--accent3)' };
-    const text = `${names[type]} — ${state.teams[team].name}`;
-    
+  if (state.dictatorPending) {
+    const forcingTeam = state.dictatorPending.forcingTeam;
+    const text = `👉 الديكتاتور — ${state.teams[forcingTeam].name} يختار السؤال للخصم!`;
     [boardBanner, modalBanner].forEach(b => {
       if(!b) return;
-      b.textContent = text;
-      b.className = 'active-power-banner shown';
-      b.style.background = `${colorMap[type]}22`;
-      b.style.borderColor = colorMap[type];
-      b.style.color = colorMap[type];
+      b.textContent = text; b.className = 'active-power-banner shown';
+      b.style.background = 'rgba(249,115,22,.15)'; b.style.borderColor = '#f97316'; b.style.color = '#f97316';
+    });
+    return;
+  }
+
+  if (state.activePower) {
+    const { team, type } = state.activePower;
+    const names = {
+      hole:'🕳️ الحفرة مفعّلة', yellow:'🟨 الكارت الأصفر مفعّل', red:'🟥 الكارت الأحمر مفعّل',
+      doubleAns:'💬 إجابة مرتين مفعّلة', mute:'🤐 الكاتم مفعّل', dictator:'👉 الديكتاتور مفعّل',
+      shield:'🛡️ الدرع مفعّل', bomb:'💣 القنبلة مفعّلة', extraTurn:'⚡ الدور الإضافي مفعّل',
+      finalWager:'💸 الرهان الأخير مفعّل', deadly:'⏳ العد التنازلي القاتل مفعّل', fog:'🌫️ الضبابية مفعّلة'
+    };
+    const colorMap = {
+      hole:'var(--hole)', yellow:'var(--card-yellow)', red:'var(--card-red)', doubleAns:'var(--accent3)',
+      mute:'#a855f7', dictator:'#f97316', shield:'#22d3ee', bomb:'#ef4444',
+      extraTurn:'#fbbf24', finalWager:'#ec4899', deadly:'#dc2626', fog:'#64748b'
+    };
+    const text = `${names[type] || type} — ${state.teams[team].name}`;
+    [boardBanner, modalBanner].forEach(b => {
+      if(!b) return;
+      b.textContent = text; b.className = 'active-power-banner shown';
+      b.style.background = `${colorMap[type]}22`; b.style.borderColor = colorMap[type]; b.style.color = colorMap[type];
     });
   } else {
     if(boardBanner) boardBanner.className = 'active-power-banner';
     if(modalBanner) modalBanner.className = 'active-power-banner';
   }
+
+  // Show muted player banner separately
+  if (state.mutedPlayer) {
+    const mb = boardBanner;
+    if (mb) {
+      mb.textContent = `🤐 ${state.mutedPlayer.playerName} مكتوم هذا السؤال`;
+      mb.className = 'active-power-banner shown';
+      mb.style.background = 'rgba(168,85,247,.15)'; mb.style.borderColor = '#a855f7'; mb.style.color = '#a855f7';
+    }
+  }
 }
 
-function useModalPower(teamRole, type) {
+function useModalPower(teamRole, type, explicitTeam) {
   const cur = state.currentTurn;
   const other = cur === 1 ? 2 : 1;
-  const resolvedTeam = teamRole === 'current' ? cur : other;
+  // For 'other' attack powers, the activating team is the waiting team (other),
+  // but resolvedTeam tracks WHO owns the power (the activator)
+  const activatorTeam = explicitTeam !== undefined ? explicitTeam : (teamRole === 'current' ? cur : other);
+  const resolvedTeam = activatorTeam;
 
   if (state.powers[resolvedTeam][type]) { showToast('هذه الخاصية استُخدمت من قبل!','var(--accent2)'); return; }
   if (state.activePower) { showToast('هناك خاصية مفعّلة بالفعل!','var(--card-yellow)'); return; }
+  if (state.dictatorPending && type !== 'dictator') { showToast('الديكتاتور مفعّل — اختر السؤال أولاً!','#f97316'); return; }
+
+  // Shield blocks opponent attacks (attack powers have teamRole 'other')
+  if (teamRole === 'other' && state.shieldActive[cur]) {
+    showToast('🛡️ الدرع يحمي الفريق الحالي!','#22d3ee');
+    flashScreen('#22d3ee');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#22d3ee', 20);
+    state.shieldActive[cur] = false;
+    state.powers[resolvedTeam].shield = true; // mark shield as consumed
+    refreshBoardPowers();
+    return;
+  }
+
+  // Mute: show player selection modal
+  if (type === 'mute') {
+    state.pendingModalPower = { resolvedTeam, type };
+    const muteTargetTeam = resolvedTeam === 1 ? 2 : 1;
+    const list = document.getElementById('mute-players-list');
+    list.innerHTML = '';
+    state.teams[muteTargetTeam].players.forEach(p => {
+      const btn = document.createElement('button');
+      btn.className = 'mute-player-btn';
+      btn.textContent = p;
+      btn.onclick = () => confirmMute(resolvedTeam, p);
+      list.appendChild(btn);
+    });
+    document.getElementById('mute-modal').classList.add('open');
+    return;
+  }
+
   state.pendingModalPower = { resolvedTeam, type };
   document.getElementById(`${type}-modal`).classList.add('open');
 }
@@ -1875,29 +2429,107 @@ function confirmModalPower(type) {
   document.getElementById(`${type}-modal`).classList.remove('open');
   const { resolvedTeam } = state.pendingModalPower;
   state.powers[resolvedTeam][type] = true;
-  state.activePower = { team: resolvedTeam, type };
   state.pendingModalPower = null;
 
+  const colorMap = {
+    hole:'var(--hole)', yellow:'var(--card-yellow)', red:'var(--card-red)', doubleAns:'var(--accent3)',
+    mute:'#a855f7', dictator:'#f97316', shield:'#22d3ee', bomb:'#ef4444', extraTurn:'#fbbf24', finalWager:'#ec4899',
+    deadly:'#dc2626', fog:'#64748b'
+  };
+  const names = {
+    hole:'🕳️ الحفرة مفعّلة', yellow:'🟨 الكارت الأصفر مفعّل', red:'🟥 الكارت الأحمر مفعّل', doubleAns:'💬 إجابة مرتين مفعّلة',
+    mute:'🤐 الكاتم مفعّل', dictator:'👉 الديكتاتور مفعّل', shield:'🛡️ الدرع مفعّل', bomb:'💣 القنبلة مفعّلة', extraTurn:'⚡ الدور الإضافي مفعّل', finalWager:'💸 الرهان الأخير مفعّل',
+    deadly:'⏳ العد التنازلي القاتل مفعّل', fog:'🌫️ الضبابية مفعّلة'
+  };
+
+  // Dictator: sets pending state instead of activePower
+  if (type === 'dictator') {
+    state.dictatorPending = { forcingTeam: resolvedTeam };
+    SFX.play('yellow');
+    flashScreen(colorMap[type]);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
+    showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, colorMap[type]);
+    refreshBoardPowers();
+    updatePowerBanners();
+    return;
+  }
+
+  // Shield: mark active for current team, don't set activePower
+  if (type === 'shield') {
+    state.shieldActive[resolvedTeam] = true;
+    SFX.play('double');
+    flashScreen(colorMap[type]);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
+    showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, colorMap[type]);
+    refreshBoardPowers();
+    updatePowerBanners();
+    return;
+  }
+
+  // finalWager: just mark as available, will trigger at game end
+  if (type === 'finalWager') {
+    SFX.play('double');
+    flashScreen(colorMap[type]);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 25);
+    showToast(`${names[type]} — سيُفعَّل بعد انتهاء الأسئلة!`, colorMap[type]);
+    refreshBoardPowers();
+    updatePowerBanners();
+    return;
+  }
+
+  // FOG: shuffle board display and hide pts for opponent
+  if (type === 'fog') {
+    state.fogActive = resolvedTeam === 1 ? 2 : 1; // the team whose board is fogged
+    applyFogToBoard();
+    SFX.play('yellow');
+    flashScreen('#64748b');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#94a3b8', 20);
+    showToast(`🌫️ الضبابية — البورد ضبابي للخصم!`, '#94a3b8');
+    refreshBoardPowers();
+    updatePowerBanners();
+    return;
+  }
+
+  // DEADLY: mark active — timer will use it
+  if (type === 'deadly') {
+    state.activePower = { team: resolvedTeam, type };
+    state.deadlyCountdownActive = true;
+    state.deadlyTimeLeft = 60;
+    updatePowerBanners();
+    refreshBoardPowers();
+    SFX.play('red');
+    flashScreen('#dc2626');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, '#dc2626', 25);
+    showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, '#dc2626');
+    return;
+  }
+
+  state.activePower = { team: resolvedTeam, type };
   updatePowerBanners();
-  refreshBoardPowers(); 
+  refreshBoardPowers();
   if (type === 'red') { refreshModalPowers(); }
 
-  const colorMap = { hole:'var(--hole)', yellow:'var(--card-yellow)', red:'var(--card-red)', doubleAns:'var(--accent3)' };
-  const names = { hole:'🕳️ الحفرة مفعّلة', yellow:'🟨 الكارت الأصفر مفعّل', red:'🟥 الكارت الأحمر مفعّل', doubleAns:'💬 إجابة مرتين مفعّلة' };
-  
-  // Sound + visual FX
-  SFX.play(type);
+  SFX.play(type === 'bomb' || type === 'extraTurn' ? 'double' : type === 'mute' ? 'hole' : type);
   flashScreen(colorMap[type]);
-  // Spawn particles from center of screen
-  setTimeout(() => {
-    spawnParticles(window.innerWidth / 2, window.innerHeight / 2, colorMap[type], 30);
-  }, 80);
-  
+  setTimeout(() => spawnParticles(window.innerWidth/2, window.innerHeight/2, colorMap[type], 30), 80);
   showToast(`${names[type]} — ${state.teams[resolvedTeam].name}`, colorMap[type]);
 }
 
+function confirmMute(resolvedTeam, playerName) {
+  document.getElementById('mute-modal').classList.remove('open');
+  state.pendingModalPower = null;
+  state.powers[resolvedTeam].mute = true;
+  state.mutedPlayer = { team: resolvedTeam === 1 ? 2 : 1, playerName };
+  SFX.play('hole');
+  flashScreen('#a855f7');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#a855f7', 25);
+  showToast(`🤐 تم كتم ${playerName}!`, '#a855f7');
+  refreshBoardPowers();
+  updatePowerBanners();
+}
+
 function cancelModalPower() {
-  ['hole-modal','yellow-modal','red-modal','doubleAns-modal'].forEach(id=>document.getElementById(id).classList.remove('open'));
+  ['hole-modal','yellow-modal','red-modal','doubleAns-modal','mute-modal','dictator-modal','shield-modal','bomb-modal','extraTurn-modal','finalWager-modal','deadly-modal','fog-modal'].forEach(id=>document.getElementById(id)?.classList.remove('open'));
   state.pendingModalPower = null;
 }
 
@@ -2106,13 +2738,19 @@ function startMainTimer() {
   let timeLeft = 60;
   const teamName = state.teams[state.currentTurn].name;
   const teamColor = state.currentTurn===1?'var(--team1)':'var(--team2)';
+  const isDeadly = state.deadlyCountdownActive;
 
-  document.getElementById('timer-label').textContent = `دور ${teamName}`;
+  document.getElementById('timer-label').textContent = isDeadly ? `⏳ العد القاتل — ${teamName}` : `دور ${teamName}`;
   document.getElementById('timer-team-indicator').textContent = teamName;
   document.getElementById('timer-team-indicator').style.color = teamColor;
   document.getElementById('timer-num').textContent = timeLeft;
-  document.getElementById('timer-num').style.color = '';
+  document.getElementById('timer-num').style.color = isDeadly ? '#dc2626' : '';
   setTimerRing(timeLeft,60,'main');
+
+  if (isDeadly) {
+    const badge = document.getElementById('modal-pts-badge');
+    badge.classList.add('deadly-ticking');
+  }
 
   document.getElementById('phase-pre').style.display = 'none';
   document.getElementById('phase-main').style.display = 'block';
@@ -2123,6 +2761,15 @@ function startMainTimer() {
     timeLeft--;
     document.getElementById('timer-num').textContent = timeLeft;
     setTimerRing(timeLeft,60,'main');
+
+    // Deadly: update pts badge live
+    if (isDeadly) {
+      state.deadlyTimeLeft = timeLeft;
+      const origPts = state.currentQ ? (state.currentQ.isDouble ? state.currentQ.q.points*2 : state.currentQ.q.points) : 0;
+      const remaining = Math.max(0, Math.round(origPts * (timeLeft / 60)));
+      const badge = document.getElementById('modal-pts-badge');
+      if (badge) badge.textContent = `${remaining} نقطة ⏳`;
+    }
 
     if (timeLeft <= 10 && timeLeft > 0) {
       SFX.play('tick');
@@ -2137,6 +2784,11 @@ function startMainTimer() {
       clearInterval(state.timerInterval);
       document.getElementById('timer-label').textContent='انتهى الوقت!';
       SFX.play('timeout');
+      const badge = document.getElementById('modal-pts-badge');
+      if (isDeadly && badge) {
+        badge.textContent = '0 نقطة 💀';
+        badge.classList.remove('deadly-ticking');
+      }
     }
   }, 1000);
 }
@@ -2198,6 +2850,15 @@ function buildScoringPlayers() {
     container.innerHTML = '';
     document.getElementById(`score-t${t}-name`).textContent = state.teams[t].name;
     state.teams[t].players.forEach(p => {
+      // Hide muted player from scoring options
+      if (state.mutedPlayer && state.mutedPlayer.playerName === p && state.mutedPlayer.team === t) {
+        const muted = document.createElement('div');
+        muted.className = 'player-score-btn';
+        muted.style.cssText = 'opacity:.35;cursor:not-allowed;text-decoration:line-through;';
+        muted.textContent = `🤐 ${p}`;
+        container.appendChild(muted);
+        return;
+      }
       const btn = document.createElement('button');
       btn.className = 'player-score-btn';
       btn.textContent = p;
@@ -2228,6 +2889,15 @@ function confirmScore() {
   const ap = state.activePower;
 
   let basePts = currentQ.isDouble ? currentQ.q.points*2 : currentQ.q.points;
+  let skipTurnSwitch = false;
+
+  // DEADLY: scale pts by remaining time
+  if (ap && ap.type === 'deadly') {
+    const tLeft = typeof state.deadlyTimeLeft === 'number' ? state.deadlyTimeLeft : 60;
+    basePts = Math.max(0, Math.round(basePts * (tLeft / 60)));
+    state.deadlyCountdownActive = false;
+    document.getElementById('modal-pts-badge')?.classList.remove('deadly-ticking');
+  }
 
   if (ap && ap.type==='red') {
     basePts = 0;
@@ -2243,10 +2913,32 @@ function confirmScore() {
     showToast('💬 إجابة مرتين — النقاط عادية','var(--accent3)');
   }
 
+  // BOMB logic
+  if (ap && ap.type==='bomb') {
+    const originalPts = currentQ.isDouble ? currentQ.q.points*2 : currentQ.q.points;
+    if (winner && winner.team > 0) {
+      basePts = originalPts * 2;
+      showToast(`💣 القنبلة — نقاط مضاعفة! +${basePts}`, '#ef4444');
+      flashScreen('#ef4444');
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 30);
+    } else {
+      // Wrong answer — deduct DOUBLE points
+      const deduct = originalPts * 2;
+      state.scores[ap.team] = Math.max(0, state.scores[ap.team] - deduct);
+      document.getElementById('score-team1').textContent = state.scores[1];
+      document.getElementById('score-team2').textContent = state.scores[2];
+      animateScoreEl(ap.team);
+      SFX.play('red');
+      flashScreen('#ef4444');
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 35);
+      showToast(`💣 القنبلة انفجرت! −${deduct} من ${state.teams[ap.team].name}`, '#ef4444');
+      updateMiniScore(ap.team);
+    }
+  }
+
   if (winner && winner.team>0 && winner.playerName) {
     state.scores[winner.team] += basePts;
 
-    // *** FIX: الحفرة تشتغل بس لو الفريق اللي فعّلها هو اللي أجاب صح ***
     if (ap && ap.type==='hole' && winner.team === ap.team) {
       const otherTeam = winner.team===1?2:1;
       const deduct = currentQ.isDouble ? currentQ.q.points*2 : currentQ.q.points;
@@ -2257,27 +2949,29 @@ function confirmScore() {
       animateScoreEl(otherTeam);
     }
 
-    if (ap && ap.type==='yellow') {
-      showToast(`🟨 كارت أصفر — ${basePts} نقطة فقط`,'var(--card-yellow)');
+    if (ap && ap.type==='yellow') showToast(`🟨 كارت أصفر — ${basePts} نقطة فقط`,'var(--card-yellow)');
+    if (ap && ap.type==='deadly') showToast(`⏳ العد القاتل — ${basePts} نقطة فقط`, '#dc2626');
+
+    // EXTRA TURN logic — winner gets another turn
+    if (ap && ap.type==='extraTurn' && winner.team === ap.team) {
+      skipTurnSwitch = true;
+      showToast(`⚡ دور إضافي لـ ${state.teams[winner.team].name}!`, '#fbbf24');
+      flashScreen('#fbbf24');
     }
 
     state.playerScores[winner.playerName] = (state.playerScores[winner.playerName]||0) + basePts;
     state.playerAnswers[winner.playerName] = (state.playerAnswers[winner.playerName]||0) + 1;
     document.getElementById('score-team1').textContent = state.scores[1];
     document.getElementById('score-team2').textContent = state.scores[2];
-    
-    // Score animation + sound
     animateScoreEl(winner.team);
     SFX.play('score');
     const winColor = winner.team===1?'var(--team1)':'var(--team2)';
     flashScreen(winColor);
-    // Update mini scoreboard with bump on winner
     updateMiniScore(winner.team);
   }
 
   state.gameData[currentQ.catIndex].questions[currentQ.qIndex].isDone = true;
   
-  // Mark button with team color + player name
   const key = `${currentQ.catIndex}-${currentQ.qIndex}`;
   if (winner && winner.team > 0 && winner.playerName) {
     state.questionAnswers[key] = { team: winner.team, playerName: winner.playerName };
@@ -2287,9 +2981,21 @@ function confirmScore() {
     markBtnNobody(currentQ.btnEl);
   }
 
-  state.currentTurn = state.currentTurn===1?2:1;
-  
+  if (!skipTurnSwitch) {
+    state.currentTurn = state.currentTurn===1?2:1;
+  }
+
+  // Clear muted player after this question
+  state.mutedPlayer = null;
+  state.dictatorPending = null;
+  state.deadlyCountdownActive = false;
+  state.deadlyTimeLeft = 60;
   state.activePower = null;
+  // Clear fog after one full question
+  if (state.fogActive !== null) {
+    state.fogActive = null;
+    clearFogFromBoard();
+  }
   saveGameState();
   updateTurnIndicator();
   updatePowerBanners();
@@ -2303,7 +3009,68 @@ function checkGameOver() {
   const allDone = Array.from(document.querySelectorAll('.q-btn')).every(b=>b.classList.contains('done'));
   if (allDone) {
     clearGameState();
-    setTimeout(showEndGame,800);
+    const t1Has = state.powers[1].finalWager;
+    const t2Has = state.powers[2].finalWager;
+    if ((t1Has || t2Has) && !state.finalWagerDone) {
+      setTimeout(showFinalWagerChoice, 800);
+    } else {
+      setTimeout(showEndGame, 800);
+    }
+  }
+}
+
+function showFinalWagerChoice() {
+  const ov = document.getElementById('fw-choice-overlay');
+  const teamsDiv = document.getElementById('fw-choice-teams');
+  teamsDiv.innerHTML = '';
+  [1,2].forEach(t => {
+    if (state.powers[t].finalWager) {
+      const badge = document.createElement('div');
+      badge.className = 'fw-choice-team-badge';
+      badge.style.cssText = `background:${t===1?'rgba(79,142,247,.15)':'rgba(247,97,79,.15)'};border:1px solid ${t===1?'rgba(79,142,247,.4)':'rgba(247,97,79,.4)'};color:${t===1?'var(--team1)':'var(--team2)'};`;
+      badge.textContent = `💸 ${state.teams[t].name}`;
+      teamsDiv.appendChild(badge);
+    }
+  });
+  ov.classList.add('active');
+  SFX.play('fanfare');
+  flashScreen('#ec4899');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ec4899', 35);
+}
+
+function fwChoiceYes() {
+  document.getElementById('fw-choice-overlay').classList.remove('active');
+  setTimeout(startFinalWager, 400);
+}
+
+function fwChoiceNo() {
+  document.getElementById('fw-choice-overlay').classList.remove('active');
+  setTimeout(showEndGame, 300);
+}
+
+function openQuestion(catIndex, qIndex) {
+  const btn = document.getElementById(`qbtn-${catIndex}-${qIndex}`);
+  if (btn.classList.contains('done')) return;
+  const cat = state.gameData[catIndex];
+  const q = cat.questions[qIndex];
+  const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qIndex;
+
+  // Handle dictator: if pending, only the forcing team can click (they choose for opponent)
+  if (state.dictatorPending) {
+    const forcingTeam = state.dictatorPending.forcingTeam;
+    // Clear dictator flag now that choice was made
+    state.dictatorPending = null;
+    updatePowerBanners();
+  }
+
+  state.currentQ = {catIndex,qIndex,q,cat,isDouble,btnEl:btn};
+  state.selectedWinner = null;
+
+  if (isDouble) {
+    showDoubleDrama(() => _openQuestionModal(isDouble, q, cat));
+  } else {
+    SFX.play('open');
+    _openQuestionModal(isDouble, q, cat);
   }
 }
 
@@ -2377,13 +3144,323 @@ function showEndGame() {
 function newGame() {
   state.scores={1:0,2:0}; state.playerScores={}; state.playerAnswers={}; state.questionAnswers={};
   state.selectedCategories=[]; state.activePower=null; state.currentTurn=1;
-  state.powers={1:{hole:false,yellow:false,red:false,doubleAns:false},2:{hole:false,yellow:false,red:false,doubleAns:false}};
+  state.powers={1:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false},2:{hole:false,yellow:false,red:false,doubleAns:false,mute:false,dictator:false,shield:false,bomb:false,extraTurn:false,finalWager:false,deadly:false,fog:false}};
+  state.teamPowerPool={1:[],2:[]};
+  state.mutedPlayer=null; state.dictatorPending=null; state.shieldActive={1:false,2:false};
+  state.fogActive=null; state.deadlyCountdownActive=false; state.deadlyTimeLeft=60; state.finalWagerDone=false;
   showPage('setup');
 }
 
 // ============================================================
-// NAVIGATION
+// RANDOM POWER ASSIGNMENT
 // ============================================================
+function assignRandomPowers() {
+  const ALL_POWERS = ['hole','doubleAns','yellow','red','mute','dictator','shield','bomb','extraTurn','finalWager','deadly','fog'];
+  function shuffle(arr) { return [...arr].sort(()=>Math.random()-.5); }
+  state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0,3);
+  state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0,3);
+}
+
+// ============================================================
+// POWER REVEAL OVERLAY
+// ============================================================
+const POWER_DISPLAY = {
+  hole:       { icon:'🕳️', name:'الحفرة',        color:'var(--hole)' },
+  doubleAns:  { icon:'💬', name:'إجابة ×٢',      color:'var(--accent3)' },
+  yellow:     { icon:'🟨', name:'كارت أصفر',    color:'var(--card-yellow)' },
+  red:        { icon:'🟥', name:'كارت أحمر',    color:'var(--card-red)' },
+  mute:       { icon:'🤐', name:'الكاتم',         color:'#a855f7' },
+  dictator:   { icon:'👉', name:'الديكتاتور',    color:'#f97316' },
+  shield:     { icon:'🛡️', name:'الدرع',         color:'#22d3ee' },
+  bomb:       { icon:'💣', name:'القنبلة',       color:'#ef4444' },
+  extraTurn:  { icon:'⚡', name:'دور إضافي',     color:'#fbbf24' },
+  deadly:     { icon:'⏳', name:'عد تنازلي قاتل', color:'#dc2626' },
+  fog:        { icon:'🌫️', name:'ضبابية السؤال',  color:'#64748b' },
+};
+
+function showPowerReveal(callback) {
+  const overlay = document.getElementById('power-reveal-overlay');
+  document.getElementById('pr-t1-label').textContent = state.teams[1].name;
+  document.getElementById('pr-t2-label').textContent = state.teams[2].name;
+
+  [1,2].forEach(t => {
+    const container = document.getElementById(`pr-cards-t${t}`);
+    container.innerHTML = '';
+    state.teamPowerPool[t].forEach((pType, i) => {
+      const cfg = POWER_DISPLAY[pType] || { icon:'⭐', name:pType, color:'var(--accent)' };
+      const card = document.createElement('div');
+      card.className = 'pr-card';
+      card.style.borderColor = cfg.color;
+      card.style.color = cfg.color;
+      card.style.transitionDelay = `${(t===1?i:i+0.15)*0.18+0.3}s`;
+      card.innerHTML = `<span class="pr-card-icon">${cfg.icon}</span><span class="pr-card-name">${cfg.name}</span>`;
+      container.appendChild(card);
+    });
+  });
+
+  overlay.classList.add('active');
+  SFX.play('fanfare');
+  flashScreen('var(--gold)');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, 'var(--gold)', 40);
+
+  // Reveal cards with staggered animation
+  setTimeout(() => {
+    overlay.querySelectorAll('.pr-card').forEach(card => card.classList.add('revealed'));
+  }, 200);
+
+  // Store callback for when user clicks continue
+  overlay._callback = callback;
+}
+
+function hidePowerReveal() {
+  const overlay = document.getElementById('power-reveal-overlay');
+  const cb = overlay._callback;
+  overlay.classList.remove('active');
+  if (cb) cb();
+}
+
+// ============================================================
+// FINAL WAGER
+// ============================================================
+let fwTimerInterval = null;
+let fwState = { t1Answered:false, t2Answered:false, question:null };
+
+async function startFinalWager() {
+  state.finalWagerDone = true;
+  // Drama entrance
+  flashScreen('#ec4899');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ec4899', 45);
+  SFX.play('doubledrama');
+
+  // Get a 600pt question from played categories
+  const playedCats = state.gameData.map(c => ({ file: c.file || '', name: c.category }));
+  let questionData = null;
+  try {
+    const res = await fetch('/api/final-wager-question', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':authData.token},
+      body: JSON.stringify({ played_categories: playedCats })
+    });
+    questionData = await res.json();
+  } catch(e) {
+    showToast('خطأ في تحميل سؤال الرهان','var(--accent2)');
+    setTimeout(showEndGame, 1500);
+    return;
+  }
+
+  if (questionData.error) {
+    showToast(questionData.error,'var(--accent2)');
+    setTimeout(showEndGame, 2000);
+    return;
+  }
+
+  fwState.question = questionData.question;
+  fwState.t1Answered = false;
+  fwState.t2Answered = false;
+
+  // Fill overlay data
+  const ov = document.getElementById('final-wager-overlay');
+  document.getElementById('fw-t1-name').textContent = state.teams[1].name;
+  document.getElementById('fw-t2-name').textContent = state.teams[2].name;
+  document.getElementById('fw-t1-score').textContent = state.scores[1];
+  document.getElementById('fw-t2-score').textContent = state.scores[2];
+  document.getElementById('fw-cat-name').textContent = `📂 ${questionData.category}`;
+  document.getElementById('fw-wager-1').value = '';
+  document.getElementById('fw-wager-2').value = '';
+  document.getElementById('fw-question-box').classList.remove('shown');
+  document.getElementById('fw-answer-box').classList.remove('shown');
+  document.getElementById('fw-judge-section').style.display = 'none';
+  document.getElementById('fw-phase-bet').style.display = 'flex';
+  document.getElementById('fw-phase-timers').style.display = 'flex';
+  document.getElementById('fw-btn-t1-timer').disabled = true;
+  document.getElementById('fw-btn-t2-timer').disabled = true;
+  document.getElementById('fw-timer-num').textContent = '30';
+  document.getElementById('fw-timer-label').textContent = 'انتظار...';
+  document.getElementById('fw-timer-team').textContent = '';
+
+  // Update team labels on judge buttons
+  document.getElementById('fw-judge-t1').textContent = `✅ صح ${state.teams[1].name} فقط`;
+  document.getElementById('fw-judge-t2').textContent = `✅ صح ${state.teams[2].name} فقط`;
+
+  setTimeout(() => ov.classList.add('active'), 300);
+}
+
+function fwStartQuestion() {
+  const w1 = parseInt(document.getElementById('fw-wager-1').value) || 0;
+  const w2 = parseInt(document.getElementById('fw-wager-2').value) || 0;
+  const max = 500;
+  fwState.wager1 = Math.max(0, Math.min(max, w1));
+  fwState.wager2 = Math.max(0, Math.min(max, w2));
+
+  document.getElementById('fw-wager-1').value = fwState.wager1;
+  document.getElementById('fw-wager-2').value = fwState.wager2;
+  document.getElementById('fw-phase-bet').style.display = 'none';
+
+  document.getElementById('fw-q-text').textContent = fwState.question.q || fwState.question.question || '';
+  document.getElementById('fw-answer-text').textContent = fwState.question.a || fwState.question.answer || '';
+  document.getElementById('fw-question-box').classList.add('shown');
+  document.getElementById('fw-btn-t1-timer').disabled = false;
+
+  SFX.play('start');
+  flashScreen('#ec4899');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ec4899', 28);
+}
+
+function fwStartTimer(team) {
+  clearInterval(fwTimerInterval);
+  const other = team === 1 ? 2 : 1;
+  document.getElementById(`fw-btn-t${team}-timer`).disabled = true;
+  document.getElementById('fw-timer-team').textContent = state.teams[team].name;
+  document.getElementById('fw-timer-team').style.color = team===1?'var(--team1)':'var(--team2)';
+
+  let t = 30;
+  document.getElementById('fw-timer-num').textContent = t;
+  const ring = document.getElementById('fw-timer-ring');
+  ring.style.stroke = 'var(--accent)';
+  ring.style.strokeDashoffset = 0;
+
+  SFX.play('start');
+
+  fwTimerInterval = setInterval(() => {
+    t--;
+    document.getElementById('fw-timer-num').textContent = t;
+    ring.style.strokeDashoffset = 188 - (t/30)*188;
+    ring.style.stroke = t<=10?'#ef4444':t<=15?'#f59e0b':'#6c63ff';
+    if (t<=10 && t>0) SFX.play('tick');
+    if (t<=0) {
+      clearInterval(fwTimerInterval);
+      SFX.play('timeout');
+      document.getElementById('fw-timer-label').textContent = 'انتهى الوقت!';
+      // Enable other team timer or reveal
+      if (team===1 && !fwState.t1Answered) {
+        fwState.t1Answered = true;
+        document.getElementById('fw-btn-t2-timer').disabled = false;
+      } else {
+        fwRevealAnswer();
+      }
+    }
+  }, 1000);
+  if (team===1) fwState.t1Answered = true;
+  else fwState.t2Answered = true;
+  // Enable next team's timer
+  if (team===1) document.getElementById('fw-btn-t2-timer').disabled = false;
+}
+
+function fwRevealAnswer() {
+  clearInterval(fwTimerInterval);
+  document.getElementById('fw-answer-box').classList.add('shown');
+  document.getElementById('fw-judge-section').style.display = 'grid';
+  document.getElementById('fw-phase-timers').style.display = 'none';
+  SFX.play('double');
+}
+
+function fwJudge(result) {
+  const w1 = fwState.wager1 || 0;
+  const w2 = fwState.wager2 || 0;
+
+  if (result === 'both' || result === 't1') { state.scores[1] += w1; animateScoreEl(1); }
+  else { state.scores[1] -= w1; animateScoreEl(1); }
+
+  if (result === 'both' || result === 't2') { state.scores[2] += w2; animateScoreEl(2); }
+  else { state.scores[2] -= w2; animateScoreEl(2); }
+
+  const ov = document.getElementById('final-wager-overlay');
+
+  const msgs = {
+    both: '🎉 الفريقين أجابوا صح!', none: '💥 الفريقين أجابوا غلط!',
+    t1: `✅ ${state.teams[1].name} صح فقط`, t2: `✅ ${state.teams[2].name} صح فقط`
+  };
+  flashScreen(result==='none'?'var(--card-red)':'var(--accent3)');
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, result==='none'?'#ef4444':'var(--gold)', 40);
+  SFX.play(result==='none'?'nobody':'fanfare');
+  showToast(msgs[result], result==='none'?'var(--card-red)':'var(--accent3)');
+
+  setTimeout(() => {
+    ov.classList.remove('active');
+    setTimeout(showEndGame, 400);
+  }, 1800);
+}
+
+
+// ============================================================
+// FOG BOARD
+// ============================================================
+function applyFogToBoard() {
+  // Rebuild board in fog mode — one neutral button per category
+  buildGameBoard(true);
+  if (!document.getElementById('fog-board-banner')) {
+    const banner = document.createElement('div');
+    banner.id = 'fog-board-banner';
+    banner.className = 'fog-banner';
+    banner.textContent = '🌫️ الضبابية مفعّلة — الخصم يختار الكاتيجوري فقط!';
+    document.getElementById('game-page').appendChild(banner);
+  }
+}
+
+function clearFogFromBoard() {
+  document.getElementById('fog-board-banner')?.remove();
+  // Rebuild board in normal mode and re-mark done questions
+  buildGameBoard(false);
+  state.gameData.forEach((cat, ci) => {
+    cat.questions.forEach((q, qi) => {
+      if (q.isDone) {
+        const btn = document.getElementById(`qbtn-${ci}-${qi}`);
+        if (btn) {
+          const key = `${ci}-${qi}`;
+          const qa = state.questionAnswers[key];
+          if (qa && qa.team > 0 && qa.playerName) markBtnAnswered(btn, qa.team, qa.playerName);
+          else markBtnNobody(btn);
+        }
+      }
+    });
+  });
+}
+
+
+// ============================================================
+// GUIDE PAGE
+// ============================================================
+const GUIDE_DATA = [
+  { icon:'🕳️', name:'الحفرة',              color:'#8b5cf6', timing:'في دورك', desc:'لو أجبت صح → تاخد نقاطك وتُخصم من الخصم أيضاً. لو أجبت غلط → لا شيء.', risk:'عالي — يضاعف تأثير كل إجابة صح', riskColor:'rgba(139,92,246,.2)' },
+  { icon:'💬', name:'إجابة مرتين',          color:'#00d4aa', timing:'في دورك', desc:'لو أجبت غلط في المرة الأولى تاخد فرصة تانية. لو الثانية صح → تاخد النقاط.', risk:'منخفض — فرصة إضافية بدون عقوبة', riskColor:'rgba(0,212,170,.2)' },
+  { icon:'🟨', name:'كارت أصفر',           color:'#f59e0b', timing:'في دور الخصم (قبل ما يجاوب)', desc:'لو أجاب صح → نص النقاط بس. لو أجاب غلط → ينقص منه نص النقاط.', risk:'متوسط — يقلل مكسب ويزيد خسارة الخصم', riskColor:'rgba(245,158,11,.2)' },
+  { icon:'🟥', name:'كارت أحمر',           color:'#ef4444', timing:'في دور الخصم (بعد ما يجاوب صح)', desc:'يلغي نقاط السؤال كلها — الخصم لا يأخذ أي شيء رغم الإجابة الصحيحة!', risk:'عالي جداً — السلاح الأقوى', riskColor:'rgba(239,68,68,.2)' },
+  { icon:'🤐', name:'الكاتم',              color:'#a855f7', timing:'في دور الخصم', desc:'تختار لاعب معين من الخصم. اسمه يُشطب من قائمة الإجابة في هذا السؤال فقط.', risk:'متوسط — يضرب نقطة قوة الخصم', riskColor:'rgba(168,85,247,.2)' },
+  { icon:'👉', name:'الديكتاتور',          color:'#f97316', timing:'في دور الخصم (قبل ما يختار)', desc:'أنت اللي تختار السؤال للخصم من البورد — ادفعهم لأصعب سؤال في أضعف كاتيجوري!', risk:'إستراتيجي — يحتاج معرفة بنقاط ضعف الخصم', riskColor:'rgba(249,115,22,.2)' },
+  { icon:'🛡️', name:'الدرع',              color:'#22d3ee', timing:'في دورك (قبل ما تختار)', desc:'يحمي سؤالك الجاي من أي خاصية من الخصم. الخاصية تنحرق تلقائياً لو هجموا عليك.', risk:'دفاعي — يلغي هجوم الخصم', riskColor:'rgba(34,211,238,.2)' },
+  { icon:'💣', name:'القنبلة',             color:'#ef4444', timing:'في دورك', desc:'صح ✅ → ضعف النقاط. غلط ❌ → تُخصم منك ضعف النقاط! ريسك قاتل.', risk:'خطر جداً — تضاعف في الاتجاهين', riskColor:'rgba(239,68,68,.2)' },
+  { icon:'⚡', name:'الدور الإضافي',      color:'#fbbf24', timing:'في دورك', desc:'صح ✅ → نقاطك + دور مجاني إضافي. غلط ❌ → الدور يروح للخصم عادي.', risk:'متوسط — مكافأة للثقة بالنفس', riskColor:'rgba(251,191,36,.2)' },
+  { icon:'💸', name:'الرهان الأخير',      color:'#ec4899', timing:'بعد انتهاء البورد', desc:'جولة خاصة بسؤال ٦٠٠. كل فريق يراهن (حد أقصى ٥٠٠) بشكل سري. قد يقلب النتيجة!', risk:'درامي جداً — ممكن يقلب اللعبة', riskColor:'rgba(236,72,153,.2)' },
+  { icon:'⏳', name:'العد التنازلي القاتل',color:'#dc2626', timing:'في دور الخصم (قبل ما يبدأ وقته)', desc:'كل ثانية تعدّي تقلل ١.٦٦٪ من النقاط. في الثانية الأخيرة = صفر نقطة تماماً!', risk:'قاتل — يعاقب التأخير في الإجابة', riskColor:'rgba(220,38,38,.2)' },
+  { icon:'🌫️', name:'ضبابية السؤال',     color:'#64748b', timing:'في دور الخصم', desc:'تخفي قيم النقاط وتخلط ترتيب الأسئلة — الخصم مش هيعرف بيختار ٢٠٠ ولا ٦٠٠!', risk:'نفسي — يزيد التوتر والأخطاء', riskColor:'rgba(100,116,139,.2)' },
+];
+
+let _guidePrevPage = 'categories';
+
+function openGuide() {
+  _guidePrevPage = document.querySelector('.page.active')?.id?.replace('-page','') || 'categories';
+  const container = document.getElementById('guide-cards-container');
+  container.innerHTML = '';
+  GUIDE_DATA.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'guide-card';
+    card.style.borderTopColor = p.color;
+    card.innerHTML = `
+      <div class="guide-card-header">
+        <span class="guide-card-icon">${p.icon}</span>
+        <span class="guide-card-name" style="color:${p.color}">${p.name}</span>
+      </div>
+      <div class="guide-card-timing">⏰ ${p.timing}</div>
+      <div class="guide-card-desc">${p.desc}</div>
+      <div class="guide-card-risk" style="background:${p.riskColor};color:${p.color}">⚠️ ${p.risk}</div>
+    `;
+    container.appendChild(card);
+  });
+  showPage('guide');
+}
+
+function closeGuide() { showPage(_guidePrevPage); }
+
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(`${name}-page`).classList.add('active');
