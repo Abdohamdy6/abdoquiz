@@ -3327,9 +3327,19 @@ function newGame() {
 // ============================================================
 function assignRandomPowers() {
   const ALL_POWERS = ['hole','doubleAns','yellow','red','mute','dictator','shield','bomb','extraTurn','finalWager','deadly','fog','wheel'];
-  function shuffle(arr) { return [...arr].sort(()=>Math.random()-.5); }
-  state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0,4);
-  state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0,4);
+
+  // Fisher-Yates — truly uniform shuffle
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0, 4);
+  state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0, 4);
 }
 
 // ============================================================
