@@ -3326,9 +3326,11 @@ function newGame() {
 // RANDOM POWER ASSIGNMENT
 // ============================================================
 function assignRandomPowers() {
-  const ALL_POWERS = ['hole','doubleAns','yellow','red','mute','dictator','shield','bomb','extraTurn','finalWager','deadly','fog','wheel'];
+  const ATTACK  = ['yellow','red','mute','dictator','deadly','fog'];
+  const SELF    = ['hole','doubleAns','bomb','extraTurn','shield'];
+  const ENDGAME = ['finalWager','wheel'];
+  const ALL_REST = [...ATTACK, ...SELF];
 
-  // Fisher-Yates — truly uniform shuffle
   function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -3337,9 +3339,31 @@ function assignRandomPowers() {
     }
     return a;
   }
+  function pick(arr, n) { return shuffle(arr).slice(0, n); }
 
-  state.teamPowerPool[1] = shuffle(ALL_POWERS).slice(0, 4);
-  state.teamPowerPool[2] = shuffle(ALL_POWERS).slice(0, 4);
+  function buildPool() {
+    // 1 guaranteed attack + 1 guaranteed self/defense
+    const atk  = pick(ATTACK, 1);
+    const self = pick(SELF, 1);
+    const taken = new Set([...atk, ...self]);
+    // Fill 2 remaining slots from non-endgame pool
+    const fill = shuffle(ALL_REST.filter(p => !taken.has(p))).slice(0, 2);
+    return shuffle([...atk, ...self, ...fill]);
+  }
+
+  const pool1 = buildPool();
+  const pool2 = buildPool();
+
+  // Each team independently: 50% chance to get 1 endgame power (max 1 per team)
+  [pool1, pool2].forEach(pool => {
+    if (Math.random() < 0.5) {
+      const eg = pick(ENDGAME, 1)[0];
+      pool[3] = eg; // replace last slot
+    }
+  });
+
+  state.teamPowerPool[1] = pool1;
+  state.teamPowerPool[2] = pool2;
 }
 
 // ============================================================
