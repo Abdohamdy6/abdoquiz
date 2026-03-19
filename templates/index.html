@@ -2939,7 +2939,7 @@ function _openQuestionModal(isDouble, q, cat) {
     
   } else if (q.fut_stats) {
     // ==========================================
-    // كارت الألتيميت تيم (FIFA) الديناميكي
+    // كارت الألتيميت تيم (FIFA) - التصميم النظيف والمضبوط
     // ==========================================
     if (boardEl) boardEl.style.display = 'none';
     if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
@@ -2950,40 +2950,48 @@ function _openQuestionModal(isDouble, q, cat) {
     let clubDisplay = "";
     if (fs.IsIcon || fs.Logo === "ICON") {
       clubDisplay = `
-        <div style="font-size: 36px; margin-top: 25px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); animation: icon-bounce 2s infinite;">👑</div>
-        <div style="font-size: 11px; font-weight: 900; letter-spacing: 3px; color: #fff; background: #222; padding: 2px 6px; border-radius: 4px; margin-top: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">ICON</div>
+        <div style="font-size: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); margin-bottom: 4px;">👑</div>
+        <div style="font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #fff; background: #222; padding: 2px 5px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">ICON</div>
       `;
     } else if (fs.Logo && fs.Logo.trim() !== "") {
-      clubDisplay = `<div class="fut-club" style="margin-top:25px;"><img src="${fs.Logo}" alt="${fs.Club}" style="width: 45px; height: 45px; object-fit: contain;"></div>`;
+      clubDisplay = `<img src="${fs.Logo}" alt="${fs.Club}" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));">`;
     } else {
-      clubDisplay = `<div class="fut-club-fallback" style="margin-top:25px; font-size:12px;">${fs.Club}</div>`;
+      clubDisplay = `<div style="font-size:11px; font-weight:900; text-align:center; word-wrap:break-word; max-width:60px;">${fs.Club}</div>`;
     }
 
-    // 🌟 الكارت بالكامل (بدون جنسية + مهارات SM/WF)
+    // 🌟 الكارت بالكامل (بنظام الـ Flexbox لمنع التداخل تماماً وبدون الجنسية)
     futEl.innerHTML = `
-      <div class="fut-card" style="height: auto; padding-bottom: 20px;">
-        <div class="fut-version">${fs.Version}</div>
+      <div class="fut-card" style="width: 260px; height: auto; background: linear-gradient(135deg, #f9d976 0%, #e9b646 30%, #fff2a8 50%, #e9b646 70%, #f9d976 100%); border: 2px solid #fff; border-radius: 12px; padding: 15px 20px; margin: 20px auto 0; color: #3e2804; box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.6); font-family: Arial, sans-serif; text-transform: uppercase; direction: ltr; display: flex; flex-direction: column;">
         
-        <div class="fut-top-left" style="top: 55px; left: 30px;">
-          <div class="fut-ovr">${fs.OVR}</div>
-          <div class="fut-pos">${fs.Position}</div>
-          ${clubDisplay}
+        <div style="text-align: center; font-size: 18px; font-weight: 900; letter-spacing: 2px; border-bottom: 2px solid rgba(62, 40, 4, 0.2); padding-bottom: 8px; margin-bottom: 15px;">
+          ${fs.Version}
         </div>
         
-        <div class="fut-stats" style="position: relative; top: auto; left: auto; transform: none; width: 100%; margin-top: 140px; padding-top: 12px; border-top: 2px solid rgba(62, 40, 4, 0.2);">
-          <div class="fut-stat-col">
-            <div class="fut-stat-item"><span class="fut-stat-val">${fs.PAC}</span><span class="fut-stat-name">PAC</span></div>
-            <div class="fut-stat-item"><span class="fut-stat-val">${fs.SHO}</span><span class="fut-stat-name">SHO</span></div>
-            <div class="fut-stat-item"><span class="fut-stat-val">${fs.PAS}</span><span class="fut-stat-name">PAS</span></div>
+        <div style="display: flex; flex: 1; margin-bottom: 15px;">
+          <div style="display: flex; flex-direction: column; align-items: center; width: 60px;">
+            <div style="font-size: 44px; font-weight: 900; line-height: 0.9;">${fs.OVR}</div>
+            <div style="font-size: 16px; font-weight: 700; margin-top: 4px; margin-bottom: 8px;">${fs.Position}</div>
+            ${clubDisplay}
           </div>
-          <div class="fut-stat-col">
-            <div class="fut-stat-item"><span class="fut-stat-val">${fs.DRI}</span><span class="fut-stat-name">DRI</span></div>
-            <div class="fut-stat-item"><span class="fut-stat-val">${fs.DEF}</span><span class="fut-stat-name">DEF</span></div>
-            <div class="fut-stat-item"><span class="fut-stat-val">${fs.PHY}</span><span class="fut-stat-name">PHY</span></div>
+          <div style="flex: 1;"></div>
+        </div>
+        
+        <div style="border-top: 2px solid rgba(62, 40, 4, 0.2); padding-top: 12px;">
+          <div style="display: flex; justify-content: space-between; padding: 0 10px;">
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PAC}</span><span style="font-weight: 400; font-size: 15px;">PAC</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.SHO}</span><span style="font-weight: 400; font-size: 15px;">SHO</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PAS}</span><span style="font-weight: 400; font-size: 15px;">PAS</span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DRI}</span><span style="font-weight: 400; font-size: 15px;">DRI</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DEF}</span><span style="font-weight: 400; font-size: 15px;">DEF</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PHY}</span><span style="font-weight: 400; font-size: 15px;">PHY</span></div>
+            </div>
           </div>
         </div>
         
-        <div style="display: flex; justify-content: center; gap: 25px; margin-top: 15px; padding-top: 12px; border-top: 2px solid rgba(62, 40, 4, 0.2); font-size: 16px; font-weight: 900; color: #3e2804;">
+        <div style="display: flex; justify-content: center; gap: 25px; margin-top: 12px; padding-top: 10px; border-top: 2px solid rgba(62, 40, 4, 0.2); font-size: 15px; font-weight: 900;">
           <div>${fs.SM || '4'}★ SM</div>
           <div>${fs.WF || '4'}★ WF</div>
         </div>
