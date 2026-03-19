@@ -1138,6 +1138,56 @@ cg-board { box-sizing: content-box; }
 .fpl-stat-val { font-size: 20px; font-weight: 900; color: #fff; }
 .fpl-stat-lbl { font-size: 10px; color: #02efff; margin-top: 5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
+/* ========== ULTIMATE TEAM CARD STYLE ========== */
+.fut-card {
+  background: linear-gradient(135deg, #f9d976 0%, #e9b646 30%, #fff2a8 50%, #e9b646 70%, #f9d976 100%);
+  border: 2px solid #fff;
+  border-radius: 12px;
+  width: 240px;
+  height: 360px; /* طول الكارت عشان يكون مستطيل زي الحقيقي */
+  margin: 20px auto 0;
+  color: #3e2804;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.6);
+  font-family: 'Arial', sans-serif;
+  position: relative;
+  text-transform: uppercase;
+  animation: fut-card-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  direction: ltr;
+  overflow: hidden;
+}
+
+@keyframes fut-card-in {
+  from { transform: scale(0.6) rotate(-5deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* الشريط العلوي لاسم النسخة */
+.fut-version {
+  text-align: center; font-size: 15px; font-weight: 900; letter-spacing: 2px;
+  padding: 6px 0; background: rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* العمود الأيسر (التقييم، المركز، العلم، النادي) */
+.fut-top-left {
+  position: absolute; top: 45px; left: 25px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.fut-ovr { font-size: 40px; font-weight: 900; line-height: 1; }
+.fut-pos { font-size: 16px; font-weight: 700; line-height: 1; margin-bottom: 5px; }
+.fut-nation { font-size: 28px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+.fut-club img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); margin-top: 4px; }
+.fut-club-fallback { font-size: 10px; font-weight: 900; text-align: center; line-height: 1.1; margin-top: 5px; width: 40px; word-wrap: break-word;}
+
+/* شبكة الطاقات في الأسفل */
+.fut-stats {
+  position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);
+  width: 85%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 15px;
+  padding-top: 12px; border-top: 2px solid rgba(62, 40, 4, 0.2);
+}
+.fut-stat-item { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
+.fut-stat-val { width: 28px; text-align: right; }
+.fut-stat-name { font-weight: 400; font-size: 15px; }
+
 </style>
 </head>
 <body>
@@ -2846,6 +2896,7 @@ function updateMiniScore(bumpTeam) {
   if (bumpTeam === 2) { s2.classList.remove('mms-score-bump'); void s2.offsetWidth; s2.classList.add('mms-score-bump'); }
 }
 
+
 // ============================================================
 // QUESTION MODAL
 // ============================================================
@@ -2864,8 +2915,17 @@ function _openQuestionModal(isDouble, q, cat) {
     // إضافتها بعد نص السؤال مباشرة ليكون ترتيبها سليماً
     document.getElementById('modal-q-text').after(fplEl);
   }
+  
+  let futEl = document.getElementById('fut-card-container');
+  if (!futEl) {
+    futEl = document.createElement('div');
+    futEl.id = 'fut-card-container';
+    document.getElementById('modal-q-text').after(futEl);
+  }
+
   // إخفائها افتراضياً حتى لا تظهر في الأسئلة العادية
   fplEl.style.display = 'none';
+  futEl.style.display = 'none';
   
   if (cat.category === "ألغاز شطرنج" && q.image && q.image.includes('fen=')) {
     const urlParams = new URLSearchParams(q.image.split('?')[1]);
@@ -2877,9 +2937,63 @@ function _openQuestionModal(isDouble, q, cat) {
     
     renderInteractiveChess(fen, q.a, color);
     
+  } else if (q.fut_stats) {
+    // ==========================================
+    // كارت الألتيميت تيم (FIFA) الديناميكي
+    // ==========================================
+    if (boardEl) boardEl.style.display = 'none';
+    if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
+
+    const fs = q.fut_stats;
+
+    // 🌟 تصميم النادي أو التاج للأيقونات
+    let clubDisplay = "";
+    if (fs.IsIcon || fs.Logo === "ICON") {
+      clubDisplay = `
+        <div style="font-size: 36px; margin-top: 25px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); animation: icon-bounce 2s infinite;">👑</div>
+        <div style="font-size: 11px; font-weight: 900; letter-spacing: 3px; color: #fff; background: #222; padding: 2px 6px; border-radius: 4px; margin-top: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">ICON</div>
+      `;
+    } else if (fs.Logo && fs.Logo.trim() !== "") {
+      clubDisplay = `<div class="fut-club" style="margin-top:25px;"><img src="${fs.Logo}" alt="${fs.Club}" style="width: 45px; height: 45px; object-fit: contain;"></div>`;
+    } else {
+      clubDisplay = `<div class="fut-club-fallback" style="margin-top:25px; font-size:12px;">${fs.Club}</div>`;
+    }
+
+    // 🌟 الكارت بالكامل (بدون جنسية + مهارات SM/WF)
+    futEl.innerHTML = `
+      <div class="fut-card" style="height: auto; padding-bottom: 20px;">
+        <div class="fut-version">${fs.Version}</div>
+        
+        <div class="fut-top-left" style="top: 55px; left: 30px;">
+          <div class="fut-ovr">${fs.OVR}</div>
+          <div class="fut-pos">${fs.Position}</div>
+          ${clubDisplay}
+        </div>
+        
+        <div class="fut-stats" style="position: relative; top: auto; left: auto; transform: none; width: 100%; margin-top: 140px; padding-top: 12px; border-top: 2px solid rgba(62, 40, 4, 0.2);">
+          <div class="fut-stat-col">
+            <div class="fut-stat-item"><span class="fut-stat-val">${fs.PAC}</span><span class="fut-stat-name">PAC</span></div>
+            <div class="fut-stat-item"><span class="fut-stat-val">${fs.SHO}</span><span class="fut-stat-name">SHO</span></div>
+            <div class="fut-stat-item"><span class="fut-stat-val">${fs.PAS}</span><span class="fut-stat-name">PAS</span></div>
+          </div>
+          <div class="fut-stat-col">
+            <div class="fut-stat-item"><span class="fut-stat-val">${fs.DRI}</span><span class="fut-stat-name">DRI</span></div>
+            <div class="fut-stat-item"><span class="fut-stat-val">${fs.DEF}</span><span class="fut-stat-name">DEF</span></div>
+            <div class="fut-stat-item"><span class="fut-stat-val">${fs.PHY}</span><span class="fut-stat-name">PHY</span></div>
+          </div>
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 25px; margin-top: 15px; padding-top: 12px; border-top: 2px solid rgba(62, 40, 4, 0.2); font-size: 16px; font-weight: 900; color: #3e2804;">
+          <div>${fs.SM || '4'}★ SM</div>
+          <div>${fs.WF || '4'}★ WF</div>
+        </div>
+      </div>
+    `;
+    futEl.style.display = 'block';
+
   } else if (q.stats) {
     // ==========================================
-    // كارت الفانتازي (يظهر كل الإحصائيات أوتوماتيكياً)
+    // كارت الفانتازي
     // ==========================================
     if (boardEl) boardEl.style.display = 'none';
     if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
@@ -2897,10 +3011,8 @@ function _openQuestionModal(isDouble, q, cat) {
         <div class="fpl-stats-grid">
     `;
 
-    // استثناء القيم التي تم عرضها بالأعلى بحجم كبير
-    const excludedKeys = ['Season', 'الموسم', 'Position', 'المركز', 'Total Points', 'إجمالي النقاط'];
+    const excludedKeys = ['Season', 'الموسم', 'Position', 'المركز', 'Total Points', 'إجمالي النقاط', 'Logo'];
     
-    // سحب باقي الإحصائيات (نسبة الملكية، الكلين شيت، السعر.. إلخ) وعرضها في المربعات الصغيرة
     for (const [key, value] of Object.entries(q.stats)) {
       if (!excludedKeys.includes(key)) {
         if (value !== "N/A" && value !== "") {
@@ -2919,9 +3031,9 @@ function _openQuestionModal(isDouble, q, cat) {
     fplEl.style.display = 'block';
 
   } else {
+    // --- الأسئلة العادية ---
     if(boardEl) boardEl.style.display = 'none';
     
-    // --- 1. عرض صورة السؤال (يا إما الزووم لو موجودة، أو العادية) ---
     const questionImgUrl = q.zoomed_image_path || q.image;
     if (questionImgUrl) {
       imgEl.src = questionImgUrl.startsWith('http') ? questionImgUrl : '/' + questionImgUrl;
@@ -2932,13 +3044,12 @@ function _openQuestionModal(isDouble, q, cat) {
     }
   }
 
-  // --- 2. تجهيز صورة الإجابة (الصورة الأصلية اللي مش زوومد) ---
+  // --- الإجابة الأصلية ---
   const ansImgEl = document.getElementById('answer-original-image');
   const originalImgUrl = q.original_image_path || q.original_image;
   
   if (originalImgUrl) {
     ansImgEl.src = originalImgUrl.startsWith('http') ? originalImgUrl : '/' + originalImgUrl;
-    // هتفضل مخفية لحد ما تضغط "إظهار الإجابة"
     ansImgEl.style.display = 'block'; 
   } else {
     ansImgEl.style.display = 'none';
