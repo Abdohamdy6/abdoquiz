@@ -1065,6 +1065,12 @@ cg-board { box-sizing: content-box; }
   font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; cursor:pointer; transition:all .2s; }
 .wheel-judge-btn:hover { transform:scale(1.03); filter:brightness(1.2); }
 
+.wheel-player-pick { width:100%; max-width:420px; background:var(--surface); border-radius:14px; padding:16px; border:2px solid #a855f7; display:none; }
+.wheel-player-pick.shown { display:block; animation:modal-in .4s cubic-bezier(.34,1.56,.64,1); }
+.wheel-player-pick-title { font-size:14px; font-weight:700; color:#a855f7; margin-bottom:12px; text-align:center; }
+.wheel-player-btn { width:100%; padding:10px 14px; background:var(--surface2); border:1px solid var(--border); border-radius:10px; color:var(--text); font-family:'Cairo',sans-serif; font-size:14px; cursor:pointer; transition:all .2s; margin-bottom:8px; text-align:center; }
+.wheel-player-btn:hover { border-color:#a855f7; background:rgba(168,85,247,.1); color:#a855f7; font-weight:700; }
+
 </style>
 </head>
 <body>
@@ -1312,6 +1318,11 @@ cg-board { box-sizing: content-box; }
   </div>
 
   <!-- Phase 3: Question -->
+  <div class="wheel-player-pick" id="wheel-player-pick">
+    <div class="wheel-player-pick-title">🕵️ اختار اللاعب اللي هتسرق نقاطه</div>
+    <div id="wheel-player-list"></div>
+  </div>
+
   <div class="wheel-question-box" id="wheel-question-box">
     <div style="font-size:11px;color:#f59e0b;letter-spacing:2px;margin-bottom:6px;">❓ السؤال الحاسم</div>
     <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;" id="wheel-q-cat-label"></div>
@@ -3478,25 +3489,41 @@ async function startFinalWager() {
   });
   let questionData = null;
   try {
-    const res = await fetch('/api/final-wager-question', {
+    // Try with current token first
+    let res = await fetch('/api/final-wager-question', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':authData.token},
       body: JSON.stringify({ played_categories: playedCats, in_game_indices: inGameIndices })
     });
-    questionData = await res.json();
+
+    // If 401, try refreshing token from localStorage
+    if (res.status === 401) {
+      const saved = localStorage.getItem('hq_auth');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.token && parsed.token !== authData.token) {
+          authData = parsed;
+          res = await fetch('/api/final-wager-question', {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Authorization':authData.token},
+            body: JSON.stringify({ played_categories: playedCats, in_game_indices: inGameIndices })
+          });
+        }
+      }
+    }
+
+    // If still 401, continue wager without a fetched question
+    if (res.status === 401) {
+      questionData = null;
+    } else {
+      questionData = await res.json();
+      if (questionData.error) questionData = null;
+    }
   } catch(e) {
-    showToast('خطأ في تحميل سؤال الرهان','var(--accent2)');
-    setTimeout(showEndGame, 1500);
-    return;
+    questionData = null;
   }
 
-  if (questionData.error) {
-    showToast(questionData.error,'var(--accent2)');
-    setTimeout(showEndGame, 2000);
-    return;
-  }
-
-  fwState.question = questionData.question;
+  fwState.question = questionData?.question || null;
   fwState.t1Answered = false;
   fwState.t2Answered = false;
 
@@ -3506,7 +3533,7 @@ async function startFinalWager() {
   document.getElementById('fw-t2-name').textContent = state.teams[2].name;
   document.getElementById('fw-t1-score').textContent = state.scores[1];
   document.getElementById('fw-t2-score').textContent = state.scores[2];
-  document.getElementById('fw-cat-name').textContent = `📂 ${questionData.category}`;
+  document.getElementById('fw-cat-name').textContent = questionData ? `📂 ${questionData.category}` : '📂 سؤال خارجي (اسأل المضيف)';
   document.getElementById('fw-wager-1').value = '';
   document.getElementById('fw-wager-2').value = '';
   document.getElementById('fw-question-box').classList.remove('shown');
@@ -3538,8 +3565,8 @@ function fwStartQuestion() {
   document.getElementById('fw-wager-2').value = fwState.wager2;
   document.getElementById('fw-phase-bet').style.display = 'none';
 
-  document.getElementById('fw-q-text').textContent = fwState.question.q || fwState.question.question || '';
-  document.getElementById('fw-answer-text').textContent = fwState.question.a || fwState.question.answer || '';
+  document.getElementById('fw-q-text').textContent = fwState.question ? (fwState.question.q || fwState.question.question || '') : 'اسأل المضيف للحصول على السؤال';
+  document.getElementById('fw-answer-text').textContent = fwState.question ? (fwState.question.a || fwState.question.answer || '') : '—';
   document.getElementById('fw-question-box').classList.add('shown');
   document.getElementById('fw-btn-t1-timer').disabled = false;
 
@@ -3629,54 +3656,106 @@ function fwJudge(result) {
 // WHEEL OF DESTINY
 // ============================================================
 const WHEEL_PRIZES = [
-  { icon:'🔄', name:'بدّل الأرقام!',
-    color:'#6c63ff',
-    desc:'نقاط الفريقين تتبادل — الخاسر يبقى فائز والفائز يبقى خاسر!',
-    result: (t) => { const w=t===1?2:1; return `${state.teams[t].name} بدّل نقاطه مع ${state.teams[w].name}`; },
-    action: () => { const s=state.scores[1]; state.scores[1]=state.scores[2]; state.scores[2]=s; } },
+  {
+    icon: '🕵️', name: 'سرقة لاعب!', color: '#a855f7',
+    desc: 'تختار لاعب من الفريق الفائز وتسرق كل نقاطه الشخصية وتضيفها لفريقك!',
+    needsPlayerPick: true,
+    result: (t, extra) => {
+      const w = t===1?2:1;
+      return `سُرقت نقاط ${extra?.playerName||'اللاعب'} (${extra?.pts||0}) من ${state.teams[w].name}`;
+    },
+    action: (t, extra) => {
+      const w = t===1?2:1;
+      const pts = extra?.pts || 0;
+      state.scores[w] = Math.max(0, state.scores[w] - pts);
+      state.scores[t] += pts;
+    }
+  },
 
-  { icon:'✖️', name:'ضاعف نقاطك!',
-    color:'#00d4aa',
-    desc:'نقاط الفريق الخاسر تتضاعف ×٢ — قد يكفيها للفوز!',
+  {
+    icon: '📈', name: 'زيادة 30%!', color: '#00d4aa',
+    desc: 'سكور فريقك الخاسر يزيد بنسبة ٣٠٪ من إجماليه الحالي — بدون ما الخصم يتأثر!',
     result: (t) => `نقاط ${state.teams[t].name} أصبحت ${state.scores[t]}`,
-    action: (t) => { state.scores[t] *= 2; } },
+    action: (t) => { state.scores[t] = Math.round(state.scores[t] * 1.3); }
+  },
 
-  { icon:'🥷', name:'اسرق 500!',
-    color:'#f97316',
-    desc:'يُسرق ٥٠٠ نقطة من الفريق الفائز وتُضاف للخاسر!',
-    result: (t) => { const w=t===1?2:1; return `سُرق ٥٠٠ من ${state.teams[w].name} → ${state.teams[t].name}`; },
-    action: (t) => { const w=t===1?2:1; const s=Math.min(500,state.scores[w]); state.scores[w]-=s; state.scores[t]+=s; } },
-
-  { icon:'💣', name:'انفجار الفائز!',
-    color:'#ef4444',
-    desc:'نقاط الفريق الفائز تنقص للنص — الفرق يتقلص!',
+  {
+    icon: '📉', name: 'خصم 30%!', color: '#f97316',
+    desc: 'سكور الفريق الفائز ينقص بنسبة ٣٠٪ — بدون ما إنت تاخد حاجة!',
     result: (t) => { const w=t===1?2:1; return `نقاط ${state.teams[w].name} أصبحت ${state.scores[w]}`; },
-    action: (t) => { const w=t===1?2:1; state.scores[w]=Math.floor(state.scores[w]/2); } },
+    action: (t) => { const w=t===1?2:1; state.scores[w] = Math.round(state.scores[w] * 0.7); }
+  },
 
-  { icon:'🌟', name:'+600 نقطة!',
-    color:'#ffd700',
-    desc:'الفريق الخاسر يكسب ٦٠٠ نقطة مجاناً — هدية من القدر!',
-    result: (t) => `${state.teams[t].name} ربح ٦٠٠ نقطة، إجماليه ${state.scores[t]}`,
-    action: (t) => { state.scores[t]+=600; } },
+  {
+    icon: '🥷', name: 'هات 600!', color: '#6c63ff',
+    desc: 'يتخصم ٦٠٠ نقطة من الفائز وتتضاف مباشرة لسكورك — سرقة ثابتة!',
+    result: (t) => { const w=t===1?2:1; return `سُرق ٦٠٠ من ${state.teams[w].name} → ${state.teams[t].name}`; },
+    action: (t) => { const w=t===1?2:1; const s=Math.min(600,state.scores[w]); state.scores[w]-=s; state.scores[t]+=s; }
+  },
 
-  { icon:'⚡', name:'اللعبة من الأول!',
-    color:'#8b5cf6',
-    desc:'نقاط الفريق الخاسر تصبح مساوية للفائز — تعادل تام!',
-    result: (t) => { const w=t===1?2:1; return `${state.teams[t].name} لحق بـ ${state.teams[w].name}! التعادل على ${state.scores[w]}`; },
-    action: (t) => { const w=t===1?2:1; state.scores[t]=state.scores[w]; } },
+  {
+    icon: '🎁', name: 'بونص +1000!', color: '#ffd700',
+    desc: 'تاخد ١٠٠٠ نقطة زيادة على سكورك من غير ما الفائز يتنقص منه أي حاجة — دعم مباشر!',
+    result: (t) => `${state.teams[t].name} كسب ١٠٠٠ نقطة! إجماليه ${state.scores[t]}`,
+    action: (t) => { state.scores[t] += 1000; }
+  },
 
-  { icon:'🎯', name:'النص!',
-    color:'#ec4899',
-    desc:'نقاط الفريق الفائز تنقص للنص، ونقاط الخاسر تتضاعف — انقلاب حقيقي!',
-    result: (t) => { const w=t===1?2:1; return `${state.teams[w].name}: ${state.scores[w]} | ${state.teams[t].name}: ${state.scores[t]}`; },
-    action: (t) => { const w=t===1?2:1; state.scores[w]=Math.floor(state.scores[w]/2); state.scores[t]*=2; } },
+  {
+    icon: '💣', name: 'قنبلة -1000!', color: '#ef4444',
+    desc: 'الفريق الفائز يتخصم منه ١٠٠٠ نقطة كاملة من غير ما إنت تاخد حاجة — ضرر مباشر!',
+    result: (t) => { const w=t===1?2:1; return `انفجرت ١٠٠٠ نقطة من ${state.teams[w].name}! باقيه ${state.scores[w]}`; },
+    action: (t) => { const w=t===1?2:1; state.scores[w] = Math.max(0, state.scores[w] - 1000); }
+  },
 
-  { icon:'🎲', name:'الرهان الأخير!',
-    color:'#22d3ee',
-    desc:'الفريق الخاسر يختار يراهن بكل نقاطه على هذا السؤال — كل شيء أو لا شيء!',
-    result: (t) => `${state.teams[t].name} راهن بكل نقاطه وفاز! إجماليه ${state.scores[t]}`,
-    action: (t) => { state.scores[t] *= 2; } },
+  {
+    icon: '🔥', name: 'الأرض المحروقة!', color: '#dc2626',
+    desc: 'سكور الفريقين ينزل لصفر — اللعبة تنتهي بدون فائز! الدمار الشامل!',
+    result: () => 'الأرض المحروقة — الفريقين على صفر!',
+    action: () => { state.scores[1] = 0; state.scores[2] = 0; }
+  },
+
+  {
+    icon: '🔀', name: 'تبديل الكباتن!', color: '#22d3ee',
+    desc: 'أعلى لاعب نقاط في فريقك وأعلى لاعب في فريقهم يتبادلوا نقاطهم — الكابتن بتاعهم يشتغل معاك!',
+    result: (t) => {
+      const w = t===1?2:1;
+      const myTop = getTopPlayer(t), theirTop = getTopPlayer(w);
+      return `${myTop.name} ↔ ${theirTop.name} — تم التبديل!`;
+    },
+    action: (t) => {
+      const w = t===1?2:1;
+      const myTop = getTopPlayer(t), theirTop = getTopPlayer(w);
+      if (!myTop || !theirTop) return;
+      const myPts = state.playerScores[myTop.name] || 0;
+      const theirPts = state.playerScores[theirTop.name] || 0;
+      // Swap from team scores
+      state.scores[t] = state.scores[t] - myPts + theirPts;
+      state.scores[w] = state.scores[w] - theirPts + myPts;
+      // Swap player scores
+      state.playerScores[myTop.name] = theirPts;
+      state.playerScores[theirTop.name] = myPts;
+    }
+  },
 ];
+
+function getTopPlayer(team) {
+  const players = state.teams[team].players;
+  if (!players.length) return null;
+  return players.reduce((best, p) => {
+    const pts = state.playerScores[p] || 0;
+    return pts > (state.playerScores[best] || 0) ? p : best;
+  }, players[0]);
+  // Return as object for consistent access
+}
+// Fix getTopPlayer to return object
+// Override:
+function getTopPlayer(team) {
+  const players = state.teams[team].players;
+  if (!players.length) return null;
+  let best = players[0];
+  players.forEach(p => { if ((state.playerScores[p]||0) > (state.playerScores[best]||0)) best = p; });
+  return { name: best, pts: state.playerScores[best] || 0 };
+}
 
 let wheelState = { losingTeam: null, prizeIndex: null, question: null, spinning: false };
 
@@ -3929,12 +4008,16 @@ async function onCatChosen(catIdx) {
 
   let qData = null;
   try {
-    const res = await fetch('/api/final-wager-question', {
+    let res = await fetch('/api/final-wager-question', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':authData.token},
       body: JSON.stringify({ played_categories: [chosenCat], in_game_indices: inGameIndices })
     });
-    qData = await res.json();
+    if (res.status === 401) {
+      const saved = localStorage.getItem('hq_auth');
+      if (saved) { const p = JSON.parse(saved); if (p.token !== authData.token) { authData = p; res = await fetch('/api/final-wager-question',{method:'POST',headers:{'Content-Type':'application/json','Authorization':authData.token},body:JSON.stringify({played_categories:[chosenCat],in_game_indices:inGameIndices})}); } }
+    }
+    if (res.status !== 401) qData = await res.json();
   } catch(e) {}
 
   setTimeout(() => {
@@ -3962,54 +4045,88 @@ function wheelJudge(correct) {
   const losingTeam = wheelState.losingTeam;
 
   if (correct) {
-    // Capture scores before applying
-    const before1 = state.scores[1], before2 = state.scores[2];
-    prize.action(losingTeam);
-    // Update header scores immediately
-    document.getElementById('score-team1').textContent = state.scores[1];
-    document.getElementById('score-team2').textContent = state.scores[2];
-    animateScoreEl(1); animateScoreEl(2);
-
-    const resultText = prize.result(losingTeam);
-    // Show dramatic result overlay inside wheel overlay
-    const resultDiv = document.createElement('div');
-    resultDiv.style.cssText = `text-align:center;padding:18px;background:var(--surface);border:2px solid ${prize.color};border-radius:18px;max-width:400px;width:100%;animation:modal-in .4s cubic-bezier(.34,1.56,.64,1);`;
-    resultDiv.innerHTML = `
-      <div style="font-size:36px;margin-bottom:8px;">${prize.icon}</div>
-      <div style="font-size:20px;font-weight:900;color:${prize.color};margin-bottom:8px;">تم التنفيذ!</div>
-      <div style="color:var(--text-dim);font-size:13px;margin-bottom:14px;">${resultText}</div>
-      <div style="display:flex;justify-content:space-around;gap:12px;margin-bottom:10px;">
-        <div style="text-align:center;">
-          <div style="font-size:11px;color:var(--team1);font-weight:700;">${state.teams[1].name}</div>
-          <div style="font-size:11px;color:var(--text-dim);">${before1} → </div>
-          <div style="font-size:28px;font-weight:900;color:var(--team1);">${state.scores[1]}</div>
-        </div>
-        <div style="font-size:24px;color:var(--border);align-self:center;">VS</div>
-        <div style="text-align:center;">
-          <div style="font-size:11px;color:var(--team2);font-weight:700;">${state.teams[2].name}</div>
-          <div style="font-size:11px;color:var(--text-dim);">${before2} → </div>
-          <div style="font-size:28px;font-weight:900;color:var(--team2);">${state.scores[2]}</div>
-        </div>
-      </div>
-    `;
-    ov.appendChild(resultDiv);
-    // Hide question box and judge row
-    document.getElementById('wheel-question-box').classList.remove('shown');
-    document.getElementById('wheel-prize-reveal').classList.remove('shown');
-
-    flashScreen(prize.color);
-    spawnParticles(window.innerWidth/2, window.innerHeight/2, prize.color, 50);
-    SFX.play('fanfare');
+    // If prize needs player selection first, show picker before applying
+    if (prize.needsPlayerPick) {
+      document.getElementById('wheel-question-box').classList.remove('shown');
+      document.getElementById('wheel-prize-reveal').classList.remove('shown');
+      showWheelPlayerPick(losingTeam);
+      return;
+    }
+    applyWheelPrize(losingTeam, null);
   } else {
     SFX.play('nobody');
     flashScreen('var(--card-red)');
     spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 20);
     showToast('❌ إجابة غلط — الجائزة انلغت!', 'var(--card-red)');
+    setTimeout(() => {
+      ov.classList.remove('active');
+      ov.querySelectorAll('div[style*="modal-in"]').forEach(el=>el.remove());
+      saveGameState();
+      setTimeout(showEndGame, 400);
+    }, 2000);
   }
+}
+
+function showWheelPlayerPick(losingTeam) {
+  const winningTeam = losingTeam === 1 ? 2 : 1;
+  const list = document.getElementById('wheel-player-list');
+  list.innerHTML = '';
+  state.teams[winningTeam].players.forEach(p => {
+    const pts = state.playerScores[p] || 0;
+    const btn = document.createElement('button');
+    btn.className = 'wheel-player-btn';
+    btn.innerHTML = `<strong>${p}</strong> — ${pts} نقطة`;
+    btn.onclick = () => {
+      document.getElementById('wheel-player-pick').classList.remove('shown');
+      applyWheelPrize(losingTeam, { playerName: p, pts });
+    };
+    list.appendChild(btn);
+  });
+  document.getElementById('wheel-player-pick').classList.add('shown');
+}
+
+function applyWheelPrize(losingTeam, extra) {
+  const ov = document.getElementById('wheel-overlay');
+  const prize = WHEEL_PRIZES[wheelState.prizeIndex];
+  const before1 = state.scores[1], before2 = state.scores[2];
+
+  prize.action(losingTeam, extra);
+
+  document.getElementById('score-team1').textContent = state.scores[1];
+  document.getElementById('score-team2').textContent = state.scores[2];
+  animateScoreEl(1); animateScoreEl(2);
+
+  const resultText = prize.result(losingTeam, extra);
+  const resultDiv = document.createElement('div');
+  resultDiv.style.cssText = `text-align:center;padding:18px;background:var(--surface);border:2px solid ${prize.color};border-radius:18px;max-width:400px;width:100%;animation:modal-in .4s cubic-bezier(.34,1.56,.64,1);`;
+  resultDiv.innerHTML = `
+    <div style="font-size:36px;margin-bottom:8px;">${prize.icon}</div>
+    <div style="font-size:20px;font-weight:900;color:${prize.color};margin-bottom:8px;">تم التنفيذ!</div>
+    <div style="color:var(--text-dim);font-size:13px;margin-bottom:14px;">${resultText}</div>
+    <div style="display:flex;justify-content:space-around;gap:12px;margin-bottom:10px;">
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:var(--team1);font-weight:700;">${state.teams[1].name}</div>
+        <div style="font-size:11px;color:var(--text-dim);">${before1} → </div>
+        <div style="font-size:28px;font-weight:900;color:var(--team1);">${state.scores[1]}</div>
+      </div>
+      <div style="font-size:24px;color:var(--border);align-self:center;">VS</div>
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:var(--team2);font-weight:700;">${state.teams[2].name}</div>
+        <div style="font-size:11px;color:var(--text-dim);">${before2} → </div>
+        <div style="font-size:28px;font-weight:900;color:var(--team2);">${state.scores[2]}</div>
+      </div>
+    </div>
+  `;
+  ov.appendChild(resultDiv);
+  document.getElementById('wheel-question-box').classList.remove('shown');
+  document.getElementById('wheel-prize-reveal').classList.remove('shown');
+
+  flashScreen(prize.color);
+  spawnParticles(window.innerWidth/2, window.innerHeight/2, prize.color, 50);
+  SFX.play('fanfare');
 
   setTimeout(() => {
     ov.classList.remove('active');
-    // Remove any appended result divs
     ov.querySelectorAll('div[style*="modal-in"]').forEach(el=>el.remove());
     saveGameState();
     setTimeout(showEndGame, 400);
@@ -4065,7 +4182,7 @@ const GUIDE_DATA = [
   { icon:'💸', name:'الرهان الأخير',      color:'#ec4899', timing:'بعد انتهاء البورد', desc:'جولة خاصة بسؤال ٦٠٠. كل فريق يراهن (حد أقصى ٥٠٠) بشكل سري. قد يقلب النتيجة!', risk:'درامي جداً — ممكن يقلب اللعبة', riskColor:'rgba(236,72,153,.2)' },
   { icon:'⏳', name:'العد التنازلي القاتل',color:'#dc2626', timing:'في دور الخصم (قبل ما يبدأ وقته)', desc:'كل ثانية تعدّي تقلل ١.٦٦٪ من النقاط. في الثانية الأخيرة = صفر نقطة تماماً!', risk:'قاتل — يعاقب التأخير في الإجابة', riskColor:'rgba(220,38,38,.2)' },
   { icon:'🌫️', name:'ضبابية السؤال',     color:'#64748b', timing:'في دور الخصم', desc:'تخفي قيم النقاط وتخلط ترتيب الأسئلة — الخصم يختار الكاتيجوري بس مش هيعرف بيجيب ٢٠٠ ولا ٦٠٠!', risk:'نفسي — يزيد التوتر والأخطاء', riskColor:'rgba(100,116,139,.2)' },
-  { icon:'🎡', name:'عجلة المصير',        color:'#f59e0b', timing:'بعد انتهاء البورد (للفريق الخاسر فقط)', desc:'٨ جوائز: 🔄 تبادل النقاط | ✖️ ضاعف نقاطك | 🥷 اسرق ٥٠٠ | 💣 انفجار نقاط الفائز | 🌟 +٦٠٠ مجاناً | ⚡ تعادل فوري | 🎯 انقلاب كامل | 🎲 راهن بكل نقاطك. لتنفيذ الجائزة لازم تجيب سؤال ٦٠٠ صح!', risk:'مقلب — قد يقلب النتيجة كلياً', riskColor:'rgba(245,158,11,.2)' },
+  { icon:'🎡', name:'عجلة المصير',        color:'#f59e0b', timing:'بعد انتهاء البورد (للفريق الخاسر فقط)', desc:'٨ جوائز: 🕵️ سرقة لاعب | 📈 زيادة ٣٠٪ | 📉 خصم ٣٠٪ من الفائز | 🥷 هات ٦٠٠ | 🎁 بونص +١٠٠٠ | 💣 قنبلة -١٠٠٠ | 🔥 الأرض المحروقة | 🔀 تبديل الكباتن. لتنفيذ الجائزة لازم تجيب سؤال ٦٠٠ صح!', risk:'مقلب — قد يقلب النتيجة كلياً', riskColor:'rgba(245,158,11,.2)' },
 ];
 
 let _guidePrevPage = 'categories';
