@@ -1444,6 +1444,8 @@ cg-board { box-sizing: content-box; }
     <div style="font-size:11px;color:#f59e0b;letter-spacing:2px;margin-bottom:6px;">❓ السؤال الحاسم</div>
     <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;" id="wheel-q-cat-label"></div>
     <div class="wheel-q-text" id="wheel-q-text">السؤال</div>
+    <img id="wheel-q-image" src="" alt="" style="display:none;max-width:100%;max-height:220px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);object-fit:contain;">
+    <div id="wheel-q-board" style="display:none;width:100%;max-width:300px;aspect-ratio:1/1;margin:0 auto 10px;direction:ltr!important;"></div>
     <!-- TIMER -->
     <div class="timer-row" id="wheel-timer-row" style="margin-bottom:12px;">
       <div class="timer-ring-wrap">
@@ -1463,7 +1465,8 @@ cg-board { box-sizing: content-box; }
     </div>
     <div class="wheel-answer-box" id="wheel-answer-box">
       <div style="font-size:11px;color:var(--accent3);letter-spacing:2px;margin-bottom:4px;">الإجابة الصحيحة</div>
-      <div style="font-size:17px;font-weight:700;color:var(--accent3);" id="wheel-answer-text">-</div>
+      <div style="font-size:16px;font-weight:700;color:var(--accent3);" id="wheel-answer-text">-</div>
+      <img id="wheel-answer-image" src="" alt="" style="display:none;max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;object-fit:contain;">
     </div>
     <div class="wheel-actions">
       <button class="wheel-btn wheel-btn-reveal" onclick="wheelRevealAnswer()">إظهار الإجابة</button>
@@ -1658,6 +1661,8 @@ cg-board { box-sizing: content-box; }
   </div>
   <div class="fw-question-box" id="fw-question-box">
     <div class="fw-q-text" id="fw-q-text">السؤال</div>
+    <img id="fw-q-image" src="" alt="" style="display:none;max-width:100%;max-height:220px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border);object-fit:contain;">
+    <div id="fw-q-board" style="display:none;width:100%;max-width:300px;aspect-ratio:1/1;margin:0 auto 10px;direction:ltr!important;"></div>
     <div class="fw-timer-section" id="fw-timer-section">
       <div class="timer-ring-wrap" style="width:56px;height:56px;">
         <svg viewBox="0 0 68 68" style="transform:rotate(-90deg);width:100%;height:100%;">
@@ -1679,6 +1684,7 @@ cg-board { box-sizing: content-box; }
     <div class="fw-answer-box" id="fw-answer-box">
       <div class="fw-answer-label">الإجابة الصحيحة</div>
       <div class="fw-answer-text" id="fw-answer-text">-</div>
+      <img id="fw-answer-image" src="" alt="" style="display:none;max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;object-fit:contain;">
     </div>
   </div>
   <div class="fw-judge-grid" id="fw-judge-section" style="display:none;">
@@ -1706,7 +1712,7 @@ cg-board { box-sizing: content-box; }
           <div class="modal-question-text" id="modal-q-text">السؤال</div>
           <img id="modal-q-image" src="" alt="صورة السؤال" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid var(--border); object-fit: contain;">
           <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0; direction: ltr !important;"></div>
-		  <div id="fpl-card-container" style="display:none;"></div>
+          <div id="fpl-card-container" style="display:none;"></div>
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
       </div>
@@ -2905,7 +2911,7 @@ function _openQuestionModal(isDouble, q, cat) {
   
   const imgEl = document.getElementById('modal-q-image');
   const boardEl = document.getElementById('interactive-board');
-  
+
   // --- تأمين وبناء حاوية كارت الفانتازي إن لم تكن موجودة ---
   let fplEl = document.getElementById('fpl-card-container');
   if (!fplEl) {
@@ -2926,16 +2932,13 @@ function _openQuestionModal(isDouble, q, cat) {
   fplEl.style.display = 'none';
   futEl.style.display = 'none';
   
+  
   if (cat.category === "ألغاز شطرنج" && q.image && q.image.includes('fen=')) {
     const urlParams = new URLSearchParams(q.image.split('?')[1]);
     const fen = urlParams.get('fen');
     const color = urlParams.get('color') === 'black' ? 'b' : 'w';
     
-    if (imgEl) imgEl.style.display = 'none';
-    if (boardEl) boardEl.style.display = 'block';
-    
     renderInteractiveChess(fen, q.a, color);
-    
   } else if (q.fut_stats) {
     // ==========================================
     // كارت الألتيميت تيم (FIFA) - التصميم النظيف والمضبوط
@@ -3033,9 +3036,9 @@ function _openQuestionModal(isDouble, q, cat) {
     fplEl.style.display = 'block';
 
   } else {
-    // --- الأسئلة العادية ---
     if(boardEl) boardEl.style.display = 'none';
     
+    // --- 1. عرض صورة السؤال (يا إما الزووم لو موجودة، أو العادية) ---
     const questionImgUrl = q.zoomed_image_path || q.image;
     if (questionImgUrl) {
       imgEl.src = questionImgUrl.startsWith('http') ? questionImgUrl : '/' + questionImgUrl;
@@ -3046,12 +3049,13 @@ function _openQuestionModal(isDouble, q, cat) {
     }
   }
 
-  // --- الإجابة الأصلية ---
+  // --- 2. تجهيز صورة الإجابة (الصورة الأصلية اللي مش زوومد) ---
   const ansImgEl = document.getElementById('answer-original-image');
   const originalImgUrl = q.original_image_path || q.original_image;
   
   if (originalImgUrl) {
     ansImgEl.src = originalImgUrl.startsWith('http') ? originalImgUrl : '/' + originalImgUrl;
+    // هتفضل مخفية لحد ما تضغط "إظهار الإجابة"
     ansImgEl.style.display = 'block'; 
   } else {
     ansImgEl.style.display = 'none';
@@ -3099,6 +3103,7 @@ function _openQuestionModal(isDouble, q, cat) {
 
   document.getElementById('q-modal').classList.add('open');
 }
+
 function refreshModalPowers() {
   const cur = state.currentTurn;
   const other = cur === 1 ? 2 : 1;
@@ -3777,6 +3782,7 @@ async function startFinalWager() {
   }
 
   fwState.question = questionData?.question || null;
+  fwState.category = questionData?.category || '';
   fwState.t1Answered = false;
   fwState.t2Answered = false;
 
@@ -3818,8 +3824,18 @@ function fwStartQuestion() {
   document.getElementById('fw-wager-2').value = fwState.wager2;
   document.getElementById('fw-phase-bet').style.display = 'none';
 
-  document.getElementById('fw-q-text').textContent = fwState.question ? (fwState.question.q || fwState.question.question || '') : 'اسأل المضيف للحصول على السؤال';
-  document.getElementById('fw-answer-text').textContent = fwState.question ? (fwState.question.a || fwState.question.answer || '') : '—';
+  if (fwState.question) {
+    renderQuestionContent(fwState.question, fwState.category || '', {
+      text: 'fw-q-text', image: 'fw-q-image', board: 'fw-q-board',
+      answerText: 'fw-answer-text', answerImage: 'fw-answer-image'
+    });
+  } else {
+    document.getElementById('fw-q-text').textContent = 'اسأل المضيف للحصول على السؤال';
+    document.getElementById('fw-answer-text').textContent = '—';
+  }
+  // Reset fw answer visibility
+  document.getElementById('fw-answer-box').classList.remove('shown');
+  document.getElementById('fw-judge-section').style.display = 'none';
   document.getElementById('fw-question-box').classList.add('shown');
   document.getElementById('fw-btn-t1-timer').disabled = false;
 
@@ -4280,9 +4296,10 @@ async function onCatChosen(catIdx) {
       return;
     }
     wheelState.question = qData.question;
-    document.getElementById('wheel-q-cat-label').textContent = `📂 ${catName}`;
-    document.getElementById('wheel-q-text').textContent = qData.question.q || qData.question.question || '';
-    document.getElementById('wheel-answer-text').textContent = qData.question.a || qData.question.answer || '';
+    renderQuestionContent(qData.question, catName, {
+      text: 'wheel-q-text', image: 'wheel-q-image', board: 'wheel-q-board',
+      answerText: 'wheel-answer-text', answerImage: 'wheel-answer-image', catLabel: 'wheel-q-cat-label'
+    });
     // Reset timer
     clearInterval(wheelTimerInterval);
     document.getElementById('wheel-timer-num').textContent = '60';
@@ -4295,6 +4312,82 @@ async function onCatChosen(catIdx) {
 }
 
 let wheelTimerInterval = null;
+
+// ============================================================
+// SHARED QUESTION CONTENT RENDERER (wheel + wager)
+// ============================================================
+function renderQuestionContent(q, catName, ids) {
+  // ids: { text, image, board, answerText, answerImage, catLabel }
+  const imgEl   = document.getElementById(ids.image);
+  const boardEl = document.getElementById(ids.board);
+  const textEl  = document.getElementById(ids.text);
+  const ansTextEl  = document.getElementById(ids.answerText);
+  const ansImgEl   = ids.answerImage ? document.getElementById(ids.answerImage) : null;
+  const catLabelEl = ids.catLabel ? document.getElementById(ids.catLabel) : null;
+
+  if (catLabelEl) catLabelEl.textContent = `📂 ${catName}`;
+  textEl.textContent = q.q || q.question || '';
+
+  // Chess board
+  if (catName === 'ألغاز شطرنج' && q.image && q.image.includes('fen=')) {
+    if (imgEl) imgEl.style.display = 'none';
+    if (boardEl) {
+      boardEl.style.display = 'block';
+      const urlParams = new URLSearchParams(q.image.split('?')[1]);
+      const fen = urlParams.get('fen');
+      const colorChar = urlParams.get('color') === 'black' ? 'b' : 'w';
+      // Render chess into the specific board element
+      renderChessInto(boardEl, fen, q.a, colorChar);
+    }
+  } else {
+    if (boardEl) boardEl.style.display = 'none';
+    const qImgUrl = q.zoomed_image_path || q.image;
+    if (imgEl) {
+      if (qImgUrl) {
+        imgEl.src = qImgUrl.startsWith('http') ? qImgUrl : '/' + qImgUrl;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+        imgEl.src = '';
+      }
+    }
+  }
+
+  // Answer text
+  if (ansTextEl) ansTextEl.textContent = q.a || q.answer || '';
+
+  // Answer image
+  const origImgUrl = q.original_image_path || q.original_image;
+  if (ansImgEl) {
+    if (origImgUrl) {
+      ansImgEl.src = origImgUrl.startsWith('http') ? origImgUrl : '/' + origImgUrl;
+      ansImgEl.style.display = 'block';
+    } else {
+      ansImgEl.style.display = 'none';
+      ansImgEl.src = '';
+    }
+  }
+}
+
+function renderChessInto(boardEl, fen, correctAns, turnChar) {
+  boardEl.innerHTML = '';
+  setTimeout(() => {
+    const gameInst = new Chess(fen);
+    const color = turnChar === 'b' ? 'black' : 'white';
+    const dests = new Map();
+    gameInst.SQUARES.forEach(s => {
+      const ms = gameInst.moves({square: s, verbose: true});
+      if (ms.length) dests.set(s, ms.map(m => m.to));
+    });
+    import('https://cdn.jsdelivr.net/npm/chessground@8.3.1/+esm').then(module => {
+      module.Chessground(boardEl, {
+        fen, orientation: color, turnColor: color,
+        movable: { color, free: false, dests, showDests: true },
+        drawable: { enabled: true, visible: true }
+      });
+    }).catch(()=>{});
+  }, 300);
+}
 
 function wheelStartTimer() {
   clearInterval(wheelTimerInterval);
