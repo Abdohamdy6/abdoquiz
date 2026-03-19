@@ -2896,7 +2896,6 @@ function updateMiniScore(bumpTeam) {
   if (bumpTeam === 2) { s2.classList.remove('mms-score-bump'); void s2.offsetWidth; s2.classList.add('mms-score-bump'); }
 }
 
-
 // ============================================================
 // QUESTION MODAL
 // ============================================================
@@ -2959,7 +2958,7 @@ function _openQuestionModal(isDouble, q, cat) {
       clubDisplay = `<div style="font-size:11px; font-weight:900; text-align:center; word-wrap:break-word; max-width:60px;">${fs.Club}</div>`;
     }
 
-    // 🌟 الكارت بالكامل (بنظام الـ Flexbox لمنع التداخل تماماً وبدون الجنسية)
+    // 🌟 الكارت بالكامل (بعد التعديل: إضافة علامة الاستفهام وحذف النجوم)
     futEl.innerHTML = `
       <div class="fut-card" style="width: 260px; height: auto; background: linear-gradient(135deg, #f9d976 0%, #e9b646 30%, #fff2a8 50%, #e9b646 70%, #f9d976 100%); border: 2px solid #fff; border-radius: 12px; padding: 15px 20px; margin: 20px auto 0; color: #3e2804; box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.6); font-family: Arial, sans-serif; text-transform: uppercase; direction: ltr; display: flex; flex-direction: column;">
         
@@ -2967,13 +2966,13 @@ function _openQuestionModal(isDouble, q, cat) {
           ${fs.Version}
         </div>
         
-        <div style="display: flex; flex: 1; margin-bottom: 15px;">
+        <div style="display: flex; flex: 1; margin-bottom: 15px; align-items: center;">
           <div style="display: flex; flex-direction: column; align-items: center; width: 60px;">
             <div style="font-size: 44px; font-weight: 900; line-height: 0.9;">${fs.OVR}</div>
             <div style="font-size: 16px; font-weight: 700; margin-top: 4px; margin-bottom: 8px;">${fs.Position}</div>
             ${clubDisplay}
           </div>
-          <div style="flex: 1;"></div>
+          <div style="flex: 1; display: flex; justify-content: center; align-items: center; font-size: 80px; font-weight: 900; opacity: 0.4; color: #3e2804;">?</div>
         </div>
         
         <div style="border-top: 2px solid rgba(62, 40, 4, 0.2); padding-top: 12px;">
@@ -2989,11 +2988,6 @@ function _openQuestionModal(isDouble, q, cat) {
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PHY}</span><span style="font-weight: 400; font-size: 15px;">PHY</span></div>
             </div>
           </div>
-        </div>
-        
-        <div style="display: flex; justify-content: center; gap: 25px; margin-top: 12px; padding-top: 10px; border-top: 2px solid rgba(62, 40, 4, 0.2); font-size: 15px; font-weight: 900;">
-          <div>${fs.SM || '4'}★ SM</div>
-          <div>${fs.WF || '4'}★ WF</div>
         </div>
       </div>
     `;
