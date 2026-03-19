@@ -1,0 +1,705 @@
+{
+  "category": "خمن الدولة من الخريطة ",
+  "questions": [
+    {
+      "points": 200,
+      "desc": "locator map of Egypt highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Egypt_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "مصر"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Saudi Arabia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Saudi_Arabia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "السعودية"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Italy highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Italy_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "إيطاليا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Brazil highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Brazil_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "البرازيل"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Australia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Australia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أستراليا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of United States highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/USA_orthographic.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الولايات المتحدة الأمريكية"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Russia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Russian_Federation_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "روسيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of India highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/India_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الهند"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of China highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/78/People%27s_Republic_of_China_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الصين"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of United Kingdom highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/United_Kingdom_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "المملكة المتحدة (بريطانيا)"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of South Africa highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/South_Africa_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "جنوب أفريقيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Algeria highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Algeria_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الجزائر"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Canada highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Canada_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كندا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of France highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/France_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "فرنسا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Germany highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Germany_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "ألمانيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Japan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Japan_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "اليابان"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Argentina highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Argentina_%28including_claimed_territories%2C_orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الأرجنتين"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Mexico highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Mexico_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "المكسيك"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Spain highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/Spain_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "إسبانيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Turkey highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Turkey_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "تركيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Morocco highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Morocco_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "المغرب"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Sudan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sudan_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "السودان"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Iraq highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Iraq_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "العراق"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Yemen highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Yemen_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "اليمن"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Libya highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Libya_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "ليبيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Syria highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Syria_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "سوريا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Somalia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Somalia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الصومال"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Oman highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Oman_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "سلطنة عُمان"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Madagascar highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Madagascar_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "مدغشقر"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Indonesia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Indonesia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "إندونيسيا"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Iran highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Iran_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "إيران"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Sweden highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Sweden_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "السويد"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Norway highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Norway_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "النرويج"
+    },
+    {
+      "points": 200,
+      "desc": "locator map of Greece highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Locator_map_of_Greece.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "اليونان"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Chile highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Chile_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "تشيلي"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Peru highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Peru_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بيرو"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Colombia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Colombia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كولومبيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Venezuela highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Venezuela_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "فنزويلا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Nigeria highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Nigeria_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "نيجيريا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Kenya highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Kenya_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كينيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Ethiopia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Ethiopia_%28Africa_orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "إثيوبيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Tanzania highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Tanzania_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "تنزانيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Democratic Republic of the Congo highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Democratic_Republic_of_the_Congo_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الكونغو الديمقراطية"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Chad highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Chad_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "تشاد"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Mali highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Mali_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "مالي"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Mauritania highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Mauritania_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "موريتانيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Niger highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/88/Niger_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "النيجر"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Angola highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/89/Angola_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أنجولا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Pakistan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Pakistan_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "باكستان"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Afghanistan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Afghanistan_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أفغانستان"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Bangladesh highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Bangladesh_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بنجلاديش"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Thailand highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Thailand_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "تايلاند"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Vietnam highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Vietnam_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "فيتنام"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Malaysia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Malaysia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "ماليزيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Philippines highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Philippines_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الفلبين"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of South Korea highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/South_Korea_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كوريا الجنوبية"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of North Korea highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/North_Korea_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كوريا الشمالية"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of New Zealand highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/New_Zealand_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "نيوزيلندا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Poland highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Poland_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بولندا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Ukraine highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ukraine_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أوكرانيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Romania highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Romania_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "رومانيا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Portugal highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Portugal_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "البرتغال"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Ireland highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Locator_map_of_Ireland.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أيرلندا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Switzerland highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/Switzerland_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "سويسرا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Austria highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Austria_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "النمسا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Finland highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Finland_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "فنلندا"
+    },
+    {
+      "points": 400,
+      "desc": "locator map of Denmark highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Denmark_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الدنمارك"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Cameroon highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Cameroon_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الكاميرون"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Senegal highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Senegal_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "السنغال"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Ivory Coast highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/C%C3%B4te_d%27Ivoire_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كوت ديفوار (ساحل العاج)"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Ghana highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Ghana_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "غانا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Zimbabwe highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Zimbabwe_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "زيمبابوي"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Zambia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Zambia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "زامبيا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Uganda highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Uganda_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أوغندا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Rwanda highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Rwanda_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "رواندا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Botswana highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Botswana_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بوتسوانا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Namibia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Namibia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "ناميبيا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Mozambique highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mozambique_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "موزمبيق"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Kazakhstan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Kazakhstan_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كازاخستان"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Uzbekistan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BB%D0%BE%D0%B1%D1%83%D1%81%D0%B5.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أوزبكستان"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Turkmenistan highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Turkmenistan_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "تركمانستان"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Mongolia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Mongolia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "منغوليا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Nepal highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Nepal_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "نيبال"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Myanmar highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Myanmar_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "ميانمار (بورما)"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Cambodia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/91/Location_Cambodia_ASEAN.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كمبوديا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Laos highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Laos_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "لاوس"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Papua New Guinea highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/79/Papua_New_Guinea_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بابوا غينيا الجديدة"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Bolivia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Bolivia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بوليفيا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Ecuador highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Ecuador_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "الإكوادور"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Paraguay highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Paraguay_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "باراجواي"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Uruguay highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Uruguay_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أوروجواي"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Guyana highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Guyana_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "جيانا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Cuba highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/Cuba_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "كوبا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Iceland highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Iceland_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "أيسلندا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Belarus highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Belarus_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بيلاروسيا (روسيا البيضاء)"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Hungary highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Locator_map_of_Hungary.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "المجر"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Czechia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Czech_Republic_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "التشيك"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Slovakia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Locator_map_of_Slovakia.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "سلوفاكيا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Bulgaria highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bulgaria_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "بلغاريا"
+    },
+    {
+      "points": 600,
+      "desc": "locator map of Serbia highlighted blank no text",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Serbia_%28orthographic_projection%29.svg",
+      "q": "ما اسم الدولة المحددة في الخريطة؟",
+      "a": "صربيا"
+    }
+  ]
+}
