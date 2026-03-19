@@ -1327,6 +1327,23 @@ cg-board { box-sizing: content-box; }
     <div style="font-size:11px;color:#f59e0b;letter-spacing:2px;margin-bottom:6px;">❓ السؤال الحاسم</div>
     <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;" id="wheel-q-cat-label"></div>
     <div class="wheel-q-text" id="wheel-q-text">السؤال</div>
+    <!-- TIMER -->
+    <div class="timer-row" id="wheel-timer-row" style="margin-bottom:12px;">
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 68 68">
+          <circle class="timer-circle-bg" cx="34" cy="34" r="30"/>
+          <circle class="timer-circle-fg" id="wheel-timer-ring" cx="34" cy="34" r="30"/>
+        </svg>
+        <div class="timer-num" id="wheel-timer-num">60</div>
+      </div>
+      <div class="timer-info">
+        <div class="timer-label" id="wheel-timer-label">اضغط "بدأ الوقت" للبدء</div>
+        <div class="timer-team-indicator" id="wheel-timer-team"></div>
+      </div>
+    </div>
+    <div class="wheel-actions" style="margin-bottom:8px;">
+      <button class="wheel-btn wheel-btn-spin" id="wheel-start-timer-btn" onclick="wheelStartTimer()">⏱ بدأ الوقت</button>
+    </div>
     <div class="wheel-answer-box" id="wheel-answer-box">
       <div style="font-size:11px;color:var(--accent3);letter-spacing:2px;margin-bottom:4px;">الإجابة الصحيحة</div>
       <div style="font-size:17px;font-weight:700;color:var(--accent3);" id="wheel-answer-text">-</div>
@@ -4030,11 +4047,57 @@ async function onCatChosen(catIdx) {
     document.getElementById('wheel-q-cat-label').textContent = `📂 ${catName}`;
     document.getElementById('wheel-q-text').textContent = qData.question.q || qData.question.question || '';
     document.getElementById('wheel-answer-text').textContent = qData.question.a || qData.question.answer || '';
+    // Reset timer
+    clearInterval(wheelTimerInterval);
+    document.getElementById('wheel-timer-num').textContent = '60';
+    document.getElementById('wheel-timer-num').style.color = '';
+    document.getElementById('wheel-timer-label').textContent = 'اضغط "بدأ الوقت" للبدء';
+    document.getElementById('wheel-start-timer-btn').disabled = false;
+    setWheelTimerRing(60, 60);
     document.getElementById('wheel-question-box').classList.add('shown');
   }, 1800);
 }
 
+let wheelTimerInterval = null;
+
+function wheelStartTimer() {
+  clearInterval(wheelTimerInterval);
+  document.getElementById('wheel-start-timer-btn').disabled = true;
+  let t = 60;
+  document.getElementById('wheel-timer-num').textContent = t;
+  document.getElementById('wheel-timer-num').style.color = '';
+  document.getElementById('wheel-timer-label').textContent = `دور ${state.teams[wheelState.losingTeam]?.name || ''}`;
+  setWheelTimerRing(60, 60);
+  SFX.play('start');
+
+  wheelTimerInterval = setInterval(() => {
+    t--;
+    document.getElementById('wheel-timer-num').textContent = t;
+    setWheelTimerRing(t, 60);
+    if (t <= 10 && t > 0) {
+      SFX.play('tick');
+      document.getElementById('wheel-timer-num').style.color = '#ef4444';
+      const row = document.getElementById('wheel-timer-row');
+      row.classList.remove('timer-warning-anim'); void row.offsetWidth;
+      row.classList.add('timer-warning-anim');
+    }
+    if (t <= 0) {
+      clearInterval(wheelTimerInterval);
+      document.getElementById('wheel-timer-label').textContent = 'انتهى الوقت!';
+      SFX.play('timeout');
+    }
+  }, 1000);
+}
+
+function setWheelTimerRing(t, total) {
+  const ring = document.getElementById('wheel-timer-ring');
+  if (!ring) return;
+  ring.style.strokeDashoffset = 188 - (t / total) * 188;
+  ring.style.stroke = t <= 10 ? '#ef4444' : t <= 20 ? '#f59e0b' : '#f59e0b';
+}
+
 function wheelRevealAnswer() {
+  clearInterval(wheelTimerInterval);
   document.getElementById('wheel-answer-box').classList.add('shown');
   document.getElementById('wheel-judge-row').style.display = 'grid';
 }
@@ -4086,6 +4149,7 @@ function showWheelPlayerPick(losingTeam) {
 }
 
 function applyWheelPrize(losingTeam, extra) {
+  clearInterval(wheelTimerInterval);
   const ov = document.getElementById('wheel-overlay');
   const prize = WHEEL_PRIZES[wheelState.prizeIndex];
   const before1 = state.scores[1], before2 = state.scores[2];
