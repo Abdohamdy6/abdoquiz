@@ -1071,6 +1071,73 @@ cg-board { box-sizing: content-box; }
 .wheel-player-btn { width:100%; padding:10px 14px; background:var(--surface2); border:1px solid var(--border); border-radius:10px; color:var(--text); font-family:'Cairo',sans-serif; font-size:14px; cursor:pointer; transition:all .2s; margin-bottom:8px; text-align:center; }
 .wheel-player-btn:hover { border-color:#a855f7; background:rgba(168,85,247,.1); color:#a855f7; font-weight:700; }
 
+/* ========== FPL CARD STYLE ========== */
+.fpl-card {
+  background: linear-gradient(135deg, #37003c 0%, #1a001d 100%);
+  border: 2px solid #00ff85;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 20px auto 0;
+  color: white;
+  box-shadow: 0 15px 35px rgba(0, 255, 133, 0.15), inset 0 0 20px rgba(2, 239, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Tajawal', sans-serif;
+  max-width: 400px;
+  animation: fpl-card-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  direction: ltr; /* لضمان ظهور الأرقام والكلمات الإنجليزية بشكل سليم */
+}
+@keyframes fpl-card-in {
+  from { transform: scale(0.8) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+/* تأثير اللمعان على الكارت */
+.fpl-card::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(30deg);
+  animation: fpl-shimmer 4s infinite linear;
+  pointer-events: none;
+}
+@keyframes fpl-shimmer {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+.fpl-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 12px; margin-bottom: 20px;
+}
+.fpl-season {
+  background: #02efff; color: #37003c; padding: 4px 12px;
+  border-radius: 14px; font-weight: 900; font-size: 13px; letter-spacing: 1px;
+}
+.fpl-pos {
+  font-size: 18px; font-weight: 900; color: #eaeaeb;
+  background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 8px;
+}
+.fpl-total-pts { text-align: center; margin-bottom: 24px; position: relative; }
+.fpl-pts-val {
+  font-size: 72px; font-weight: 900; color: #00ff85; line-height: 1;
+  text-shadow: 0 0 25px rgba(0, 255, 133, 0.6);
+}
+.fpl-pts-lbl {
+  font-size: 14px; color: #02efff; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 3px; margin-top: 4px;
+}
+.fpl-stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.fpl-stat-box {
+  background: rgba(255, 255, 255, 0.05); padding: 12px 8px;
+  border-radius: 12px; text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s;
+}
+.fpl-stat-box:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.1); border-color: #00ff85; }
+.fpl-stat-val { font-size: 20px; font-weight: 900; color: #fff; }
+.fpl-stat-lbl { font-size: 10px; color: #02efff; margin-top: 5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
 </style>
 </head>
 <body>
@@ -1589,6 +1656,7 @@ cg-board { box-sizing: content-box; }
           <div class="modal-question-text" id="modal-q-text">السؤال</div>
           <img id="modal-q-image" src="" alt="صورة السؤال" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid var(--border); object-fit: contain;">
           <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0; direction: ltr !important;"></div>
+		  <div id="fpl-card-container" style="display:none;"></div>
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
       </div>
@@ -2788,12 +2856,68 @@ function _openQuestionModal(isDouble, q, cat) {
   const imgEl = document.getElementById('modal-q-image');
   const boardEl = document.getElementById('interactive-board');
   
+  // --- تأمين وبناء حاوية كارت الفانتازي إن لم تكن موجودة ---
+  let fplEl = document.getElementById('fpl-card-container');
+  if (!fplEl) {
+    fplEl = document.createElement('div');
+    fplEl.id = 'fpl-card-container';
+    // إضافتها بعد نص السؤال مباشرة ليكون ترتيبها سليماً
+    document.getElementById('modal-q-text').after(fplEl);
+  }
+  // إخفائها افتراضياً حتى لا تظهر في الأسئلة العادية
+  fplEl.style.display = 'none';
+  
   if (cat.category === "ألغاز شطرنج" && q.image && q.image.includes('fen=')) {
     const urlParams = new URLSearchParams(q.image.split('?')[1]);
     const fen = urlParams.get('fen');
     const color = urlParams.get('color') === 'black' ? 'b' : 'w';
     
+    if (imgEl) imgEl.style.display = 'none';
+    if (boardEl) boardEl.style.display = 'block';
+    
     renderInteractiveChess(fen, q.a, color);
+    
+  } else if (q.stats) {
+    // ==========================================
+    // كارت الفانتازي (يظهر كل الإحصائيات أوتوماتيكياً)
+    // ==========================================
+    if (boardEl) boardEl.style.display = 'none';
+    if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
+    
+    let statsHtml = `
+      <div class="fpl-card">
+        <div class="fpl-header">
+          <span class="fpl-season">${q.stats['Season'] || q.stats['الموسم'] || 'Unknown'}</span>
+          <span class="fpl-pos">${q.stats['Position'] || q.stats['المركز'] || 'PLY'}</span>
+        </div>
+        <div class="fpl-total-pts">
+          <div class="fpl-pts-val">${q.stats['Total Points'] || q.stats['إجمالي النقاط'] || 0}</div>
+          <div class="fpl-pts-lbl">Total Points</div>
+        </div>
+        <div class="fpl-stats-grid">
+    `;
+
+    // استثناء القيم التي تم عرضها بالأعلى بحجم كبير
+    const excludedKeys = ['Season', 'الموسم', 'Position', 'المركز', 'Total Points', 'إجمالي النقاط'];
+    
+    // سحب باقي الإحصائيات (نسبة الملكية، الكلين شيت، السعر.. إلخ) وعرضها في المربعات الصغيرة
+    for (const [key, value] of Object.entries(q.stats)) {
+      if (!excludedKeys.includes(key)) {
+        if (value !== "N/A" && value !== "") {
+          statsHtml += `
+            <div class="fpl-stat-box">
+              <div class="fpl-stat-val">${value}</div>
+              <div class="fpl-stat-lbl">${key}</div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    statsHtml += `</div></div>`;
+    fplEl.innerHTML = statsHtml;
+    fplEl.style.display = 'block';
+
   } else {
     if(boardEl) boardEl.style.display = 'none';
     
@@ -2862,7 +2986,6 @@ function _openQuestionModal(isDouble, q, cat) {
 
   document.getElementById('q-modal').classList.add('open');
 }
-
 function refreshModalPowers() {
   const cur = state.currentTurn;
   const other = cur === 1 ? 2 : 1;
