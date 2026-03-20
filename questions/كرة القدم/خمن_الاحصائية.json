@@ -1,0 +1,1085 @@
+{
+  "category": "خمن الإحصائية 📊",
+  "questions": [
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2016/2017.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Lucas Vázquez و Neymar (4 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester United و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Yaya Touré (3 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Croatia في UEFA Euro 2024.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Josip Stanišić (12 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "César Azpilicueta (16 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و Germany في UEFA Euro 2020.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Leon Goretzka (3 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2016/2017.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Sergio Busquets (66 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و Germany في UEFA Euro 2020.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Rúben Dias (14 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Sergio Agüero (5 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Juanfran (15 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "César Azpilicueta (58 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Jamal Musiala (8 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "César Azpilicueta و Joško Gvardiol (17 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2014/2015.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Dani Alves (72 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Per Mertesacker (14 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Cesc Fàbregas (60 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و Croatia في UEFA Euro 2020.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Luka Modrić (4 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Croatia و England في FIFA World Cup 2018 (Semi-finals).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Kieran Trippier و Marcelo Brozović (4 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Gabi (7 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Mamadou Sakho (67 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Casemiro (16 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Héctor Bellerín (12 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Dele Alli و Francis Joseph Coquelin (4 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2018.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi (4 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Niclas Füllkrug (6 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Brazil في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Richarlison (4 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Netherlands و Argentina في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Lionel Messi (7 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Roberto Firmino (6 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2020.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Cristiano Ronaldo (5 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Netherlands و France في UEFA Euro 2024.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Adrien Rabiot و N'Golo Kanté (3 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Danny Welbeck (5 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2008/2009 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Carles Puyol (23 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Aymeric Laporte (123 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Christian Benteke (6 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Marc Cucurella (14 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Aaron Ramsey (4 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Barcelona في Champions League 2014/2015 (Final).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Luis Suárez (7 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Dejan Lovren (21 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Daniel Olmo و Lamine Yamal (3 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Italy في UEFA Euro 2024.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Rodri (93 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Sergio Ramos (94 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Daniel Olmo و Nico Williams (3 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2018/2019.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gerard Piqué (19 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Emre Can و Adam Lallana (3 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Croatia و England في FIFA World Cup 2018 (Semi-finals).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Marcus Rashford و Josip Pivarić (3 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و France في UEFA Euro 2024 (Semi-finals).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Bradley Barcola (3 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Sergio Agüero (4 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2014/2015.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Lionel Messi (4 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Italy في UEFA Euro 2024.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Giacomo Raspadori (3 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Marcelo (6 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Ben Davies (18 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2016/2017.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gerard Piqué (14 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Liverpool في Champions League 2018/2019 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Dele Alli و Danny Rose (3 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2017/2018.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gerard Piqué (14 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Brazil في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Casemiro و Dejan Lovren (15 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Karim Benzema (4 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و England في FIFA World Cup 2018 (Semi-finals).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Kyle Walker (22 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Wayne Rooney (3 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2012/2013.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Xavi (112 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Benjamin Pavard (12 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Sergio Busquets (78 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester City و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Sergio Agüero (7 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Gabi (99 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2017/2018.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Luis Suárez (5 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Christian Eriksen و Erik Lamela (3 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Bacary Sagna (59 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2012/2013.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Luka Modrić (10 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2008/2009 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Xavi (4 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Liverpool في Champions League 2018/2019 (Final).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Jan Vertonghen (67 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Ivan Rakitić (78 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Netherlands و England في UEFA Euro 2024 (Semi-finals).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Declan Rice (88 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Giorgio Chiellini و Leonardo Bonucci (14 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2020/2021.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Éder Militão (15 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Nicolás Otamendi (20 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Nemanja Matić و Bastian Schweinsteiger (3 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2020.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "N'Golo Kanté (9 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "David Silva (57 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Liverpool في Champions League 2017/2018 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Casemiro (14 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Nicolás Otamendi (25 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Mousa Dembélé (5 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Baba Rahman (20 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Juventus و Barcelona في Champions League 2014/2015 (Final).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi (7 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester United و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Mesut Özil (6 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Aymeric Laporte و Robin Le Normand (80 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2022 (Semi-finals).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Dejan Lovren و Ivan Perišić (3 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Raphaël Varane (17 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2019/2020.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Marcelo و Daniel Carvajal (3 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2013/2014.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Lionel Messi (5 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Spain و Italy في UEFA Euro 2024.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Álvaro Morata (4 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Italy و England في UEFA Euro 2020 (Final).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Lorenzo Insigne (5 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Daley Blind (18 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Sergio Agüero (6 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Casemiro (18 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Liverpool و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Nicolás Otamendi و Vincent Kompany (17 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و Spain في FIFA World Cup 2018.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Nacho (4 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Aleksandar Kolarov (4 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Carles Puyol (17 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Pedro (5 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2011/2012.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Thiago Alcântara (92 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Lionel Messi (4 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Germany في UEFA Euro 2020.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Kylian Mbappé (4 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Roberto Firmino (4 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Christian Eriksen (4 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Luka Modrić (7 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2017/2018.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi و Sergi Roberto (4 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Kolo Touré (23 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Mesut Özil و Nacho Monreal (49 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Xavi (96 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2019/2020.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gerard Piqué (13 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Raphaël Varane (11 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Raheem Sterling (4 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Mamadou Sakho (22 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2008/2009 (Final).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Cristiano Ronaldo (6 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Aymeric Laporte (132 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Daniel Carvajal (3 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Germany في UEFA Euro 2020.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Raphaël Varane و Toni Kroos (14 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و France في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Dayotchanculle Upamecano (9 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Eden Hazard (5 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Croatia في FIFA World Cup 2018 (Final).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Marcelo Brozović (87 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Per Mertesacker (24 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Santi Cazorla (85 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Christian Eriksen و Dele Alli (4 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2012/2013.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Andrés Iniesta (109 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Andrés Iniesta (8 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2013/2014.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Andrés Iniesta (3 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Italy في UEFA Euro 2024.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Marc Cucurella و Giovanni Di Lorenzo (13 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Laurent Koscielny و Danny Welbeck (3 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Joshua Kimmich (5 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Croatia في UEFA Euro 2024.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Pedri و Lamine Yamal (3 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Martin Škrtel (23 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Dani Alves و Lionel Messi (3 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Croatia و Brazil في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Neymar (5 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Italy في UEFA Euro 2024.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Nicolò Barella (76 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Bastian Schweinsteiger (75 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Cesc Fàbregas (73 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Nathaniel Clyne (52 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Cristiano Ronaldo (7 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2022 (Semi-finals).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Mateo Kovačić (3 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين England و Germany في UEFA Euro 2020.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Raheem Sterling (4 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Branislav Ivanović (13 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2013/2014.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Karim Benzema (8 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Sergio Agüero (4 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Kyle Walker (18 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Cesc Fàbregas (73 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Netherlands و Argentina في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Jurriën Timber (13 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين England و Croatia في UEFA Euro 2020.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Šime Vrsaljko (13 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين England و Germany في UEFA Euro 2020.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Mats Hummels (77 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2020.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Paul Pogba (97 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2013/2014.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Xavi (106 تمريرة)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Borussia Dortmund و Bayern Munich في Champions League 2012/2013 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Thomas Müller (4 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Cristian Romero و Enzo Fernandez (16 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Harry Kane (8 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Rodri (95 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Kylian Mbappé (5 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2018.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Nicolás Tagliafico (67 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Aleksandar Kolarov (59 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Bacary Sagna (4 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Italy و England في UEFA Euro 2020 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Giovanni Di Lorenzo (15 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Alberto Moreno (5 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Luke Shaw و Jude Bellingham (12 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Yaya Touré (5 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Anthony Martial (4 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2018.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Ivan Rakitić (4 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Lucas Leiva (58 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و France في UEFA Euro 2024 (Semi-finals).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Aymeric Laporte (77 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Netherlands و France في UEFA Euro 2024.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Dayotchanculle Upamecano (110 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2022 (Semi-finals).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi (7 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Manchester City في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "James Milner (4 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Harry Kane (6 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2013/2014.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gerard Piqué (14 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Cristiano Ronaldo (6 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Chelsea في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Dejan Lovren (67 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Neymar (5 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين France و Germany في UEFA Euro 2020.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Antoine Griezmann (3 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2020/2021.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi (7 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Jan Vertonghen (18 تدخلات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Per Mertesacker (17 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2012/2013.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Thiago Alcântara و Lionel Messi (3 مراوغات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2019/2020.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Casemiro (4 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2018/2019.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Lionel Messi و Vinícius Júnior (6 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Willian و Juan Mata (4 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Gareth Bale (10 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Michael Carrick (95 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Liverpool في Champions League 2017/2018 (Final).. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "James Milner و Marcelo (3 فرص)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Philippe Coutinho (4 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Bayern Munich و Chelsea في Champions League 2011/2012 (Final).. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Philipp Lahm (82 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Laurent Koscielny (16 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و Spain في FIFA World Cup 2018.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Sergio Ramos (112 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و Germany في UEFA Euro 2020.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Joshua Kimmich (3 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Diego Costa (6 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Croatia و Italy في UEFA Euro 2024.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Marin Pongracic (14 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Willian (4 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Diego Costa و Erik Lamela (4 فرص)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Tottenham Hotspur في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Sergio Agüero (5 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Borussia Dortmund و Bayern Munich في Champions League 2012/2013 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Jérôme Boateng (13 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Borussia Dortmund و Bayern Munich في Champions League 2012/2013 (Final).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Mario Mandžukić (5 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Álvaro Morata (5 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2024 (Quarter-finals).. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Kylian Mbappé (5 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Mesut Özil (4 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Italy في UEFA Euro 2024.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Mateo Retegui و Luka Modrić (3 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Bayern Munich و Chelsea في Champions League 2011/2012 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "John Obi Mikel و Frank Lampard (18 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2014/2015.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi (7 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2016/2017.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Cristiano Ronaldo (6 تسديدات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب صناعة للفرص (Key Passes)؟",
+      "a": "Kevin De Bruyne (4 فرص)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2019/2020.. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Lionel Messi (8 مراوغات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2020/2021.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Clément Lenglet (91 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Niklas Süle و David Raum (15 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gabriel Paulista (22 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Alberto Moreno (58 تمريرة)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Cristiano Ronaldo (7 تسديدات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Barcelona في Champions League 2014/2015 (Final).. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Gerard Piqué (11 تدخلات)"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Niclas Füllkrug (3 تسديدات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2015/2016.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Casemiro (14 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من كان أكثر لاعب قياماً بالتدخلات الدفاعية الناجحة؟",
+      "a": "Nacho و Gerard Piqué (10 تدخلات)"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester United في Premier League 2015/2016.. من كان أكثر لاعب إتماماً للتمريرات الصحيحة؟",
+      "a": "Marcos Rojo (51 تمريرة)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين England و France في FIFA World Cup 2022 (Quarter-finals).. من كان أكثر لاعب إتماماً للمراوغات الناجحة؟",
+      "a": "Kylian Mbappé (4 مراوغات)"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester United و Liverpool في Premier League 2015/2016.. من كان أكثر لاعب تسديداً على المرمى؟",
+      "a": "Ashley Young (3 تسديدات)"
+    }
+  ]
+}
