@@ -5094,7 +5094,7 @@ function setupLineupGame(q) {
     pitchHtml += `<div class="pitch-line">`;
     linePlayers.forEach(p => {
       pitchHtml += `<div class="player-spot" id="lineup-player-${p.originalIndex}">
-        ${shirtSVG('?', p.pos, 'unknown')}
+        ${shirtSVG(p.number || '?', p.pos, '')}
         <div class="player-name">???</div>
       </div>`;
     });
