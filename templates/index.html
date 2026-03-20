@@ -3630,6 +3630,19 @@ function openQuestion(catIndex, qIndex) {
   if (btn.classList.contains('done')) return;
   const cat = state.gameData[catIndex];
   const q = cat.questions[qIndex];
+  const isLineup = q.type === 'lineup';
+
+  // كاتيجوري التشكيلات: مفيش خواص، مفيش double، مفيش dictator
+  if (isLineup) {
+    if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
+    state.activePower = null;
+    state.currentQ = {catIndex, qIndex, q, cat, isDouble: false, btnEl: btn};
+    state.selectedWinner = null;
+    SFX.play('open');
+    _openQuestionModal(false, q, cat);
+    return;
+  }
+
   const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qIndex;
 
   // Handle dictator: if pending, only the forcing team can click (they choose for opponent)
@@ -3846,7 +3859,10 @@ async function startFinalWager() {
   SFX.play('doubledrama');
 
   // Use selectedCategories which contains the actual file paths
-  const playedCats = state.selectedCategories.map(c => ({ file: c.file, name: c.name }));
+  // استبعاد كاتيجوري التشكيلات من الرهان الأخير
+  const playedCats = state.selectedCategories
+    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup'))
+    .map(c => ({ file: c.file, name: c.name }));
 
   // Build map of in-game question indices per file to exclude them
   const inGameIndices = {};
@@ -4288,7 +4304,10 @@ function drawCatWheel(rotationDeg) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const cx = canvas.width/2, cy = canvas.height/2, r = cx - 4;
-  const cats = state.selectedCategories;
+  // استبعاد كاتيجوري التشكيلات من العجلة
+  const cats = state.selectedCategories.filter((c, i) =>
+    !state.gameData[i]?.questions?.some(q => q.type === 'lineup')
+  );
   const n = cats.length;
   const arc = (Math.PI * 2) / n;
   const catColors = ['#6c63ff','#00d4aa','#ffd700','#ff6b9d','#4f8ef7','#8b5cf6'];
@@ -4344,8 +4363,13 @@ function spinCatWheel() {
   drawCatWheel(0);
   SFX.play('start');
 
-  const n = state.selectedCategories.length;
-  const catIdx = Math.floor(Math.random() * n);
+  // استبعاد كاتيجوري التشكيلات من العجلة
+  const eligibleIndices = state.selectedCategories
+    .map((c, i) => i)
+    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup'));
+  const n = eligibleIndices.length || state.selectedCategories.length;
+  const randomPick = Math.floor(Math.random() * n);
+  const catIdx = eligibleIndices[randomPick] ?? randomPick;
   const arc = 360 / n;
   const extraSpins = (5 + Math.floor(Math.random() * 3)) * 360;
   const catCenter = catIdx * arc + arc / 2;
