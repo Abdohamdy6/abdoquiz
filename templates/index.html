@@ -87,6 +87,8 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
 .page-header p { color:var(--text-dim); margin-top:8px; font-size:15px; }
 .selected-count { display:inline-block; background:var(--surface2); border:1px solid var(--border); border-radius:20px; padding:6px 20px; font-size:14px; margin-top:12px; }
 .selected-count span { color:var(--accent); font-weight:700; font-size:18px; }
+.sticky-pip { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--border); border:1px solid rgba(255,255,255,.1); transition:all .25s; }
+.sticky-pip.filled { background:var(--accent); border-color:var(--accent); box-shadow:0 0 6px rgba(108,99,255,.6); }
 .group-section { margin-bottom:32px; }
 .group-title { font-size:14px; font-weight:700; color:var(--text-dim); letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; padding-right:12px; border-right:3px solid var(--accent); }
 .categories-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
@@ -1359,8 +1361,8 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 @keyframes gm-gw { from{transform:scale(.15) rotate(-20deg);opacity:0} to{transform:scale(1);opacity:1} }
 @keyframes gm-fu { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 .gm-goal-word { font-size:50px; font-weight:900; color:#ffd700; letter-spacing:6px; animation:gm-gw .55s cubic-bezier(.34,1.56,.64,1) both; }
-.gm-goal-sub  { font-size:11px; color:rgba(255,255,255,.55); animation:gm-fu .4s ease .35s both; }
-.gm-goal-name { font-size:20px; font-weight:900; color:white; animation:gm-fu .4s ease .48s both; }
+.gm-goal-name { font-size:22px; font-weight:900; color:white; animation:gm-fu .4s ease .35s both; text-align:center; padding:0 10px; }
+.gm-goal-sub  { font-size:13px; color:rgba(255,255,255,.7); animation:gm-fu .4s ease .55s both; font-weight:600; letter-spacing:1px; }
 /* Progress dots */
 .gm-dots-row { display:flex; align-items:center; justify-content:space-between; width:100%; max-width:340px; }
 .gm-dots-lbl { font-size:10.5px; color:var(--text-dim); }
@@ -1470,6 +1472,26 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 </div>
 
 <div id="categories-page" class="page">
+  <!-- Sticky floating counter — only visible when scrolled on this page -->
+  <div id="cat-sticky-bar" style="
+    display:none; position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    z-index:900; background:var(--surface); border:1px solid var(--border);
+    border-radius:40px; padding:10px 24px; box-shadow:0 8px 32px rgba(0,0,0,.55);
+    backdrop-filter:blur(10px); align-items:center; gap:14px;
+    font-family:'Cairo',sans-serif; white-space:nowrap;">
+    <span style="color:var(--text-dim);font-size:13px;">تم اختيار</span>
+    <span id="sel-count-sticky" style="font-size:22px;font-weight:900;color:var(--accent);line-height:1;">0</span>
+    <span style="color:var(--text-dim);font-size:13px;">/ 6</span>
+    <div id="cat-sticky-pips" style="display:flex;gap:5px;margin-right:4px;">
+      <span class="sticky-pip"></span><span class="sticky-pip"></span><span class="sticky-pip"></span>
+      <span class="sticky-pip"></span><span class="sticky-pip"></span><span class="sticky-pip"></span>
+    </div>
+    <button onclick="startGame()" id="btn-start-sticky" disabled style="
+      background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border:none;
+      border-radius:20px;padding:7px 18px;font-family:'Cairo',sans-serif;font-size:13px;
+      font-weight:700;cursor:pointer;opacity:0.4;transition:all .3s;">ابدأ 🎮</button>
+  </div>
+
   <div style="max-width:1100px;margin:0 auto;padding:40px 20px;">
     <button class="btn-back" onclick="goBack('setup')">← رجوع</button>
     <div class="page-header">
@@ -1921,8 +1943,8 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
                   <canvas class="gm-conf-canvas" id="gm-conf-canvas"></canvas>
                   <div class="gm-goal-overlay" id="gm-goal-overlay">
                     <div class="gm-goal-word">GOAL!</div>
-                    <div class="gm-goal-sub">سجّل الهدف</div>
-                    <div class="gm-goal-name">-</div>
+                    <div class="gm-goal-name" id="gm-goal-name">-</div>
+                    <div class="gm-goal-sub" id="gm-goal-sub">سجّل الهدف ⚽</div>
                   </div>
               </div>
               <div class="gm-legend">
@@ -2555,6 +2577,13 @@ function toggleCategory(card) {
   const count = state.selectedCategories.length;
   document.getElementById('sel-count').textContent = count;
   document.getElementById('btn-start-game').disabled = count!==6;
+  // sync sticky bar
+  const stickyCount = document.getElementById('sel-count-sticky');
+  if (stickyCount) stickyCount.textContent = count;
+  const btnSticky = document.getElementById('btn-start-sticky');
+  if (btnSticky) { btnSticky.disabled = count!==6; btnSticky.style.opacity = count===6?'1':'0.4'; btnSticky.style.cursor = count===6?'pointer':'not-allowed'; }
+  const pips = document.querySelectorAll('#cat-sticky-pips .sticky-pip');
+  pips.forEach((p,i) => { if(i<count) p.classList.add('filled'); else p.classList.remove('filled'); });
 }
 
 // ============================================================
@@ -5078,6 +5107,29 @@ function declineShield() {
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(`${name}-page`).classList.add('active');
+  // manage sticky bar scroll listener
+  const stickyBar = document.getElementById('cat-sticky-bar');
+  if (name === 'categories') {
+    window._catScrollHandler = () => {
+      if (!stickyBar) return;
+      const header = document.querySelector('#categories-page .page-header');
+      if (!header) { stickyBar.style.display='none'; return; }
+      const rect = header.getBoundingClientRect();
+      // Show when the header count badge is scrolled out of view
+      if (rect.bottom < 0) {
+        stickyBar.style.display = 'flex';
+      } else {
+        stickyBar.style.display = 'none';
+      }
+    };
+    window.addEventListener('scroll', window._catScrollHandler);
+  } else {
+    if (window._catScrollHandler) {
+      window.removeEventListener('scroll', window._catScrollHandler);
+      window._catScrollHandler = null;
+    }
+    if (stickyBar) stickyBar.style.display = 'none';
+  }
 }
 function goBack(to){showPage(to);}
 // ============================================================
@@ -5874,7 +5926,14 @@ async function playGoalAnimation(){
   gmState.trailOn=false;
   await new Promise(r=>setTimeout(r,280));
   const overlay=document.getElementById('gm-goal-overlay');
-  overlay.querySelector('.gm-goal-name').textContent=ans;
+
+  // Detect question type: scoring or assisting
+  const qText = (q.q || '').toLowerCase();
+  const isAboutAssist = qText.includes('صنع') || qText.includes('صانع') || qText.includes('أسّس') || qText.includes('تمريرة') || q.ask_about === 'assister' || q.ask_about === 'assist';
+  const actionText = isAboutAssist ? 'سجّل الهدف ⚽' : 'صنع الهدف 🎯';
+
+  overlay.querySelector('#gm-goal-name').textContent = 'اللاعب ' + ans;
+  overlay.querySelector('#gm-goal-sub').textContent = actionText;
   overlay.style.display='flex';
   gmLaunchConfetti();
   document.getElementById('btn-replay-goal').style.display='inline-block';
