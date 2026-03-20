@@ -5753,7 +5753,6 @@ function setupGoalMapVisuals(){
   const ball=document.getElementById('match-ball');
   if(ball) ball.style.display='none';
   gmClearPlayers(); gmState.trail=[]; gmState.trailOn=false; gmState.animating=false;
-  gmInitCanvas('gm-trail-canvas'); gmInitCanvas('gm-conf-canvas');
 
   const q=state.currentQ?state.currentQ.q:null;
   if(q&&q.chain){
@@ -5763,12 +5762,29 @@ function setupGoalMapVisuals(){
     const ratio=dataH/dataW*(80/120)*1.15;
     const container=document.getElementById('pitch-container');
     if(container) container.style.aspectRatio=`1 / ${Math.max(0.75,Math.min(2.2,ratio))}`;
-    setTimeout(()=>{ gmDrawMarkings(); gmInitCanvas('gm-trail-canvas'); gmInitCanvas('gm-conf-canvas'); },50);
   }
+  // أخّر الرسم فقط عشان الـ layout يتحسب الأبعاد الصح
+  setTimeout(()=>{
+    gmDrawMarkings();
+    gmInitCanvas('gm-trail-canvas');
+    gmInitCanvas('gm-conf-canvas');
+  },80);
 }
 
 async function playGoalAnimation(){
   if(gmState.animating) return;
+
+  // لو الـ bbox لسه متحسبش (نادر) نحسبه دلوقتي
+  if(!gmState.bbox){
+    const q=state.currentQ?state.currentQ.q:null;
+    if(!q||!q.chain){ gmState.animating=false; return; }
+    gmState.bbox=gmComputeBBox(q.chain);
+    gmDrawMarkings();
+    gmInitCanvas('gm-trail-canvas');
+    gmInitCanvas('gm-conf-canvas');
+    await new Promise(r=>setTimeout(r,50));
+  }
+
   gmState.animating=true;
   document.getElementById('btn-play-goal').style.display='none';
   document.getElementById('btn-replay-goal').style.display='none';
@@ -5792,8 +5808,8 @@ async function playGoalAnimation(){
   // Pre-place first player
   const first=chain[0];
   const fpos=gmToScreen(first.start[0],first.start[1]);
-  gmGetOrCreatePlayer(first.p,fpos.l,fpos.t,ans);
-  gmSetActive(first.p);
+  gmGetOrCreatePlayer(first.player,fpos.l,fpos.t,ans);
+  gmSetActive(first.player);
   ball.style.cssText=`display:block;left:${fpos.l}%;top:${fpos.t}%;transition:none;box-shadow:0 0 9px rgba(255,255,255,.85);`;
   await new Promise(r=>setTimeout(r,350));
 
