@@ -1189,47 +1189,127 @@ cg-board { box-sizing: content-box; }
 .fut-stat-name { font-weight: 400; font-size: 15px; }
 
 /* --- تصميم لعبة التشكيلات --- */
+/* ===== PITCH DESIGN ===== */
 .pitch {
-  width: 100%; max-width: 650px; height: 420px;
-  background: #2e7d32; border: 3px solid #fff;
-  position: relative; margin: 15px auto; border-radius: 8px;
-  display: flex; flex-direction: column; justify-content: space-around;
+  width: 100%; max-width: 650px;
+  position: relative; margin: 12px auto; border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  border: 3px solid rgba(255,255,255,0.18);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.75), inset 0 0 80px rgba(0,0,0,0.25);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 36px,
+      rgba(0,0,0,0.06) 36px, rgba(0,0,0,0.06) 72px
+    ),
+    linear-gradient(180deg, #1a5c1f 0%, #236b28 30%, #2d8a32 50%, #236b28 70%, #1a5c1f 100%);
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  padding: 8px 4px;
+  min-height: 420px;
 }
-.pitch::before {
-  content: ''; position: absolute; top: 50%; left: 0; right: 0;
-  height: 2px; background: rgba(255,255,255,0.4); transform: translateY(-50%);
+.pitch-markings {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
 }
-.pitch::after {
+/* خط المنتصف */
+.pitch-markings::before {
+  content: ''; position: absolute; top: 50%; left: 4%; right: 4%;
+  height: 1.5px; background: rgba(255,255,255,0.28); transform: translateY(-50%);
+}
+/* دائرة المنتصف */
+.pitch-markings::after {
   content: ''; position: absolute; top: 50%; left: 50%;
-  width: 90px; height: 90px; border: 2px solid rgba(255,255,255,0.4);
+  width: 88px; height: 88px; border: 1.5px solid rgba(255,255,255,0.28);
   border-radius: 50%; transform: translate(-50%, -50%);
 }
-.pitch-line { display: flex; justify-content: space-around; width: 100%; z-index: 2; }
+/* منطقة جزاء أعلى */
+.pitch-box-top {
+  position: absolute; top: 0; left: 28%; right: 28%;
+  height: 36px; border: 1.5px solid rgba(255,255,255,0.28);
+  border-top: none; z-index: 1; pointer-events: none;
+}
+/* منطقة جزاء أسفل */
+.pitch-box-bottom {
+  position: absolute; bottom: 0; left: 28%; right: 28%;
+  height: 36px; border: 1.5px solid rgba(255,255,255,0.28);
+  border-bottom: none; z-index: 1; pointer-events: none;
+}
+/* نقطة الجزاء العليا */
+.pitch-dot-top {
+  position: absolute; top: 44px; left: 50%; width: 4px; height: 4px;
+  background: rgba(255,255,255,0.35); border-radius: 50%;
+  transform: translateX(-50%); z-index: 1; pointer-events: none;
+}
+/* نقطة الجزاء السفلية */
+.pitch-dot-bottom {
+  position: absolute; bottom: 44px; left: 50%; width: 4px; height: 4px;
+  background: rgba(255,255,255,0.35); border-radius: 50%;
+  transform: translateX(-50%); z-index: 1; pointer-events: none;
+}
+.pitch-line {
+  display: flex; justify-content: space-around; align-items: center;
+  width: 100%; z-index: 2; position: relative; padding: 2px 10px;
+}
+/* ===== PLAYER SPOT ===== */
 .player-spot {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: 65px; height: 80px; transition: all 0.3s ease;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 54px; gap: 2px; transition: all 0.3s ease;
 }
 .player-shirt {
-  width: 42px; height: 42px; background: #f0f0f0; color: #111;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 18px; border: 2px solid #111;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.4); transition: all 0.4s;
+  width: 46px; height: 46px; position: relative;
+  transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55));
+}
+.player-shirt svg { width: 100%; height: 100%; }
+.shirt-body   { transition: fill 0.35s; }
+.shirt-sleeve { transition: fill 0.35s; }
+.shirt-collar { transition: fill 0.35s; }
+.shirt-num {
+  font-family: 'Tajawal', sans-serif; font-weight: 900; font-size: 13px;
+  fill: white; text-anchor: middle; dominant-baseline: middle;
+  pointer-events: none; user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+}
+.shirt-pos {
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 7px;
+  fill: rgba(255,255,255,0.7); text-anchor: middle; pointer-events: none;
 }
 .player-name {
-  color: white; font-size: 12px; font-weight: bold; text-align: center;
-  margin-top: 5px; text-shadow: 1px 1px 3px #000;
-  opacity: 0; transform: translateY(10px); transition: all 0.4s;
+  color: white; font-size: 9.5px; font-weight: 700; text-align: center;
+  text-shadow: 0 1px 4px #000;
+  opacity: 0; transform: translateY(5px); transition: all 0.4s;
+  max-width: 56px; line-height: 1.2; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  background: rgba(0,0,0,0.5); border-radius: 4px; padding: 1px 4px;
 }
-.player-spot.revealed .player-name { opacity: 1; transform: translateY(0); }
-.player-spot.revealed .player-shirt { background: #ffd700; border-color: #fff; transform: scale(1.1); }
-.player-spot.revealed-t1 .player-name { opacity: 1; transform: translateY(0); }
-.player-spot.revealed-t1 .player-shirt { background: #4f8ef7; border-color: #fff; color: white; transform: scale(1.1); box-shadow: 0 0 12px rgba(79,142,247,0.7); }
-.player-spot.revealed-t2 .player-name { opacity: 1; transform: translateY(0); }
-.player-spot.revealed-t2 .player-shirt { background: #f7614f; border-color: #fff; color: white; transform: scale(1.1); box-shadow: 0 0 12px rgba(247,97,79,0.7); }
-.player-spot.missed .player-name { opacity: 1; transform: translateY(0); color: #ff6b9d; }
-.player-spot.missed .player-shirt { background: #333; color: #aaa; border-color: #555; }
+/* default: grey shirt */
+.player-spot .shirt-body   { fill: #b0b0b0; }
+.player-spot .shirt-sleeve { fill: #909090; }
+.player-spot .shirt-collar { fill: #c8c8c8; }
+/* revealed team 1: blue */
+.player-spot.revealed-t1 .shirt-body   { fill: #4f8ef7; }
+.player-spot.revealed-t1 .shirt-sleeve { fill: #2563d4; }
+.player-spot.revealed-t1 .shirt-collar { fill: #7aaeff; }
+.player-spot.revealed-t1 .player-shirt {
+  filter: drop-shadow(0 0 10px rgba(79,142,247,0.85)) drop-shadow(0 3px 5px rgba(0,0,0,0.5));
+  transform: scale(1.13);
+}
+.player-spot.revealed-t1 .player-name { opacity:1; transform:translateY(0); color:#c0daff; }
+/* revealed team 2: orange-red */
+.player-spot.revealed-t2 .shirt-body   { fill: #f7614f; }
+.player-spot.revealed-t2 .shirt-sleeve { fill: #c9392a; }
+.player-spot.revealed-t2 .shirt-collar { fill: #ff8575; }
+.player-spot.revealed-t2 .player-shirt {
+  filter: drop-shadow(0 0 10px rgba(247,97,79,0.85)) drop-shadow(0 3px 5px rgba(0,0,0,0.5));
+  transform: scale(1.13);
+}
+.player-spot.revealed-t2 .player-name { opacity:1; transform:translateY(0); color:#ffc4bb; }
+/* missed: dark grey */
+.player-spot.missed .shirt-body   { fill: #3a3a3a; }
+.player-spot.missed .shirt-sleeve { fill: #282828; }
+.player-spot.missed .shirt-collar { fill: #444; }
+.player-spot.missed .player-name  { opacity:1; transform:translateY(0); color:#ff6b9d; }
+/* unknown number */
+.player-spot .shirt-num.unknown { fill: rgba(60,60,60,0.9); font-size: 11px; }
 
 </style>
 </head>
@@ -4951,28 +5031,74 @@ function setupLineupGame(q) {
   lineupState.timerStarted = false;
   lineupState.isJudging = false;
 
+  // ترتيب المراكز من يسار لي يمين داخل كل صف
+  // اللاعب اللي على الشمال (LB, LW) يجي أول، اللي على اليمين (RB, RW) يجي آخر
+  const posOrder = {
+    LB:0, LWB:0, LM:0, LW:0, LF:0,
+    CB:1, CDM:1, CM:1, CAM:1, AM:1, SS:1,
+    ST:2, CF:2,
+    RB:3, RWB:3, RM:3, RW:3, RF:3,
+    GK:2
+  };
+  function sortLine(players) {
+    // لو صف فيه CB اتنين، نحطهم جنب بعض في المنتصف
+    const cbPlayers = players.filter(p => p.pos === 'CB' || p.pos === 'CB2');
+    const others    = players.filter(p => p.pos !== 'CB' && p.pos !== 'CB2');
+    const leftSide  = others.filter(p => (posOrder[p.pos] ?? 2) < 1.5);
+    const rightSide = others.filter(p => (posOrder[p.pos] ?? 2) > 1.5);
+    const center    = others.filter(p => (posOrder[p.pos] ?? 2) >= 1.5 && (posOrder[p.pos] ?? 2) <= 1.5);
+    return [...leftSide, ...cbPlayers.slice(0,1), ...center, ...cbPlayers.slice(1), ...rightSide];
+  }
+
   // تجميع اللاعبين حسب الصف
   let lines = {};
   q.players.forEach((p, idx) => {
     p.originalIndex = idx;
-    const line = p.line || 0;
+    const line = p.line ?? 0;
     lines[line] = lines[line] || [];
     lines[line].push(p);
   });
+  // ترتيب كل صف حسب المركز
+  Object.keys(lines).forEach(k => { lines[k] = sortLine(lines[k]); });
 
-  let pitchHtml = `<div class="pitch">`;
-  const lineKeys = Object.keys(lines).sort((a,b) => a-b);
-  lineKeys.forEach(i => {
-    if (lines[i].length > 0) {
-      pitchHtml += `<div class="pitch-line">`;
-      lines[i].forEach(p => {
-        pitchHtml += `<div class="player-spot" id="lineup-player-${p.originalIndex}">
-          <div class="player-shirt">${p.number || '?'}</div>
-          <div class="player-name">???</div>
-        </div>`;
-      });
-      pitchHtml += `</div>`;
-    }
+  // SVG قميص حقيقي بتصميم محسّن
+  function shirtSVG(num, pos = '', cls = '') {
+    const numFontSize = String(num).length > 1 ? 13 : 15;
+    return `<div class="player-shirt">
+      <svg viewBox="0 0 48 50" xmlns="http://www.w3.org/2000/svg">
+        <!-- كم أيسر -->
+        <path class="shirt-sleeve" d="M2,22 L8,13 L16,11 L13,24 Z"/>
+        <!-- كم أيمن -->
+        <path class="shirt-sleeve" d="M46,22 L40,13 L32,11 L35,24 Z"/>
+        <!-- جسم القميص -->
+        <path class="shirt-body" d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z"/>
+        <!-- الياقة -->
+        <path class="shirt-collar" d="M18,6 Q24,11 30,6 Q27,3 24,3 Q21,3 18,6 Z"/>
+        <!-- الرقم -->
+        <text class="shirt-num ${cls}" x="24" y="33" font-size="${numFontSize}">${num}</text>
+      </svg>
+    </div>`;
+  }
+
+  // الحارس في line 0 — نعكس الترتيب عشان الهجوم فوق والحارس تحت
+  const lineKeys = Object.keys(lines).map(Number).sort((a,b) => b-a);
+  let pitchHtml = `<div class="pitch">
+    <div class="pitch-markings"></div>
+    <div class="pitch-box-top"></div>
+    <div class="pitch-box-bottom"></div>
+    <div class="pitch-dot-top"></div>
+    <div class="pitch-dot-bottom"></div>`;
+  lineKeys.forEach(lineNum => {
+    const linePlayers = lines[lineNum];
+    if (!linePlayers || linePlayers.length === 0) return;
+    pitchHtml += `<div class="pitch-line">`;
+    linePlayers.forEach(p => {
+      pitchHtml += `<div class="player-spot" id="lineup-player-${p.originalIndex}">
+        ${shirtSVG('?', p.pos, 'unknown')}
+        <div class="player-name">???</div>
+      </div>`;
+    });
+    pitchHtml += `</div>`;
   });
   pitchHtml += `</div>`;
 
@@ -5170,7 +5296,12 @@ async function checkLineupGuessAI() {
       const spot = document.getElementById(`lineup-player-${foundIdx}`);
       if (spot) {
         spot.classList.add(`revealed-t${t}`);
-        spot.querySelector('.player-name').innerText = lineupState.q.players[foundIdx].name;
+        const p = lineupState.q.players[foundIdx];
+        // تحديث الرقم على القميص
+        const numEl = spot.querySelector('.shirt-num');
+        if (numEl) { numEl.textContent = p.number || '?'; numEl.classList.remove('unknown'); }
+        // تحديث الاسم
+        spot.querySelector('.player-name').innerText = p.name;
       }
       inputEl.value = '';
 
@@ -5213,6 +5344,8 @@ function endLineupGame(allGuessed = false) {
       const spot = document.getElementById(`lineup-player-${idx}`);
       if (spot) {
         spot.classList.add('missed');
+        const numEl = spot.querySelector('.shirt-num');
+        if (numEl) { numEl.textContent = p.number || '?'; numEl.classList.remove('unknown'); }
         spot.querySelector('.player-name').innerText = p.name;
       }
     }
