@@ -33,14 +33,11 @@
         "Club": "Tottenham Hotspur",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "1"
+        "DIV": "89",
+        "HAN": "82",
+        "KIC": "68",
+        "REF": "91",
+        "POS": "84"
       }
     },
     {
@@ -54,14 +51,11 @@
         "Club": "Paris Saint-Germain",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "88",
+        "HAN": "87",
+        "KIC": "74",
+        "REF": "83",
+        "POS": "90"
       }
     },
     {
@@ -243,14 +237,11 @@
         "Club": "Chelsea",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "85",
+        "HAN": "91",
+        "KIC": "69",
+        "REF": "88",
+        "POS": "86"
       }
     },
     {
@@ -516,14 +507,11 @@
         "Club": "Inter",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "88",
+        "HAN": "85",
+        "KIC": "69",
+        "REF": "89",
+        "POS": "89"
       }
     },
     {
@@ -852,14 +840,11 @@
         "Club": "Atlético de Madrid",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/f/f9/Atletico_Madrid_Logo_2024.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "87",
+        "HAN": "92",
+        "KIC": "78",
+        "REF": "90",
+        "POS": "90"
       }
     },
     {
@@ -978,14 +963,11 @@
         "Club": "Juventus",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "86",
+        "HAN": "82",
+        "KIC": "73",
+        "REF": "88",
+        "POS": "87"
       }
     },
     {
@@ -1083,14 +1065,11 @@
         "Club": "Arsenal",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "83",
+        "HAN": "90",
+        "KIC": "77",
+        "REF": "85",
+        "POS": "85"
       }
     },
     {
@@ -1125,14 +1104,11 @@
         "Club": "Liverpool",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "86",
+        "HAN": "86",
+        "KIC": "84",
+        "REF": "89",
+        "POS": "90"
       }
     },
     {
@@ -1230,14 +1206,11 @@
         "Club": "Manchester United",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "90",
+        "HAN": "85",
+        "KIC": "87",
+        "REF": "94",
+        "POS": "88"
       }
     },
     {
@@ -1461,14 +1434,11 @@
         "Club": "FC Bayern München",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "4"
+        "DIV": "89",
+        "HAN": "90",
+        "KIC": "95",
+        "REF": "89",
+        "POS": "91"
       }
     },
     {
@@ -1524,14 +1494,11 @@
         "Club": "Paris Saint-Germain",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "89",
+        "HAN": "84",
+        "KIC": "75",
+        "REF": "89",
+        "POS": "87"
       }
     },
     {
@@ -1713,14 +1680,11 @@
         "Club": "FC Barcelona",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "4"
+        "DIV": "87",
+        "HAN": "85",
+        "KIC": "88",
+        "REF": "90",
+        "POS": "85"
       }
     },
     {
@@ -1860,14 +1824,11 @@
         "Club": "Manchester City",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "86",
+        "HAN": "82",
+        "KIC": "93",
+        "REF": "88",
+        "POS": "86"
       }
     },
     {
@@ -1881,14 +1842,11 @@
         "Club": "Paris Saint-Germain",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "91",
+        "HAN": "83",
+        "KIC": "79",
+        "REF": "90",
+        "POS": "85"
       }
     },
     {
@@ -2301,14 +2259,11 @@
         "Club": "AS Saint-Étienne",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/2/25/AS_Saint-%C3%89tienne_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "82",
+        "HAN": "84",
+        "KIC": "75",
+        "REF": "82",
+        "POS": "85"
       }
     },
     {
@@ -2322,14 +2277,11 @@
         "Club": "Olympique Lyonnais",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Kit_left_arm_lyon2526h.png",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "86",
+        "HAN": "80",
+        "KIC": "74",
+        "REF": "87",
+        "POS": "81"
       }
     },
     {
@@ -2637,14 +2589,11 @@
         "Club": "Torino F.C.",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/2/2e/Torino_FC_Logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "84",
+        "HAN": "80",
+        "KIC": "76",
+        "REF": "82",
+        "POS": "84"
       }
     },
     {
@@ -2868,14 +2817,11 @@
         "Club": "Chelsea",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "4"
+        "DIV": "84",
+        "HAN": "82",
+        "KIC": "86",
+        "REF": "85",
+        "POS": "80"
       }
     },
     {
@@ -2910,14 +2856,11 @@
         "Club": "AS Monaco",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/c/cf/LogoASMonacoFC2021.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "84",
+        "HAN": "79",
+        "KIC": "79",
+        "REF": "87",
+        "POS": "85"
       }
     },
     {
@@ -2952,14 +2895,11 @@
         "Club": "Leicester City",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/2/2d/Leicester_City_crest.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "84",
+        "HAN": "78",
+        "KIC": "80",
+        "REF": "90",
+        "POS": "83"
       }
     },
     {
@@ -2973,14 +2913,11 @@
         "Club": "Bayer 04 Leverkusen",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "4"
+        "DIV": "85",
+        "HAN": "84",
+        "KIC": "74",
+        "REF": "83",
+        "POS": "85"
       }
     },
     {
@@ -2994,14 +2931,11 @@
         "Club": "FC Schalke 04",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Schalke_04_Logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "83",
+        "HAN": "86",
+        "KIC": "51",
+        "REF": "87",
+        "POS": "85"
       }
     },
     {
@@ -3036,14 +2970,11 @@
         "Club": "RB Leipzig",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "84",
+        "HAN": "85",
+        "KIC": "82",
+        "REF": "86",
+        "POS": "84"
       }
     },
     {
@@ -3099,14 +3030,11 @@
         "Club": "VfL Wolfsburg",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/c/ce/VfL_Wolfsburg_Logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "85",
+        "HAN": "83",
+        "KIC": "80",
+        "REF": "87",
+        "POS": "84"
       }
     },
     {
@@ -3477,14 +3405,11 @@
         "Club": "AC Milan",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "4"
+        "DIV": "83",
+        "HAN": "81",
+        "KIC": "85",
+        "REF": "86",
+        "POS": "84"
       }
     },
     {
@@ -3729,14 +3654,11 @@
         "Club": "FC Porto",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "87",
+        "HAN": "79",
+        "KIC": "67",
+        "REF": "88",
+        "POS": "79"
       }
     },
     {
@@ -4023,14 +3945,11 @@
         "Club": "Borussia Dortmund",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "85",
+        "HAN": "82",
+        "KIC": "72",
+        "REF": "88",
+        "POS": "82"
       }
     },
     {
@@ -4128,14 +4047,11 @@
         "Club": "Manchester City",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "85",
+        "HAN": "79",
+        "KIC": "76",
+        "REF": "87",
+        "POS": "84"
       }
     },
     {
@@ -4191,14 +4107,11 @@
         "Club": "FC Augsburg",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/c/c5/FC_Augsburg_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "82",
+        "HAN": "76",
+        "KIC": "73",
+        "REF": "82",
+        "POS": "80"
       }
     },
     {
@@ -4338,14 +4251,11 @@
         "Club": "Napoli",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/4/4d/SSC_Napoli_2025_%28white_and_azure%29.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "83",
+        "HAN": "73",
+        "KIC": "78",
+        "REF": "85",
+        "POS": "78"
       }
     },
     {
@@ -4569,14 +4479,11 @@
         "Club": "Galatasaray SK",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/0/07/Galatasaray_S.K._Logo_2026_5-stars.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "80",
+        "HAN": "82",
+        "KIC": "80",
+        "REF": "87",
+        "POS": "80"
       }
     },
     {
@@ -4779,14 +4686,11 @@
         "Club": "Manchester United",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "80",
+        "HAN": "79",
+        "KIC": "78",
+        "REF": "83",
+        "POS": "76"
       }
     },
     {
@@ -4821,14 +4725,11 @@
         "Club": "VfL Wolfsburg",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/c/ce/VfL_Wolfsburg_Logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "84",
+        "HAN": "75",
+        "KIC": "72",
+        "REF": "83",
+        "POS": "76"
       }
     },
     {
@@ -4947,14 +4848,11 @@
         "Club": "Sevilla FC",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "79",
+        "HAN": "80",
+        "KIC": "78",
+        "REF": "83",
+        "POS": "82"
       }
     },
     {
@@ -4968,14 +4866,11 @@
         "Club": "Dinamo Zagreb",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_GNK_Dinamo_Zagreb_%282019%29.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "80",
+        "HAN": "78",
+        "KIC": "74",
+        "REF": "82",
+        "POS": "79"
       }
     },
     {
@@ -5136,14 +5031,11 @@
         "Club": "Real Sociedad",
         "IsIcon": false,
         "Logo": "https://cdn.sofifa.net/teams/457/60.png",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "4"
+        "DIV": "83",
+        "HAN": "72",
+        "KIC": "78",
+        "REF": "81",
+        "POS": "81"
       }
     },
     {
@@ -5199,14 +5091,11 @@
         "Club": "Real Betis Balompié",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/1/13/Real_betis_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "2"
+        "DIV": "77",
+        "HAN": "85",
+        "KIC": "78",
+        "REF": "78",
+        "POS": "80"
       }
     },
     {
@@ -5430,14 +5319,11 @@
         "Club": "U.S. Sassuolo Calcio",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/en/1/1c/US_Sassuolo_Calcio_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "82",
+        "HAN": "83",
+        "KIC": "72",
+        "REF": "83",
+        "POS": "82"
       }
     },
     {
@@ -5556,14 +5442,11 @@
         "Club": "Hamburger SV",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hamburger_SV_logo.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "80",
+        "HAN": "80",
+        "KIC": "73",
+        "REF": "81",
+        "POS": "82"
       }
     },
     {
@@ -5808,14 +5691,11 @@
         "Club": "FC Bayern München",
         "IsIcon": false,
         "Logo": "https://upload.wikimedia.org/wikipedia/commons/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg",
-        "PAC": "70",
-        "SHO": "70",
-        "PAS": "70",
-        "DRI": "70",
-        "DEF": "50",
-        "PHY": "70",
-        "SM": "1",
-        "WF": "3"
+        "DIV": "79",
+        "HAN": "72",
+        "KIC": "69",
+        "REF": "86",
+        "POS": "80"
       }
     },
     {
