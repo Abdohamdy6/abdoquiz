@@ -5117,6 +5117,12 @@ async function checkLineupGuessAI() {
       }
     );
     const data = await response.json();
+    // لو Gemini رجّع error (rate limit, invalid key, etc.)
+    if (!data.candidates || !data.candidates[0]) {
+      const errMsg = data.error?.message || JSON.stringify(data);
+      console.error('Gemini bad response:', errMsg);
+      throw new Error(errMsg);
+    }
     const aiResponse = data.candidates[0].content.parts[0].text.trim();
 
     let foundIdx = -1;
@@ -5161,7 +5167,7 @@ async function checkLineupGuessAI() {
     }
   } catch (e) {
     console.error('AI Error:', e);
-    showToast('حصلت مشكلة في الاتصال بالحكم (AI)!', 'var(--accent2)');
+    showToast('AI: ' + (e.message || e).toString().slice(0, 80), 'var(--accent2)');
     startLineupTimer();
   } finally {
     inputEl.disabled = false;
