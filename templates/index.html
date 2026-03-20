@@ -1311,6 +1311,52 @@ cg-board { box-sizing: content-box; }
 /* unknown number */
 .player-spot .shirt-num.unknown { fill: rgba(60,60,60,0.9); font-size: 11px; }
 
+/* --- خريطة الأهداف الحية (مدمجة مع النظام العادي) --- */
+.goal-pitch-container {
+    width: 100%; max-width: 650px; aspect-ratio: 1.5; 
+    background: repeating-linear-gradient(to right, #2e7d32, #2e7d32 10%, #276b2b 10%, #276b2b 20%);
+    border: 3px solid #fff; position: relative; 
+    border-radius: 5px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.goal-pitch-container::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.5); transform: translateX(-50%); }
+.goal-pitch-container::after { content: ''; position: absolute; top: 50%; left: 50%; width: 15%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; transform: translate(-50%, -50%); }
+.center-dot { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: white; border-radius: 50%; transform: translate(-50%, -50%); z-index: 1;}
+.pitch-box-left { position: absolute; left: 0; top: 20%; height: 60%; width: 16%; border: 2px solid rgba(255,255,255,0.5); border-left: none; }
+.pitch-box-right { position: absolute; right: 0; top: 20%; height: 60%; width: 16%; border: 2px solid rgba(255,255,255,0.5); border-right: none; }
+.six-yard-left { position: absolute; left: 0; top: 35%; height: 30%; width: 5%; border: 2px solid rgba(255,255,255,0.5); border-left: none; }
+.six-yard-right { position: absolute; right: 0; top: 35%; height: 30%; width: 5%; border: 2px solid rgba(255,255,255,0.5); border-right: none; }
+.pitch-arc-left { position: absolute; left: 16%; top: 50%; width: 12%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; transform: translate(-50%, -50%); clip-path: inset(0 0 0 50%); }
+.pitch-arc-right { position: absolute; right: 16%; top: 50%; width: 12%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; transform: translate(50%, -50%); clip-path: inset(0 50% 0 0); }
+
+/* عناصر الهجمة */
+.goal-ball {
+    position: absolute; width: 12px; height: 12px; background: white; border-radius: 50%;
+    transform: translate(-50%, -50%); z-index: 15;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8); transition: all linear;
+}
+.player-avatar {
+    position: absolute; width: 24px; height: 24px; background: rgba(108, 99, 255, 0.9);
+    border: 2px solid white; border-radius: 50%; transform: translate(-50%, -50%);
+    z-index: 10; box-shadow: 0 0 10px rgba(0,0,0,0.5); display: none; align-items: center; 
+    justify-content: center; font-size: 14px; font-weight: 900; color: white;
+}
+@keyframes kick-pulse { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; } }
+.player-avatar.kicking::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,0.8); animation: kick-pulse 0.4s ease-out; }
+.player-avatar.shadow-player { background: rgba(239, 68, 68, 0.9); border-color: #ffd700; box-shadow: 0 0 15px rgba(239, 68, 68, 0.8); }
+.goal-player-label {
+    position: absolute; background: rgba(0,0,0,0.8); color: white; padding: 3px 8px;
+    border-radius: 4px; font-size: 12px; font-weight: bold; white-space: nowrap; 
+    z-index: 11; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+}
+svg.goal-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+.legend-container { display: flex; justify-content: center; gap: 20px; font-size: 13px; font-weight: bold; color: #ddd; margin-bottom: 10px; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.line-dash { width: 20px; height: 3px; background: transparent; border-bottom: 3px dashed #fff; }
+.line-solid-y { width: 20px; height: 3px; background: #ffd700; }
+.line-solid-r { width: 20px; height: 4px; background: #ef4444; }
+
 </style>
 </head>
 <body>
@@ -1836,6 +1882,27 @@ cg-board { box-sizing: content-box; }
           <img id="modal-q-image" src="" alt="صورة السؤال" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid var(--border); object-fit: contain;">
           <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0; direction: ltr !important;"></div>
           <div id="fpl-card-container" style="display:none;"></div>
+          <div id="goal-map-ui" style="display:none; width:100%; flex-direction:column; align-items:center; margin-top:15px; margin-bottom:15px;">
+              <div class="legend-container">
+                  <div class="legend-item"><span class="line-dash"></span> تمريرة</div>
+                  <div class="legend-item"><span class="line-solid-y"></span> انطلاق بالكرة</div>
+                  <div class="legend-item"><span class="line-solid-r"></span> تسديدة نحو المرمى</div>
+              </div>
+              <div class="goal-pitch-container" id="pitch-container">
+                  <div class="pitch-arc-left"></div><div class="pitch-arc-right"></div>
+                  <div class="pitch-box-left"></div><div class="pitch-box-right"></div>
+                  <div class="six-yard-left"></div><div class="six-yard-right"></div>
+                  <div class="center-dot"></div>
+                  <svg class="goal-svg" id="pitch-svg"></svg>
+                  <div class="goal-ball" id="match-ball" style="display:none;"></div>
+                  <div class="player-avatar" id="player-avatar"></div>
+                  <div class="goal-player-label" id="player-label"></div>
+              </div>
+              <div style="margin-top: 10px;">
+                  <button id="btn-play-goal" onclick="playGoalAnimation()" style="padding: 8px 25px; font-size: 16px; background: #f59e0b; color: black; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">▶ شاهد الهجمة الحية</button>
+                  <button id="btn-replay-goal" onclick="playGoalAnimation()" style="display:none; padding: 8px 25px; font-size: 16px; background: #4f8ef7; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">🔄 إعادة الهجمة</button>
+              </div>
+          </div>
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
       </div>
@@ -3084,6 +3151,70 @@ function _openQuestionModal(isDouble, q, cat) {
     return;
   }
 
+  // إخفاء ملعب الأهداف افتراضياً
+  const goalMapUi = document.getElementById('goal-map-ui');
+  if (goalMapUi) goalMapUi.style.display = 'none';
+
+  // معالجة نوع خريطة الأهداف
+  if (q.type === 'goal_map') {
+    document.getElementById('modal-cat-label').textContent = cat.category;
+
+    let headerHtml = `
+      <div style="background: var(--surface2); padding: 10px 20px; border-radius: 8px; border-top: 3px solid var(--accent); margin-bottom: 10px; font-size: 16px; text-align:center;">
+        <h3 style="margin: 0; color: white; font-size: 18px;">${q.match_info.title}</h3>
+        <div style="color: #aaa; margin-top: 5px; font-weight: bold;">
+          ${q.match_info.competition} | <span style="color: #00d4aa;">النتيجة: ${q.match_info.score}</span>
+        </div>
+      </div>
+      <div style="font-size: 20px; color: #ffd700; text-align: center;">${q.q}</div>
+    `;
+    document.getElementById('modal-q-text').innerHTML = headerHtml;
+
+    const imgEl2 = document.getElementById('modal-q-image');
+    if (imgEl2) { imgEl2.style.display = 'none'; imgEl2.src = ''; }
+    const boardEl2 = document.getElementById('interactive-board');
+    if (boardEl2) boardEl2.style.display = 'none';
+    const fplEl2 = document.getElementById('fpl-card-container');
+    if (fplEl2) fplEl2.style.display = 'none';
+    const futEl2 = document.getElementById('fut-card-container');
+    if (futEl2) futEl2.style.display = 'none';
+
+    // إظهار ملعب الأهداف وتصفيره
+    if (goalMapUi) { goalMapUi.style.display = 'flex'; setupGoalMapVisuals(); }
+
+    // تجهيز نص الإجابة
+    document.getElementById('answer-section').classList.remove('visible');
+    document.getElementById('answer-text').textContent = q.answer || q.a || '';
+    document.getElementById('scoring-section').classList.remove('visible');
+
+    const doubleBadge = document.getElementById('double-badge');
+    const modalBox = document.querySelector('#q-modal .modal-box');
+    if (isDouble) { doubleBadge.classList.add('shown'); modalBox.classList.add('is-double'); }
+    else { doubleBadge.classList.remove('shown'); modalBox.classList.remove('is-double'); }
+
+    const pts = isDouble ? q.points*2 : q.points;
+    const badge = document.getElementById('modal-pts-badge');
+    badge.textContent = `${pts} نقطة${isDouble?' ⚡':''}`;
+    badge.style.background = q.points===200?'rgba(79,142,247,.2)':q.points===400?'rgba(0,212,170,.2)':'rgba(255,215,0,.2)';
+    badge.style.color = q.points===200?'#4f8ef7':q.points===400?'#00d4aa':'#ffd700';
+
+    updatePowerBanners();
+    updateMiniScore();
+    document.getElementById('phase-pre').style.display = 'block';
+    document.getElementById('phase-main').style.display = 'none';
+    document.getElementById('phase-pass').style.display = 'none';
+    document.getElementById('timer-num').textContent = '-';
+    document.getElementById('timer-num').style.color = '';
+    document.getElementById('timer-label').textContent = `سؤال ${state.teams[state.currentTurn].name}`;
+    document.getElementById('timer-team-indicator').textContent = '';
+    setTimerRing(60,60,'main');
+    document.getElementById('btn-confirm').disabled = true;
+    refreshModalPowers();
+    buildScoringPlayers();
+    document.getElementById('q-modal').classList.add('open');
+    return;
+  }
+
   document.getElementById('modal-q-text').textContent = q.q;
   document.getElementById('modal-cat-label').textContent = cat.category;
   
@@ -3420,6 +3551,18 @@ function skipToReveal() {
   document.getElementById('phase-pre').style.display = 'none';
   document.getElementById('phase-main').style.display = 'none';
   document.getElementById('phase-pass').style.display = 'none';
+
+  // إخفاء ملعب الأهداف عند إظهار الإجابة
+  const goalMapUi = document.getElementById('goal-map-ui');
+  if (goalMapUi) goalMapUi.style.display = 'none';
+
+  // دعم مفتاح answer (خرائط الأهداف) إلى جانب مفتاح a العادي
+  if (state.currentQ) {
+    const cq = state.currentQ.q;
+    const finalAnswer = cq.answer || cq.a;
+    if (finalAnswer) document.getElementById('answer-text').textContent = finalAnswer;
+  }
+
   document.getElementById('answer-section').classList.add('visible');
   document.getElementById('scoring-section').classList.add('visible');
 
@@ -5399,6 +5542,154 @@ function closeLineupGame() {
   document.getElementById('q-modal').classList.remove('open');
   clearInterval(state.timerInterval);
   checkGameOver();
+}
+
+// ================= دوال حركة خريطة الأهداف =================
+let isGoalMapAnimating = false;
+
+function setupGoalMapVisuals() {
+    document.getElementById('btn-play-goal').style.display = 'inline-block';
+    document.getElementById('btn-replay-goal').style.display = 'none';
+    document.getElementById('pitch-svg').innerHTML = '';
+    document.getElementById('match-ball').style.display = 'none';
+    document.getElementById('player-avatar').style.display = 'none';
+    document.getElementById('player-label').style.opacity = 0;
+}
+
+const getPos = (coord) => ({ x: (coord[0]/120)*100, y: (coord[1]/80)*100 });
+
+async function playGoalAnimation() {
+    if(isGoalMapAnimating) return;
+    isGoalMapAnimating = true;
+
+    document.getElementById('btn-play-goal').style.display = 'none';
+    document.getElementById('btn-replay-goal').style.display = 'none';
+    
+    let svg = document.getElementById('pitch-svg');
+    let ball = document.getElementById('match-ball');
+    let avatar = document.getElementById('player-avatar');
+    let label = document.getElementById('player-label');
+    
+    svg.innerHTML = '';
+    ball.style.display = 'block';
+    avatar.style.display = 'none';
+    label.style.opacity = 0;
+
+    let q = state.currentQ.q;
+    let chain = q.chain;
+    let correctAnswer = q.answer;
+
+    for(let i=0; i < chain.length; i++) {
+        let step = chain[i];
+        let start = getPos(step.start);
+        let end = getPos(step.end);
+
+        let isTarget = (step.player.toLowerCase() === correctAnswer.toLowerCase());
+        let displayLabelName = isTarget ? "؟؟؟" : step.player;
+        let avatarText = isTarget ? "؟" : step.player.substring(0, 1);
+
+        avatar.className = `player-avatar ${isTarget ? 'shadow-player' : ''}`;
+        avatar.innerText = avatarText;
+        avatar.style.display = 'flex';
+        avatar.style.transition = 'none'; 
+        avatar.style.left = start.x + '%';
+        avatar.style.top = start.y + '%';
+        
+        label.innerText = displayLabelName;
+        label.style.left = start.x + '%';
+        label.style.top = (start.y - 4) + '%'; 
+        label.style.opacity = 1;
+
+        if(isTarget) {
+            label.style.background = "#ef4444";
+            label.style.padding = "4px 12px";
+            label.style.fontSize = "14px";
+        } else {
+            label.style.background = "rgba(0,0,0,0.8)";
+            label.style.padding = "3px 8px";
+            label.style.fontSize = "12px";
+        }
+
+        ball.style.transition = 'none';
+        ball.style.left = start.x + '%';
+        ball.style.top = start.y + '%';
+        
+        void avatar.offsetWidth; void ball.offsetWidth; 
+
+        let duration = step.type === 'Shot' ? 400 : (step.type === 'Carry' ? 1500 : 900);
+        
+        if (step.type === 'Carry') {
+            avatar.style.transition = `all ${duration}ms linear`;
+            ball.style.transition = `all ${duration}ms linear`;
+            label.style.transition = `all ${duration}ms linear`; 
+
+            avatar.style.left = end.x + '%';
+            avatar.style.top = end.y + '%';
+            ball.style.left = end.x + '%';
+            ball.style.top = end.y + '%';
+            label.style.left = end.x + '%';
+            label.style.top = (end.y - 4) + '%';
+            
+            drawSvgLine(start, end, 'Carry', svg);
+        } else {
+            avatar.classList.add('kicking'); 
+            ball.style.transition = `all ${duration}ms ease-out`; 
+            ball.style.left = end.x + '%';
+            ball.style.top = end.y + '%';
+            animateSvgLine(start, end, step.type, svg, duration);
+        }
+
+        await new Promise(r => setTimeout(r, duration + 200));
+        
+        avatar.classList.remove('kicking');
+        if (step.type !== 'Carry') label.style.opacity = 0; 
+        if (i < chain.length - 1) avatar.style.display = 'none'; 
+    }
+
+    isGoalMapAnimating = false;
+    document.getElementById('btn-replay-goal').style.display = 'inline-block';
+}
+
+function drawSvgLine(start, end, type, svg) {
+    let line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', start.x + '%');
+    line.setAttribute('y1', start.y + '%');
+    line.setAttribute('x2', end.x + '%');
+    line.setAttribute('y2', end.y + '%');
+    line.setAttribute('stroke', '#ffd700');
+    line.setAttribute('stroke-width', '2.5');
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+}
+
+function animateSvgLine(start, end, type, svg, duration) {
+    let line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', start.x + '%');
+    line.setAttribute('y1', start.y + '%');
+    line.setAttribute('x2', start.x + '%'); 
+    line.setAttribute('y2', start.y + '%');
+    
+    if (type === 'Pass') {
+        line.setAttribute('stroke', '#fff'); 
+        line.setAttribute('stroke-dasharray', '6,6');
+        line.setAttribute('stroke-width', '2.5');
+    } else {
+        line.setAttribute('stroke', '#ef4444'); 
+        line.setAttribute('stroke-width', '4');
+    }
+    line.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(line);
+
+    let startTs = null;
+    const animate = (ts) => {
+        if(!startTs) startTs = ts;
+        let progress = (ts - startTs) / duration;
+        if(progress > 1) progress = 1;
+        line.setAttribute('x2', (start.x + (end.x - start.x) * progress) + '%');
+        line.setAttribute('y2', (start.y + (end.y - start.y) * progress) + '%');
+        if(progress < 1) requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
 }
 </script>
 <div id="shield-prompt-overlay" style="display:none; position:fixed; inset:0; z-index:1500; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
