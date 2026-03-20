@@ -2522,13 +2522,13 @@ function buildGameBoard(fogMode) {
         let i1 = Math.floor(Math.random() * allQ.length);
         let i2 = Math.floor(Math.random() * allQ.length);
         let tries = 0;
-        while (allQ[i1].match_info && allQ[i2].match_info &&
-               allQ[i1].match_info.title === allQ[i2].match_info.title &&
-               allQ.length > 2 && tries < 20) {
+        // التأكد إن i1 مش بيساوي i2 عشان نمنع تكرار الـ ID، وتكرار نفس المباراة
+        while ((i1 === i2 || (allQ[i1].match_info && allQ[i2].match_info && allQ[i1].match_info.title === allQ[i2].match_info.title)) && allQ.length > 1 && tries < 30) {
           i2 = Math.floor(Math.random() * allQ.length);
           tries++;
         }
-        cat._lineupIndices = [i1, i2];
+        // لو مفيش غير مباراة واحدة متاحة، هنعرض زرار واحد بس
+        cat._lineupIndices = (i1 === i2) ? [i1] : [i1, i2];
       }
       cat._lineupIndices.forEach((idx, li) => {
         const lq = cat.questions[idx];
