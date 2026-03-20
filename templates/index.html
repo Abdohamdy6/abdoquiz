@@ -5927,12 +5927,23 @@ async function playGoalAnimation(){
   await new Promise(r=>setTimeout(r,280));
   const overlay=document.getElementById('gm-goal-overlay');
 
-  // Detect question type: scoring or assisting
-  const qText = (q.q || '').toLowerCase();
-  const isAboutAssist = qText.includes('صنع') || qText.includes('صانع') || qText.includes('أسّس') || qText.includes('تمريرة') || q.ask_about === 'assister' || q.ask_about === 'assist';
-  const actionText = isAboutAssist ? 'سجّل الهدف ⚽' : 'صنع الهدف 🎯';
+  // Show the OTHER person — not the answer
+  let revealName, actionText;
+  if (q.question_type === 'scorer' && q.goal_info && q.goal_info.assister) {
+    // سأل عن المسجّل → اكشف الصانع
+    revealName = q.goal_info.assister;
+    actionText  = 'صنع الهدف 🎯';
+  } else if (q.question_type === 'assister' && q.goal_info && q.goal_info.scorer) {
+    // سأل عن الصانع → اكشف المسجّل
+    revealName = q.goal_info.scorer;
+    actionText  = 'سجّل الهدف ⚽';
+  } else {
+    // fallback: اكشف الإجابة العادية
+    revealName = q.answer || q.a;
+    actionText  = 'صنع الهجمة ⚽';
+  }
 
-  overlay.querySelector('#gm-goal-name').textContent = 'اللاعب ' + ans;
+  overlay.querySelector('#gm-goal-name').textContent = 'اللاعب ' + revealName;
   overlay.querySelector('#gm-goal-sub').textContent = actionText;
   overlay.style.display='flex';
   gmLaunchConfetti();
