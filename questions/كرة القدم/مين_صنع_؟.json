@@ -2,504 +2,844 @@
   "category": "مين صنع ؟",
   "questions": [
     {
-      "points": 200,
-      "q": "من هو اللاعب الذي قدم التمريرة الحاسمة لـ 'أندريس إنييستا' في نهائي كأس العالم 2010؟",
-      "a": "سيسك فابريغاس"
-    },
-    {
-      "points": 200,
-      "q": "في نهائي دوري أبطال أوروبا 2005، من أرسل الكرة العرضية التي سجل منها ستيفن جيرارد هدف ليفربول الأول؟",
-      "a": "يون أرني ريسه"
-    },
-    {
-      "points": 200,
-      "q": "من قدم التمريرة الحاسمة لميسي في هدف الفوز الشهير ضد ريال مدريد (3-2) في برنابيو 2017؟",
-      "a": "جوردي ألبا"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف فوز ألمانيا الوحيد في نهائي كأس العالم 2014 ضد الأرجنتين؟",
-      "a": "أندريه شورله"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لـ 'أولي غونار سولشاير' في هدف الفوز التاريخي لمانشستر يونايتد في نهائي 1999؟",
-      "a": "تيدي شيرينغهام"
-    },
-    {
-      "points": 200,
-      "q": "من كان صاحب التمريرة الحاسمة لهدف دي ماريا في نهائي كأس العالم 2022؟",
-      "a": "أليكسيس ماك أليستر"
-    },
-    {
-      "points": 200,
-      "q": "في نهائي دوري أبطال أوروبا 2008، من أرسل العرضية التي ارتقى لها رونالدو مسجلاً هدف اليونايتد؟",
-      "a": "ويس براون"
-    },
-    {
-      "points": 200,
-      "q": "من قدم 'الاسيست' التاريخي لسيرجيو أغويرو في الدقيقة 93:20 أمام كوينز بارك رينجرز؟",
-      "a": "ماريو بالوتيلي"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لزيدان في هدفه الأسطوري 'الفولي' في نهائي دوري الأبطال 2002؟",
-      "a": "روبرتو كارلوس"
-    },
-    {
-      "points": 200,
-      "q": "في نهائي يورو 2004، من أرسل الركنية التي سجل منها أنجيلوس خاريستياس هدف تتويج اليونان؟",
-      "a": "أنجيلوس باسيناس"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف الفوز لفرنسا ضد البرازيل في نهائي 1998 عبر ركنية؟",
-      "a": "إيمانويل بوتي"
-    },
-    {
-      "points": 200,
-      "q": "في نهائي دوري الأبطال 2012، من نفذ الركنية التي تعادل منها دروغبا لتشيلسي؟",
-      "a": "خوان ماتا"
-    },
-    {
-      "points": 200,
-      "q": "من قدم التمريرة الحاسمة لهدف رونالدو في مرمى يوفنتوس (المقصية) عام 2018؟",
-      "a": "داني كارفاخال"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لـ 'فيرناندو توريس' في هدفه الشهير ضد برشلونة بنصف نهائي 2012؟",
-      "a": "أشلي كول"
-    },
-    {
-      "points": 200,
-      "q": "في نهائي كأس العالم 2006، من أرسل الكرة العرضية التي سجل منها زيدان هدفه برأسية؟",
-      "a": "ويلي سانيول"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف ميسي في نهائي دوري أبطال أوروبا 2009 ضد مانشستر يونايتد؟",
-      "a": "تشافي هيرنانديز"
-    },
-    {
-      "points": 200,
-      "q": "من قدم التمريرة التي سجل منها إبراهيموفيتش هدفه الشهير بمقصية ضد إنجلترا؟",
-      "a": "لا يوجد (خطأ دفاعي من الحارس جو هارت)"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف الفوز لمانشستر سيتي في نهائي دوري الأبطال 2023؟",
-      "a": "برناردو سيلفا"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة الحاسمة لـ 'رونالدينيو' في هدفه الأول بقميص برشلونة؟",
-      "a": "تشافي هيرنانديز"
-    },
-    {
-      "points": 200,
-      "q": "من أرسل التمريرة لـ 'أليكسيس سانشيز' في هدفه بنهائي كأس الاتحاد 2017؟",
-      "a": "مسعود أوزيل"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف ليفربول الأول في نهائي 2019 ضد توتنهام؟",
-      "a": "ساديو ماني (تسبب بركلة جزاء)"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لكريستيانو رونالدو في هدفه بنهائي 2014 ضد أتلتيكو مدريد؟",
-      "a": "لا يوجد (هدف من ركلة جزاء)"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف غاريث بيل في نهائي 2018 ضد ليفربول (الهدف الأول له)؟",
-      "a": "مارسيلو"
-    },
-    {
-      "points": 200,
-      "q": "من قدم التمريرة التي سجل منها 'هنري' هدفه الشهير ضد ريال مدريد 2006؟",
-      "a": "سيسك فابريغاس"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة الحاسمة لهدف رونالدو في مرمى بايرن ميونخ (الهدف رقم 100)؟",
-      "a": "كاسيميرو"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف فوز تشيلسي في نهائي 2021؟",
-      "a": "ماسون ماونت"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لـ 'بيدرو' في هدفه بنهائي 2011؟",
-      "a": "تشافي هيرنانديز"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف أجويرو في مرمى مانشستر يونايتد في المباراة التي انتهت 6-1؟",
-      "a": "ميكا ريتشاردز"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لـ 'نيمار' في نهائي 2015؟",
-      "a": "ليونيل ميسي"
-    },
-    {
-      "points": 200,
-      "q": "من صنع الهدف الثالث لبرشلونة في نهائي 2015؟",
-      "a": "بيدرو"
-    },
-    {
-      "points": 200,
-      "q": "من مرر الكرة لـ 'هالاند' في هدفه الأول بدوري الأبطال مع السيتي؟",
-      "a": "كيفن دي بروين"
-    },
-    {
-      "points": 200,
-      "q": "من صنع هدف فوز إنتر ميلان في نهائي 2010؟",
-      "a": "ويسلي شنايدر"
-    },
-    {
-      "points": 200,
-      "q": "من أرسل العرضية لـ 'فان بيرسي' في هدفه الطائر ضد إسبانيا؟",
-      "a": "دالي بليند"
-    },
-    {
-      "points": 400,
-      "q": "من هو صاحب التمريرة الحاسمة في هدف ميسي الذي وصف بـ 'مارادوني' ضد خيتافي 2007؟",
-      "a": "تشافي هيرنانديز"
-    },
-    {
-      "points": 400,
-      "q": "في نهائي 2017، من صنع هدف رونالدو الأول في شباك بوفون؟",
-      "a": "داني كارفاخال"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'فابريغاس' في هدف إسبانيا الحاسم في نهائي يورو 2008؟",
-      "a": "تشافي هيرنانديز"
-    },
-    {
-      "points": 400,
-      "q": "من صاحب التمريرة التي سجل منها 'روني' مقصيته الشهيرة ضد السيتي؟",
-      "a": "ناني"
-    },
-    {
-      "points": 400,
-      "q": "في نهائي 2009، من أرسل العرضية التي ارتقى لها ميسي مسجلاً برأسه؟",
-      "a": "تشافي هيرنانديز"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف ماريو غوتزه في نهائي 2014؟",
-      "a": "أندريه شورله"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'تريزيغيه' في هدف فوز فرنسا بيورو 2000؟",
-      "a": "روبير بيريز"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف زيدان في نهائي 2006 (ركلة الجزاء تسببت بها خطأ على مالودا، لكن من مرر الكرة له؟)",
-      "a": "لا يوجد (خطأ فردي)"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'أليكسيس سانشيز' في هدف أرسنال بنهائي كأس الاتحاد 2015؟",
-      "a": "ناتشو مونريال"
-    },
-    {
-      "points": 400,
-      "q": "من صاحب التمريرة الحاسمة لهدف دي ماريا ضد فرنسا في نهائي 2022؟",
-      "a": "أليكسيس ماك أليستر"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'إيتو' في نهائي 2009؟",
-      "a": "أندريس إنييستا"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف ستوريدج في نهائي الدوري الأوروبي 2016؟",
-      "a": "فيليبي كوتينيو"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'هيرنانديز' في هدف اليونايتد ضد تشيلسي في 2011؟",
-      "a": "بارك جي سونغ"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف فوز بايرن ميونخ في نهائي 2013؟",
-      "a": "فرانك ريبيري"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'روبن' في هدف فوز بايرن في نهائي 2013؟",
-      "a": "فرانك ريبيري"
-    },
-    {
-      "points": 400,
-      "q": "من أرسل التمريرة لـ 'جيرارد' في نهائي 2005؟",
-      "a": "يون أرني ريسه"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف أجويرو في مرمى مانشستر يونايتد في 2012؟",
-      "a": "يايا توريه"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'ميسي' في نهائي كأس الملك 2015 (هدف مارادوني)؟",
-      "a": "داني ألفيس"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف إبراهيموفيتش في نهائي الدوري الأوروبي 2017؟",
-      "a": "خوان ماتا"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'ناني' في هدف اليونايتد في نهائي 2008؟",
-      "a": "لا يوجد (هدف من ركلة جزاء)"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف فوز البرتغال في نهائي يورو 2016؟",
-      "a": "جواو موتينيو"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'إيدير' في نهائي يورو 2016؟",
-      "a": "جواو موتينيو"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف رونالدو في نهائي 2016؟",
-      "a": "لا يوجد (ركلات ترجيح)"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'بيل' في هدفه الثاني ضد ليفربول 2018؟",
-      "a": "لا يوجد (خطأ من الحارس كاريوس)"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف ليفربول في نهائي 2018؟",
-      "a": "ديان لوفرين"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'مودريتش' في هدف الريال؟",
-      "a": "توني كروس"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف بنزيما ضد ليفربول 2022؟",
-      "a": "لا يوجد"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'فينيسيوس' في نهائي 2022؟",
-      "a": "فيديريكو فالفيردي"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف ساني في 2019؟",
-      "a": "رحيم ستيرلينغ"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'غوندوغان' في نهائي 2023؟",
-      "a": "لا يوجد"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف رودري في نهائي 2023؟",
-      "a": "برناردو سيلفا"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'دروغبا' في 2012؟",
-      "a": "خوان ماتا"
-    },
-    {
-      "points": 400,
-      "q": "من صنع هدف تشيلسي ضد بايرن 2012؟",
-      "a": "خوان ماتا"
-    },
-    {
-      "points": 400,
-      "q": "من مرر الكرة لـ 'تشافي' في نهائي 2009؟",
-      "a": "ليونيل ميسي"
+      "points": 600,
+      "q": "في مباراة القمة بين Bayern Munich و Chelsea في Champions League 2011/2012 (Final).. من هو اللاعب الذي صنع هدف 'Didier Drogba' لصالح Chelsea؟",
+      "a": "Juan Mata"
     },
     {
       "points": 600,
-      "q": "في كأس العالم 1990، من صنع هدف كلاً من (بريمه) و (كولر) لألمانيا؟",
-      "a": "لوثار ماتيوس"
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Luka Modrić"
     },
     {
       "points": 600,
-      "q": "من هو اللاعب الذي صنع 4 أهداف في مباراة واحدة في الدوري الإنجليزي أكثر من مرة؟",
-      "a": "سيسك فابريغاس (أو فرانك لامبارد)"
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Erik Lamela' لصالح Tottenham Hotspur؟",
+      "a": "Danny Rose"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين France و Croatia في FIFA World Cup 2018 (Final).. من هو اللاعب الذي صنع هدف 'Ivan Perišić' لصالح Croatia؟",
+      "a": "Domagoj Vida"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من هو اللاعب الذي صنع هدف 'Marco Asensio Willemsen' لصالح Real Madrid؟",
+      "a": "Marcelo"
     },
     {
       "points": 600,
-      "q": "في نهائي 1999، من كان صاحب 'الاسيست' في الهدفين لمانشستر يونايتد؟",
-      "a": "ديفيد بيكهام (من ركنيتين)"
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Kylian Mbappé' لصالح France؟",
+      "a": "Olivier Giroud"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Portugal و Germany في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Portugal؟",
+      "a": "Diogo Jota"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2014/2015.. من هو اللاعب الذي صنع هدف 'Karim Benzema' لصالح Real Madrid؟",
+      "a": "James Rodríguez"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من هو اللاعب الذي صنع هدف 'Sergio Ramos' لصالح Real Madrid؟",
+      "a": "Gareth Bale"
     },
     {
       "points": 600,
-      "q": "من صنع هدف بيل في نهائي الكأس 2014 ضد برشلونة (بعد الركض التاريخي)؟",
-      "a": "فابيو كوينتراو"
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Florian Wirtz' لصالح Germany؟",
+      "a": "Joshua Kimmich"
     },
     {
       "points": 600,
-      "q": "من هو أكثر لاعب صنع أهدافاً في تاريخ دوري أبطال أوروبا؟",
-      "a": "كريستيانو رونالدو"
+      "q": "في مباراة القمة بين Liverpool و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'James Milner' لصالح Liverpool؟",
+      "a": "Roberto Firmino"
     },
     {
       "points": 600,
-      "q": "من صنع هدف ميسي في نهائي السوبر الأوروبي 2011؟",
-      "a": "تشافي هيرنانديز"
+      "q": "في مباراة القمة بين AC Milan و Liverpool في Champions League 2004/2005 (Final).. من هو اللاعب الذي صنع هدف 'Hernán Crespo' لصالح AC Milan؟",
+      "a": "Kaká"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'تيفيز' في هدف اليونايتد ضد ليون 2008؟",
-      "a": "كريستيانو رونالدو"
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2019/2020.. من هو اللاعب الذي صنع هدف 'Vinícius Júnior' لصالح Real Madrid؟",
+      "a": "Toni Kroos"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و England في FIFA World Cup 2018 (Semi-finals).. من هو اللاعب الذي صنع هدف 'Ivan Perišić' لصالح Croatia؟",
+      "a": "Šime Vrsaljko"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2013/2014.. من هو اللاعب الذي صنع هدف 'Neymar' لصالح Barcelona؟",
+      "a": "Andrés Iniesta"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Ander Herrera' لصالح Manchester United؟",
+      "a": "Marcus Rashford"
     },
     {
       "points": 600,
-      "q": "في 2010، من صنع هدفي ميليتو في نهائي دوري الأبطال؟",
-      "a": "ويسلي شنايدر وصامويل إيتو"
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2019/2020.. من هو اللاعب الذي صنع هدف 'Mariano Díaz' لصالح Real Madrid؟",
+      "a": "Daniel Carvajal"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Aaron Ramsey' لصالح Arsenal؟",
+      "a": "Joel Campbell"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين AC Milan و Liverpool في Champions League 2004/2005 (Final).. من هو اللاعب الذي صنع هدف 'Vladimir Smicer' لصالح Liverpool؟",
+      "a": "Dietmar Hamann"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Netherlands و England في UEFA Euro 2024 (Semi-finals).. من هو اللاعب الذي صنع هدف 'Ollie Watkins' لصالح England؟",
+      "a": "Cole Palmer"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي صنع هدف 'Sergio Ramos' لصالح Real Madrid؟",
+      "a": "Luka Modrić"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و France في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Aurélien Tchouaméni' لصالح France؟",
+      "a": "Antoine Griezmann"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2017/2018.. من هو اللاعب الذي صنع هدف 'Aleix Vidal' لصالح Barcelona؟",
+      "a": "Lionel Messi"
     },
     {
       "points": 600,
-      "q": "من صاحب التمريرة التي أدت لهدف تشيلسي ضد باريس 2014؟",
-      "a": "سيزار أزبيليكويتا"
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Ferrán Torres' لصالح Spain؟",
+      "a": "Pau Torres"
     },
     {
       "points": 600,
-      "q": "من صنع هدف رونالدو في مرمى مانشستر يونايتد في 2013 (رأسية)؟",
-      "a": "أنخيل دي ماريا"
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من هو اللاعب الذي صنع هدف 'Nico Williams' لصالح Spain؟",
+      "a": "Lamine Yamal"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'سيرجيو راموس' في نهائي 2014 (الهدف التاريخي)؟",
-      "a": "لوكا مودريتش"
+      "q": "في مباراة القمة بين Croatia و England في FIFA World Cup 2018 (Semi-finals).. من هو اللاعب الذي صنع هدف 'Mario Mandžukić' لصالح Croatia؟",
+      "a": "Ivan Perišić"
     },
     {
       "points": 600,
-      "q": "في 2016، من صنع هدف غريزمان في مرمى البايرن؟",
-      "a": "فرناندو توريس"
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Ivan Rakitić' لصالح Croatia؟",
+      "a": "Mateo Kovačić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester City و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Roberto Firmino' لصالح Liverpool؟",
+      "a": "Philippe Coutinho"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من هو اللاعب الذي صنع هدف 'Luis Suárez' لصالح Barcelona؟",
+      "a": "Sergi Roberto"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Luka Modrić' لصالح Croatia؟",
+      "a": "Marcelo Brozović"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'بيل' في هدف المقصية الشهير؟",
-      "a": "مارسيلو"
+      "q": "في مباراة القمة بين AC Milan و Liverpool في Champions League 2004/2005 (Final).. من هو اللاعب الذي صنع هدف 'Paolo Maldini' لصالح AC Milan؟",
+      "a": "Andrea Pirlo"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Anthony Martial' لصالح Manchester United؟",
+      "a": "Ashley Young"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين AC Milan و Liverpool في Champions League 2004/2005 (Final).. من هو اللاعب الذي صنع هدف 'Hernán Crespo' لصالح AC Milan؟",
+      "a": "Andriy Shevchenko"
     },
     {
       "points": 600,
-      "q": "من صنع هدف ليفربول في نهائي 2007؟",
-      "a": "جيرمان بينانت"
+      "q": "في مباراة القمة بين Chelsea و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Jesse Lingard' لصالح Manchester United؟",
+      "a": "Wayne Rooney"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2010/2011 (Final).. من هو اللاعب الذي صنع هدف 'David Villa' لصالح Barcelona؟",
+      "a": "Sergio Busquets"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Aaron Ramsey' لصالح Arsenal؟",
+      "a": "Héctor Bellerín"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من هو اللاعب الذي صنع هدف 'Cole Palmer' لصالح England؟",
+      "a": "Jude Bellingham"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Olivier Giroud' لصالح Arsenal؟",
+      "a": "Aaron Ramsey"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Philippe Coutinho' لصالح Liverpool؟",
+      "a": "Roberto Firmino"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Netherlands و Argentina في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Wout Weghorst' لصالح Netherlands؟",
+      "a": "Teun Koopmeiners"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Alexis Sánchez' لصالح Arsenal؟",
+      "a": "Mesut Özil"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2015/2016.. من هو اللاعب الذي صنع هدف 'Luis Suárez' لصالح Barcelona؟",
+      "a": "Jordi Alba"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Sergio Agüero' لصالح Manchester City؟",
+      "a": "Aleksandar Kolarov"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Philippe Coutinho' لصالح Liverpool؟",
+      "a": "Daniel Sturridge"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2016/2017.. من هو اللاعب الذي صنع هدف 'Sergio Ramos' لصالح Real Madrid؟",
+      "a": "Luka Modrić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Harry Kane' لصالح Tottenham Hotspur؟",
+      "a": "Christian Eriksen"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي صنع هدف 'Kylian Mbappé' لصالح France؟",
+      "a": "Marcus Thuram"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Son Heung-Min' لصالح Tottenham Hotspur؟",
+      "a": "Christian Eriksen"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2015/2016.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Gareth Bale"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Daniel Carvajal"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2016/2017.. من هو اللاعب الذي صنع هدف 'Luis Suárez' لصالح Barcelona؟",
+      "a": "Neymar"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Philippe Coutinho' لصالح Liverpool؟",
+      "a": "Roberto Firmino"
     },
     {
       "points": 600,
-      "q": "من صاحب التمريرة لهدف بيل في نهائي 2014 (ضد برشلونة)؟",
-      "a": "فابيو كوينتراو"
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2014/2015.. من هو اللاعب الذي صنع هدف 'Jérémy Mathieu' لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester City و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Vincent Kompany' لصالح Manchester City؟",
+      "a": "David Silva"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Karim Benzema"
     },
     {
       "points": 600,
-      "q": "من صنع هدف ليفربول ضد ميلان في 2005 (هدف سميتشر)؟",
-      "a": "دتمار هامان"
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Alexis Sánchez' لصالح Arsenal؟",
+      "a": "Olivier Giroud"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Toby Alderweireld' لصالح Tottenham Hotspur؟",
+      "a": "Erik Lamela"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'هنري' في نهائي 2006؟",
-      "a": "تشافي هيرنانديز"
+      "q": "في مباراة القمة بين Croatia و Brazil في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Bruno Petković' لصالح Croatia؟",
+      "a": "Mislav Oršić"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من هو اللاعب الذي صنع هدف 'Cesc Fàbregas' لصالح Barcelona؟",
+      "a": "Dani Alves"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Mario Pašalić' لصالح Croatia؟",
+      "a": "Mislav Oršić"
     },
     {
       "points": 600,
-      "q": "من صنع هدف صامويل إيتو في نهائي 2006؟",
-      "a": "هنريك لارسون"
+      "q": "في مباراة القمة بين Spain و Croatia في UEFA Euro 2024.. من هو اللاعب الذي صنع هدف 'Álvaro Morata' لصالح Spain؟",
+      "a": "Fabián Ruiz"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Eden Hazard' لصالح Chelsea؟",
+      "a": "Diego Costa"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'بيللتي' في نهائي 2006؟",
-      "a": "هنريك لارسون"
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Ángel Di María' لصالح Argentina؟",
+      "a": "Éver Banega"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين AC Milan و Liverpool في Champions League 2004/2005 (Final).. من هو اللاعب الذي صنع هدف 'Steven Gerrard' لصالح Liverpool؟",
+      "a": "John Arne Riise"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Erik Lamela' لصالح Tottenham Hotspur؟",
+      "a": "Clinton N'Jie"
     },
     {
       "points": 600,
-      "q": "من صاحب التمريرة لهدف إنتر في 2010 (الهدف الثاني)؟",
-      "a": "غوران بانديف"
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من هو اللاعب الذي صنع هدف 'Sergio Ramos' لصالح Real Madrid؟",
+      "a": "Luka Modrić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Harry Kane' لصالح Tottenham Hotspur؟",
+      "a": "Erik Lamela"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Kevin De Bruyne' لصالح Manchester City؟",
+      "a": "Yaya Touré"
     },
     {
       "points": 600,
-      "q": "من صنع هدف فوز بايرن في 2001؟",
-      "a": "لا يوجد (ركلات ترجيح)"
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2014/2015.. من هو اللاعب الذي صنع هدف 'Luis Suárez' لصالح Barcelona؟",
+      "a": "Dani Alves"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'César Azpilicueta' لصالح Spain؟",
+      "a": "Ferrán Torres"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Karim Benzema' لصالح France؟",
+      "a": "Paul Pogba"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Liverpool في Champions League 2018/2019 (Final).. من هو اللاعب الذي صنع هدف 'Divock Origi' لصالح Liverpool؟",
+      "a": "Joël Matip"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2015/2016.. من هو اللاعب الذي صنع هدف 'Andrés Iniesta' لصالح Barcelona؟",
+      "a": "Neymar"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من هو اللاعب الذي صنع هدف 'Marcelo' لصالح Real Madrid؟",
+      "a": "Cristiano Ronaldo"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من هو اللاعب الذي صنع هدف 'Mario Mandžukić' لصالح Juventus؟",
+      "a": "Gonzalo Higuaín"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Liverpool و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Roberto Firmino' لصالح Liverpool؟",
+      "a": "Adam Lallana"
     },
     {
       "points": 600,
-      "q": "من صنع هدف روني في نهائي 2011؟",
-      "a": "ريان غيغز"
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من هو اللاعب الذي صنع هدف 'Lionel Messi' لصالح Barcelona؟",
+      "a": "Jordi Alba"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'ميسي' في هدفه ضد اليونايتد 2011؟",
-      "a": "أندريس إنييستا"
+      "q": "في مباراة القمة بين Chelsea و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Kurt Zouma' لصالح Chelsea؟",
+      "a": "Cesc Fàbregas"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2015/2016.. من هو اللاعب الذي صنع هدف 'Neymar' لصالح Barcelona؟",
+      "a": "Andrés Iniesta"
     },
     {
       "points": 600,
-      "q": "من صنع هدف ديفيد فيا في 2011؟",
-      "a": "سيرجيو بوسكيتس"
+      "q": "في مباراة القمة بين Liverpool و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Adam Lallana' لصالح Liverpool؟",
+      "a": "James Milner"
     },
     {
       "points": 600,
-      "q": "من صنع هدف مانشستر سيتي الأول في نهائي 2023؟",
-      "a": "برناردو سيلفا"
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Olivier Giroud' لصالح Arsenal؟",
+      "a": "Mohamed Elneny"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2020/2021.. من هو اللاعب الذي صنع هدف 'Federico Valverde' لصالح Real Madrid؟",
+      "a": "Karim Benzema"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'فان دي بيك' في هدف أياكس ضد يوفنتوس 2019؟",
-      "a": "حكيم زياش"
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Philippe Coutinho' لصالح Liverpool؟",
+      "a": "Christian Benteke"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2015/2016.. من هو اللاعب الذي صنع هدف 'Luis Suárez' لصالح Barcelona؟",
+      "a": "Sergi Roberto"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و Germany في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Harry Kane' لصالح England؟",
+      "a": "Jack Grealish"
     },
     {
       "points": 600,
-      "q": "من صنع هدف ميسي في مرمى بايرن 2015؟",
-      "a": "سيرجيو بوسكيتس"
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Toby Alderweireld' لصالح Tottenham Hotspur؟",
+      "a": "Erik Lamela"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من هو اللاعب الذي صنع هدف 'Álvaro Morata' لصالح Spain؟",
+      "a": "Daniel Olmo"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'نيمار' في هدف نهائي 2015؟",
-      "a": "بيدرو"
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Benjamin Pavard' لصالح France؟",
+      "a": "Lucas Hernandez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي صنع هدف 'Ángel Di María' لصالح Argentina؟",
+      "a": "Alexis MacAllister"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Kieran Gibbs' لصالح Arsenal؟",
+      "a": "Mesut Özil"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2010/2011 (Final).. من هو اللاعب الذي صنع هدف 'Lionel Messi' لصالح Barcelona؟",
+      "a": "Andrés Iniesta"
     },
     {
       "points": 600,
-      "q": "من صنع هدف سواريز في نهائي 2015؟",
-      "a": "ليونيل ميسي"
+      "q": "في مباراة القمة بين Arsenal و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Mesut Özil' لصالح Arsenal؟",
+      "a": "Theo Walcott"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Marcus Rashford' لصالح Manchester United؟",
+      "a": "Jesse Lingard"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester United و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Danny Welbeck' لصالح Arsenal؟",
+      "a": "Mesut Özil"
     },
     {
       "points": 600,
-      "q": "من صاحب التمريرة لـ 'بيل' في هدفه ضد اتلتيكو مدريد 2014؟",
-      "a": "أنخيل دي ماريا"
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2010/2011 (Final).. من هو اللاعب الذي صنع هدف 'Wayne Rooney' لصالح Manchester United؟",
+      "a": "Ryan Giggs"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Christian Benteke' لصالح Liverpool؟",
+      "a": "Adam Lallana"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Barcelona في Champions League 2014/2015 (Final).. من هو اللاعب الذي صنع هدف 'Neymar' لصالح Barcelona؟",
+      "a": "Pedro"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين France و Croatia في FIFA World Cup 2018 (Final).. من هو اللاعب الذي صنع هدف 'Kylian Mbappé' لصالح France؟",
+      "a": "Lucas Hernandez"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Harry Kane' لصالح Tottenham Hotspur؟",
+      "a": "Danny Rose"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Croatia في UEFA Euro 2024.. من هو اللاعب الذي صنع هدف 'Daniel Carvajal' لصالح Spain؟",
+      "a": "Lamine Yamal"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من هو اللاعب الذي صنع هدف 'Diego Godín' لصالح Atlético Madrid؟",
+      "a": "Juanfran"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2014/2015.. من هو اللاعب الذي صنع هدف 'Neymar' لصالح Barcelona؟",
+      "a": "Luis Suárez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Sergio Agüero' لصالح Manchester City؟",
+      "a": "Samir Nasri"
     },
     {
       "points": 600,
-      "q": "من صنع هدف مارسيلو في نهائي 2014؟",
-      "a": "لا يوجد (مجهود فردي)"
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من هو اللاعب الذي صنع هدف 'Lionel Messi' لصالح Barcelona؟",
+      "a": "Ivan Rakitić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و Germany في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Kai Havertz' لصالح Germany؟",
+      "a": "Robin Gosens"
     },
     {
       "points": 600,
-      "q": "من مرر الكرة لـ 'رونالدو' في نهائي 2014 (ركلة جزاء)؟",
-      "a": "لا يوجد"
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Gary Cahill' لصالح Chelsea؟",
+      "a": "Willian"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Netherlands و Argentina في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Nahuel Molina' لصالح Argentina؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Joe Allen' لصالح Liverpool؟",
+      "a": "Christian Benteke"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2020/2021.. من هو اللاعب الذي صنع هدف 'Luka Modrić' لصالح Real Madrid؟",
+      "a": "Rodrygo"
     },
     {
       "points": 600,
-      "q": "من صنع هدف بنزيما ضد السيتي 2022؟",
-      "a": "إدواردو كامافينغا"
+      "q": "في مباراة القمة بين Spain و France في UEFA Euro 2024 (Semi-finals).. من هو اللاعب الذي صنع هدف 'Randal Kolo' لصالح France؟",
+      "a": "Kylian Mbappé"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Portugal و Germany في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Robin Gosens' لصالح Germany؟",
+      "a": "Joshua Kimmich"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي صنع هدف 'Lionel Messi' لصالح Barcelona؟",
+      "a": "Dani Alves"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و Croatia في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Raheem Sterling' لصالح England؟",
+      "a": "Kalvin Phillips"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2010/2011 (Final).. من هو اللاعب الذي صنع هدف 'Pedro' لصالح Barcelona؟",
+      "a": "Xavi"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Yaya Touré' لصالح Manchester City؟",
+      "a": "Bacary Sagna"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2012/2013.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Mesut Özil"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2014/2015.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Karim Benzema"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Barcelona في Champions League 2014/2015 (Final).. من هو اللاعب الذي صنع هدف 'Ivan Rakitić' لصالح Barcelona؟",
+      "a": "Andrés Iniesta"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Italy و England في UEFA Euro 2020 (Final).. من هو اللاعب الذي صنع هدف 'Luke Shaw' لصالح England؟",
+      "a": "Kieran Trippier"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Christian Eriksen' لصالح Tottenham Hotspur؟",
+      "a": "Erik Lamela"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Álvaro Morata' لصالح Spain؟",
+      "a": "Daniel Olmo"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Bayern Munich و Chelsea في Champions League 2011/2012 (Final).. من هو اللاعب الذي صنع هدف 'Thomas Müller' لصالح Bayern Munich؟",
+      "a": "Toni Kroos"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Diego Costa' لصالح Chelsea؟",
+      "a": "Branislav Ivanović"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Dele Alli' لصالح Tottenham Hotspur؟",
+      "a": "Christian Eriksen"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Theo Walcott' لصالح Arsenal؟",
+      "a": "Mesut Özil"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2020/2021.. من هو اللاعب الذي صنع هدف 'Ansu Fati' لصالح Barcelona؟",
+      "a": "Jordi Alba"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2020/2021.. من هو اللاعب الذي صنع هدف 'Óscar Mingueza' لصالح Barcelona؟",
+      "a": "Antoine Griezmann"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2013/2014.. من هو اللاعب الذي صنع هدف 'Alexis Sánchez' لصالح Barcelona؟",
+      "a": "Neymar"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Kelechi Iheanacho' لصالح Manchester City؟",
+      "a": "Gaël Clichy"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2013/2014.. من هو اللاعب الذي صنع هدف 'Andrés Iniesta' لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Mikel Merino' لصالح Spain؟",
+      "a": "Daniel Olmo"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2011/2012.. من هو اللاعب الذي صنع هدف 'Alexis Sánchez' لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2008/2009 (Final).. من هو اللاعب الذي صنع هدف 'Lionel Messi' لصالح Barcelona؟",
+      "a": "Xavi"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Sergio Agüero' لصالح Argentina؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Roberto Firmino' لصالح Liverpool؟",
+      "a": "James Milner"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2014/2015.. من هو اللاعب الذي صنع هدف 'Pepe' لصالح Real Madrid؟",
+      "a": "Toni Kroos"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Liverpool في Champions League 2017/2018 (Final).. من هو اللاعب الذي صنع هدف 'Gareth Bale' لصالح Real Madrid؟",
+      "a": "Marcelo"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و Germany في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Diogo Jota' لصالح Portugal؟",
+      "a": "Cristiano Ronaldo"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2013/2014.. من هو اللاعب الذي صنع هدف 'Jesé' لصالح Real Madrid؟",
+      "a": "Cristiano Ronaldo"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من هو اللاعب الذي صنع هدف 'Lionel Messi' لصالح Barcelona؟",
+      "a": "Luis Suárez"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Ramires' لصالح Chelsea؟",
+      "a": "César Azpilicueta"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من هو اللاعب الذي صنع هدف 'Álvaro Morata' لصالح Spain؟",
+      "a": "Jordi Alba"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2015/2016.. من هو اللاعب الذي صنع هدف 'Gerard Piqué' لصالح Barcelona؟",
+      "a": "Ivan Rakitić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Croatia في UEFA Euro 2024.. من هو اللاعب الذي صنع هدف 'Fabián Ruiz' لصالح Spain؟",
+      "a": "Pedri"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2011/2012.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Mesut Özil"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester United و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Daley Blind' لصالح Manchester United؟",
+      "a": "Juan Mata"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2020/2021.. من هو اللاعب الذي صنع هدف 'Karim Benzema' لصالح Real Madrid؟",
+      "a": "Lucas Vázquez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Sergio Agüero' لصالح Manchester City؟",
+      "a": "Yaya Touré"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و Spain في FIFA World Cup 2018.. من هو اللاعب الذي صنع هدف 'Diego Costa' لصالح Spain؟",
+      "a": "Sergio Busquets"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من هو اللاعب الذي صنع هدف 'Mikel Oyarzabal' لصالح Spain؟",
+      "a": "Marc Cucurella"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2022 (Semi-finals).. من هو اللاعب الذي صنع هدف 'Julián Álvarez' لصالح Argentina؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Croatia و Brazil في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Neymar' لصالح Brazil؟",
+      "a": "Lucas Paquetá"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين England و Germany في UEFA Euro 2020.. من هو اللاعب الذي صنع هدف 'Raheem Sterling' لصالح England؟",
+      "a": "Luke Shaw"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2017/2018.. من هو اللاعب الذي صنع هدف 'Luis Suárez' لصالح Barcelona؟",
+      "a": "Sergi Roberto"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Eden Hazard' لصالح Chelsea؟",
+      "a": "Baba Rahman"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Manchester United في Champions League 2008/2009 (Final).. من هو اللاعب الذي صنع هدف 'Samuel Eto'o' لصالح Barcelona؟",
+      "a": "Andrés Iniesta"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من هو اللاعب الذي صنع هدف 'Gareth Bale' لصالح Real Madrid؟",
+      "a": "Marco Asensio Willemsen"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Harry Kane' لصالح Tottenham Hotspur؟",
+      "a": "Dele Alli"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Netherlands و Argentina في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Wout Weghorst' لصالح Netherlands؟",
+      "a": "Steven Berghuis"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي صنع هدف 'Karim Benzema' لصالح Real Madrid؟",
+      "a": "Álvaro Morata"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي صنع هدف 'Daniel Olmo' لصالح Spain؟",
+      "a": "Lamine Yamal"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2013/2014.. من هو اللاعب الذي صنع هدف 'Karim Benzema' لصالح Real Madrid؟",
+      "a": "Ángel Di María"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester City و Manchester United في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Marcus Rashford' لصالح Manchester United؟",
+      "a": "Juan Mata"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2012/2013.. من هو اللاعب الذي صنع هدف 'Cristiano Ronaldo' لصالح Real Madrid؟",
+      "a": "Karim Benzema"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من هو اللاعب الذي صنع هدف 'Yannick Carrasco' لصالح Atlético Madrid؟",
+      "a": "Juanfran"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2018/2019.. من هو اللاعب الذي صنع هدف 'Ivan Rakitić' لصالح Barcelona؟",
+      "a": "Sergi Roberto"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي صنع هدف 'Sergio Agüero' لصالح Manchester City؟",
+      "a": "Fernandinho"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من هو اللاعب الذي صنع هدف 'James Rodríguez' لصالح Real Madrid؟",
+      "a": "Marcelo"
     }
   ]
 }
