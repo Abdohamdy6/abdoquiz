@@ -2313,7 +2313,29 @@ async function loadCategories() {
         headers: { 'Authorization': authData.token }
     });
     if(res.status === 401) return logout();
-    renderCategories(await res.json());
+    const data = await res.json();
+
+    // --- تصحيح حساب الألعاب لكاتيجوري التشكيلات (كل ماتشين = لعبة واحدة) ---
+    for (const cats of Object.values(data)) {
+      for (const cat of cats) {
+        if (cat.name === 'تشكيلات المباريات الكبرى') {
+          try {
+            const countRes = await fetch(
+              `/api/lineup-count?file=${encodeURIComponent(cat.file)}`,
+              { headers: { 'Authorization': authData.token } }
+            );
+            if (countRes.ok) {
+              const countData = await countRes.json();
+              cat.possible_games = countData.games;
+            }
+          } catch(e) {
+            if (cat.possible_games === 0) cat.possible_games = 1;
+          }
+        }
+      }
+    }
+
+    renderCategories(data);
   } catch(e) { document.getElementById('categories-container').innerHTML='<p style="color:var(--accent2);text-align:center;">خطأ في تحميل الكاتيجوريز</p>'; }
 }
 function renderCategories(data) {
