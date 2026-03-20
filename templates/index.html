@@ -1311,51 +1311,75 @@ cg-board { box-sizing: content-box; }
 /* unknown number */
 .player-spot .shirt-num.unknown { fill: rgba(60,60,60,0.9); font-size: 11px; }
 
-/* --- خريطة الأهداف الحية (مدمجة مع النظام العادي) --- */
+/* ========== GOAL MAP ENGINE v2 ========== */
 .goal-pitch-container {
-    width: 100%; max-width: 650px; aspect-ratio: 1.5; 
-    background: repeating-linear-gradient(to right, #2e7d32, #2e7d32 10%, #276b2b 10%, #276b2b 20%);
-    border: 3px solid #fff; position: relative; 
-    border-radius: 5px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    width: 100%; max-width: 340px; aspect-ratio: 1 / 1.3;
+    background: repeating-linear-gradient(to right,#1a6624 0%,#1a6624 11.1%,#175e21 11.1%,#175e21 22.2%,#1a6624 22.2%,#1a6624 33.3%,#175e21 33.3%,#175e21 44.4%,#1a6624 44.4%,#1a6624 55.5%,#175e21 55.5%,#175e21 66.6%,#1a6624 66.6%,#1a6624 77.7%,#175e21 77.7%,#175e21 88.8%,#1a6624 88.8%,#1a6624 100%);
+    border: 2px solid rgba(255,255,255,0.2); border-radius: 10px;
+    position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
 }
-
-.goal-pitch-container::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.5); transform: translateX(-50%); }
-.goal-pitch-container::after { content: ''; position: absolute; top: 50%; left: 50%; width: 15%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; transform: translate(-50%, -50%); }
-.center-dot { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: white; border-radius: 50%; transform: translate(-50%, -50%); z-index: 1;}
-.pitch-box-left { position: absolute; left: 0; top: 20%; height: 60%; width: 16%; border: 2px solid rgba(255,255,255,0.5); border-left: none; }
-.pitch-box-right { position: absolute; right: 0; top: 20%; height: 60%; width: 16%; border: 2px solid rgba(255,255,255,0.5); border-right: none; }
-.six-yard-left { position: absolute; left: 0; top: 35%; height: 30%; width: 5%; border: 2px solid rgba(255,255,255,0.5); border-left: none; }
-.six-yard-right { position: absolute; right: 0; top: 35%; height: 30%; width: 5%; border: 2px solid rgba(255,255,255,0.5); border-right: none; }
-.pitch-arc-left { position: absolute; left: 16%; top: 50%; width: 12%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; transform: translate(-50%, -50%); clip-path: inset(0 0 0 50%); }
-.pitch-arc-right { position: absolute; right: 16%; top: 50%; width: 12%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; transform: translate(50%, -50%); clip-path: inset(0 50% 0 0); }
-
-/* عناصر الهجمة */
+svg.goal-svg { position:absolute; top:0; left:0; pointer-events:none; z-index:5; overflow:visible; }
+canvas.gm-trail-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:8; border-radius:10px; }
+canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:45; border-radius:10px; }
 .goal-ball {
-    position: absolute; width: 12px; height: 12px; background: white; border-radius: 50%;
-    transform: translate(-50%, -50%); z-index: 15;
-    box-shadow: 0 0 10px rgba(255,255,255,0.8); transition: all linear;
+    position:absolute; width:12px; height:12px; background:white; border-radius:50%;
+    transform:translate(-50%,-50%); z-index:20;
+    box-shadow:0 0 9px rgba(255,255,255,.85); transition:none;
 }
-.player-avatar {
-    position: absolute; width: 24px; height: 24px; background: rgba(108, 99, 255, 0.9);
-    border: 2px solid white; border-radius: 50%; transform: translate(-50%, -50%);
-    z-index: 10; box-shadow: 0 0 10px rgba(0,0,0,0.5); display: none; align-items: center; 
-    justify-content: center; font-size: 14px; font-weight: 900; color: white;
+/* Player nodes */
+.gm-pnode {
+    position:absolute; width:28px; height:28px; border-radius:50%;
+    transform:translate(-50%,-50%); z-index:15;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:900; color:white;
+    border:2.5px solid white; pointer-events:none;
+    transition:opacity .4s ease, box-shadow .3s;
+    animation: gm-pop .25s cubic-bezier(.34,1.56,.64,1);
 }
-@keyframes kick-pulse { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; } }
-.player-avatar.kicking::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,0.8); animation: kick-pulse 0.4s ease-out; }
-.player-avatar.shadow-player { background: rgba(239, 68, 68, 0.9); border-color: #ffd700; box-shadow: 0 0 15px rgba(239, 68, 68, 0.8); }
-.goal-player-label {
-    position: absolute; background: rgba(0,0,0,0.8); color: white; padding: 3px 8px;
-    border-radius: 4px; font-size: 12px; font-weight: bold; white-space: nowrap; 
-    z-index: 11; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+@keyframes gm-pop { from{transform:translate(-50%,-50%) scale(0.2)} to{transform:translate(-50%,-50%) scale(1)} }
+.gm-pnode.gm-idle   { opacity:.4; box-shadow:none; border-color:rgba(255,255,255,.4); }
+.gm-pnode.gm-active { opacity:1; }
+.gm-pnode.gm-fading { opacity:0; box-shadow:none; }
+.gm-pnode.gm-mystery { background:#991b1b !important; border-color:#ffd700 !important; box-shadow:0 0 18px rgba(239,68,68,.8) !important; font-size:16px !important; }
+.gm-pname {
+    position:absolute; background:rgba(0,0,0,.88); color:white;
+    padding:2px 7px; border-radius:4px; font-size:9.5px; font-weight:700;
+    white-space:nowrap; z-index:16; pointer-events:none;
+    transform:translate(-50%,-200%); transition:opacity .3s;
 }
-svg.goal-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
-
-.legend-container { display: flex; justify-content: center; gap: 20px; font-size: 13px; font-weight: bold; color: #ddd; margin-bottom: 10px; }
-.legend-item { display: flex; align-items: center; gap: 5px; }
-.line-dash { width: 20px; height: 3px; background: transparent; border-bottom: 3px dashed #fff; }
-.line-solid-y { width: 20px; height: 3px; background: #ffd700; }
-.line-solid-r { width: 20px; height: 4px; background: #ef4444; }
+.gm-pname.gm-mystery { background:#7f1d1d; border:1px solid #ffd700; color:#ffd700; font-size:11px; padding:3px 10px; }
+/* Ring flash on shot */
+@keyframes gm-ring { 0%{transform:translate(-50%,-50%) scale(1);opacity:.9} 100%{transform:translate(-50%,-50%) scale(6);opacity:0} }
+.gm-ring { position:absolute; width:14px; height:14px; border:2px solid white; border-radius:50%;
+    transform:translate(-50%,-50%); z-index:25; animation:gm-ring .5s ease-out forwards; }
+/* Goal overlay */
+.gm-goal-overlay { position:absolute; inset:0; background:rgba(0,0,0,.82); display:none;
+    flex-direction:column; align-items:center; justify-content:center;
+    z-index:50; border-radius:8px; gap:5px; }
+@keyframes gm-gw { from{transform:scale(.15) rotate(-20deg);opacity:0} to{transform:scale(1);opacity:1} }
+@keyframes gm-fu { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.gm-goal-word { font-size:50px; font-weight:900; color:#ffd700; letter-spacing:6px; animation:gm-gw .55s cubic-bezier(.34,1.56,.64,1) both; }
+.gm-goal-sub  { font-size:11px; color:rgba(255,255,255,.55); animation:gm-fu .4s ease .35s both; }
+.gm-goal-name { font-size:20px; font-weight:900; color:white; animation:gm-fu .4s ease .48s both; }
+/* Progress dots */
+.gm-dots-row { display:flex; align-items:center; justify-content:space-between; width:100%; max-width:340px; }
+.gm-dots-lbl { font-size:10.5px; color:var(--text-dim); }
+.gm-dots { display:flex; gap:4px; }
+.gm-dot { width:7px; height:7px; border-radius:50%; background:var(--surface2); border:1px solid rgba(255,255,255,.1); transition:all .3s; }
+.gm-dot.gm-dot-act { background:#ffd700; border-color:#ffd700; box-shadow:0 0 5px #ffd700; transform:scale(1.3); }
+.gm-dot.gm-dot-dn  { background:var(--accent); border-color:var(--accent); }
+/* Legend */
+.gm-legend { display:flex; gap:16px; font-size:10.5px; color:var(--text-dim); font-weight:600; }
+.gm-legend-item { display:flex; align-items:center; gap:5px; }
+.gm-ld { width:20px; height:2px; border-bottom:2px dashed rgba(255,255,255,.6); }
+.gm-lc { width:20px; height:3px; background:#ffd700; border-radius:1px; }
+.gm-ls { width:20px; height:4px; background:#ef4444; border-radius:2px; }
+/* legacy aliases - keep for backward compat */
+.legend-container { display:flex; justify-content:center; gap:20px; font-size:13px; font-weight:bold; color:#ddd; margin-bottom:10px; }
+.legend-item { display:flex; align-items:center; gap:5px; }
+.line-dash { width:20px; height:3px; background:transparent; border-bottom:3px dashed #fff; }
+.line-solid-y { width:20px; height:3px; background:#ffd700; }
+.line-solid-r { width:20px; height:4px; background:#ef4444; }
 
 </style>
 </head>
@@ -1882,25 +1906,33 @@ svg.goal-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; p
           <img id="modal-q-image" src="" alt="صورة السؤال" style="display:none; max-width: 100%; max-height: 250px; border-radius: 12px; margin-top: 15px; border: 1px solid var(--border); object-fit: contain;">
           <div id="interactive-board" style="display:none; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; margin: 15px auto 0; direction: ltr !important;"></div>
           <div id="fpl-card-container" style="display:none;"></div>
-          <div id="goal-map-ui" style="display:none; width:100%; flex-direction:column; align-items:center; margin-top:15px; margin-bottom:15px;">
-              <div class="legend-container">
-                  <div class="legend-item"><span class="line-dash"></span> تمريرة</div>
-                  <div class="legend-item"><span class="line-solid-y"></span> انطلاق بالكرة</div>
-                  <div class="legend-item"><span class="line-solid-r"></span> تسديدة نحو المرمى</div>
+          <div id="goal-map-ui" style="display:none; width:100%; flex-direction:column; align-items:center; gap:8px; margin-top:14px; margin-bottom:10px;">
+              <div class="gm-dots-row">
+                <span class="gm-dots-lbl">آخر 6 خطوات قبل الهدف</span>
+                <div class="gm-dots" id="gm-dots">
+                  <div class="gm-dot"></div><div class="gm-dot"></div><div class="gm-dot"></div>
+                  <div class="gm-dot"></div><div class="gm-dot"></div><div class="gm-dot"></div>
+                </div>
               </div>
               <div class="goal-pitch-container" id="pitch-container">
-                  <div class="pitch-arc-left"></div><div class="pitch-arc-right"></div>
-                  <div class="pitch-box-left"></div><div class="pitch-box-right"></div>
-                  <div class="six-yard-left"></div><div class="six-yard-right"></div>
-                  <div class="center-dot"></div>
+                  <canvas class="gm-trail-canvas" id="gm-trail-canvas"></canvas>
                   <svg class="goal-svg" id="pitch-svg"></svg>
                   <div class="goal-ball" id="match-ball" style="display:none;"></div>
-                  <div class="player-avatar" id="player-avatar"></div>
-                  <div class="goal-player-label" id="player-label"></div>
+                  <canvas class="gm-conf-canvas" id="gm-conf-canvas"></canvas>
+                  <div class="gm-goal-overlay" id="gm-goal-overlay">
+                    <div class="gm-goal-word">GOAL!</div>
+                    <div class="gm-goal-sub">سجّل الهدف</div>
+                    <div class="gm-goal-name">-</div>
+                  </div>
               </div>
-              <div style="margin-top: 10px;">
-                  <button id="btn-play-goal" onclick="playGoalAnimation()" style="padding: 8px 25px; font-size: 16px; background: #f59e0b; color: black; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">▶ شاهد الهجمة الحية</button>
-                  <button id="btn-replay-goal" onclick="playGoalAnimation()" style="display:none; padding: 8px 25px; font-size: 16px; background: #4f8ef7; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">🔄 إعادة الهجمة</button>
+              <div class="gm-legend">
+                <div class="gm-legend-item"><span class="gm-ld"></span>تمريرة</div>
+                <div class="gm-legend-item"><span class="gm-lc"></span>انطلاق بالكرة</div>
+                <div class="gm-legend-item"><span class="gm-ls"></span>تسديدة</div>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:2px;">
+                  <button id="btn-play-goal" onclick="playGoalAnimation()" style="padding:8px 25px;font-size:15px;background:#f59e0b;color:#000;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;">▶ شاهد الهجمة</button>
+                  <button id="btn-replay-goal" onclick="gmReset();playGoalAnimation()" style="display:none;padding:8px 20px;font-size:15px;background:#4f8ef7;color:white;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;">↺ إعادة</button>
               </div>
           </div>
         </div>
@@ -3160,13 +3192,15 @@ function _openQuestionModal(isDouble, q, cat) {
     document.getElementById('modal-cat-label').textContent = cat.category;
 
     let headerHtml = `
-      <div style="background: var(--surface2); padding: 10px 20px; border-radius: 8px; border-top: 3px solid var(--accent); margin-bottom: 10px; font-size: 16px; text-align:center;">
-        <h3 style="margin: 0; color: white; font-size: 18px;">${q.match_info.title}</h3>
-        <div style="color: #aaa; margin-top: 5px; font-weight: bold;">
-          ${q.match_info.competition} | <span style="color: #00d4aa;">النتيجة: ${q.match_info.score}</span>
+      <div style="background:var(--surface2);padding:10px 16px;border-radius:8px;border-top:3px solid var(--accent);margin-bottom:10px;text-align:center;">
+        <div style="font-size:16px;font-weight:700;color:white;margin-bottom:4px;">${q.match_info.title}</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:#aaa;">${q.match_info.competition}</span>
+          <span style="color:#00d4aa;font-weight:700;font-size:13px;">النتيجة: ${q.match_info.score}</span>
+          ${q.match_info.minute ? `<span style="background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.3);color:#f0b429;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;">الدقيقة ${q.match_info.minute}'</span>` : ''}
         </div>
       </div>
-      <div style="font-size: 20px; color: #ffd700; text-align: center;">${q.q}</div>
+      <div style="font-size:18px;color:#ffd700;text-align:center;font-weight:700;">${q.q}</div>
     `;
     document.getElementById('modal-q-text').innerHTML = headerHtml;
 
@@ -5545,152 +5579,310 @@ function closeLineupGame() {
 }
 
 // ================= دوال حركة خريطة الأهداف =================
-let isGoalMapAnimating = false;
+// ============= GOAL MAP ENGINE v2 — Dynamic BBox + Multi-Player =============
 
-function setupGoalMapVisuals() {
-    document.getElementById('btn-play-goal').style.display = 'inline-block';
-    document.getElementById('btn-replay-goal').style.display = 'none';
-    document.getElementById('pitch-svg').innerHTML = '';
-    document.getElementById('match-ball').style.display = 'none';
-    document.getElementById('player-avatar').style.display = 'none';
-    document.getElementById('player-label').style.opacity = 0;
+const GM_STEPS = 6;
+const GM_COLORS = ['#5b53f5','#0ea5e9','#10b981','#a855f7','#f97316','#06b6d4','#ec4899'];
+
+let gmState = { animating:false, players:{}, colorIdx:0, trail:[], trailOn:false, bbox:null };
+
+function gmComputeBBox(chain) {
+  const steps = chain.slice(-GM_STEPS);
+  let xs=[], ys=[];
+  steps.forEach(s=>{ xs.push(s.start[0],s.end[0]); ys.push(s.start[1],s.end[1]); });
+  const PAD=10;
+  let xmin=Math.max(0,Math.min(...xs)-PAD);
+  let xmax=Math.min(120,Math.max(...xs)+PAD);
+  let ymin=Math.max(0,Math.min(...ys)-PAD);
+  let ymax=Math.min(80,Math.max(...ys)+PAD);
+  if(xmax-xmin<25) xmin=Math.max(0,xmax-30);
+  if(ymax-ymin<20){ const mid=(ymin+ymax)/2; ymin=Math.max(0,mid-13); ymax=Math.min(80,mid+13); }
+  return { xmin, xmax, ymin, ymax };
 }
 
-const getPos = (coord) => ({ x: (coord[0]/120)*100, y: (coord[1]/80)*100 });
+function gmToScreen(x,y){ const b=gmState.bbox; return { l:(y-b.ymin)/(b.ymax-b.ymin)*100, t:(x-b.xmin)/(b.xmax-b.xmin)*100 }; }
+function gmToSvg(x,y,W,H){ const b=gmState.bbox; return { x:(y-b.ymin)/(b.ymax-b.ymin)*W, y:(x-b.xmin)/(b.xmax-b.xmin)*H }; }
 
-async function playGoalAnimation() {
-    if(isGoalMapAnimating) return;
-    isGoalMapAnimating = true;
-
-    document.getElementById('btn-play-goal').style.display = 'none';
-    document.getElementById('btn-replay-goal').style.display = 'none';
-    
-    let svg = document.getElementById('pitch-svg');
-    let ball = document.getElementById('match-ball');
-    let avatar = document.getElementById('player-avatar');
-    let label = document.getElementById('player-label');
-    
-    svg.innerHTML = '';
-    ball.style.display = 'block';
-    avatar.style.display = 'none';
-    label.style.opacity = 0;
-
-    let q = state.currentQ.q;
-    let chain = q.chain;
-    let correctAnswer = q.answer;
-
-    for(let i=0; i < chain.length; i++) {
-        let step = chain[i];
-        let start = getPos(step.start);
-        let end = getPos(step.end);
-
-        let isTarget = (step.player.toLowerCase() === correctAnswer.toLowerCase());
-        let displayLabelName = isTarget ? "؟؟؟" : step.player;
-        let avatarText = isTarget ? "؟" : step.player.substring(0, 1);
-
-        avatar.className = `player-avatar ${isTarget ? 'shadow-player' : ''}`;
-        avatar.innerText = avatarText;
-        avatar.style.display = 'flex';
-        avatar.style.transition = 'none'; 
-        avatar.style.left = start.x + '%';
-        avatar.style.top = start.y + '%';
-        
-        label.innerText = displayLabelName;
-        label.style.left = start.x + '%';
-        label.style.top = (start.y - 4) + '%'; 
-        label.style.opacity = 1;
-
-        if(isTarget) {
-            label.style.background = "#ef4444";
-            label.style.padding = "4px 12px";
-            label.style.fontSize = "14px";
-        } else {
-            label.style.background = "rgba(0,0,0,0.8)";
-            label.style.padding = "3px 8px";
-            label.style.fontSize = "12px";
-        }
-
-        ball.style.transition = 'none';
-        ball.style.left = start.x + '%';
-        ball.style.top = start.y + '%';
-        
-        void avatar.offsetWidth; void ball.offsetWidth; 
-
-        let duration = step.type === 'Shot' ? 400 : (step.type === 'Carry' ? 1500 : 900);
-        
-        if (step.type === 'Carry') {
-            avatar.style.transition = `all ${duration}ms linear`;
-            ball.style.transition = `all ${duration}ms linear`;
-            label.style.transition = `all ${duration}ms linear`; 
-
-            avatar.style.left = end.x + '%';
-            avatar.style.top = end.y + '%';
-            ball.style.left = end.x + '%';
-            ball.style.top = end.y + '%';
-            label.style.left = end.x + '%';
-            label.style.top = (end.y - 4) + '%';
-            
-            drawSvgLine(start, end, 'Carry', svg);
-        } else {
-            avatar.classList.add('kicking'); 
-            ball.style.transition = `all ${duration}ms ease-out`; 
-            ball.style.left = end.x + '%';
-            ball.style.top = end.y + '%';
-            animateSvgLine(start, end, step.type, svg, duration);
-        }
-
-        await new Promise(r => setTimeout(r, duration + 200));
-        
-        avatar.classList.remove('kicking');
-        if (step.type !== 'Carry') label.style.opacity = 0; 
-        if (i < chain.length - 1) avatar.style.display = 'none'; 
-    }
-
-    isGoalMapAnimating = false;
-    document.getElementById('btn-replay-goal').style.display = 'inline-block';
+function gmGetColor(name,ans){
+  if(name===ans) return '#991b1b';
+  if(!gmState.players[name] || !gmState.players[name].color){
+    if(!gmState.players[name]) gmState.players[name]={};
+    gmState.players[name].color=GM_COLORS[gmState.colorIdx++%GM_COLORS.length];
+  }
+  return gmState.players[name].color;
 }
 
-function drawSvgLine(start, end, type, svg) {
-    let line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', start.x + '%');
-    line.setAttribute('y1', start.y + '%');
-    line.setAttribute('x2', end.x + '%');
-    line.setAttribute('y2', end.y + '%');
-    line.setAttribute('stroke', '#ffd700');
-    line.setAttribute('stroke-width', '2.5');
-    line.setAttribute('stroke-linecap', 'round');
+function gmInitCanvas(id){
+  const p=document.getElementById('pitch-container'), c=document.getElementById(id);
+  if(!c||!p) return; c.width=p.offsetWidth; c.height=p.offsetHeight;
+}
+
+function gmMkSvg(tag,attrs){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v)); return e;
+}
+
+function gmDrawMarkings(){
+  const svg=document.getElementById('pitch-svg');
+  const p=document.getElementById('pitch-container');
+  if(!svg||!p) return;
+  // Clear everything except defs
+  [...svg.children].filter(c=>c.tagName!=='defs').forEach(c=>svg.removeChild(c));
+  const W=p.offsetWidth, H=p.offsetHeight;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+
+  const pt=(x,y)=>gmToSvg(x,y,W,H);
+  const S='stroke:rgba(255,255,255,0.22);stroke-width:1;fill:none;';
+
+  // Build defs if not present
+  if(!svg.querySelector('defs')){
+    const defs=gmMkSvg('defs',{});
+    const mkM=(id,col)=>{ const m=gmMkSvg('marker',{id,'markerWidth':'7','markerHeight':'7','refX':'6','refY':'2.5','orient':'auto'}); const path=gmMkSvg('path',{d:'M0,0 L0,5 L6.5,2.5 z',fill:col}); m.appendChild(path); return m; };
+    defs.appendChild(mkM('gm-ag','#f0b429')); defs.appendChild(mkM('gm-ar','#ef4444'));
+    svg.appendChild(defs);
+  }
+
+  // Penalty area x:102-120, y:18-62
+  const pa1=pt(102,18),pa2=pt(120,62);
+  if(pa2.y>0) svg.appendChild(gmMkSvg('rect',{x:pa1.x,y:pa1.y,width:pa2.x-pa1.x,height:pa2.y-pa1.y,style:S}));
+
+  // 6-yard box x:114-120, y:30-50
+  const sb1=pt(114,30),sb2=pt(120,50);
+  if(sb2.y>0) svg.appendChild(gmMkSvg('rect',{x:sb1.x,y:sb1.y,width:sb2.x-sb1.x,height:sb2.y-sb1.y,style:S}));
+
+  // Goal line
+  const gl1=pt(120,0),gl2=pt(120,80);
+  svg.appendChild(gmMkSvg('line',{x1:gl1.x,y1:gl1.y,x2:gl2.x,y2:gl2.y,stroke:'rgba(255,255,255,0.55)','stroke-width':'1.5'}));
+
+  // Goal posts x=120, y:36-44
+  const gp1=pt(120,36),gp2=pt(120,44);
+  svg.appendChild(gmMkSvg('rect',{x:gp1.x-4,y:gp1.y,width:4,height:gp2.y-gp1.y,fill:'rgba(255,255,255,0.55)'}));
+
+  // Net lines
+  for(let i=1;i<4;i++) svg.appendChild(gmMkSvg('line',{x1:gp1.x-4+(4*i/4),y1:gp1.y,x2:gp1.x-4+(4*i/4),y2:gp1.y+8,stroke:'rgba(255,255,255,0.1)','stroke-width':'0.5'}));
+
+  // Penalty spot + arc
+  const ps=pt(108,40);
+  svg.appendChild(gmMkSvg('circle',{cx:ps.x,cy:ps.y,r:3,fill:'rgba(255,255,255,0.3)'}));
+  const arcR=H/(gmState.bbox.xmax-gmState.bbox.xmin)*10;
+  svg.appendChild(gmMkSvg('circle',{cx:ps.x,cy:ps.y,r:arcR,stroke:'rgba(255,255,255,0.12)','stroke-width':'1',fill:'none','stroke-dasharray':'5 5'}));
+
+  // Half line (if bbox includes it)
+  if(gmState.bbox.xmin<62){ const hl=pt(60,0),hr=pt(60,80); svg.appendChild(gmMkSvg('line',{x1:hl.x,y1:hl.y,x2:hr.x,y2:hr.y,stroke:'rgba(255,255,255,0.14)','stroke-width':'1','stroke-dasharray':'6 6'})); }
+}
+
+function gmAnimLine(x1,y1,x2,y2,type,dur){
+  return new Promise(res=>{
+    const svg=document.getElementById('pitch-svg');
+    const line=gmMkSvg('line',{x1,y1,x2:x1,y2:y1});
+    if(type==='Pass'){ line.setAttribute('stroke','rgba(255,255,255,0.82)'); line.setAttribute('stroke-width','2'); line.setAttribute('stroke-dasharray','5 4'); line.setAttribute('stroke-linecap','round'); }
+    else if(type==='Carry'){ line.setAttribute('stroke','#f0b429'); line.setAttribute('stroke-width','2.5'); line.setAttribute('stroke-linecap','round'); line.setAttribute('marker-end','url(#gm-ag)'); }
+    else { line.setAttribute('stroke','#ef4444'); line.setAttribute('stroke-width','4'); line.setAttribute('stroke-linecap','round'); line.setAttribute('marker-end','url(#gm-ar)'); }
     svg.appendChild(line);
+    let t0=null;
+    const tick=(ts)=>{ if(!t0)t0=ts; let pr=Math.min((ts-t0)/dur,1); const e=type==='Shot'?pr*pr*pr:pr; line.setAttribute('x2',x1+(x2-x1)*e); line.setAttribute('y2',y1+(y2-y1)*e); if(pr<1)requestAnimationFrame(tick); else res(); };
+    requestAnimationFrame(tick);
+  });
 }
 
-function animateSvgLine(start, end, type, svg, duration) {
-    let line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', start.x + '%');
-    line.setAttribute('y1', start.y + '%');
-    line.setAttribute('x2', start.x + '%'); 
-    line.setAttribute('y2', start.y + '%');
-    
-    if (type === 'Pass') {
-        line.setAttribute('stroke', '#fff'); 
-        line.setAttribute('stroke-dasharray', '6,6');
-        line.setAttribute('stroke-width', '2.5');
+function gmPushTrail(l,t){ const p=document.getElementById('pitch-container'); if(!p) return; gmState.trail.push({x:(l/100)*p.offsetWidth,y:(t/100)*p.offsetHeight}); if(gmState.trail.length>30) gmState.trail.shift(); }
+
+function gmRenderTrail(){
+  const c=document.getElementById('gm-trail-canvas'); if(!c) return;
+  const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+  for(let i=1;i<gmState.trail.length;i++){
+    const a=(i/gmState.trail.length)*0.55, w=(i/gmState.trail.length)*6;
+    ctx.beginPath(); ctx.moveTo(gmState.trail[i-1].x,gmState.trail[i-1].y); ctx.lineTo(gmState.trail[i].x,gmState.trail[i].y);
+    ctx.strokeStyle=`rgba(255,255,255,${a})`; ctx.lineWidth=w; ctx.lineCap='round'; ctx.stroke();
+  }
+  if(gmState.trailOn) requestAnimationFrame(gmRenderTrail); else ctx.clearRect(0,0,c.width,c.height);
+}
+
+function gmGetOrCreatePlayer(name,l,t,ans){
+  const existing=gmState.players[name];
+  if(existing && existing.node) return existing;
+  const pitch=document.getElementById('pitch-container');
+  const isMys=name===ans;
+  const color=gmGetColor(name,ans);
+  const initials=isMys?'?':name.split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const node=document.createElement('div');
+  node.className='gm-pnode'+(isMys?' gm-mystery':'');
+  if(!isMys) node.style.background=color;
+  node.style.left=l+'%'; node.style.top=t+'%';
+  node.textContent=initials;
+  pitch.appendChild(node);
+  const lbl=document.createElement('div');
+  lbl.className='gm-pname'+(isMys?' gm-mystery':'');
+  lbl.textContent=isMys?'؟ ؟ ؟':name;
+  lbl.style.left=l+'%'; lbl.style.top=t+'%'; lbl.style.opacity='0';
+  pitch.appendChild(lbl);
+  gmState.players[name]={...(existing||{}),node,lbl,color,isMys};
+  return gmState.players[name];
+}
+
+function gmSetActive(name){ const p=gmState.players[name]; if(!p||!p.node) return; p.node.classList.remove('gm-idle','gm-fading'); p.node.classList.add('gm-active'); if(!p.isMys) p.node.style.boxShadow=`0 0 14px ${p.color}`; if(p.lbl) p.lbl.style.opacity='1'; }
+function gmSetIdle(name){ const p=gmState.players[name]; if(!p||!p.node) return; p.node.classList.remove('gm-active','gm-fading'); p.node.classList.add('gm-idle'); p.node.style.boxShadow='none'; if(p.lbl) p.lbl.style.opacity='0'; }
+function gmFadeOut(name){ const p=gmState.players[name]; if(!p||!p.node) return; p.node.classList.remove('gm-active','gm-idle'); p.node.classList.add('gm-fading'); if(p.lbl) p.lbl.style.opacity='0'; const saved={color:p.color}; setTimeout(()=>{ if(p.node&&p.node.parentNode)p.node.parentNode.removeChild(p.node); if(p.lbl&&p.lbl.parentNode)p.lbl.parentNode.removeChild(p.lbl); gmState.players[name]=saved; },450); }
+function gmSetPos(name,l,t,animate,dur){ const p=gmState.players[name]; if(!p||!p.node) return; const tr=animate?`left ${dur}ms linear,top ${dur}ms linear,opacity .4s,box-shadow .3s`:'opacity .4s,box-shadow .3s'; p.node.style.transition=tr; if(p.lbl) p.lbl.style.transition=animate?`left ${dur}ms linear,top ${dur}ms linear,opacity .3s`:'opacity .3s'; p.node.style.left=l+'%'; p.node.style.top=t+'%'; if(p.lbl){p.lbl.style.left=l+'%';p.lbl.style.top=t+'%';} }
+
+function gmUpdDots(i){ document.querySelectorAll('#gm-dots .gm-dot').forEach((d,j)=>{ d.classList.toggle('gm-dot-dn',j<i); d.classList.toggle('gm-dot-act',j===i); }); }
+
+function gmClearPlayers(){
+  Object.values(gmState.players).forEach(p=>{ if(p.node&&p.node.parentNode)p.node.parentNode.removeChild(p.node); if(p.lbl&&p.lbl.parentNode)p.lbl.parentNode.removeChild(p.lbl); });
+  const colorMap={}; Object.entries(gmState.players).forEach(([k,v])=>{ if(v.color) colorMap[k]={color:v.color}; });
+  gmState.players=colorMap; gmState.colorIdx=0;
+}
+
+function gmLaunchConfetti(){
+  const p=document.getElementById('pitch-container'), c=document.getElementById('gm-conf-canvas');
+  if(!c||!p) return; c.width=p.offsetWidth; c.height=p.offsetHeight;
+  const ctx=c.getContext('2d');
+  const cols=['#f0b429','#5b53f5','#ef4444','#00d4aa','#fff','#06b6d4','#a855f7'];
+  const ps=Array.from({length:90},()=>({x:Math.random()*c.width,y:-10-Math.random()*60,vx:(Math.random()-.5)*5.5,vy:1.5+Math.random()*3.5,w:3+Math.random()*7,h:2+Math.random()*5,col:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*360,rs:(Math.random()-.5)*9}));
+  let fr=0;
+  const tick=()=>{ ctx.clearRect(0,0,c.width,c.height); ps.forEach(pp=>{pp.x+=pp.vx;pp.y+=pp.vy;pp.vy+=0.07;pp.r+=pp.rs;ctx.save();ctx.translate(pp.x,pp.y);ctx.rotate(pp.r*Math.PI/180);ctx.fillStyle=pp.col;ctx.fillRect(-pp.w/2,-pp.h/2,pp.w,pp.h);ctx.restore();}); if(++fr<170)requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height); };
+  tick();
+}
+
+function setupGoalMapVisuals(){
+  document.getElementById('btn-play-goal').style.display='inline-block';
+  document.getElementById('btn-replay-goal').style.display='none';
+  const overlay=document.getElementById('gm-goal-overlay');
+  if(overlay) overlay.style.display='none';
+  const ball=document.getElementById('match-ball');
+  if(ball) ball.style.display='none';
+  gmClearPlayers(); gmState.trail=[]; gmState.trailOn=false; gmState.animating=false;
+  gmInitCanvas('gm-trail-canvas'); gmInitCanvas('gm-conf-canvas');
+
+  const q=state.currentQ?state.currentQ.q:null;
+  if(q&&q.chain){
+    gmState.bbox=gmComputeBBox(q.chain);
+    const b=gmState.bbox;
+    const dataW=b.ymax-b.ymin, dataH=b.xmax-b.xmin;
+    const ratio=dataH/dataW*(80/120)*1.15;
+    const container=document.getElementById('pitch-container');
+    if(container) container.style.aspectRatio=`1 / ${Math.max(0.75,Math.min(2.2,ratio))}`;
+    setTimeout(()=>{ gmDrawMarkings(); gmInitCanvas('gm-trail-canvas'); gmInitCanvas('gm-conf-canvas'); },50);
+  }
+}
+
+async function playGoalAnimation(){
+  if(gmState.animating) return;
+  gmState.animating=true;
+  document.getElementById('btn-play-goal').style.display='none';
+  document.getElementById('btn-replay-goal').style.display='none';
+
+  const q=state.currentQ.q;
+  const chain=q.chain.slice(-GM_STEPS);
+  const ans=q.answer||q.a;
+
+  gmClearPlayers();
+  const svg=document.getElementById('pitch-svg');
+  [...svg.children].filter(c=>c.tagName!=='defs').forEach(c=>svg.removeChild(c));
+  gmDrawMarkings();
+  gmInitCanvas('gm-trail-canvas');
+  gmState.trail=[]; gmState.trailOn=true; gmRenderTrail();
+
+  const ball=document.getElementById('match-ball');
+  ball.style.display='none';
+  const p=document.getElementById('pitch-container');
+  const W=p.offsetWidth, H=p.offsetHeight;
+
+  // Pre-place first player
+  const first=chain[0];
+  const fpos=gmToScreen(first.start[0],first.start[1]);
+  gmGetOrCreatePlayer(first.p,fpos.l,fpos.t,ans);
+  gmSetActive(first.p);
+  ball.style.cssText=`display:block;left:${fpos.l}%;top:${fpos.t}%;transition:none;box-shadow:0 0 9px rgba(255,255,255,.85);`;
+  await new Promise(r=>setTimeout(r,350));
+
+  for(let i=0;i<chain.length;i++){
+    gmUpdDots(i);
+    const c=chain[i];
+    const sp=gmToScreen(c.start[0],c.start[1]);
+    const ep=gmToScreen(c.end[0],c.end[1]);
+    const ss=gmToSvg(c.start[0],c.start[1],W,H);
+    const es=gmToSvg(c.end[0],c.end[1],W,H);
+    const dur=c.type==='Shot'?420:c.type==='Carry'?1100:800;
+    const passer=c.player;
+
+    if(c.type==='Carry'){
+      if(!gmState.players[passer]||!gmState.players[passer].node) gmGetOrCreatePlayer(passer,sp.l,sp.t,ans);
+      else gmSetPos(passer,sp.l,sp.t,false,0);
+      gmSetActive(passer);
+      ball.style.transition='none'; ball.style.left=sp.l+'%'; ball.style.top=sp.t+'%';
+      await new Promise(r=>setTimeout(r,30));
+      gmSetPos(passer,ep.l,ep.t,true,dur);
+      ball.style.transition=`left ${dur}ms linear,top ${dur}ms linear`;
+      ball.style.left=ep.l+'%'; ball.style.top=ep.t+'%';
+      let t0=null; const trk=(ts)=>{ if(!t0)t0=ts; const pr=Math.min((ts-t0)/dur,1); gmPushTrail(sp.l+(ep.l-sp.l)*pr,sp.t+(ep.t-sp.t)*pr); if(pr<1)requestAnimationFrame(trk); }; requestAnimationFrame(trk);
+      await gmAnimLine(ss.x,ss.y,es.x,es.y,'Carry',dur);
+      await new Promise(r=>setTimeout(r,80));
+
     } else {
-        line.setAttribute('stroke', '#ef4444'); 
-        line.setAttribute('stroke-width', '4');
-    }
-    line.setAttribute('stroke-linecap', 'round');
-    svg.appendChild(line);
+      if(!gmState.players[passer]||!gmState.players[passer].node) gmGetOrCreatePlayer(passer,sp.l,sp.t,ans);
+      else gmSetPos(passer,sp.l,sp.t,false,0);
+      gmSetActive(passer);
+      ball.style.transition='none'; ball.style.left=sp.l+'%'; ball.style.top=sp.t+'%';
+      if(c.type==='Shot') ball.style.boxShadow='0 0 20px rgba(239,68,68,.9),0 0 5px white';
+      await new Promise(r=>setTimeout(r,30));
 
-    let startTs = null;
-    const animate = (ts) => {
-        if(!startTs) startTs = ts;
-        let progress = (ts - startTs) / duration;
-        if(progress > 1) progress = 1;
-        line.setAttribute('x2', (start.x + (end.x - start.x) * progress) + '%');
-        line.setAttribute('y2', (start.y + (end.y - start.y) * progress) + '%');
-        if(progress < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
+      const next=chain[i+1]; const receiver=next?next.player:null;
+      if(c.type==='Pass'&&receiver&&receiver!==passer){
+        if(!gmState.players[receiver]||!gmState.players[receiver].node) gmGetOrCreatePlayer(receiver,ep.l,ep.t,ans);
+        else gmSetPos(receiver,ep.l,ep.t,false,0);
+        gmSetIdle(receiver);
+        await new Promise(r=>setTimeout(r,80));
+      }
+
+      ball.style.transition=`left ${dur}ms ${c.type==='Shot'?'cubic-bezier(.4,0,1,1)':'linear'},top ${dur}ms ${c.type==='Shot'?'cubic-bezier(.4,0,1,1)':'linear'}`;
+      ball.style.left=ep.l+'%'; ball.style.top=ep.t+'%';
+      let t0=null; const trk=(ts)=>{ if(!t0)t0=ts; const pr=Math.min((ts-t0)/dur,1); const e=c.type==='Shot'?pr*pr*pr:pr; gmPushTrail(sp.l+(ep.l-sp.l)*e,sp.t+(ep.t-sp.t)*e); if(pr<1)requestAnimationFrame(trk); }; requestAnimationFrame(trk);
+      await gmAnimLine(ss.x,ss.y,es.x,es.y,c.type,dur);
+
+      if(c.type==='Shot'){
+        const ring=document.createElement('div'); ring.className='gm-ring';
+        ring.style.left=ep.l+'%'; ring.style.top=ep.t+'%';
+        document.getElementById('pitch-container').appendChild(ring);
+        setTimeout(()=>ring.remove(),550);
+        await new Promise(r=>setTimeout(r,200));
+      }
+      if(c.type==='Pass'&&receiver&&receiver!==passer){ gmSetActive(receiver); await new Promise(r=>setTimeout(r,150)); gmFadeOut(passer); }
+      else if(!next){ await new Promise(r=>setTimeout(r,100)); gmFadeOut(passer); }
+      await new Promise(r=>setTimeout(r,100));
+    }
+  }
+
+  gmUpdDots(chain.length);
+  gmState.trailOn=false;
+  await new Promise(r=>setTimeout(r,280));
+  const overlay=document.getElementById('gm-goal-overlay');
+  overlay.querySelector('.gm-goal-name').textContent=ans;
+  overlay.style.display='flex';
+  gmLaunchConfetti();
+  document.getElementById('btn-replay-goal').style.display='inline-block';
+  gmState.animating=false;
 }
+
+function gmReset(){
+  const overlay=document.getElementById('gm-goal-overlay'); if(overlay) overlay.style.display='none';
+  document.getElementById('btn-replay-goal').style.display='none';
+  document.getElementById('btn-play-goal').style.display='inline-block';
+  const ball=document.getElementById('match-ball'); if(ball) ball.style.display='none';
+  gmClearPlayers(); gmState.trail=[]; gmState.trailOn=false; gmState.animating=false;
+  ['gm-trail-canvas','gm-conf-canvas'].forEach(id=>{ const c=document.getElementById(id); if(c) c.getContext('2d').clearRect(0,0,c.width,c.height); });
+  const svg=document.getElementById('pitch-svg');
+  [...svg.children].filter(c=>c.tagName!=='defs').forEach(c=>svg.removeChild(c));
+  gmDrawMarkings();
+  document.querySelectorAll('#gm-dots .gm-dot').forEach(d=>d.classList.remove('gm-dot-act','gm-dot-dn'));
+}
+
+// Legacy stubs (not used anymore but kept to avoid errors if called elsewhere)
+let isGoalMapAnimating = false;
+const getPos = (coord) => ({ x:(coord[0]/120)*100, y:(coord[1]/80)*100 });
+function drawSvgLine(){} function animateSvgLine(){}
+
 </script>
 <div id="shield-prompt-overlay" style="display:none; position:fixed; inset:0; z-index:1500; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
   <div style="font-size:70px; margin-bottom:10px; animation:icon-bounce .6s cubic-bezier(.34,1.56,.64,1);">🛡️</div>
