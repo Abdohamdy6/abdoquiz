@@ -4941,6 +4941,9 @@ let lineupState = {
 };
 
 function setupLineupGame(q) {
+  // إيقاف أي interval أو state من مباراة سابقة قبل أي حاجة
+  clearInterval(lineupState.interval);
+  lineupState.interval = null;
   lineupState.q = q;
   lineupState.guessed = [];
   lineupState.currentTeam = 1;
@@ -5246,6 +5249,10 @@ function endLineupGame(allGuessed = false) {
 }
 
 function closeLineupGame() {
+  // إيقاف التايمر فوراً عشان ميأثرش على أي مباراة جاية
+  clearInterval(lineupState.interval);
+  lineupState.interval = null;
+  lineupState.isJudging = false;
   // إعادة عناصر المودال العادية لحالتها
   const timerRow = document.getElementById('timer-row');
   if (timerRow) timerRow.style.display = '';
