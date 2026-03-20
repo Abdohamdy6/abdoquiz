@@ -132,12 +132,17 @@ def get_categories_structure(user_id):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/") 
                     used_indices = set(used.get(file_key, []))
 
-                    # Count available games (each game uses 6 questions: 2x200, 2x400, 2x600)
-                    available_200 = [i for i, q in enumerate(all_q) if q["points"] == 200 and i not in used_indices]
-                    available_400 = [i for i, q in enumerate(all_q) if q["points"] == 400 and i not in used_indices]
-                    available_600 = [i for i, q in enumerate(all_q) if q["points"] == 600 and i not in used_indices]
-
-                    possible_games = min(len(available_200) // 2, len(available_400) // 2, len(available_600) // 2)
+                    # --- تشكيلات المباريات الكبرى: كل ماتشين = لعبة واحدة ---
+                    is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+                    if is_lineup:
+                        available_lineups = [i for i, q in enumerate(all_q) if i not in used_indices]
+                        possible_games = len(available_lineups) // 2
+                    else:
+                        # Count available games (each game uses 6 questions: 2x200, 2x400, 2x600)
+                        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
+                        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
+                        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
+                        possible_games = min(len(available_200) // 2, len(available_400) // 2, len(available_600) // 2)
 
                     structure[group_name].append({
                         "name": category_name,
@@ -163,18 +168,26 @@ def pick_questions_for_category(file_rel_path, user_id):
     used_indices = set(used.get(file_key, []))
 
     all_q = data.get("questions", [])
-    available_200 = [i for i, q in enumerate(all_q) if q["points"] == 200 and i not in used_indices]
-    available_400 = [i for i, q in enumerate(all_q) if q["points"] == 400 and i not in used_indices]
-    available_600 = [i for i, q in enumerate(all_q) if q["points"] == 600 and i not in used_indices]
 
-    if len(available_200) < 2 or len(available_400) < 2 or len(available_600) < 2:
-        return None  # Not enough questions
+    # --- معالجة خاصة لملفات التشكيلات ---
+    is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+    if is_lineup:
+        available = [i for i, q in enumerate(all_q) if i not in used_indices]
+        if len(available) < 2:
+            return None  # Not enough matches
+        all_chosen = random.sample(available, 2)
+    else:
+        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
+        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
+        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
 
-    chosen_200 = random.sample(available_200, 2)
-    chosen_400 = random.sample(available_400, 2)
-    chosen_600 = random.sample(available_600, 2)
-    
-    all_chosen = chosen_200 + chosen_400 + chosen_600
+        if len(available_200) < 2 or len(available_400) < 2 or len(available_600) < 2:
+            return None  # Not enough questions
+
+        chosen_200 = random.sample(available_200, 2)
+        chosen_400 = random.sample(available_400, 2)
+        chosen_600 = random.sample(available_600, 2)
+        all_chosen = chosen_200 + chosen_400 + chosen_600
 
     # Mark as used in the dictionary
     used.setdefault(file_key, [])
@@ -362,6 +375,34 @@ def final_wager_question():
             print(f"Error in final_wager_question fallback: {e}")
 
     return jsonify({"error": "لا توجد أسئلة ٦٠٠ متاحة للرهان في الكاتيجوريز المختارة"}), 400
+
+
+@app.route("/api/lineup-count")
+def lineup_count():
+    """حساب عدد الألعاب المتبقية لكاتيجوري التشكيلات (كل ماتشين = لعبة واحدة)"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    file_key = request.args.get("file", "").replace("\\", "/")
+    if not file_key:
+        return jsonify({"games": 0})
+
+    try:
+        full_path = BASE_DIR / file_key
+        data = smart_load_json(full_path)
+        all_q = data.get("questions", [])
+
+        used_doc = used_q_col.find_one({"user_id": user["_id"]})
+        used = used_doc.get("used", {}) if used_doc else {}
+        used_indices = set(used.get(file_key, []))
+
+        available = [i for i in range(len(all_q)) if i not in used_indices]
+        games = len(available) // 2
+        return jsonify({"games": games})
+    except Exception as e:
+        print(f"Error in lineup_count: {e}")
+        return jsonify({"games": 1})
 
 
 if __name__ == "__main__":
