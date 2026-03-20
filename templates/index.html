@@ -5086,14 +5086,6 @@ async function checkLineupGuessAI() {
   const remainingPlayers = lineupState.q.players
     .map((p, idx) => ({ idx, name: p.name }))
     .filter(p => !lineupState.guessed.includes(p.idx));
-  const prompt_unused_removed = null; // prompt moved to backend
-
-  const prompt = `أنت حكم في لعبة مسابقات كرة قدم. اللاعب قام بتخمين الاسم التالي: "${guess}".
-الأسماء المتبقية المتاحة في التشكيلة هي: [${remainingNamesList}].
-هل تخمين اللاعب يطابق أو يقصد أي اسم من هذه القائمة؟
-(يجب أن تتغاضى عن الأخطاء الإملائية البسيطة، وإذا كان الاسم مكتوب بالعربية وهو في القائمة بالإنجليزية اعتبره صحيحاً، وإذا كتب اسم الشهرة أو الاسم الأخير فقط اعتبره صحيحاً طالما القصد واضح).
-إذا كانت الإجابة صحيحة، قم بالرد فقط وفقط بالاسم الصحيح من القائمة كما هو مكتوب بالضبط بدون أي إضافات.
-إذا كانت الإجابة خاطئة تماماً، قم بالرد بكلمة NO فقط.`;
 
   try {
     const response = await fetch('/api/gemini-judge', {
