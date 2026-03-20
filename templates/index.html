@@ -2516,20 +2516,23 @@ function buildGameBoard(fogMode) {
       </div>`;
     } else if (cat.questions.length > 0 && cat.questions[0].type === 'lineup') {
       // LINEUP MODE: اختيار ماتشين عشوائيين غير مكررين عند أول بناء
-      if (!cat._lineupSelected) {
+      // نخزن الـ indices بدل الـ object references عشان يفضل شغال بعد serialize/deserialize
+      if (!cat._lineupIndices) {
         const allQ = cat.questions;
-        let q1 = allQ[Math.floor(Math.random() * allQ.length)];
-        let q2 = allQ[Math.floor(Math.random() * allQ.length)];
+        let i1 = Math.floor(Math.random() * allQ.length);
+        let i2 = Math.floor(Math.random() * allQ.length);
         let tries = 0;
-        while (q1.match_info && q2.match_info && q1.match_info.title === q2.match_info.title && allQ.length > 2 && tries < 20) {
-          q2 = allQ[Math.floor(Math.random() * allQ.length)];
+        while (allQ[i1].match_info && allQ[i2].match_info &&
+               allQ[i1].match_info.title === allQ[i2].match_info.title &&
+               allQ.length > 2 && tries < 20) {
+          i2 = Math.floor(Math.random() * allQ.length);
           tries++;
         }
-        cat._lineupSelected = [q1, q2];
+        cat._lineupIndices = [i1, i2];
       }
-      cat._lineupSelected.forEach((lq, li) => {
-        const idx = cat.questions.indexOf(lq);
-        if (idx === -1) return;
+      cat._lineupIndices.forEach((idx, li) => {
+        const lq = cat.questions[idx];
+        if (!lq) return;
         const doneClass = lq.isDone ? ' done done-nobody' : '';
         armsHTML += `<div class="q-pair" style="width:100%; margin-bottom:6px;">
           <button class="q-btn pts-600${doneClass}" id="qbtn-${ci}-${idx}" onclick="openQuestion(${ci},${idx})" style="height:52px; width:100%; font-size:14px;">
