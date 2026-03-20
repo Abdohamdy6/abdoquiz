@@ -1138,55 +1138,164 @@ cg-board { box-sizing: content-box; }
 .fpl-stat-val { font-size: 20px; font-weight: 900; color: #fff; }
 .fpl-stat-lbl { font-size: 10px; color: #02efff; margin-top: 5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
-/* ========== ULTIMATE TEAM CARD STYLE ========== */
+/* ========== ULTIMATE TEAM CARD — FIFA IMMERSIVE REDESIGN ========== */
 .fut-card {
-  background: linear-gradient(135deg, #f9d976 0%, #e9b646 30%, #fff2a8 50%, #e9b646 70%, #f9d976 100%);
-  border: 2px solid #fff;
-  border-radius: 12px;
-  width: 240px;
-  height: 360px; /* طول الكارت عشان يكون مستطيل زي الحقيقي */
-  margin: 20px auto 0;
-  color: #3e2804;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.6);
-  font-family: 'Arial', sans-serif;
-  position: relative;
-  text-transform: uppercase;
-  animation: fut-card-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 272px;
+  margin: 16px auto 0;
   direction: ltr;
+  font-family: 'Arial Black', Arial, sans-serif;
+  text-transform: uppercase;
+  animation: fut-card-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  filter: drop-shadow(0 22px 44px rgba(233,182,70,0.4));
+}
+@keyframes fut-card-in {
+  from { transform: scale(0.5) rotate(-12deg); opacity: 0; filter: drop-shadow(0 0 0 transparent) blur(6px); }
+  to   { transform: scale(1) rotate(0deg);     opacity: 1; filter: drop-shadow(0 22px 44px rgba(233,182,70,0.4)); }
+}
+.fut-card-bg {
+  position: relative;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.14) 0%, transparent 38%),
+    linear-gradient(140deg,
+      #0e0800 0%, #2e1e04 15%,
+      #b87d14 32%, #f0c33a 46%,
+      #fdf0a0 52%, #f0c33a 58%,
+      #b87d14 72%, #2e1e04 85%,
+      #0e0800 100%);
+  border-radius: 18px;
+  border: 1.5px solid rgba(255,225,100,0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    inset 0 -1px 0 rgba(0,0,0,0.5),
+    0 30px 70px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(190,130,20,0.35),
+    0 0 50px rgba(233,182,70,0.18);
   overflow: hidden;
 }
-
-@keyframes fut-card-in {
-  from { transform: scale(0.6) rotate(-5deg); opacity: 0; }
-  to { transform: scale(1) rotate(0deg); opacity: 1; }
+/* shimmer sweep */
+.fut-card-bg::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -110%; width: 50%; height: 100%;
+  background: linear-gradient(110deg,
+    transparent 0%,
+    rgba(255,255,255,0.16) 40%,
+    rgba(255,255,255,0.30) 50%,
+    rgba(255,255,255,0.16) 60%,
+    transparent 100%);
+  transform: skewX(-10deg);
+  animation: fut-card-shimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 8;
 }
-
-/* الشريط العلوي لاسم النسخة */
-.fut-version {
-  text-align: center; font-size: 15px; font-weight: 900; letter-spacing: 2px;
-  padding: 6px 0; background: rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.1);
+@keyframes fut-card-shimmer {
+  0%   { left: -110%; opacity:0; }
+  8%   { opacity:1; }
+  38%  { left: 155%; opacity:1; }
+  40%  { opacity:0; }
+  100% { left: 155%; opacity:0; }
 }
-
-/* العمود الأيسر (التقييم، المركز، العلم، النادي) */
-.fut-top-left {
-  position: absolute; top: 45px; left: 25px;
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
+/* depth texture */
+.fut-card-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(255,248,190,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 72% 82%, rgba(160,85,0,0.12) 0%, transparent 50%);
+  pointer-events: none;
+  animation: fut-holo 5s ease-in-out infinite alternate;
 }
-.fut-ovr { font-size: 40px; font-weight: 900; line-height: 1; }
-.fut-pos { font-size: 16px; font-weight: 700; line-height: 1; margin-bottom: 5px; }
-.fut-nation { font-size: 28px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
-.fut-club img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); margin-top: 4px; }
-.fut-club-fallback { font-size: 10px; font-weight: 900; text-align: center; line-height: 1.1; margin-top: 5px; width: 40px; word-wrap: break-word;}
+@keyframes fut-holo { 0%{opacity:.6} 100%{opacity:1} }
 
-/* شبكة الطاقات في الأسفل */
-.fut-stats {
-  position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);
-  width: 85%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 15px;
-  padding-top: 12px; border-top: 2px solid rgba(62, 40, 4, 0.2);
+/* version header */
+.fut-card-header {
+  position: relative; z-index: 2;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.18) 100%);
+  padding: 7px 16px 6px;
+  border-bottom: 1px solid rgba(255,210,60,0.22);
+  display: flex; justify-content: center; align-items: center;
 }
-.fut-stat-item { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
-.fut-stat-val { width: 28px; text-align: right; }
-.fut-stat-name { font-weight: 400; font-size: 15px; }
+.fut-version-label {
+  font-size: 12px; font-weight: 900; letter-spacing: 3.5px;
+  color: rgba(255,235,120,0.95);
+  text-shadow: 0 1px 5px rgba(0,0,0,0.8), 0 0 14px rgba(255,215,0,0.45);
+}
+/* body */
+.fut-card-body {
+  position: relative; z-index: 2;
+  display: flex; align-items: center;
+  padding: 10px 14px 8px; gap: 8px;
+  min-height: 128px;
+}
+/* left column */
+.fut-card-left {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 2px; min-width: 52px;
+}
+.fut-card-ovr {
+  font-size: 48px; font-weight: 900; line-height: 0.88;
+  color: #140800;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.28), 0 3px 8px rgba(0,0,0,0.45);
+  letter-spacing: -2.5px;
+}
+.fut-card-pos {
+  font-size: 13px; font-weight: 900; color: #221000;
+  letter-spacing: 1.5px; margin-top: 3px;
+}
+.fut-card-club {
+  margin-top: 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+/* face */
+.fut-card-face {
+  flex: 1; display: flex; justify-content: center; align-items: center;
+  min-height: 110px;
+}
+.fut-face-placeholder {
+  font-size: 84px; font-weight: 900;
+  color: rgba(20,8,0,0.28); line-height: 1;
+  text-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+.fut-face-img {
+  width: 110px; height: 110px;
+  object-fit: cover; object-position: top center;
+  border-radius: 50%;
+  border: 3px solid rgba(50,30,0,0.32);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.2);
+  animation: fut-face-reveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: rgba(50,30,0,0.1);
+}
+@keyframes fut-face-reveal {
+  from { transform: scale(0) rotate(-18deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+/* stats */
+.fut-card-stats {
+  position: relative; z-index: 2;
+  padding: 7px 14px 12px;
+  border-top: 1px solid rgba(50,28,0,0.24);
+  background: linear-gradient(0deg, rgba(0,0,0,0.14) 0%, transparent 100%);
+}
+.fut-stats-row { display: flex; justify-content: space-between; }
+.fut-stats-col { display: flex; flex-direction: column; gap: 3px; }
+.fut-stat {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size: 16px; font-weight: 900; color: #160900;
+}
+.fut-stat-v { min-width: 22px; text-align: right; text-shadow: 0 1px 0 rgba(255,255,255,0.22); }
+.fut-stat-l { font-size: 11px; font-weight: 700; opacity: .62; letter-spacing: .4px; }
+/* SM & WF stars */
+.fut-smwf {
+  display: flex; justify-content: center; gap: 22px;
+  padding-top: 7px; margin-top: 6px;
+  border-top: 1px solid rgba(50,28,0,0.16);
+}
+.fut-smwf-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fut-smwf-label { font-size: 8px; font-weight: 900; letter-spacing: 1.5px; opacity: .58; color: #160900; }
+.fut-smwf-stars { display: flex; gap: 1px; }
+.fut-star { font-size: 12px; line-height: 1; }
 
 </style>
 </head>
@@ -2887,6 +2996,27 @@ function showDoubleDrama(callback) {
 }
 
 // ============================================================
+// FUT CARD HELPERS
+// ============================================================
+function renderFutStars(val, filledColor, emptyColor) {
+  const n = Math.min(5, Math.max(1, parseInt(val) || 1));
+  let h = '';
+  for (let i = 1; i <= 5; i++)
+    h += `<span class="fut-star" style="color:${i<=n ? filledColor : emptyColor}">★</span>`;
+  return h;
+}
+
+function revealFutFace() {
+  const area = document.getElementById('fut-face-area');
+  if (!area) return;
+  const url = (area.dataset.faceUrl || '').trim();
+  if (url) {
+    area.innerHTML = `<img class="fut-face-img" src="${url}" alt="player"
+      onerror="this.parentElement.innerHTML='<span class=\\'fut-face-placeholder\\'>?</span>'">`;
+  }
+}
+
+// ============================================================
 // MINI SCOREBOARD SYNC
 // ============================================================
 function updateMiniScore(bumpTeam) {
@@ -2941,55 +3071,78 @@ function _openQuestionModal(isDouble, q, cat) {
     renderInteractiveChess(fen, q.a, color);
   } else if (q.fut_stats) {
     // ==========================================
-    // كارت الألتيميت تيم (FIFA) - التصميم النظيف والمضبوط
+    // كارت الألتيميت تيم (FIFA) — التصميم الاحترافي
     // ==========================================
     if (boardEl) boardEl.style.display = 'none';
     if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
 
     const fs = q.fut_stats;
+    const isGK = (fs.Position || '').toUpperCase() === 'GK';
 
-    // 🌟 تصميم النادي أو التاج للأيقونات
-    let clubDisplay = "";
-    if (fs.IsIcon || fs.Logo === "ICON") {
-      clubDisplay = `
-        <div style="font-size: 32px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); margin-bottom: 4px;">👑</div>
-        <div style="font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #fff; background: #222; padding: 2px 5px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">ICON</div>
-      `;
-    } else if (fs.Logo && fs.Logo.trim() !== "") {
-      clubDisplay = `<img src="${fs.Logo}" alt="${fs.Club}" style="width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));">`;
-    } else {
-      clubDisplay = `<div style="font-size:11px; font-weight:900; text-align:center; word-wrap:break-word; max-width:60px;">${fs.Club}</div>`;
+    // ---- شعار النادي ----
+    let clubDisplay = '';
+    if (fs.IsIcon || fs.Logo === 'ICON') {
+      clubDisplay = `<div style="font-size:24px;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.5));">👑</div>
+                     <div style="font-size:7px;font-weight:900;letter-spacing:2px;color:#fff;background:rgba(0,0,0,0.65);padding:1px 4px;border-radius:3px;margin-top:2px;">ICON</div>`;
+    } else if (fs.Logo && fs.Logo.trim() !== '') {
+      clubDisplay = `<img src="${fs.Logo}" alt="${fs.Club}"
+        style="width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.45));"
+        onerror="this.style.display='none'">`;
+    } else if (fs.Club) {
+      clubDisplay = `<div style="font-size:8px;font-weight:900;text-align:center;color:#160900;max-width:48px;line-height:1.25;word-break:break-word;">${fs.Club}</div>`;
     }
 
-    // 🌟 الكارت بالكامل (بعد التعديل: إضافة علامة الاستفهام وحذف النجوم)
+    // ---- إحصائيات (لاعب عادي أو حارس) ----
+    const statsLeft  = isGK
+      ? [{v:fs.DIV,l:'DIV'},{v:fs.HAN,l:'HAN'},{v:fs.KIC,l:'KIC'}]
+      : [{v:fs.PAC,l:'PAC'},{v:fs.SHO,l:'SHO'},{v:fs.PAS,l:'PAS'}];
+    const statsRight = isGK
+      ? [{v:fs.REF,l:'REF'},{v:fs.POS,l:'POS'},{v:'',l:''}]
+      : [{v:fs.DRI,l:'DRI'},{v:fs.DEF,l:'DEF'},{v:fs.PHY,l:'PHY'}];
+
+    const makeStats = arr => arr.map(s =>
+      s.v !== ''
+        ? `<div class="fut-stat"><span class="fut-stat-v">${s.v}</span><span class="fut-stat-l">${s.l}</span></div>`
+        : `<div class="fut-stat" style="visibility:hidden"><span class="fut-stat-v">--</span><span class="fut-stat-l">--</span></div>`
+    ).join('');
+
+    // ---- SM & WF بنجوم ----
+    const smwfHtml = (!isGK && (fs.SM || fs.WF)) ? `
+      <div class="fut-smwf">
+        ${fs.SM ? `<div class="fut-smwf-item">
+          <div class="fut-smwf-label">SM</div>
+          <div class="fut-smwf-stars">${renderFutStars(fs.SM,'#160900','rgba(22,9,0,0.22)')}</div>
+        </div>` : ''}
+        ${fs.WF ? `<div class="fut-smwf-item">
+          <div class="fut-smwf-label">WF</div>
+          <div class="fut-smwf-stars">${renderFutStars(fs.WF,'rgba(22,9,0,0.75)','rgba(22,9,0,0.2)')}</div>
+        </div>` : ''}
+      </div>` : '';
+
     futEl.innerHTML = `
-      <div class="fut-card" style="width: 260px; height: auto; background: linear-gradient(135deg, #f9d976 0%, #e9b646 30%, #fff2a8 50%, #e9b646 70%, #f9d976 100%); border: 2px solid #fff; border-radius: 12px; padding: 15px 20px; margin: 20px auto 0; color: #3e2804; box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.6); font-family: Arial, sans-serif; text-transform: uppercase; direction: ltr; display: flex; flex-direction: column;">
-        
-        <div style="text-align: center; font-size: 18px; font-weight: 900; letter-spacing: 2px; border-bottom: 2px solid rgba(62, 40, 4, 0.2); padding-bottom: 8px; margin-bottom: 15px;">
-          ${fs.Version}
-        </div>
-        
-        <div style="display: flex; flex: 1; margin-bottom: 15px; align-items: center;">
-          <div style="display: flex; flex-direction: column; align-items: center; width: 60px;">
-            <div style="font-size: 44px; font-weight: 900; line-height: 0.9;">${fs.OVR}</div>
-            <div style="font-size: 16px; font-weight: 700; margin-top: 4px; margin-bottom: 8px;">${fs.Position}</div>
-            ${clubDisplay}
+      <div class="fut-card">
+        <div class="fut-card-bg">
+          <div class="fut-card-header">
+            <span class="fut-version-label">${fs.Version}</span>
           </div>
-          <div style="flex: 1; display: flex; justify-content: center; align-items: center; font-size: 80px; font-weight: 900; opacity: 0.4; color: #3e2804;">?</div>
-        </div>
-        
-        <div style="border-top: 2px solid rgba(62, 40, 4, 0.2); padding-top: 12px;">
-          <div style="display: flex; justify-content: space-between; padding: 0 10px;">
-            <div style="display: flex; flex-direction: column; gap: 5px;">
-              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PAC}</span><span style="font-weight: 400; font-size: 15px;">PAC</span></div>
-              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.SHO}</span><span style="font-weight: 400; font-size: 15px;">SHO</span></div>
-              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PAS}</span><span style="font-weight: 400; font-size: 15px;">PAS</span></div>
+          <div class="fut-card-body">
+            <div class="fut-card-left">
+              <div class="fut-card-ovr">${fs.OVR}</div>
+              <div class="fut-card-pos">${fs.Position}</div>
+              <div class="fut-card-club">${clubDisplay}</div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 5px;">
-              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DRI}</span><span style="font-weight: 400; font-size: 15px;">DRI</span></div>
-              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DEF}</span><span style="font-weight: 400; font-size: 15px;">DEF</span></div>
-              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PHY}</span><span style="font-weight: 400; font-size: 15px;">PHY</span></div>
+            <div class="fut-card-face">
+              <div id="fut-face-area" data-face-url="${fs.PlayerFace || ''}">
+                <span class="fut-face-placeholder">?</span>
+              </div>
             </div>
+          </div>
+          <div class="fut-card-stats">
+            <div class="fut-stats-row">
+              <div class="fut-stats-col">${makeStats(statsLeft)}</div>
+              <div class="fut-stats-col">${makeStats(statsRight)}</div>
+            </div>
+            ${smwfHtml}
           </div>
         </div>
       </div>
@@ -3236,6 +3389,7 @@ function skipToReveal() {
   document.getElementById('phase-pass').style.display = 'none';
   document.getElementById('answer-section').classList.add('visible');
   document.getElementById('scoring-section').classList.add('visible');
+  revealFutFace();
 }
 
 function markBtnAnswered(btn, team, playerName) {
