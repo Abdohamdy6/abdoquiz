@@ -4934,7 +4934,7 @@ function onDrop(source, target, correctAns) {
 let lineupState = {
   q: null, guessed: [], currentTeam: 1,
   points: {1: 0, 2: 0}, timer: 20, interval: null,
-  timerStarted: false
+  timerStarted: false, isJudging: false
 };
 
 function setupLineupGame(q) {
@@ -4943,6 +4943,7 @@ function setupLineupGame(q) {
   lineupState.currentTeam = 1;
   lineupState.points = {1: 0, 2: 0};
   lineupState.timerStarted = false;
+  lineupState.isJudging = false;
 
   // تجميع اللاعبين حسب الصف
   let lines = {};
@@ -5108,6 +5109,8 @@ async function checkLineupGuessAI() {
   const btn = document.getElementById('lineup-guess-btn');
   const guess = inputEl.value.trim();
   if (!guess) return;
+  if (lineupState.isJudging) return; // منع الـ double submission
+  lineupState.isJudging = true;
 
   // إيقاف التايمر لمنع الظلم أثناء تفكير الـ AI
   clearInterval(lineupState.interval);
@@ -5182,6 +5185,7 @@ async function checkLineupGuessAI() {
     showToast('AI: ' + (e.message || e).toString().slice(0, 80), 'var(--accent2)');
     startLineupTimer();
   } finally {
+    lineupState.isJudging = false;
     inputEl.disabled = false;
     btn.innerText = 'إجابة!';
     btn.style.background = '#00d4aa';
