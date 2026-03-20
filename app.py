@@ -4,6 +4,7 @@ import re
 import os
 import random
 import uuid
+import urllib.request as urllib_req
 from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
 from pymongo import MongoClient
@@ -375,6 +376,47 @@ def final_wager_question():
             print(f"Error in final_wager_question fallback: {e}")
 
     return jsonify({"error": "لا توجد أسئلة ٦٠٠ متاحة للرهان في الكاتيجوريز المختارة"}), 400
+
+
+@app.route("/api/gemini-judge", methods=["POST"])
+def gemini_judge():
+    """Proxy endpoint: يستقبل التخمين وقائمة اللاعبين ويتصل بـ Gemini سيرفر-سايد"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    if not api_key:
+        return jsonify({"error": "GEMINI_API_KEY not set"}), 500
+
+    body = request.json
+    guess = body.get("guess", "")
+    remaining = body.get("remaining", [])
+    remaining_str = ", ".join(remaining)
+
+    prompt = f'''أنت حكم في لعبة مسابقات كرة قدم. اللاعب قام بتخمين الاسم التالي: "{guess}".
+الأسماء المتبقية المتاحة في التشكيلة هي: [{remaining_str}].
+هل تخمين اللاعب يطابق أو يقصد أي اسم من هذه القائمة؟
+(يجب أن تتغاضى عن الأخطاء الإملائية البسيطة، وإذا كان الاسم مكتوب بالعربية وهو في القائمة بالإنجليزية اعتبره صحيحاً، وإذا كتب اسم الشهرة أو الاسم الأخير فقط اعتبره صحيحاً طالما القصد واضح).
+إذا كانت الإجابة صحيحة، قم بالرد فقط وفقط بالاسم الصحيح من القائمة كما هو مكتوب بالضبط بدون أي إضافات.
+إذا كانت الإجابة خاطئة تماماً، قم بالرد بكلمة NO فقط.'''
+
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1}
+    }).encode("utf-8")
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key={api_key}"
+    req = urllib_req.Request(url, data=payload, headers={"Content-Type": "application/json"})
+
+    try:
+        with urllib_req.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        ai_response = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        return jsonify({"result": ai_response})
+    except Exception as e:
+        print(f"Gemini error: {e}")
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/api/lineup-count")
