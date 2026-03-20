@@ -1,0 +1,755 @@
+{
+  "category": "التبديل الذهبي 🔄",
+  "questions": [
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Switzerland في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 96 وسجل هدفاً لصالح Switzerland؟",
+      "a": "Fabian Schär"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Liverpool في Champions League 2018/2019 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 57 وسجل هدفاً لصالح Liverpool؟",
+      "a": "Divock Origi"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Arsenal و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 73 وسجل هدفاً لصالح Arsenal؟",
+      "a": "Kieran Gibbs"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Sevilla في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Jesé"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Manchester City و Swansea City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 83 وسجل هدفاً لصالح Manchester City؟",
+      "a": "Kelechi Iheanacho"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Levante UD في La Liga 2011/2012.. من هو اللاعب الذي نزل كبديل في الدقيقة 35 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Dani Alves"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Granada و Real Madrid في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 57 وسجل هدفاً لصالح Granada؟",
+      "a": "Youssef El-Arabi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Spain و Costa Rica في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 56 وسجل هدفاً لصالح Spain؟",
+      "a": "Carlos Soler"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Osasuna في La Liga 2019/2020.. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وصنع هدفاً لصالح Osasuna؟",
+      "a": "Kike Barja"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وسجل هدفاً لصالح Spain؟",
+      "a": "Mikel Merino"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Croatia و Brazil في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 71 وسجل هدفاً لصالح Croatia؟",
+      "a": "Nikola Vlašić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وصنع هدفاً لصالح Real Madrid؟",
+      "a": "Rodrygo"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و Everton في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وصنع هدفاً لصالح Everton؟",
+      "a": "Gerard Deulofeu"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Betis في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Betis و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي نزل كبديل في الدقيقة 28 وصنع هدفاً لصالح Real Betis؟",
+      "a": "Álvaro Vadillo"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 67 وسجل هدفاً لصالح Spain؟",
+      "a": "Mikel Oyarzabal"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Levante UD و Real Madrid في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Isco"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين West Ham United و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 67 وسجل هدفاً لصالح West Ham United؟",
+      "a": "Andy Carroll"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين England و Panama في FIFA World Cup 2018.. من هو اللاعب الذي نزل كبديل في الدقيقة 61 وصنع هدفاً لصالح Panama؟",
+      "a": "Ricardo Ávila"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 7 وسجل هدفاً لصالح Spain؟",
+      "a": "Daniel Olmo"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Japan و Croatia في FIFA World Cup 2022 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 63 وسجل هدفاً لصالح Japan؟",
+      "a": "Takuma Asano"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2017/2018.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وصنع هدفاً لصالح Real Madrid؟",
+      "a": "Marco Asensio Willemsen"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Almería و Barcelona في La Liga 2014/2015.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Luis Suárez"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 84 وسجل هدفاً لصالح Italy؟",
+      "a": "Andrea Belotti"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Italy و Austria في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 83 وسجل هدفاً لصالح Italy؟",
+      "a": "Federico Chiesa"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Romania و Netherlands في UEFA Euro 2024 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Netherlands؟",
+      "a": "Donyell Malen"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Espanyol في La Liga 2014/2015.. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Pedro"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Villarreal و Barcelona في La Liga 2017/2018.. من هو اللاعب الذي نزل كبديل في الدقيقة 57 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Paco Alcácer"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Real Madrid و Espanyol في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 62 وصنع هدفاً لصالح Real Madrid؟",
+      "a": "Jesé"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Antoine Griezmann"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Everton و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 75 وسجل هدفاً لصالح Manchester City؟",
+      "a": "Samir Nasri"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Athletic Club و Barcelona في La Liga 2014/2015.. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Pedro"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Villarreal و Barcelona في La Liga 2018/2019.. من هو اللاعب الذي نزل كبديل في الدقيقة 73 وسجل هدفاً لصالح Villarreal؟",
+      "a": "Carlos Bacca"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester City و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وسجل هدفاً لصالح Manchester City؟",
+      "a": "Kelechi Iheanacho"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 53 وسجل هدفاً لصالح Spain؟",
+      "a": "Álvaro Morata"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Netherlands و Argentina في FIFA World Cup 2022 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 64 وسجل هدفاً لصالح Netherlands؟",
+      "a": "Luuk de Jong"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Málaga و Barcelona في La Liga 2011/2012.. من هو اللاعب الذي نزل كبديل في الدقيقة 72 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Pedro"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Eibar في La Liga 2016/2017.. من هو اللاعب الذي نزل كبديل في الدقيقة 70 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Paco Alcácer"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Athletic Club في La Liga 2018/2019.. من هو اللاعب الذي نزل كبديل في الدقيقة 54 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2013/2014 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 58 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Marcelo"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Arsenal و Leicester City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 60 وسجل هدفاً لصالح Arsenal؟",
+      "a": "Theo Walcott"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين France و Switzerland في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 72 وسجل هدفاً لصالح Switzerland؟",
+      "a": "Mario Gavranović"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و West Ham United في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 59 وسجل هدفاً لصالح West Ham United؟",
+      "a": "Andy Carroll"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Wales و England في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 57 وصنع هدفاً لصالح England؟",
+      "a": "Kalvin Phillips"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 75 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Jesé"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Italy و England في UEFA Euro 2020 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 54 وسجل هدفاً لصالح Italy؟",
+      "a": "Domenico Berardi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Croatia و Denmark في FIFA World Cup 2018 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 96 وسجل هدفاً لصالح Croatia؟",
+      "a": "Andrej Kramarić"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Chelsea و Leicester City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وصنع هدفاً لصالح Leicester City؟",
+      "a": "Jeffrey Schlupp"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Valencia و Barcelona في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 78 وصنع هدفاً لصالح Valencia؟",
+      "a": "Christian Oliva"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Germany و Scotland في UEFA Euro 2024.. من هو اللاعب الذي نزل كبديل في الدقيقة 73 وصنع هدفاً لصالح Germany؟",
+      "a": "Thomas Müller"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 40 وسجل هدفاً لصالح France؟",
+      "a": "Randal Kolo"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Swansea City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 62 وسجل هدفاً لصالح Tottenham Hotspur؟",
+      "a": "Nacer Chadli"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester City و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 80 وصنع هدفاً لصالح Tottenham Hotspur؟",
+      "a": "Erik Lamela"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و Ghana في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 76 وسجل هدفاً لصالح Portugal؟",
+      "a": "Rafael Leão"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Alexis Sánchez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Brazil و Mexico في FIFA World Cup 2018 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 85 وسجل هدفاً لصالح Brazil؟",
+      "a": "Roberto Firmino"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 68 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Luka Modrić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وسجل هدفاً لصالح Liverpool؟",
+      "a": "Joe Allen"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Liverpool في Champions League 2017/2018 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 60 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Gareth Bale"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Southampton و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Southampton؟",
+      "a": "Sadio Mané"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Norwich City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 71 وسجل هدفاً لصالح Tottenham Hotspur؟",
+      "a": "Tom Carroll"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 90 وسجل هدفاً لصالح France؟",
+      "a": "Youssouf Fofana"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Switzerland في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 110 وسجل هدفاً لصالح France؟",
+      "a": "Marcus Thuram"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Real Sociedad في La Liga 2011/2012.. من هو اللاعب الذي نزل كبديل في الدقيقة 57 وسجل هدفاً لصالح Real Sociedad؟",
+      "a": "Carlos Vela"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Las Palmas في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 66 وصنع هدفاً لصالح Las Palmas؟",
+      "a": "Nabil El Zhar"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Betis في La Liga 2018/2019.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Arturo Vidal"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Cameroon و Brazil في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 84 وصنع هدفاً لصالح Cameroon؟",
+      "a": "Jerome Mbekeli"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Almería في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 78 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Andrés Iniesta"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Real Madrid في Champions League 2016/2017 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Marco Asensio Willemsen"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وسجل هدفاً لصالح Spain؟",
+      "a": "Gerard Moreno"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Liverpool و Sunderland في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وسجل هدفاً لصالح Sunderland؟",
+      "a": "Adam Johnson"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 105 وسجل هدفاً لصالح France؟",
+      "a": "Bradley Barcola"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين England و Germany في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 68 وصنع هدفاً لصالح England؟",
+      "a": "Jack Grealish"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Newcastle United و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 72 وسجل هدفاً لصالح Chelsea؟",
+      "a": "Ramires"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و West Bromwich Albion في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 6 وسجل هدفاً لصالح West Bromwich Albion؟",
+      "a": "Craig Gardner"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Huesca في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 68 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Francisco Trincão"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2016/2017.. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "James Rodríguez"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Manchester United و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وسجل هدفاً لصالح Manchester United؟",
+      "a": "Anthony Martial"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين RC Deportivo La Coruña و Barcelona في La Liga 2016/2017.. من هو اللاعب الذي نزل كبديل في الدقيقة 61 وصنع هدفاً لصالح RC Deportivo La Coruña؟",
+      "a": "Emre Çolak"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Tottenham Hotspur في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Chelsea؟",
+      "a": "Eden Hazard"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2017/2018.. من هو اللاعب الذي نزل كبديل في الدقيقة 91 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Aleix Vidal"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Sevilla و Barcelona في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 72 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Cesc Fàbregas"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Spain و Russia في FIFA World Cup 2018 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 66 وسجل هدفاً لصالح Spain؟",
+      "a": "Andrés Iniesta"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 41 وصنع هدفاً لصالح France؟",
+      "a": "Marcus Thuram"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Arsenal و Leicester City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 82 وسجل هدفاً لصالح Arsenal؟",
+      "a": "Danny Welbeck"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Sociedad في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 34 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Marc Bartra"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Australia في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 12 وصنع هدفاً لصالح France؟",
+      "a": "Theo Hernández"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Athletic Club و Barcelona في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 64 وصنع هدفاً لصالح Athletic Club؟",
+      "a": "Álex Berenguer"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Real Sociedad في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 20 وصنع هدفاً لصالح Real Sociedad؟",
+      "a": "Imanol Agirretxe"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 105 وسجل هدفاً لصالح Spain؟",
+      "a": "Thiago Alcântara"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Arsenal في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وصنع هدفاً لصالح Liverpool؟",
+      "a": "Christian Benteke"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Switzerland في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 72 وصنع هدفاً لصالح Switzerland؟",
+      "a": "Kevin Mbabu"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Athletic Club في La Liga 2014/2015.. من هو اللاعب الذي نزل كبديل في الدقيقة 62 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Neymar"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Chelsea و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 63 وصنع هدفاً لصالح Liverpool؟",
+      "a": "Christian Benteke"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Crystal Palace و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 88 وسجل هدفاً لصالح Manchester City؟",
+      "a": "Kelechi Iheanacho"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Sevilla في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 62 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Alexis Sánchez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Italy و Austria في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 105 وصنع هدفاً لصالح Austria؟",
+      "a": "Louis Schaub"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Brazil و Belgium في FIFA World Cup 2018 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 72 وسجل هدفاً لصالح Brazil؟",
+      "a": "Renato Augusto"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Real Sociedad و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي نزل كبديل في الدقيقة 83 وسجل هدفاً لصالح Real Sociedad؟",
+      "a": "Imanol Agirretxe"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Leganés في La Liga 2016/2017.. من هو اللاعب الذي نزل كبديل في الدقيقة 64 وسجل هدفاً لصالح Leganés؟",
+      "a": "Unai López"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Rayo Vallecano و Barcelona في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Arda Turan"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Getafe و Barcelona في La Liga 2017/2018.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Denis Suárez"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Getafe في La Liga 2020/2021.. من هو اللاعب الذي نزل كبديل في الدقيقة 62 وسجل هدفاً لصالح Getafe؟",
+      "a": "Enes Ünal"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Manchester City في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 76 وصنع هدفاً لصالح Tottenham Hotspur؟",
+      "a": "Clinton N'Jie"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Morocco و Spain في FIFA World Cup 2022 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وسجل هدفاً لصالح Morocco؟",
+      "a": "Abdelhamid Sabiri"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و RC Deportivo La Coruña في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وصنع هدفاً لصالح RC Deportivo La Coruña؟",
+      "a": "Miguel Cardoso"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Atlético Madrid؟",
+      "a": "Yannick Carrasco"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 90 وسجل هدفاً لصالح Argentina؟",
+      "a": "Gonzalo Montiel"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Italy و England في UEFA Euro 2020 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 85 وسجل هدفاً لصالح Italy؟",
+      "a": "Federico Bernardeschi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Leicester City و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 64 وسجل هدفاً لصالح Chelsea؟",
+      "a": "Loïc Rémy"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و England في UEFA Euro 2024 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وسجل هدفاً لصالح England؟",
+      "a": "Cole Palmer"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester United و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وصنع هدفاً لصالح Manchester United؟",
+      "a": "Ashley Young"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Italy و Austria في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 66 وسجل هدفاً لصالح Italy؟",
+      "a": "Matteo Pessina"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Atlético Madrid في Champions League 2015/2016 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 76 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Lucas Vázquez"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Germany؟",
+      "a": "Florian Wirtz"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Espanyol و Barcelona في La Liga 2019/2020.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Arturo Vidal"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Sevilla في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 14 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Adriano"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Chelsea و Sunderland في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 45 وسجل هدفاً لصالح Sunderland؟",
+      "a": "Fabio Borini"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 120 وسجل هدفاً لصالح Argentina؟",
+      "a": "Paulo Dybala"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Liverpool و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 74 وسجل هدفاً لصالح Liverpool؟",
+      "a": "Christian Benteke"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester United و AFC Bournemouth في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 83 وسجل هدفاً لصالح Manchester United؟",
+      "a": "Ashley Young"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Croatia و Spain في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 70 وصنع هدفاً لصالح Spain؟",
+      "a": "Daniel Olmo"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين France و Switzerland في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وسجل هدفاً لصالح Switzerland؟",
+      "a": "Ruben Vargas"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Manchester United و Southampton في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 78 وسجل هدفاً لصالح Southampton؟",
+      "a": "Charlie Austin"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Argentina و Croatia في FIFA World Cup 2018.. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وصنع هدفاً لصالح Croatia؟",
+      "a": "Mateo Kovačić"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Leicester City و Chelsea في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 30 وصنع هدفاً لصالح Chelsea؟",
+      "a": "Pedro"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Portugal و France في UEFA Euro 2024 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 66 وسجل هدفاً لصالح France؟",
+      "a": "Ousmane Dembélé"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Atlético Madrid و Barcelona في La Liga 2018/2019.. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Ousmane Dembélé"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Atlético Madrid في La Liga 2016/2017.. من هو اللاعب الذي نزل كبديل في الدقيقة 58 وسجل هدفاً لصالح Atlético Madrid؟",
+      "a": "Ángel Correa"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Athletic Club في La Liga 2019/2020.. من هو اللاعب الذي نزل كبديل في الدقيقة 64 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Ivan Rakitić"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Getafe و Real Madrid في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 56 وصنع هدفاً لصالح Real Madrid؟",
+      "a": "Lucas Vázquez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Tottenham Hotspur و Watford في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 60 وصنع هدفاً لصالح Tottenham Hotspur؟",
+      "a": "Dele Alli"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Spain و Germany في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 69 وسجل هدفاً لصالح Germany؟",
+      "a": "Niclas Füllkrug"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Barcelona و Osasuna في La Liga 2013/2014.. من هو اللاعب الذي نزل كبديل في الدقيقة 76 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Cristian Tello"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Granada و Real Madrid في La Liga 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 77 وصنع هدفاً لصالح Real Madrid؟",
+      "a": "Mateo Kovačić"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 61 وسجل هدفاً لصالح Spain؟",
+      "a": "Álvaro Morata"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Watford و Liverpool في Premier League 2015/2016.. من هو اللاعب الذي نزل كبديل في الدقيقة 79 وصنع هدفاً لصالح Watford؟",
+      "a": "Valon Behrami"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Juventus و Barcelona في Champions League 2014/2015 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 95 وصنع هدفاً لصالح Barcelona؟",
+      "a": "Pedro"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Getafe و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي نزل كبديل في الدقيقة 75 وسجل هدفاً لصالح Barcelona؟",
+      "a": "David Villa"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Switzerland و Spain في UEFA Euro 2020 (Quarter-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 81 وسجل هدفاً لصالح Switzerland؟",
+      "a": "Mario Gavranović"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Barcelona و Real Madrid في La Liga 2011/2012.. من هو اللاعب الذي نزل كبديل في الدقيقة 68 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Alexis Sánchez"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين South Korea و Portugal في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وسجل هدفاً لصالح South Korea؟",
+      "a": "Hwang Hee-Chan"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Real Madrid و Barcelona في La Liga 2019/2020.. من هو اللاعب الذي نزل كبديل في الدقيقة 90 وسجل هدفاً لصالح Real Madrid؟",
+      "a": "Mariano Díaz"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Barcelona و Leganés في La Liga 2018/2019.. من هو اللاعب الذي نزل كبديل في الدقيقة 63 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Wales و Denmark في UEFA Euro 2020 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 59 وصنع هدفاً لصالح Denmark؟",
+      "a": "Mathias Jensen"
+    },
+    {
+      "points": 400,
+      "q": "في مباراة القمة بين Italy و Spain في UEFA Euro 2020 (Semi-finals).. من هو اللاعب الذي نزل كبديل في الدقيقة 106 وسجل هدفاً لصالح Italy؟",
+      "a": "Federico Bernardeschi"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين Argentina و France في FIFA World Cup 2022 (Final).. من هو اللاعب الذي نزل كبديل في الدقيقة 101 وسجل هدفاً لصالح Argentina؟",
+      "a": "Leandro Paredes"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Getafe و Barcelona في La Liga 2012/2013.. من هو اللاعب الذي نزل كبديل في الدقيقة 58 وسجل هدفاً لصالح Barcelona؟",
+      "a": "Lionel Messi"
+    },
+    {
+      "points": 600,
+      "q": "في مباراة القمة بين Portugal و Ghana في FIFA World Cup 2022.. من هو اللاعب الذي نزل كبديل في الدقيقة 75 وسجل هدفاً لصالح Ghana؟",
+      "a": "Osman Bukari"
+    },
+    {
+      "points": 200,
+      "q": "في مباراة القمة بين France و Argentina في FIFA World Cup 2018 (Round of 16).. من هو اللاعب الذي نزل كبديل في الدقيقة 65 وسجل هدفاً لصالح Argentina؟",
+      "a": "Sergio Agüero"
+    }
+  ]
+}
