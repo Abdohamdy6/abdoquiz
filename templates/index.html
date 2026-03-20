@@ -1255,7 +1255,7 @@ cg-board { box-sizing: content-box; }
   min-width: 54px; gap: 2px; transition: all 0.3s ease;
 }
 .player-shirt {
-  width: 46px; height: 46px; position: relative;
+  width: 58px; height: 58px; position: relative;
   transition: all 0.4s cubic-bezier(.34,1.56,.64,1);
   filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55));
 }
@@ -1264,10 +1264,10 @@ cg-board { box-sizing: content-box; }
 .shirt-sleeve { transition: fill 0.35s; }
 .shirt-collar { transition: fill 0.35s; }
 .shirt-num {
-  font-family: 'Tajawal', sans-serif; font-weight: 900; font-size: 13px;
-  fill: white; text-anchor: middle; dominant-baseline: middle;
+  font-family: 'Tajawal', sans-serif; font-weight: 900; font-size: 14px;
+  fill: #1a1a2e; text-anchor: middle; dominant-baseline: middle;
   pointer-events: none; user-select: none;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 1px 1px rgba(255,255,255,0.3));
 }
 .shirt-pos {
   font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 7px;
@@ -5063,7 +5063,7 @@ function setupLineupGame(q) {
 
   // SVG قميص حقيقي بتصميم محسّن
   function shirtSVG(num, pos = '', cls = '') {
-    const numFontSize = String(num).length > 1 ? 13 : 15;
+    const numFontSize = String(num).length > 1 ? 14 : 16;
     return `<div class="player-shirt">
       <svg viewBox="0 0 48 50" xmlns="http://www.w3.org/2000/svg">
         <!-- كم أيسر -->
