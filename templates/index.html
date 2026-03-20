@@ -1188,6 +1188,45 @@ cg-board { box-sizing: content-box; }
 .fut-stat-val { width: 28px; text-align: right; }
 .fut-stat-name { font-weight: 400; font-size: 15px; }
 
+/* --- تصميم لعبة التشكيلات --- */
+.pitch {
+  width: 100%; max-width: 650px; height: 420px;
+  background: #2e7d32; border: 3px solid #fff;
+  position: relative; margin: 15px auto; border-radius: 8px;
+  display: flex; flex-direction: column; justify-content: space-around;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.pitch::before {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0;
+  height: 2px; background: rgba(255,255,255,0.4); transform: translateY(-50%);
+}
+.pitch::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 90px; height: 90px; border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%; transform: translate(-50%, -50%);
+}
+.pitch-line { display: flex; justify-content: space-around; width: 100%; z-index: 2; }
+.player-spot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 65px; height: 80px; transition: all 0.3s ease;
+}
+.player-shirt {
+  width: 42px; height: 42px; background: #f0f0f0; color: #111;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 18px; border: 2px solid #111;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4); transition: all 0.4s;
+}
+.player-name {
+  color: white; font-size: 12px; font-weight: bold; text-align: center;
+  margin-top: 5px; text-shadow: 1px 1px 3px #000;
+  opacity: 0; transform: translateY(10px); transition: all 0.4s;
+}
+.player-spot.revealed .player-name { opacity: 1; transform: translateY(0); }
+.player-spot.revealed .player-shirt { background: #ffd700; border-color: #fff; transform: scale(1.1); }
+.player-spot.missed .player-name { opacity: 1; transform: translateY(0); color: #ff6b9d; }
+.player-spot.missed .player-shirt { background: #333; color: #aaa; border-color: #555; }
+
 </style>
 </head>
 <body>
@@ -2449,6 +2488,29 @@ function buildGameBoard(fogMode) {
           <span class="fog-label">${available.length > 0 ? available.length + ' سؤال متبقي' : 'لا يوجد أسئلة'}</span>
         </button>
       </div>`;
+    } else if (cat.questions.length > 0 && cat.questions[0].type === 'lineup') {
+      // LINEUP MODE: اختيار ماتشين عشوائيين غير مكررين عند أول بناء
+      if (!cat._lineupSelected) {
+        const allQ = cat.questions;
+        let q1 = allQ[Math.floor(Math.random() * allQ.length)];
+        let q2 = allQ[Math.floor(Math.random() * allQ.length)];
+        let tries = 0;
+        while (q1.match_info && q2.match_info && q1.match_info.title === q2.match_info.title && allQ.length > 2 && tries < 20) {
+          q2 = allQ[Math.floor(Math.random() * allQ.length)];
+          tries++;
+        }
+        cat._lineupSelected = [q1, q2];
+      }
+      cat._lineupSelected.forEach((lq, li) => {
+        const idx = cat.questions.indexOf(lq);
+        if (idx === -1) return;
+        const doneClass = lq.isDone ? ' done done-nobody' : '';
+        armsHTML += `<div class="q-pair" style="width:100%; margin-bottom:6px;">
+          <button class="q-btn pts-600${doneClass}" id="qbtn-${ci}-${idx}" onclick="openQuestion(${ci},${idx})" style="height:52px; width:100%; font-size:14px;">
+            <span class="q-btn-inner"><span class="q-btn-pts">⚽ مباراة ${li + 1}</span></span>
+          </button>
+        </div>`;
+      });
     } else {
       // NORMAL MODE: 6 buttons
       const q200 = cat.questions.filter(q=>q.points===200);
@@ -2906,6 +2968,13 @@ function updateMiniScore(bumpTeam) {
 // QUESTION MODAL
 // ============================================================
 function _openQuestionModal(isDouble, q, cat) {
+  // تحويل المسار للعبة التشكيلات
+  if (q.type === 'lineup') {
+    setupLineupGame(q);
+    document.getElementById('q-modal').classList.add('open');
+    return;
+  }
+
   document.getElementById('modal-q-text').textContent = q.q;
   document.getElementById('modal-cat-label').textContent = cat.category;
   
@@ -4809,6 +4878,291 @@ function onDrop(source, target, correctAns) {
       skipToReveal();
     }
   }
+}
+
+// ==================== محرك لعبة التشكيلات (مدعوم بـ AI) ====================
+let lineupState = {
+  q: null, guessed: [], currentTeam: 1,
+  points: {1: 0, 2: 0}, timer: 20, interval: null,
+  api_key: "AIzaSyDwNk5OX6i2FbBAU39WsH6F2CUNa3S2-hk"
+};
+
+function setupLineupGame(q) {
+  lineupState.q = q;
+  lineupState.guessed = [];
+  lineupState.currentTeam = 1;
+  lineupState.points = {1: 0, 2: 0};
+
+  // تجميع اللاعبين حسب الصف
+  let lines = {};
+  q.players.forEach((p, idx) => {
+    p.originalIndex = idx;
+    const line = p.line || 0;
+    lines[line] = lines[line] || [];
+    lines[line].push(p);
+  });
+
+  let pitchHtml = `<div class="pitch">`;
+  const lineKeys = Object.keys(lines).sort((a,b) => a-b);
+  lineKeys.forEach(i => {
+    if (lines[i].length > 0) {
+      pitchHtml += `<div class="pitch-line">`;
+      lines[i].forEach(p => {
+        pitchHtml += `<div class="player-spot" id="lineup-player-${p.originalIndex}">
+          <div class="player-shirt">${p.number || '?'}</div>
+          <div class="player-name">???</div>
+        </div>`;
+      });
+      pitchHtml += `</div>`;
+    }
+  });
+  pitchHtml += `</div>`;
+
+  const contentHtml = `
+  <div style="width:100%; display:flex; flex-direction:column; align-items:center;">
+    <div style="text-align:center; margin-bottom:10px; background:var(--surface2); padding:15px 30px; border-radius:12px; border-top:4px solid var(--accent); box-shadow:0 4px 10px rgba(0,0,0,0.5); width:100%; max-width:650px;">
+      <h2 style="margin:0; color:white; font-size:22px;">${q.match_info.title}</h2>
+      <div style="color:#aaa; font-size:13px; margin-top:5px;">${q.match_info.competition} | ${q.match_info.stage}</div>
+      <div style="font-size:17px; font-weight:bold; margin-top:5px; color:#ffd700;">تشكيلة: ${q.match_info.target_team}</div>
+    </div>
+    ${pitchHtml}
+    <div style="background:var(--surface2); padding:15px; border-radius:12px; width:100%; max-width:650px; text-align:center; margin-top:10px;">
+      <div style="font-size:20px; font-weight:900; margin-bottom:10px;" id="lineup-team-indicator">
+        <span style="color:#00d4aa;">دور ${state.teams[1].name}</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding:0 20px;">
+        <div style="font-size:16px;">${state.teams[1].name}: <span id="lineup-score-1" style="color:#00d4aa; font-weight:900; font-size:22px;">0</span></div>
+        <div id="lineup-timer" style="font-size:38px; font-weight:900; color:#ef4444; text-shadow:0 0 10px rgba(239,68,68,0.5);">20</div>
+        <div style="font-size:16px;">${state.teams[2].name}: <span id="lineup-score-2" style="color:#ff6b9d; font-weight:900; font-size:22px;">0</span></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:15px;" id="lineup-input-area">
+        <input type="text" id="lineup-guess-input"
+          placeholder="اكتب اسم اللاعب (عربي/انجليزي)..."
+          onkeypress="if(event.key==='Enter') checkLineupGuessAI()"
+          style="padding:12px; font-size:16px; font-weight:bold; border-radius:8px; border:2px solid var(--border); background:var(--surface); color:white; width:60%; text-align:center; font-family:'Cairo',sans-serif;">
+        <button id="lineup-guess-btn" onclick="checkLineupGuessAI()"
+          style="padding:10px 22px; font-size:16px; background:#00d4aa; color:black; border:none; border-radius:8px; cursor:pointer; font-weight:900; font-family:'Cairo',sans-serif;">إجابة!</button>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center;" id="lineup-action-btns">
+        <button onclick="switchLineupTurn()"
+          style="padding:10px 18px; background:#4f8ef7; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold; font-family:'Cairo',sans-serif;">الوقت خلص (نقل الدور)</button>
+        <button onclick="endLineupGame()"
+          style="padding:10px 18px; background:#ef4444; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold; font-family:'Cairo',sans-serif;">الاستسلام</button>
+      </div>
+    </div>
+  </div>`;
+
+  // إخفاء عناصر المودال العادية
+  ['phase-pre','phase-main','phase-pass'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  const ansEl = document.getElementById('answer-section');
+  if (ansEl) ansEl.classList.remove('visible');
+  const scEl = document.getElementById('scoring-section');
+  if (scEl) scEl.classList.remove('visible');
+  const timerRow = document.getElementById('timer-row');
+  if (timerRow) timerRow.style.display = 'none';
+  const modalTop = document.querySelector('#q-modal .modal-top');
+  if (modalTop) modalTop.style.display = 'none';
+  const miniScore = document.querySelector('#q-modal .modal-mini-score');
+  if (miniScore) miniScore.style.display = 'none';
+
+  // بناء أو تحديث حاوية التشكيلة داخل المودال
+  let phaseLineup = document.getElementById('phase-lineup');
+  if (!phaseLineup) {
+    phaseLineup = document.createElement('div');
+    phaseLineup.id = 'phase-lineup';
+    phaseLineup.style.cssText = 'width:100%; display:flex; flex-direction:column; align-items:center; padding:15px;';
+    const modalBody = document.querySelector('#q-modal .modal-body');
+    if (modalBody) modalBody.appendChild(phaseLineup);
+    else document.querySelector('#q-modal .modal-box').appendChild(phaseLineup);
+  }
+  phaseLineup.innerHTML = contentHtml;
+  phaseLineup.style.display = 'flex';
+
+  startLineupTimer();
+}
+
+function startLineupTimer() {
+  clearInterval(lineupState.interval);
+  lineupState.timer = 20;
+  const timerEl = document.getElementById('lineup-timer');
+  if (timerEl) { timerEl.innerText = lineupState.timer; timerEl.style.color = '#ef4444'; }
+  const inputEl = document.getElementById('lineup-guess-input');
+  if (inputEl) { inputEl.value = ''; inputEl.focus(); }
+
+  lineupState.interval = setInterval(() => {
+    lineupState.timer--;
+    const te = document.getElementById('lineup-timer');
+    if (te) te.innerText = lineupState.timer;
+    if (lineupState.timer <= 0) {
+      SFX.play('red');
+      switchLineupTurn();
+    }
+  }, 1000);
+}
+
+function switchLineupTurn() {
+  clearInterval(lineupState.interval);
+  lineupState.currentTeam = lineupState.currentTeam === 1 ? 2 : 1;
+  const t = lineupState.currentTeam;
+  const color = t === 1 ? '#00d4aa' : '#ff6b9d';
+  const teamName = state.teams[t].name;
+  const indEl = document.getElementById('lineup-team-indicator');
+  if (indEl) indEl.innerHTML = `<span style="color:${color};">دور ${teamName}</span>`;
+  const te = document.getElementById('lineup-timer');
+  if (te) te.style.color = '#ef4444';
+  startLineupTimer();
+}
+
+// دالة التحكيم الذكية عبر Gemini AI
+async function checkLineupGuessAI() {
+  const inputEl = document.getElementById('lineup-guess-input');
+  const btn = document.getElementById('lineup-guess-btn');
+  const guess = inputEl.value.trim();
+  if (!guess) return;
+
+  // إيقاف التايمر لمنع الظلم أثناء تفكير الـ AI
+  clearInterval(lineupState.interval);
+  inputEl.disabled = true;
+  btn.innerText = 'جاري التحكيم...';
+  btn.style.background = '#f59e0b';
+
+  const remainingPlayers = lineupState.q.players
+    .map((p, idx) => ({ idx, name: p.name }))
+    .filter(p => !lineupState.guessed.includes(p.idx));
+  const remainingNamesList = remainingPlayers.map(p => p.name).join(', ');
+
+  const prompt = `أنت حكم في لعبة مسابقات كرة قدم. اللاعب قام بتخمين الاسم التالي: "${guess}".
+الأسماء المتبقية المتاحة في التشكيلة هي: [${remainingNamesList}].
+هل تخمين اللاعب يطابق أو يقصد أي اسم من هذه القائمة؟
+(يجب أن تتغاضى عن الأخطاء الإملائية البسيطة، وإذا كان الاسم مكتوب بالعربية وهو في القائمة بالإنجليزية اعتبره صحيحاً، وإذا كتب اسم الشهرة أو الاسم الأخير فقط اعتبره صحيحاً طالما القصد واضح).
+إذا كانت الإجابة صحيحة، قم بالرد فقط وفقط بالاسم الصحيح من القائمة كما هو مكتوب بالضبط بدون أي إضافات.
+إذا كانت الإجابة خاطئة تماماً، قم بالرد بكلمة NO فقط.`;
+
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key=${lineupState.api_key}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.1 }
+        })
+      }
+    );
+    const data = await response.json();
+    const aiResponse = data.candidates[0].content.parts[0].text.trim();
+
+    let foundIdx = -1;
+    if (aiResponse !== 'NO') {
+      const matchedPlayer = remainingPlayers.find(
+        p => p.name.toLowerCase() === aiResponse.toLowerCase()
+      );
+      if (matchedPlayer) foundIdx = matchedPlayer.idx;
+    }
+
+    if (foundIdx !== -1) {
+      SFX.play('score');
+      lineupState.guessed.push(foundIdx);
+      lineupState.points[lineupState.currentTeam] += 100;
+      const scoreEl = document.getElementById(`lineup-score-${lineupState.currentTeam}`);
+      if (scoreEl) scoreEl.innerText = lineupState.points[lineupState.currentTeam];
+
+      const spot = document.getElementById(`lineup-player-${foundIdx}`);
+      if (spot) {
+        spot.classList.add('revealed');
+        spot.querySelector('.player-name').innerText = lineupState.q.players[foundIdx].name;
+      }
+      inputEl.value = '';
+
+      if (lineupState.guessed.length === lineupState.q.players.length) {
+        setTimeout(() => endLineupGame(true), 1000);
+      } else {
+        switchLineupTurn();
+      }
+    } else {
+      SFX.play('red');
+      inputEl.value = '';
+      switchLineupTurn();
+    }
+  } catch (e) {
+    console.error('AI Error:', e);
+    showToast('حصلت مشكلة في الاتصال بالحكم (AI)!', 'var(--accent2)');
+    startLineupTimer();
+  } finally {
+    inputEl.disabled = false;
+    btn.innerText = 'إجابة!';
+    btn.style.background = '#00d4aa';
+    inputEl.focus();
+  }
+}
+
+function endLineupGame(allGuessed = false) {
+  clearInterval(lineupState.interval);
+
+  // إضافة النقاط لـ state الأساسي
+  state.scores[1] += lineupState.points[1];
+  state.scores[2] += lineupState.points[2];
+  updateGameHeader();
+
+  // كشف اللاعبين اللي ما اتعرفوش
+  lineupState.q.players.forEach((p, idx) => {
+    if (!lineupState.guessed.includes(idx)) {
+      const spot = document.getElementById(`lineup-player-${idx}`);
+      if (spot) {
+        spot.classList.add('missed');
+        spot.querySelector('.player-name').innerText = p.name;
+      }
+    }
+  });
+
+  // إخفاء أدوات اللعب
+  ['lineup-input-area','lineup-action-btns'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  const timerEl = document.getElementById('lineup-timer');
+  if (timerEl) timerEl.style.display = 'none';
+
+  const indEl = document.getElementById('lineup-team-indicator');
+  if (indEl) indEl.innerHTML = `
+    <div style="font-size:24px; color:var(--accent3); margin-bottom:10px;">✅ انتهت التشكيلة!</div>
+    <div style="font-size:15px; color:#aaa; margin-bottom:15px;">
+      ${state.teams[1].name}: <strong style="color:#00d4aa;">${lineupState.points[1]}</strong> نقطة &nbsp;|&nbsp;
+      ${state.teams[2].name}: <strong style="color:#ff6b9d;">${lineupState.points[2]}</strong> نقطة
+    </div>
+    <button onclick="closeLineupGame()"
+      style="padding:12px 30px; font-size:17px; background:var(--accent); color:white; border:none; border-radius:10px; cursor:pointer; font-weight:900; font-family:'Cairo',sans-serif;">
+      العودة للوحة الرئيسية
+    </button>`;
+
+  // تعليم السؤال كمنتهي
+  const cq = state.currentQ;
+  if (cq) {
+    state.gameData[cq.catIndex].questions[cq.qIndex].isDone = true;
+    const btn = document.getElementById(`qbtn-${cq.catIndex}-${cq.qIndex}`);
+    if (btn) markBtnNobody(btn);
+  }
+  saveGameState();
+}
+
+function closeLineupGame() {
+  // إعادة عناصر المودال العادية لحالتها
+  const timerRow = document.getElementById('timer-row');
+  if (timerRow) timerRow.style.display = '';
+  const modalTop = document.querySelector('#q-modal .modal-top');
+  if (modalTop) modalTop.style.display = '';
+  const miniScore = document.querySelector('#q-modal .modal-mini-score');
+  if (miniScore) miniScore.style.display = '';
+  const phaseLineup = document.getElementById('phase-lineup');
+  if (phaseLineup) phaseLineup.style.display = 'none';
+
+  document.getElementById('q-modal').classList.remove('open');
+  clearInterval(state.timerInterval);
+  checkGameOver();
 }
 </script>
 <div id="shield-prompt-overlay" style="display:none; position:fixed; inset:0; z-index:1500; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
