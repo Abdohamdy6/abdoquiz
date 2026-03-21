@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@8.3.1/assets/chessground.brown.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@8.3.1/assets/chessground.cburnett.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://unpkg.com/globe.gl/dist/globe.gl.min.js"></script>
 <style>
 :root {
   --bg: #0a0a0f; --surface: #12121a; --surface2: #1a1a26; --border: #2a2a3e;
@@ -3932,6 +3933,13 @@ function openQuestion(catIndex, qIndex) {
   const q = cat.questions[qIndex];
   const isLineup = q.type === 'lineup';
 
+  // ─── GLOBE ROUND ───
+  if (q.type === 'globe') {
+    state.currentQ = {catIndex, qIndex, q, cat, isDouble: false, btnEl: btn};
+    openGlobeRound(q, catIndex, qIndex, btn);
+    return;
+  }
+
   // كاتيجوري التشكيلات: مفيش خواص، مفيش double، مفيش dictator
   if (isLineup) {
     if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
@@ -5986,7 +5994,323 @@ let isGoalMapAnimating = false;
 const getPos = (coord) => ({ x:(coord[0]/120)*100, y:(coord[1]/80)*100 });
 function drawSvgLine(){} function animateSvgLine(){}
 
+// ═══════════════════════════════════════════════════════════
+//  GLOBE ROUND
+// ═══════════════════════════════════════════════════════════
+let _globe = null, _globeReady = false;
+let _gState = { turn: null, guess1: null, guess2: null, pins: [], q: null, catIdx: null, qIdx: null, btnEl: null };
+let _gTimerIv = null;
+const _G_CIRC = 182;
+
+function _haversine(la1,lo1,la2,lo2){
+  const R=6371,tr=x=>x*Math.PI/180,dLa=tr(la2-la1),dLo=tr(lo2-lo1);
+  const a=Math.sin(dLa/2)**2+Math.cos(tr(la1))*Math.cos(tr(la2))*Math.sin(dLo/2)**2;
+  return Math.round(R*2*Math.asin(Math.sqrt(a)));
+}
+function _gCalcScore(km, maxPts){ return Math.max(0, Math.round(maxPts * Math.exp(-km/3000))); }
+
+function _gInitGlobe(){
+  if (_globe) return;
+  _globe = Globe()(document.getElementById('globe-el'))
+    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+    .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+    .backgroundImageUrl('https://unpkg.com/three-globe/example/img/night-sky.png')
+    .atmosphereColor('#3a6fc4').atmosphereAltitude(0.18)
+    .htmlElementsData([])
+    .htmlElement(d => {
+      const el = document.createElement('div');
+      el.className = `g-pin ${d.cls}`;
+      el.innerHTML = `${d.lbl ? `<div class="g-plbl">${d.lbl}</div>` : ''}<div class="g-ph"></div><div class="g-ps"></div>`;
+      return el;
+    })
+    .htmlLat('lat').htmlLng('lng').htmlAltitude(0.008)
+    .arcsData([])
+    .arcColor('color').arcAltitude(0.28).arcStroke(1.1)
+    .arcDashLength(0.45).arcDashGap(0.12).arcDashAnimateTime(1600)
+    .onGlobeClick(({lat, lng}) => _gHandleClick(lat, lng));
+
+  const rz = () => { _globe.width(innerWidth); _globe.height(innerHeight); };
+  rz(); window.addEventListener('resize', rz);
+
+  setTimeout(() => {
+    const c = _globe.controls();
+    if (c) { c.autoRotate = true; c.autoRotateSpeed = 0.3; c.enableZoom = false; c.minPolarAngle = 0.2; c.maxPolarAngle = Math.PI - 0.2; }
+    _globeReady = true;
+  }, 900);
+}
+
+function openGlobeRound(q, catIdx, qIdx, btnEl) {
+  SFX.play('open');
+  _gState = { turn: 1, guess1: null, guess2: null, pins: [], q, catIdx, qIdx, btnEl };
+  const ov = document.getElementById('globe-overlay');
+  ov.style.display = 'flex';
+  document.getElementById('g-reveal').style.display = 'none';
+  document.getElementById('g-banner').style.opacity = '1';
+  document.getElementById('g-banner').style.transform = 'translate(-50%,-50%)';
+  document.getElementById('g-bottom').style.opacity = '1';
+  document.getElementById('g-city').textContent = q.city_ar || q.q;
+  document.getElementById('g-q-text').textContent = q.q !== q.city_ar ? q.q : '';
+  document.getElementById('g-pts-badge').textContent = `${q.points} نقطة`;
+
+  // Team scores from main game
+  const t1name = state.teams[1]?.name || 'فريق 1';
+  const t2name = state.teams[2]?.name || 'فريق 2';
+  document.getElementById('g-sc1').textContent = state.scores[1] || 0;
+  document.getElementById('g-sc2').textContent = state.scores[2] || 0;
+  document.getElementById('g-ind1').style.background = '#2a2a3e';
+  document.getElementById('g-ind2').style.background = '#2a2a3e';
+
+  if (!_globeReady) {
+    _gInitGlobe();
+    const wait = setInterval(() => { if (_globeReady) { clearInterval(wait); _gStartTurn1(); } }, 100);
+  } else {
+    _globe.htmlElementsData([]); _globe.arcsData([]);
+    const c = _globe.controls(); if (c) c.autoRotate = false;
+    _gStartTurn1();
+  }
+}
+
+function _gStartTurn1() {
+  const c = _globe.controls(); if (c) { c.autoRotate = false; }
+  _gState.turn = 1;
+  _gSetHud(1);
+  _gStartTimer(60, '#4f8ef7', 'var(--team1)', `دور فريق 1 — لديك 60 ثانية`);
+}
+
+function _gHandleClick(lat, lng) {
+  if (_gState.turn !== 1 && _gState.turn !== 2) return;
+  _gClearTimer();
+  if (_gState.turn === 1) {
+    _gState.guess1 = {lat, lng};
+    _gState.pins = [..._gState.pins, {lat, lng, cls:'gpt1', lbl:'🔵 فريق 1'}];
+    _globe.htmlElementsData([..._gState.pins]);
+    document.getElementById('g-ind1').style.background = 'var(--team1)';
+    document.getElementById('g-ind1').style.boxShadow = '0 0 6px var(--team1)';
+    setTimeout(() => {
+      _gState.turn = 2;
+      _gSetHud(2);
+      _gStartTimer(30, '#f7614f', 'var(--team2)', `دور فريق 2 — لديك 30 ثانية`);
+    }, 220);
+  } else {
+    _gState.guess2 = {lat, lng};
+    _gState.pins = [..._gState.pins, {lat, lng, cls:'gpt2', lbl:'🔴 فريق 2'}];
+    _globe.htmlElementsData([..._gState.pins]);
+    document.getElementById('g-ind2').style.background = 'var(--team2)';
+    document.getElementById('g-ind2').style.boxShadow = '0 0 6px var(--team2)';
+    _gState.turn = 'animating';
+    setTimeout(() => _gBeginReveal(), 300);
+  }
+}
+
+function _gBeginReveal() {
+  document.getElementById('g-banner').style.opacity = '0';
+  document.getElementById('g-banner').style.transform = 'translate(-50%,-65%)';
+  document.getElementById('g-bottom').style.opacity = '0';
+  const c = _globe.controls(); if (c) c.autoRotate = false;
+  const q = _gState.q;
+  _globe.pointOfView({lat: q.lat, lng: q.lng, altitude: 2.0}, 2200);
+  setTimeout(() => {
+    // Drop correct pin
+    _globe.htmlElementsData([..._gState.pins, {lat: q.lat, lng: q.lng, cls:'gpc', lbl:'📍 الإجابة'}]);
+    setTimeout(() => {
+      const arcs = [];
+      if (_gState.guess1) arcs.push({startLat:_gState.guess1.lat,startLng:_gState.guess1.lng,endLat:q.lat,endLng:q.lng,color:['rgba(79,142,247,.9)','rgba(79,142,247,.05)']});
+      if (_gState.guess2) arcs.push({startLat:_gState.guess2.lat,startLng:_gState.guess2.lng,endLat:q.lat,endLng:q.lng,color:['rgba(247,97,79,.9)','rgba(247,97,79,.05)']});
+      _globe.arcsData(arcs);
+      setTimeout(() => _gShowReveal(), 1200);
+    }, 500);
+  }, 2500);
+}
+
+function _gShowReveal() {
+  const q = _gState.q;
+  const d1 = _gState.guess1 ? _haversine(_gState.guess1.lat,_gState.guess1.lng,q.lat,q.lng) : 20000;
+  const d2 = _gState.guess2 ? _haversine(_gState.guess2.lat,_gState.guess2.lng,q.lat,q.lng) : 20000;
+  const s1 = _gCalcScore(d1, q.points), s2 = _gCalcScore(d2, q.points);
+
+  document.getElementById('g-rev-city').textContent = q.city_ar || q.q;
+  document.getElementById('g-rd1').textContent = _gState.guess1 ? `${d1.toLocaleString()} كم` : 'لم يوضع PIN';
+  document.getElementById('g-rd2').textContent = _gState.guess2 ? `${d2.toLocaleString()} كم` : 'لم يوضع PIN';
+  document.getElementById('g-rp1').textContent = `+${s1}`;
+  document.getElementById('g-rp2').textContent = `+${s2}`;
+
+  const rp1=document.getElementById('g-rp1'), rp2=document.getElementById('g-rp2'), wc=document.getElementById('g-rev-win-card');
+  if (s1>s2) {
+    document.getElementById('g-rev-winner').textContent = `🏆 ${state.teams[1]?.name||'فريق 1'} يكسب الجولة!`;
+    wc.style.borderColor='var(--team1)'; rp1.style.animation='g-gold-pulse 1s infinite';
+  } else if (s2>s1) {
+    document.getElementById('g-rev-winner').textContent = `🏆 ${state.teams[2]?.name||'فريق 2'} يكسب الجولة!`;
+    wc.style.borderColor='var(--team2)'; rp2.style.animation='g-gold-pulse 1s infinite';
+  } else {
+    document.getElementById('g-rev-winner').textContent = '🤝 تعادل تام!';
+    wc.style.borderColor='var(--gold)';
+  }
+
+  // Store points to award on close
+  _gState._s1 = s1; _gState._s2 = s2;
+
+  const rev = document.getElementById('g-reveal');
+  rev.style.display = 'flex';
+  SFX.play('fanfare');
+  flashScreen(s1>s2?'var(--team1)':s2>s1?'var(--team2)':'var(--gold)');
+}
+
+function closeGlobeRound() {
+  const {catIdx, qIdx, btnEl, _s1, _s2} = _gState;
+
+  // Award points to both teams
+  if (_s1 > 0) {
+    state.scores[1] = (state.scores[1]||0) + _s1;
+    document.getElementById('score-team1').textContent = state.scores[1];
+    animateScoreEl(1);
+  }
+  if (_s2 > 0) {
+    state.scores[2] = (state.scores[2]||0) + _s2;
+    document.getElementById('score-team2').textContent = state.scores[2];
+    animateScoreEl(2);
+  }
+
+  // Mark question done
+  state.gameData[catIdx].questions[qIdx].isDone = true;
+  if (btnEl) {
+    btnEl.classList.add('done','done-globe');
+    btnEl.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">🌍</span></span>`;
+  }
+
+  state.playerScores = state.playerScores||{};
+  state.questionAnswers[`${catIdx}-${qIdx}`] = {team: _s1>_s2?1:_s2>_s1?2:0, playerName:null};
+  updateMiniScore();
+
+  // Hide overlay, reset globe
+  document.getElementById('globe-overlay').style.display = 'none';
+  if (_globe) { _globe.htmlElementsData([]); _globe.arcsData([]); }
+  document.getElementById('g-reveal').style.display = 'none';
+  document.getElementById('g-rp1').style.animation='';
+  document.getElementById('g-rp2').style.animation='';
+}
+
+function _gSetHud(t) {
+  const h1=document.getElementById('gh1'), h2=document.getElementById('gh2');
+  if (t===1) { h1.style.boxShadow='0 0 24px rgba(79,142,247,.5)'; h1.style.transform='scale(1.05)'; h2.style.boxShadow=''; h2.style.transform=''; }
+  else { h2.style.boxShadow='0 0 24px rgba(247,97,79,.5)'; h2.style.transform='scale(1.05)'; h1.style.boxShadow=''; h1.style.transform=''; }
+}
+
+function _gStartTimer(secs, stroke, css, label) {
+  _gClearTimer();
+  let left = secs;
+  const arc=document.getElementById('g-t-arc'), num=document.getElementById('g-t-num'), lbl=document.getElementById('g-turn-lbl');
+  arc.style.stroke=stroke; arc.style.strokeDashoffset=0;
+  num.style.color='var(--text)'; num.textContent=secs;
+  lbl.style.color=css; lbl.textContent=label;
+  _gTimerIv = setInterval(()=>{
+    left--;
+    num.textContent=left;
+    arc.style.strokeDashoffset=_G_CIRC*(1-left/secs);
+    if(left<=8){arc.style.stroke='#ef4444';num.style.color='#ef4444';}
+    if(left<=0){
+      _gClearTimer();
+      if (_gState.turn===1||_gState.turn===2){
+        const pov=_globe.pointOfView();
+        _gHandleClick(pov.lat, pov.lng);
+      }
+    }
+  },1000);
+}
+function _gClearTimer(){ if(_gTimerIv){clearInterval(_gTimerIv);_gTimerIv=null;} }
+
+// CSS for globe gold pulse
+const _gStyle=document.createElement('style');
+_gStyle.textContent=`@keyframes g-gold-pulse{0%,100%{filter:drop-shadow(0 0 4px var(--gold));}50%{filter:drop-shadow(0 0 18px var(--gold));}}`;
+document.head.appendChild(_gStyle);
+
 </script>
+<!-- ═══════════════════════════════════════════════════════
+     GLOBE ROUND OVERLAY
+═══════════════════════════════════════════════════════ -->
+<div id="globe-overlay" style="display:none;position:fixed;inset:0;z-index:1400;flex-direction:column;">
+  <div id="globe-el" style="position:absolute;inset:0;cursor:crosshair;"></div>
+
+  <!-- Header HUDs -->
+  <div style="position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;padding:14px 16px;pointer-events:none;">
+    <div id="gh1" style="background:rgba(10,10,20,.9);backdrop-filter:blur(12px);border:2px solid #2a2a3e;border-top:3px solid var(--team1);border-radius:14px;padding:10px 16px;min-width:120px;transition:all .4s cubic-bezier(.34,1.4,.64,1);">
+      <div style="font-size:10px;font-weight:700;color:var(--team1);display:flex;align-items:center;gap:6px;">
+        <span id="g-ind1" style="width:9px;height:9px;border-radius:50%;background:#2a2a3e;border:1px solid rgba(255,255,255,.15);transition:all .3s;flex-shrink:0;display:inline-block;"></span>
+        فريق 1
+      </div>
+      <div id="g-sc1" style="font-size:26px;font-weight:900;color:var(--gold);line-height:1.2;">0</div>
+      <div style="font-size:10px;color:var(--text-dim);">نقطة</div>
+    </div>
+    <div id="gh2" style="background:rgba(10,10,20,.9);backdrop-filter:blur(12px);border:2px solid #2a2a3e;border-top:3px solid var(--team2);border-radius:14px;padding:10px 16px;min-width:120px;transition:all .4s cubic-bezier(.34,1.4,.64,1);">
+      <div style="font-size:10px;font-weight:700;color:var(--team2);display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+        فريق 2
+        <span id="g-ind2" style="width:9px;height:9px;border-radius:50%;background:#2a2a3e;border:1px solid rgba(255,255,255,.15);transition:all .3s;flex-shrink:0;display:inline-block;"></span>
+      </div>
+      <div id="g-sc2" style="font-size:26px;font-weight:900;color:var(--gold);line-height:1.2;text-align:right;">0</div>
+      <div style="font-size:10px;color:var(--text-dim);text-align:right;">نقطة</div>
+    </div>
+  </div>
+
+  <!-- City Banner -->
+  <div id="g-banner" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;text-align:center;pointer-events:none;transition:opacity .5s,transform .5s;">
+    <div style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">🌍 ابحث على الخريطة</div>
+    <div id="g-pts-badge" style="display:inline-block;background:rgba(10,10,20,.8);border:1px solid #2a2a3e;border-radius:30px;padding:4px 16px;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;">200 نقطة</div>
+    <div id="g-city" style="font-family:'Tajawal',sans-serif;font-size:clamp(38px,7vw,74px);font-weight:900;line-height:1;background:linear-gradient(120deg,var(--accent) 0%,var(--accent2) 35%,var(--gold) 60%,#fff8c0 70%,var(--gold) 80%,var(--accent) 100%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:logo-shimmer 4s linear infinite;filter:drop-shadow(0 0 20px rgba(108,99,255,.5));">—</div>
+    <div id="g-q-text" style="font-size:13px;color:rgba(210,210,235,.7);margin-top:8px;"></div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div id="g-bottom" style="position:absolute;bottom:0;left:0;right:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:22px;transition:opacity .4s;">
+    <div id="g-turn-lbl" style="font-size:14px;font-weight:700;color:var(--team1);">دور فريق 1 — لديك 60 ثانية</div>
+    <div style="position:relative;width:66px;height:66px;">
+      <svg viewBox="0 0 66 66" style="width:66px;height:66px;transform:rotate(-90deg);">
+        <circle cx="33" cy="33" r="29" fill="none" stroke="#1a1a2e" stroke-width="5"/>
+        <circle id="g-t-arc" cx="33" cy="33" r="29" fill="none" stroke="#4f8ef7" stroke-width="5" stroke-linecap="round" stroke-dasharray="182" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear,stroke .3s;"/>
+      </svg>
+      <div id="g-t-num" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;transition:color .3s;">60</div>
+    </div>
+    <div style="font-size:11px;color:var(--text-dim);background:rgba(10,10,20,.85);backdrop-filter:blur(8px);border:1px solid #2a2a3e;border-radius:10px;padding:5px 14px;">🖱️ اسحب لتدوير الكرة — اضغط لوضع الـ PIN</div>
+  </div>
+
+  <!-- Reveal -->
+  <div id="g-reveal" style="display:none;position:absolute;inset:0;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.87);backdrop-filter:blur(16px);padding:20px;">
+    <div id="g-rev-city" style="font-family:'Tajawal',sans-serif;font-size:clamp(28px,5.5vw,56px);font-weight:900;color:var(--accent3);text-align:center;animation:icon-bounce .6s cubic-bezier(.34,1.56,.64,1);">—</div>
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);margin-top:-8px;">📍 الموقع الصحيح</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;max-width:600px;">
+      <div style="background:var(--surface);border:2px solid var(--team1);border-radius:16px;padding:16px 24px;flex:1;min-width:140px;text-align:center;animation:icon-bounce .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.08s;">
+        <div style="font-size:11px;font-weight:700;color:var(--team1);margin-bottom:5px;">🔵 فريق 1</div>
+        <div id="g-rd1" style="font-size:17px;font-weight:700;margin-bottom:3px;">— كم</div>
+        <div id="g-rp1" style="font-size:38px;font-weight:900;color:var(--gold);">+0</div>
+      </div>
+      <div style="background:var(--surface);border:2px solid var(--team2);border-radius:16px;padding:16px 24px;flex:1;min-width:140px;text-align:center;animation:icon-bounce .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.2s;">
+        <div style="font-size:11px;font-weight:700;color:var(--team2);margin-bottom:5px;">🔴 فريق 2</div>
+        <div id="g-rd2" style="font-size:17px;font-weight:700;margin-bottom:3px;">— كم</div>
+        <div id="g-rp2" style="font-size:38px;font-weight:900;color:var(--gold);">+0</div>
+      </div>
+      <div id="g-rev-win-card" style="background:var(--surface);border:2px solid var(--gold);border-radius:16px;padding:16px 24px;width:100%;max-width:320px;text-align:center;animation:icon-bounce .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.35s;">
+        <div id="g-rev-winner" style="font-size:18px;font-weight:900;">🏆</div>
+      </div>
+    </div>
+    <button id="g-btn-close" onclick="closeGlobeRound()" style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:#fff;border:none;border-radius:12px;padding:12px 40px;font-family:'Cairo';font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(108,99,255,.4);transition:all .3s;animation:icon-bounce .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.5s;">إغلاق وتسجيل النقاط ✓</button>
+  </div>
+</div>
+
+<!-- Globe Pin CSS -->
+<style>
+.g-pin{position:relative;display:flex;flex-direction:column;align-items:center;pointer-events:none;transform:translate(-50%,-100%);animation:g-pin-drop .5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes g-pin-drop{from{opacity:0;transform:translate(-50%,-130%) scale(.3);}to{opacity:1;transform:translate(-50%,-100%) scale(1);}}
+.g-pin .g-ph{width:18px;height:18px;border-radius:50%;animation:g-pin-pulse 2s ease-in-out infinite;}
+@keyframes g-pin-pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.2),0 0 8px currentColor;}50%{box-shadow:0 0 0 5px rgba(255,255,255,.15),0 0 22px currentColor;}}
+.g-pin .g-ps{width:3px;height:15px;border-radius:0 0 3px 3px;margin-top:-1px;}
+.g-pin.gpt1 .g-ph{background:var(--team1);color:var(--team1);}
+.g-pin.gpt1 .g-ps{background:linear-gradient(to bottom,var(--team1),transparent);}
+.g-pin.gpt2 .g-ph{background:var(--team2);color:var(--team2);}
+.g-pin.gpt2 .g-ps{background:linear-gradient(to bottom,var(--team2),transparent);}
+.g-pin.gpc .g-ph{background:var(--accent3);color:var(--accent3);width:22px;height:22px;animation:g-correct-pop .6s cubic-bezier(.34,1.56,.64,1) both,g-pin-pulse 1.5s .6s infinite;}
+.g-pin.gpc .g-ps{background:linear-gradient(to bottom,var(--accent3),transparent);height:18px;}
+@keyframes g-correct-pop{from{transform:scale(0) rotate(-180deg);}to{transform:scale(1) rotate(0deg);}}
+.g-pin .g-plbl{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:700;background:rgba(8,8,18,.92);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:2px 7px;}
+</style>
+
 <div id="shield-prompt-overlay" style="display:none; position:fixed; inset:0; z-index:1500; background:rgba(0,0,0,.85); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
   <div style="font-size:70px; margin-bottom:10px; animation:icon-bounce .6s cubic-bezier(.34,1.56,.64,1);">🛡️</div>
   <div style="font-size:28px; font-weight:900; color:#22d3ee; margin-bottom:12px;">هجوم قادم! ⚠️</div>
