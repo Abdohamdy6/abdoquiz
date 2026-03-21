@@ -4171,7 +4171,7 @@ async function startFinalWager() {
   // Use selectedCategories which contains the actual file paths
   // استبعاد كاتيجوري التشكيلات من الرهان الأخير
   const playedCats = state.selectedCategories
-    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup'))
+    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe'))
     .map(c => ({ file: c.file, name: c.name }));
 
   // Build map of in-game question indices per file to exclude them
@@ -4616,7 +4616,7 @@ function drawCatWheel(rotationDeg) {
   const cx = canvas.width/2, cy = canvas.height/2, r = cx - 4;
   // استبعاد كاتيجوري التشكيلات من العجلة
   const cats = state.selectedCategories.filter((c, i) =>
-    !state.gameData[i]?.questions?.some(q => q.type === 'lineup')
+    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe')
   );
   const n = cats.length;
   const arc = (Math.PI * 2) / n;
@@ -4676,7 +4676,7 @@ function spinCatWheel() {
   // استبعاد كاتيجوري التشكيلات من العجلة
   const eligibleIndices = state.selectedCategories
     .map((c, i) => i)
-    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup'));
+    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe'));
   const n = eligibleIndices.length || state.selectedCategories.length;
   const randomPick = Math.floor(Math.random() * n);
   const catIdx = eligibleIndices[randomPick] ?? randomPick;
@@ -5266,7 +5266,8 @@ function onDrop(source, target, correctAns) {
 // ==================== محرك لعبة التشكيلات (مدعوم بـ AI) ====================
 let lineupState = {
   q: null, guessed: [], currentTeam: 1,
-  points: {1: 0, 2: 0}, timer: 20, interval: null,
+  points: {1: 0, 2: 0}, strikes: {1: 0, 2: 0},
+  timer: 20, interval: null,
   timerStarted: false, isJudging: false
 };
 
@@ -5278,6 +5279,7 @@ function setupLineupGame(q) {
   lineupState.guessed = [];
   lineupState.currentTeam = 1;
   lineupState.points = {1: 0, 2: 0};
+  lineupState.strikes = {1: 0, 2: 0};
   lineupState.timerStarted = false;
   lineupState.isJudging = false;
 
@@ -5360,40 +5362,70 @@ function setupLineupGame(q) {
       <div style="font-size:17px; font-weight:bold; margin-top:5px; color:#ffd700;">تشكيلة: ${q.match_info.target_team}</div>
     </div>
     ${pitchHtml}
-    <div style="background:var(--surface2); padding:15px; border-radius:12px; width:100%; max-width:650px; text-align:center; margin-top:10px;">
-      <div style="font-size:20px; font-weight:900; margin-bottom:10px;" id="lineup-team-indicator">
-        <span style="color:#4f8ef7;">دور ${state.teams[1].name}</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding:0 20px;">
-        <div style="font-size:16px;">${state.teams[1].name}: <span id="lineup-score-1" style="color:#4f8ef7; font-weight:900; font-size:22px;">0</span></div>
-        <div id="lineup-timer" style="font-size:38px; font-weight:900; color:#ef4444; text-shadow:0 0 10px rgba(239,68,68,0.5);">30</div>
-        <div style="font-size:16px;">${state.teams[2].name}: <span id="lineup-score-2" style="color:#f7614f; font-weight:900; font-size:22px;">0</span></div>
+    <div style="background:var(--surface2);padding:14px 18px;border-radius:14px;width:100%;max-width:650px;text-align:center;margin-top:10px;">
+
+      <!-- ── SCOREBOARD ROW ── -->
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:10px;">
+
+        <!-- فريق 1 -->
+        <div style="text-align:right;">
+          <div style="font-size:13px;font-weight:800;color:#4f8ef7;">${state.teams[1].name}</div>
+          <div><span id="lineup-score-1" style="color:#4f8ef7;font-weight:900;font-size:22px;">0</span> <span style="font-size:11px;color:#7a7a9a;">نقطة</span></div>
+          <!-- strikes فريق 1 -->
+          <div id="lineup-strikes-1" style="display:flex;gap:3px;justify-content:flex-end;margin-top:4px;">
+            ${[1,2,3,4,5].map(i=>'<span class="lsu-heart" id="lsu-h1-'+i+'">❤️</span>').join('')}
+          </div>
+        </div>
+
+        <!-- timer center -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div id="lineup-team-indicator" style="font-size:12px;font-weight:800;color:#00d4aa;white-space:nowrap;">دور ${state.teams[1].name}</div>
+          <div id="lineup-timer" style="font-size:34px;font-weight:900;color:#ef4444;text-shadow:0 0 10px rgba(239,68,68,.5);line-height:1;">30</div>
+        </div>
+
+        <!-- فريق 2 -->
+        <div style="text-align:left;">
+          <div style="font-size:13px;font-weight:800;color:#f7614f;">${state.teams[2].name}</div>
+          <div><span id="lineup-score-2" style="color:#f7614f;font-weight:900;font-size:22px;">0</span> <span style="font-size:11px;color:#7a7a9a;">نقطة</span></div>
+          <!-- strikes فريق 2 -->
+          <div id="lineup-strikes-2" style="display:flex;gap:3px;justify-content:flex-start;margin-top:4px;">
+            ${[1,2,3,4,5].map(i=>'<span class="lsu-heart" id="lsu-h2-'+i+'">❤️</span>').join('')}
+          </div>
+        </div>
       </div>
 
-      <!-- زر ابدأ الوقت -->
-      <div id="lineup-start-area" style="margin-bottom:15px;">
+      <!-- ── START BUTTON ── -->
+      <div id="lineup-start-area" style="margin-bottom:12px;">
         <button onclick="startLineupTimer()"
-          style="padding:14px 40px; font-size:18px; background:linear-gradient(135deg,var(--accent),#8b83ff); color:white; border:none; border-radius:10px; cursor:pointer; font-weight:900; font-family:'Cairo',sans-serif; box-shadow:0 4px 20px rgba(108,99,255,0.4); letter-spacing:1px;">
+          style="padding:12px 36px;font-size:17px;background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border:none;border-radius:10px;cursor:pointer;font-weight:900;font-family:'Cairo',sans-serif;box-shadow:0 4px 20px rgba(108,99,255,0.4);">
           ⏱ ابدأ الوقت
         </button>
       </div>
 
-      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:15px;" id="lineup-input-area">
+      <!-- ── INPUT ── -->
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:12px;" id="lineup-input-area">
         <input type="text" id="lineup-guess-input"
           placeholder="اكتب اسم اللاعب (عربي/انجليزي)..."
           onkeypress="if(event.key==='Enter') checkLineupGuessAI()"
           disabled
-          style="padding:12px; font-size:16px; font-weight:bold; border-radius:8px; border:2px solid var(--border); background:var(--surface); color:white; width:60%; text-align:center; font-family:'Cairo',sans-serif; opacity:0.5;">
+          style="padding:12px;font-size:16px;font-weight:bold;border-radius:8px;border:2px solid var(--border);background:var(--surface);color:white;width:60%;text-align:center;font-family:'Cairo',sans-serif;opacity:0.5;">
         <button id="lineup-guess-btn" onclick="checkLineupGuessAI()" disabled
-          style="padding:10px 22px; font-size:16px; background:#00d4aa; color:black; border:none; border-radius:8px; cursor:not-allowed; font-weight:900; font-family:'Cairo',sans-serif; opacity:0.5;">إجابة!</button>
+          style="padding:10px 22px;font-size:16px;background:#00d4aa;color:black;border:none;border-radius:8px;cursor:not-allowed;font-weight:900;font-family:'Cairo',sans-serif;opacity:0.5;">إجابة!</button>
       </div>
-      <div style="display:flex; gap:10px; justify-content:center;" id="lineup-action-btns">
+
+      <!-- ── ACTION BUTTONS ── -->
+      <div style="display:flex;gap:10px;justify-content:center;" id="lineup-action-btns">
         <button onclick="switchLineupTurn()"
-          style="padding:10px 18px; background:#4f8ef7; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold; font-family:'Cairo',sans-serif;">الوقت خلص (نقل الدور)</button>
+          style="padding:10px 18px;background:#4f8ef7;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-family:'Cairo',sans-serif;">الوقت خلص (نقل الدور)</button>
         <button onclick="endLineupGame()"
-          style="padding:10px 18px; background:#ef4444; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold; font-family:'Cairo',sans-serif;">الاستسلام</button>
+          style="padding:10px 18px;background:#ef4444;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-family:'Cairo',sans-serif;">الاستسلام</button>
       </div>
     </div>
+
+    <style>
+    .lsu-heart{font-size:16px;transition:filter .2s,transform .2s;}
+    .lsu-heart.dead{filter:grayscale(1) brightness(.45);transform:scale(.85);}
+    </style>
   </div>`;
 
   // إخفاء عناصر المودال العادية
@@ -5561,11 +5593,11 @@ async function checkLineupGuessAI() {
         switchLineupTurn();
       }
     } else {
-      // ❌ إجابة غلط
+      // ❌ إجابة غلط — add strike
       SFX.play('red');
       showToast(`❌ غلط! "${guess}" مش في التشكيلة`, 'var(--accent2)');
       inputEl.value = '';
-      switchLineupTurn();
+      lineupAddStrike(lineupState.currentTeam);
     }
   } catch (e) {
     console.error('AI Error:', e);
@@ -5577,6 +5609,28 @@ async function checkLineupGuessAI() {
     btn.innerText = 'إجابة!';
     btn.style.background = '#00d4aa';
     inputEl.focus();
+  }
+}
+
+function lineupAddStrike(team) {
+  const MAX = 5;
+  lineupState.strikes[team] = (lineupState.strikes[team] || 0) + 1;
+  const s = lineupState.strikes[team];
+  // visually kill the heart
+  const heartEl = document.getElementById(`lsu-h${team}-${s}`);
+  if (heartEl) {
+    heartEl.classList.add('dead');
+    heartEl.textContent = '💔';
+  }
+  if (s >= MAX) {
+    // All strikes used — force switch turn and show message
+    const teamName = state.teams[team]?.name || ('فريق '+team);
+    showToast(`💀 ${teamName} خلص strikes — الدور للفريق التاني`, 'var(--accent2)');
+    flashScreen('var(--accent2)');
+    // disable input for this team until further notice
+    setTimeout(() => switchLineupTurn(), 800);
+  } else {
+    switchLineupTurn();
   }
 }
 
@@ -6294,6 +6348,10 @@ function openGlobeRound(q,catIdx,qIdx,btnEl){
   const teamName=state.teams[teamNum]?.name||('فريق '+teamNum);
   _gState={active:true,timerGoing:false,q,catIdx,qIdx,btnEl,teamNum,teamColor,teamName,guessLat:null,guessLng:null,_score:0,_selectedPlayer:null};
 
+  // Set state.currentQ so double detection and power cleanup work
+  const isDouble = !!(state.doubleInfo && state.doubleInfo.cat_index===catIdx && state.doubleInfo.q_index===qIdx);
+  state.currentQ = {catIndex:catIdx, qIndex:qIdx, q, cat:state.gameData[catIdx], isDouble, btnEl, isFog:false};
+
   const bp=document.getElementById('g-bottom-panel');
   bp.classList.remove('open');
   document.getElementById('g-globe-overlay').style.display='flex';
@@ -6426,61 +6484,186 @@ function _gShowPanel(km,score){
   flashScreen(pct>=60?'var(--accent3)':pct>0?'var(--gold)':'var(--accent2)');
 }
 
-function _gBuildPlayers(teamNum,teamColor){
-  const container=document.getElementById('g-player-btns');
-  container.innerHTML='';
-  const nobody=document.createElement('button');
-  nobody.textContent='🚫';nobody.title='لا أحد';
-  nobody.className='g-pbtn';
-  nobody.onclick=()=>_gSel(nobody,null,0);
+function _gBuildPlayers(teamNum, teamColor){
+  const container = document.getElementById('g-player-btns');
+  container.innerHTML = '';
+
+  // nobody button
+  const nobody = document.createElement('button');
+  nobody.textContent = '🚫'; nobody.title = 'لا أحد';
+  nobody.className = 'g-pbtn';
+  nobody.onclick = () => _gSel(nobody, null, 0);
   container.appendChild(nobody);
-  (state.teams[teamNum]?.players||[]).forEach(p=>{
-    const btn=document.createElement('button');
-    btn.textContent=p;btn.className='g-pbtn';
-    btn.dataset.color=teamColor;
-    btn.onclick=()=>_gSel(btn,p,teamNum);
-    container.appendChild(btn);
+
+  // Show players of the answering team (both teams if needed)
+  // If dictator was used, show all teams
+  const teamsToShow = [teamNum];
+
+  teamsToShow.forEach(t => {
+    const tColor = t === 1 ? '#4f8ef7' : '#f7614f';
+    (state.teams[t]?.players || []).forEach(p => {
+      // Hide muted player
+      if (state.mutedPlayer && state.mutedPlayer.playerName === p && state.mutedPlayer.team === t) {
+        const muted = document.createElement('button');
+        muted.className = 'g-pbtn';
+        muted.textContent = `🤐 ${p}`;
+        muted.style.opacity = '0.35';
+        muted.style.cursor = 'not-allowed';
+        container.appendChild(muted);
+        return;
+      }
+      const btn = document.createElement('button');
+      btn.textContent = p;
+      btn.className = 'g-pbtn';
+      btn.onclick = () => _gSel(btn, p, t, tColor);
+      container.appendChild(btn);
+    });
   });
-  document.getElementById('g-confirm-btn').disabled=true;
+
+  document.getElementById('g-confirm-btn').disabled = true;
 }
 
-function _gSel(btn,playerName,team){
-  document.querySelectorAll('.g-pbtn').forEach(b=>{b.classList.remove('g-pbtn-sel');});
+function _gSel(btn, playerName, team, color){
+  document.querySelectorAll('.g-pbtn').forEach(b => b.classList.remove('g-pbtn-sel'));
   btn.classList.add('g-pbtn-sel');
-  btn.style.setProperty('--sel-color', team>0?_gState.teamColor:'#6b7280');
-  _gState._selectedPlayer={playerName,team};
-  document.getElementById('g-confirm-btn').disabled=false;
+  const c = color || (team > 0 ? _gState.teamColor : '#6b7280');
+  btn.style.setProperty('--sel-color', c);
+  _gState._selectedPlayer = {playerName, team};
+  document.getElementById('g-confirm-btn').disabled = false;
 }
 
-/* ── confirm ── */
+/* ── confirm with full powers ── */
 function gConfirmScore(){
-  const{catIdx,qIdx,btnEl,_score,_selectedPlayer,teamNum}=_gState;
-  const sel=_selectedPlayer||{playerName:null,team:0};
+  const {catIdx, qIdx, btnEl, _score, _selectedPlayer} = _gState;
+  const sel = _selectedPlayer || {playerName:null, team:0};
+  const ap  = state.activePower;
 
-  if(sel.team>0&&sel.playerName&&_score>0){
-    state.scores[sel.team]=(state.scores[sel.team]||0)+_score;
-    document.getElementById('score-team'+sel.team).textContent=state.scores[sel.team];
-    animateScoreEl(sel.team);
-    state.playerScores=state.playerScores||{};
-    state.playerScores[sel.playerName]=(state.playerScores[sel.playerName]||0)+_score;
-    state.playerAnswers=state.playerAnswers||{};
-    state.playerAnswers[sel.playerName]=(state.playerAnswers[sel.playerName]||0)+1;
-    markBtnAnswered(btnEl,sel.team,sel.playerName);
-    state.questionAnswers[`${catIdx}-${qIdx}`]={team:sel.team,playerName:sel.playerName};
-    SFX.play('score');
-    flashScreen(sel.team===1?'var(--team1)':'var(--team2)');
-  } else {
-    markBtnNobody(btnEl);
-    state.questionAnswers[`${catIdx}-${qIdx}`]={team:0,playerName:null};
+  // Build currentQ shape so cleanup code works
+  const isDouble = state.doubleInfo &&
+    state.doubleInfo.cat_index === catIdx &&
+    state.doubleInfo.q_index  === qIdx;
+  state.currentQ = {
+    catIndex: catIdx, qIndex: qIdx,
+    q: _gState.q, cat: state.gameData[catIdx],
+    isDouble, btnEl, isFog: false
+  };
+
+  // Base score = proximity score (already calculated), apply double
+  let basePts = isDouble ? _score * 2 : _score;
+  let skipTurnSwitch = false;
+  const winner = sel.team > 0 && sel.playerName
+    ? {playerName: sel.playerName, team: sel.team}
+    : {playerName: null, team: 0};
+
+  // ── Apply active powers ──
+
+  // DEADLY: scale by remaining timer (globe has own 60s timer)
+  if (ap && ap.type === 'deadly') {
+    const tLeft = typeof state.deadlyTimeLeft === 'number' ? state.deadlyTimeLeft : 60;
+    basePts = Math.max(0, Math.round(basePts * (tLeft / 60)));
+    state.deadlyCountdownActive = false;
   }
 
-  state.gameData[catIdx].questions[qIdx].isDone=true;
-  state.currentTurn=state.currentTurn===1?2:1;
-  updateMiniScore();updateTurnIndicator();saveGameState();checkGameOver();
+  // RED CARD
+  if (ap && ap.type === 'red') {
+    basePts = 0;
+    showToast('🟥 الكارت الأحمر — تم إلغاء النقاط!', 'var(--card-red)');
+    flashScreen('var(--card-red)');
+  }
 
-  const bp=document.getElementById('g-bottom-panel');
+  // YELLOW CARD
+  if (ap && ap.type === 'yellow') {
+    basePts = Math.floor(basePts / 2);
+  }
+
+  // BOMB
+  if (ap && ap.type === 'bomb') {
+    if (winner.team > 0) {
+      basePts = basePts * 2;
+      showToast(`💣 القنبلة — نقاط مضاعفة! +${basePts}`, '#ef4444');
+      flashScreen('#ef4444');
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 30);
+    } else {
+      const deduct = isDouble ? _gState.q.points * 2 : _gState.q.points;
+      state.scores[ap.team] = Math.max(0, state.scores[ap.team] - deduct);
+      document.getElementById('score-team1').textContent = state.scores[1];
+      document.getElementById('score-team2').textContent = state.scores[2];
+      animateScoreEl(ap.team);
+      SFX.play('red');
+      flashScreen('#ef4444');
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 35);
+      showToast(`💣 القنبلة انفجرت! −${deduct} من ${state.teams[ap.team].name}`, '#ef4444');
+      updateMiniScore(ap.team);
+    }
+  }
+
+  // Award points & track player
+  if (winner.team > 0 && winner.playerName) {
+    state.scores[winner.team] = (state.scores[winner.team]||0) + basePts;
+
+    // HOLE: deduct from other team
+    if (ap && ap.type === 'hole' && winner.team === ap.team) {
+      const otherTeam = winner.team === 1 ? 2 : 1;
+      const deduct = isDouble ? _gState.q.points * 2 : _gState.q.points;
+      state.scores[otherTeam] = Math.max(0, (state.scores[otherTeam]||0) - deduct);
+      flashScreen('var(--hole)');
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, 'var(--hole)', 25);
+      showToast(`🕳️ الحفرة — خُصم ${deduct} من ${state.teams[otherTeam].name}`, 'var(--hole)');
+      animateScoreEl(otherTeam);
+    }
+
+    if (ap && ap.type === 'yellow')  showToast(`🟨 كارت أصفر — ${basePts} نقطة فقط`, 'var(--card-yellow)');
+    if (ap && ap.type === 'deadly')  showToast(`⏳ العد القاتل — ${basePts} نقطة فقط`, '#dc2626');
+
+    // EXTRA TURN
+    if (ap && ap.type === 'extraTurn' && winner.team === ap.team) {
+      skipTurnSwitch = true;
+      showToast(`⚡ دور إضافي لـ ${state.teams[winner.team].name}!`, '#fbbf24');
+      flashScreen('#fbbf24');
+    }
+
+    state.playerScores = state.playerScores || {};
+    state.playerAnswers = state.playerAnswers || {};
+    state.playerScores[winner.playerName] = (state.playerScores[winner.playerName]||0) + basePts;
+    state.playerAnswers[winner.playerName] = (state.playerAnswers[winner.playerName]||0) + 1;
+
+    document.getElementById('score-team1').textContent = state.scores[1];
+    document.getElementById('score-team2').textContent = state.scores[2];
+    animateScoreEl(winner.team);
+    SFX.play('score');
+    flashScreen(winner.team === 1 ? 'var(--team1)' : 'var(--team2)');
+    updateMiniScore(winner.team);
+    markBtnAnswered(btnEl, winner.team, winner.playerName);
+    state.questionAnswers[`${catIdx}-${qIdx}`] = {team: winner.team, playerName: winner.playerName};
+  } else {
+    markBtnNobody(btnEl);
+    state.questionAnswers[`${catIdx}-${qIdx}`] = {team: 0, playerName: null};
+  }
+
+  // Mark done & cleanup (same as confirmScore)
+  state.gameData[catIdx].questions[qIdx].isDone = true;
+  if (!skipTurnSwitch) state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+  state.mutedPlayer    = null;
+  state.dictatorPending = null;
+  state.deadlyCountdownActive = false;
+  state.deadlyTimeLeft  = 60;
+  state.activePower     = null;
+
+  if (state.fogActive !== null) {
+    state.fogActive = null;
+    clearFogFromBoard();
+  }
+
+  saveGameState();
+  updateTurnIndicator();
+  updatePowerBanners();
+  refreshBoardPowers();
+  checkGameOver();
+
+  // Close globe overlay
+  const bp = document.getElementById('g-bottom-panel');
   bp.classList.remove('open');
-  document.getElementById('g-globe-overlay').style.display='none';
+  document.getElementById('g-globe-overlay').style.display = 'none';
 }
 
 /* ── CSS injection ── */
