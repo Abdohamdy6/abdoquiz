@@ -6408,6 +6408,7 @@ function _gShowPanel(km,score){
   document.getElementById('g-rev-dist-txt').textContent=km.toLocaleString('ar-EG')+' كم';
   document.getElementById('g-rev-result-txt').textContent=msg;
   document.getElementById('g-rev-result-txt').style.color=mc;
+  document.getElementById('g-rev-result-pill').style.borderColor=mc+'66';
   document.getElementById('g-rev-score-num').textContent='+'+score;
   document.getElementById('g-rev-score-num').style.color=score>0?'var(--gold)':'#7a7a9a';
 
@@ -6504,20 +6505,26 @@ function gConfirmScore(){
   .g-bar-track{width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;}
   .g-bar-fill{height:100%;width:0%;border-radius:6px;transition:width 1.5s cubic-bezier(.4,0,.2,1);}
 
-  /* player buttons */
+  /* player buttons — same style as answer pill */
   .g-pbtn{
-    padding:6px 13px;border:1.5px solid rgba(255,255,255,.12);border-radius:20px;
-    background:rgba(255,255,255,.05);color:#c4c4d4;
-    font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;
+    padding:6px 14px;
+    border:1.5px solid rgba(255,255,255,.25);
+    border-radius:22px;
+    background:rgba(6,8,22,.88);
+    color:#e8e8f0;
+    font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
     cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
   }
-  .g-pbtn:hover{background:rgba(108,99,255,.15);border-color:var(--accent);color:#fff;}
+  .g-pbtn:hover{border-color:var(--accent);color:#fff;background:rgba(108,99,255,.18);}
   .g-pbtn.g-pbtn-sel{
-    background:color-mix(in srgb,var(--sel-color,var(--accent)) 22%,transparent);
+    background:rgba(6,8,22,.92);
     border-color:var(--sel-color,var(--accent));
+    border-width:2px;
     color:var(--sel-color,var(--accent));
-    font-weight:800;
-    box-shadow:0 0 10px color-mix(in srgb,var(--sel-color,var(--accent)) 35%,transparent);
+    font-weight:900;
+    box-shadow:0 0 12px color-mix(in srgb,var(--sel-color,var(--accent)) 40%,transparent);
   }
   /* start button */
   #g-start-btn{
@@ -6630,7 +6637,9 @@ function gConfirmScore(){
           <div class="g-bar-track" style="flex:1;margin:0;">
             <div id="g-rev-bar-fill" class="g-bar-fill"></div>
           </div>
-          <div id="g-rev-result-txt" style="font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0;"></div>
+          <div id="g-rev-result-pill" style="background:rgba(6,8,22,.88);border:1.5px solid rgba(255,255,255,.2);border-radius:22px;padding:4px 12px;backdrop-filter:blur(10px);box-shadow:0 2px 8px rgba(0,0,0,.4);flex-shrink:0;">
+            <span id="g-rev-result-txt" style="font-size:12px;font-weight:700;white-space:nowrap;"></span>
+          </div>
         </div>
 
         <!-- player row: label + buttons + confirm -->
