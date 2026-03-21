@@ -6117,29 +6117,54 @@ function _gClearMap(){
 /* ── animated line ── */
 function _gAnimateLine(fromLat,fromLng,toLat,toLng,color,onDone){
   if(!_map||!_mapReady){onDone&&onDone();return;}
-  const STEPS=70,MS=15;
   const id=_gArcId++;
   const src='g-arc-src-'+id, lyr='g-arc-lyr-'+id, glow='g-arc-glow-'+id;
+
+  // Build full great-circle arc points
+  const STEPS=120;
   const allPts=[];
   for(let i=0;i<=STEPS;i++){
     const t=i/STEPS;
-    allPts.push([fromLng+(toLng-fromLng)*t,fromLat+(toLat-fromLat)*t]);
+    allPts.push([fromLng+(toLng-fromLng)*t, fromLat+(toLat-fromLat)*t]);
   }
-  _map.addSource(src,{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[allPts[0]]}}});
-  // glow layer
+
+  // Add full line immediately
+  _map.addSource(src,{
+    type:'geojson',
+    data:{type:'Feature',geometry:{type:'LineString',coordinates:allPts}}
+  });
+
+  // Glow layer — starts invisible
   _map.addLayer({id:glow,type:'line',source:src,paint:{
-    'line-color':color,'line-width':12,'line-opacity':0.12,'line-blur':8
+    'line-color':color,
+    'line-width':14,
+    'line-opacity':0,
+    'line-blur':10
   }});
-  // main dashed line
+
+  // Main line — starts invisible
   _map.addLayer({id:lyr,type:'line',source:src,paint:{
-    'line-color':color,'line-width':2.5,'line-opacity':0.9,'line-dasharray':[4,3]
+    'line-color':color,
+    'line-width':3,
+    'line-opacity':0,
+    'line-dasharray':[5,4]
   }});
-  let step=1;
+
+  // Animate opacity 0 → target over ~900ms in small steps
+  let prog=0;
+  const DURATION=900, INTERVAL=18;
   const iv=setInterval(()=>{
-    step++;
-    if(step>STEPS){clearInterval(iv);onDone&&onDone();return;}
-    _map.getSource(src).setData({type:'Feature',geometry:{type:'LineString',coordinates:allPts.slice(0,step+1)}});
-  },MS);
+    prog=Math.min(1, prog+INTERVAL/DURATION);
+    const ease=prog<0.5?2*prog*prog:1-Math.pow(-2*prog+2,2)/2; // ease-in-out
+    try{
+      _map.setPaintProperty(lyr,'line-opacity', ease*0.92);
+      _map.setPaintProperty(glow,'line-opacity', ease*0.15);
+    }catch(e){}
+    if(prog>=1){
+      clearInterval(iv);
+      onDone&&onDone();
+    }
+  },INTERVAL);
 }
 
 /* ── distance badge on map ── */
