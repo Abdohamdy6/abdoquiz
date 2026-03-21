@@ -3361,15 +3361,26 @@ function _openQuestionModal(isDouble, q, cat) {
         <div style="border-top: 2px solid rgba(62, 40, 4, 0.2); padding-top: 12px;">
           <div style="display: flex; justify-content: space-between; padding: 0 10px;">
             <div style="display: flex; flex-direction: column; gap: 5px;">
+              ${fs.Position === 'GK' ? `
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DIV??'—'}</span><span style="font-weight: 400; font-size: 15px;">DIV</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.HAN??'—'}</span><span style="font-weight: 400; font-size: 15px;">HAN</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.KIC??'—'}</span><span style="font-weight: 400; font-size: 15px;">KIC</span></div>
+              ` : `
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PAC}</span><span style="font-weight: 400; font-size: 15px;">PAC</span></div>
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.SHO}</span><span style="font-weight: 400; font-size: 15px;">SHO</span></div>
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PAS}</span><span style="font-weight: 400; font-size: 15px;">PAS</span></div>
+              `}
             </div>
             <div style="display: flex; flex-direction: column; gap: 5px;">
+              ${fs.Position === 'GK' ? `
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.REF??'—'}</span><span style="font-weight: 400; font-size: 15px;">REF</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.SPD??'—'}</span><span style="font-weight: 400; font-size: 15px;">SPD</span></div>
+              <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.POS??'—'}</span><span style="font-weight: 400; font-size: 15px;">POS</span></div>
+              ` : `
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DRI}</span><span style="font-weight: 400; font-size: 15px;">DRI</span></div>
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.DEF}</span><span style="font-weight: 400; font-size: 15px;">DEF</span></div>
               <div style="display: flex; gap: 8px; font-size: 18px; font-weight: 800;"><span style="width: 25px; text-align: right;">${fs.PHY}</span><span style="font-weight: 400; font-size: 15px;">PHY</span></div>
-            </div>
+              `}
           </div>
         </div>
       </div>
@@ -5929,23 +5940,29 @@ async function playGoalAnimation(){
 
   // Show the OTHER person — not the answer
   let revealName, actionText;
-  if (q.question_type === 'scorer' && q.goal_info && q.goal_info.assister) {
-    // سأل عن المسجّل → اكشف الصانع
+  const theAnswer = q.answer || q.a;
+  if (q.question_type === 'scorer' && q.goal_info && q.goal_info.assister && q.goal_info.assister !== theAnswer) {
+    // سأل عن المسجّل → اكشف الصانع (بشرط إن الصانع مختلف عن المسجّل)
     revealName = q.goal_info.assister;
     actionText  = 'صنع الهدف 🎯';
-  } else if (q.question_type === 'assister' && q.goal_info && q.goal_info.scorer) {
+  } else if (q.question_type === 'assister' && q.goal_info && q.goal_info.scorer && q.goal_info.scorer !== theAnswer) {
     // سأل عن الصانع → اكشف المسجّل
     revealName = q.goal_info.scorer;
     actionText  = 'سجّل الهدف ⚽';
   } else {
-    // fallback: اكشف الإجابة العادية
-    revealName = q.answer || q.a;
-    actionText  = 'صنع الهجمة ⚽';
+    // fallback: مفيش شخص تاني واضح — متعرضش حاجة في الأوفرلاي
+    revealName = null;
+    actionText  = '';
   }
 
-  overlay.querySelector('#gm-goal-name').textContent = 'اللاعب ' + revealName;
-  overlay.querySelector('#gm-goal-sub').textContent = actionText;
-  overlay.style.display='flex';
+  if (revealName) {
+    overlay.querySelector('#gm-goal-name').textContent = 'اللاعب ' + revealName;
+    overlay.querySelector('#gm-goal-sub').textContent = actionText;
+    overlay.style.display='flex';
+  } else {
+    // مفيش شخص تاني — اخفي الأوفرلاي وامشي
+    overlay.style.display='none';
+  }
   gmLaunchConfetti();
   document.getElementById('btn-replay-goal').style.display='inline-block';
   gmState.animating=false;
