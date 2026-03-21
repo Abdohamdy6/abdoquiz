@@ -6095,11 +6095,9 @@ function _gInitMap(){
 function _gResize(){
   if(!_map) return;
   const tp=document.getElementById('g-top-panel');
-  const bp=document.getElementById('g-bottom-panel');
   const tH=tp?tp.offsetHeight:0;
-  const bH=(bp&&bp.classList.contains('open'))?bp.offsetHeight:0;
   const el=document.getElementById('globe-el');
-  if(el) el.style.height=(window.innerHeight-tH-bH)+'px';
+  if(el) el.style.height=(window.innerHeight-tH)+'px';
   _map.resize();
 }
 
@@ -6118,7 +6116,7 @@ function _gClearMap(){
 /* ── canvas line overlay ─────────────────────────────────
    رسم الخط على canvas فوق الخريطة مباشرة — يشتغل مع globe
 ──────────────────────────────────────────────────────── */
-let _gCanvas = null, _gCtx = null, _gLineData = null, _gRafId = null;
+let _gCanvas = null, _gCtx = null, _gLineData = null, _gRafId = null, _gMoveHandler = null;
 
 function _gInitCanvas() {
   if (_gCanvas) return;
@@ -6138,106 +6136,81 @@ function _gResizeCanvas() {
 
 function _gClearCanvas() {
   if (_gRafId) { cancelAnimationFrame(_gRafId); _gRafId = null; }
+  // Remove move listener
+  if (_gMoveHandler && _map) { _map.off('move', _gMoveHandler); _gMoveHandler = null; }
   if (_gCtx && _gCanvas) _gCtx.clearRect(0, 0, _gCanvas.width, _gCanvas.height);
   _gLineData = null;
 }
 
-// Project lngLat → canvas pixel
 function _gProj(lng, lat) {
-  try {
-    const p = _map.project([lng, lat]);
-    return { x: p.x, y: p.y };
-  } catch(e) { return null; }
+  try { const p = _map.project([lng, lat]); return {x:p.x, y:p.y}; }
+  catch(e) { return null; }
 }
 
-// Build intermediate points along the great circle
 function _gGreatCircle(fromLat, fromLng, toLat, toLng, steps) {
   const pts = [];
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
-    pts.push([fromLng + (toLng - fromLng) * t, fromLat + (toLat - fromLat) * t]);
+    pts.push([fromLng+(toLng-fromLng)*t, fromLat+(toLat-fromLat)*t]);
   }
   return pts;
 }
 
-function _gDrawLine() {
+// Single draw call — reads progress from _gLineData
+function _gDraw() {
   if (!_gCtx || !_gLineData || !_gCanvas) return;
-  const { pts, color, progress, distLabel } = _gLineData;
+  const {pts, color, progress, distLabel} = _gLineData;
 
   _gResizeCanvas();
   _gCtx.clearRect(0, 0, _gCanvas.width, _gCanvas.height);
 
-  const total = pts.length;
-  const end   = Math.floor(progress * (total - 1));
-  if (end < 1) { _gRafId = requestAnimationFrame(_gDrawLine); return; }
+  const end = Math.floor(progress * (pts.length - 1));
+  if (end < 1) return;
 
-  // Project visible points
   const screenPts = pts.slice(0, end + 1)
-    .map(([lng, lat]) => _gProj(lng, lat))
+    .map(([lng,lat]) => _gProj(lng, lat))
     .filter(Boolean);
 
-  if (screenPts.length < 2) { _gRafId = requestAnimationFrame(_gDrawLine); return; }
+  if (screenPts.length < 2) return;
 
-  // ── glow ──
+  // glow
   _gCtx.save();
-  _gCtx.shadowColor  = color;
-  _gCtx.shadowBlur   = 18;
-  _gCtx.strokeStyle  = color;
-  _gCtx.lineWidth    = 4;
-  _gCtx.globalAlpha  = 0.25;
+  _gCtx.strokeStyle = color; _gCtx.lineWidth = 12;
+  _gCtx.globalAlpha = 0.18; _gCtx.shadowColor = color; _gCtx.shadowBlur = 14;
   _gCtx.setLineDash([]);
   _gCtx.beginPath();
-  _gCtx.moveTo(screenPts[0].x, screenPts[0].y);
-  screenPts.forEach(p => _gCtx.lineTo(p.x, p.y));
+  screenPts.forEach((p,i) => i===0 ? _gCtx.moveTo(p.x,p.y) : _gCtx.lineTo(p.x,p.y));
   _gCtx.stroke();
   _gCtx.restore();
 
-  // ── dashed line ──
+  // dashed line
   _gCtx.save();
-  _gCtx.strokeStyle = color;
-  _gCtx.lineWidth   = 2.5;
-  _gCtx.globalAlpha = 0.92;
-  _gCtx.setLineDash([8, 5]);
-  _gCtx.lineDashOffset = -progress * 40;
+  _gCtx.strokeStyle = color; _gCtx.lineWidth = 2.5;
+  _gCtx.globalAlpha = 0.92; _gCtx.setLineDash([8,5]);
+  _gCtx.lineDashOffset = -(progress * 40);
   _gCtx.beginPath();
-  _gCtx.moveTo(screenPts[0].x, screenPts[0].y);
-  screenPts.forEach(p => _gCtx.lineTo(p.x, p.y));
+  screenPts.forEach((p,i) => i===0 ? _gCtx.moveTo(p.x,p.y) : _gCtx.lineTo(p.x,p.y));
   _gCtx.stroke();
   _gCtx.restore();
 
-  // ── distance badge in the middle (after line fully drawn) ──
-  if (progress >= 0.98 && distLabel) {
+  // distance badge (appears when line finishes)
+  if (progress >= 1 && distLabel) {
     const mid = screenPts[Math.floor(screenPts.length / 2)];
     if (mid) {
-      const txt  = distLabel;
-      const pad  = 10, h = 26, r = 13;
-      _gCtx.font = 'bold 13px Cairo, sans-serif';
-      const tw   = _gCtx.measureText(txt).width;
-      const bw   = tw + pad * 2;
-      const bx   = mid.x - bw / 2;
-      const by   = mid.y - h / 2 - 4;
-
-      // badge background
+      _gCtx.font = 'bold 12px Cairo, sans-serif';
+      const tw = _gCtx.measureText(distLabel).width;
+      const bw = tw + 22, bh = 24, br = 12;
+      const bx = mid.x - bw/2, by = mid.y - bh/2 - 18;
       _gCtx.save();
-      _gCtx.globalAlpha = Math.min(1, (progress - 0.98) / 0.02 + 0.1) * 0.95;
-      _gCtx.fillStyle = 'rgba(6,6,18,0.88)';
-      _gCtx.strokeStyle = color;
-      _gCtx.lineWidth = 1.5;
-      _gCtx.beginPath();
-      _gCtx.roundRect(bx, by, bw, h, r);
-      _gCtx.fill();
-      _gCtx.stroke();
-      // text
-      _gCtx.fillStyle = '#ffffff';
-      _gCtx.textAlign = 'center';
-      _gCtx.textBaseline = 'middle';
-      _gCtx.fillText(txt, mid.x, mid.y - 4);
+      _gCtx.globalAlpha = 0.92;
+      _gCtx.fillStyle = 'rgba(6,6,18,.90)';
+      _gCtx.strokeStyle = color; _gCtx.lineWidth = 1.5;
+      _gCtx.beginPath(); _gCtx.roundRect(bx,by,bw,bh,br);
+      _gCtx.fill(); _gCtx.stroke();
+      _gCtx.fillStyle = '#fff'; _gCtx.textAlign = 'center'; _gCtx.textBaseline = 'middle';
+      _gCtx.fillText(distLabel, mid.x, by + bh/2);
       _gCtx.restore();
     }
-  }
-
-  if (progress < 1) {
-    _gRafId = requestAnimationFrame(_gDrawLine);
   }
 }
 
@@ -6246,28 +6219,39 @@ function _gAnimateLine(fromLat, fromLng, toLat, toLng, color, km, onDone) {
   _gInitCanvas();
   _gResizeCanvas();
 
+  // Cancel any previous animation + listener
+  if (_gRafId) { cancelAnimationFrame(_gRafId); _gRafId = null; }
+  if (_gMoveHandler) { _map.off('move', _gMoveHandler); _gMoveHandler = null; }
+
   const pts = _gGreatCircle(fromLat, fromLng, toLat, toLng, 100);
-  _gLineData = { pts, color, progress: 0, distLabel: km.toLocaleString('ar-EG') + ' كم' };
+  _gLineData = {pts, color, progress:0, distLabel: km.toLocaleString('ar-EG')+' كم'};
 
-  const DURATION = 900;
+  const DURATION = 950;
   const start = performance.now();
+  let done = false;
 
+  // Single RAF loop — handles both progress update AND drawing
   function tick(now) {
-    const elapsed = now - start;
-    const ease = t => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
-    _gLineData.progress = Math.min(1, ease(elapsed / DURATION));
-    _gDrawLine();
-    if (_gLineData.progress < 1) {
+    if (!_gLineData) return; // cleared externally
+    const t = Math.min(1, (now - start) / DURATION);
+    const ease = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+    _gLineData.progress = ease;
+    _gDraw();
+    if (t < 1) {
       _gRafId = requestAnimationFrame(tick);
     } else {
       _gRafId = null;
-      onDone && setTimeout(onDone, 200);
+      if (!done) {
+        done = true;
+        // After animation: redraw on every map move so line stays glued
+        _gMoveHandler = () => { if (_gLineData) _gDraw(); };
+        _map.on('move', _gMoveHandler);
+        onDone && setTimeout(onDone, 150);
+      }
     }
   }
-  _gRafId = requestAnimationFrame(tick);
 
-  // Redraw on map move so line stays glued to coordinates
-  _map.on('render', () => { if (_gLineData) _gDrawLine(); });
+  _gRafId = requestAnimationFrame(tick);
 }
 
 /* ── distance badge on map ── */
@@ -6311,7 +6295,7 @@ function openGlobeRound(q,catIdx,qIdx,btnEl){
   _gState={active:true,timerGoing:false,q,catIdx,qIdx,btnEl,teamNum,teamColor,teamName,guessLat:null,guessLng:null,_score:0,_selectedPlayer:null};
 
   const bp=document.getElementById('g-bottom-panel');
-  bp.classList.remove('open');bp.style.transform='translateY(100%)';
+  bp.classList.remove('open');
   document.getElementById('g-globe-overlay').style.display='flex';
   document.getElementById('g-hint').style.opacity='1';
   document.getElementById('g-top-panel').style.opacity='1';
@@ -6435,8 +6419,7 @@ function _gShowPanel(km,score){
   _gBuildPlayers(_gState.teamNum,teamColor);
 
   const bp=document.getElementById('g-bottom-panel');
-  bp.classList.add('open');bp.style.transform='translateY(0)';
-  setTimeout(_gResize,380);
+  bp.classList.add('open');
 
   SFX.play('score');
   flashScreen(pct>=60?'var(--accent3)':pct>0?'var(--gold)':'var(--accent2)');
@@ -6495,7 +6478,7 @@ function gConfirmScore(){
   updateMiniScore();updateTurnIndicator();saveGameState();checkGameOver();
 
   const bp=document.getElementById('g-bottom-panel');
-  bp.classList.remove('open');bp.style.transform='translateY(100%)';
+  bp.classList.remove('open');
   document.getElementById('g-globe-overlay').style.display='none';
 }
 
@@ -6513,15 +6496,12 @@ function gConfirmScore(){
   #globe-el .maplibregl-ctrl-bottom-right{bottom:70px!important;}
 
   #g-bottom-panel{
-    position:absolute;bottom:0;left:0;right:0;z-index:15;
-    background:linear-gradient(to top,rgba(6,6,18,1) 0%,rgba(8,8,22,.97) 100%);
-    border-top:1px solid rgba(108,99,255,.25);
-    backdrop-filter:blur(20px);
-    transform:translateY(100%);
-    transition:transform .45s cubic-bezier(.4,0,.2,1);
-    padding:12px 16px 14px;
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%) translateY(120%);
+    z-index:15;width:calc(100% - 28px);max-width:680px;
+    transition:transform .42s cubic-bezier(.4,0,.2,1);
   }
-  .g-bar-track{width:100%;height:6px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;margin:5px 0 3px;}
+  #g-bottom-panel.open{transform:translateX(-50%) translateY(0);}
+  .g-bar-track{width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;}
   .g-bar-fill{height:100%;width:0%;border-radius:6px;transition:width 1.5s cubic-bezier(.4,0,.2,1);}
 
   /* player buttons */
@@ -6619,47 +6599,49 @@ function gConfirmScore(){
   <div style="flex:1;position:relative;overflow:hidden;">
     <div id="globe-el" style="width:100%;height:100%;"></div>
 
-    <!-- ─── BOTTOM REVEAL PANEL ─── -->
-    <div id="g-bottom-panel">
+    <!-- ─── REVEAL CARD (floats in center-bottom, doesn't cover map) ─── -->
+    <div id="g-bottom-panel" style="pointer-events:none;">
 
-      <!-- row A: answer + dist + score (compact) -->
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:7px;">
+      <div style="display:flex;flex-direction:column;gap:6px;pointer-events:all;">
 
-        <!-- answer -->
-        <div style="flex:1;min-width:0;">
-          <div style="font-size:9px;color:#7a7a9a;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;">📍 الإجابة</div>
-          <div id="g-rev-answer" style="font-size:18px;font-weight:900;color:#00d4aa;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <!-- top row: answer pill + score bubble -->
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+
+          <!-- answer -->
+          <div style="background:rgba(6,8,22,.88);border:1.5px solid #00d4aa55;border-radius:22px;
+               padding:6px 18px;backdrop-filter:blur(14px);
+               display:flex;align-items:center;gap:8px;max-width:calc(100vw - 140px);">
+            <span style="font-size:10px;color:#00d4aa;flex-shrink:0;">📍</span>
+            <span id="g-rev-answer" style="font-size:15px;font-weight:900;color:#00d4aa;
+              white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw;"></span>
+            <span style="width:1px;height:16px;background:rgba(255,255,255,.1);flex-shrink:0;"></span>
+            <span id="g-rev-dist-txt" style="font-size:13px;font-weight:700;color:#e8e8f0;flex-shrink:0;"></span>
+          </div>
+
+          <!-- score bubble -->
+          <div style="background:rgba(6,8,22,.9);border:1.5px solid rgba(255,215,0,.35);border-radius:22px;
+               padding:6px 16px;backdrop-filter:blur(14px);text-align:center;flex-shrink:0;">
+            <div id="g-rev-score-num" style="font-size:22px;font-weight:900;color:var(--gold);line-height:1;">+0</div>
+          </div>
         </div>
 
-        <!-- dist -->
-        <div style="text-align:center;flex-shrink:0;">
-          <div style="font-size:9px;color:#7a7a9a;margin-bottom:1px;">المسافة</div>
-          <div id="g-rev-dist-txt" style="font-size:15px;font-weight:800;color:#e8e8f0;"></div>
+        <!-- bar row -->
+        <div style="display:flex;align-items:center;gap:8px;padding:0 6px;">
+          <div class="g-bar-track" style="flex:1;margin:0;">
+            <div id="g-rev-bar-fill" class="g-bar-fill"></div>
+          </div>
+          <div id="g-rev-result-txt" style="font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0;"></div>
         </div>
 
-        <!-- divider -->
-        <div style="width:1px;height:36px;background:rgba(255,255,255,.08);flex-shrink:0;"></div>
-
-        <!-- score -->
-        <div style="text-align:center;flex-shrink:0;">
-          <div style="font-size:9px;color:#7a7a9a;margin-bottom:1px;">النقاط</div>
-          <div id="g-rev-score-num" style="font-size:28px;font-weight:900;color:var(--gold);line-height:1;">+0</div>
+        <!-- player row: label + buttons + confirm -->
+        <div style="display:flex;align-items:center;gap:7px;padding:0 4px;">
+          <span style="font-size:10px;color:#5a5a7a;flex-shrink:0;">من أجاب؟</span>
+          <div id="g-player-btns" style="display:flex;gap:5px;flex:1;overflow-x:auto;
+               scrollbar-width:none;padding-bottom:1px;"></div>
+          <button id="g-confirm-btn" disabled onclick="gConfirmScore()">تأكيد ✓</button>
         </div>
-      </div>
 
-      <!-- progress bar + result -->
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;">
-        <div class="g-bar-track" style="flex:1;"><div id="g-rev-bar-fill" class="g-bar-fill"></div></div>
-        <div id="g-rev-result-txt" style="font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;"></div>
       </div>
-
-      <!-- row B: player select (scrollable) + confirm -->
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div style="font-size:10px;color:#5a5a7a;flex-shrink:0;writing-mode:initial;">من أجاب؟</div>
-        <div id="g-player-btns" style="display:flex;gap:6px;flex:1;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;"></div>
-        <button id="g-confirm-btn" disabled onclick="gConfirmScore()">تأكيد ✓</button>
-      </div>
-
     </div>
   </div>
 </div>
