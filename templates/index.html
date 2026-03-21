@@ -5490,7 +5490,36 @@ function startLineupTimer() {
 
 function switchLineupTurn() {
   clearInterval(lineupState.interval);
-  lineupState.currentTeam = lineupState.currentTeam === 1 ? 2 : 1;
+  const MAX = 5;
+  const nextTeam = lineupState.currentTeam === 1 ? 2 : 1;
+
+  // If the next team has exhausted strikes, keep current team
+  if ((lineupState.strikes[nextTeam] || 0) >= MAX) {
+    // next team is dead — stay with current if they still have strikes
+    if ((lineupState.strikes[lineupState.currentTeam] || 0) >= MAX) {
+      // both dead
+      endLineupGame(false);
+      return;
+    }
+    // stay with current team — just restart timer
+    const t = lineupState.currentTeam;
+    const color = t === 1 ? '#4f8ef7' : '#f7614f';
+    const teamName = state.teams[t].name;
+    const indEl = document.getElementById('lineup-team-indicator');
+    if (indEl) indEl.innerHTML = `<span style="color:${color};">دور ${teamName} — بشكل دائم 🔒</span>`;
+    const timerEl = document.getElementById('lineup-timer');
+    if (timerEl) { timerEl.innerText = 30; timerEl.style.color = '#ef4444'; }
+    const inputEl = document.getElementById('lineup-guess-input');
+    if (inputEl) { inputEl.disabled = true; inputEl.style.opacity = '0.5'; inputEl.value = ''; }
+    const guessBtn = document.getElementById('lineup-guess-btn');
+    if (guessBtn) { guessBtn.disabled = true; guessBtn.style.opacity = '0.5'; guessBtn.style.cursor = 'not-allowed'; }
+    const startArea = document.getElementById('lineup-start-area');
+    if (startArea) startArea.style.display = 'block';
+    lineupState.timerStarted = false;
+    return;
+  }
+
+  lineupState.currentTeam = nextTeam;
   const t = lineupState.currentTeam;
   const color = t === 1 ? '#4f8ef7' : '#f7614f';
   const teamName = state.teams[t].name;
@@ -5623,12 +5652,38 @@ function lineupAddStrike(team) {
     heartEl.textContent = '💔';
   }
   if (s >= MAX) {
-    // All strikes used — force switch turn and show message
+    // All strikes used for this team
     const teamName = state.teams[team]?.name || ('فريق '+team);
-    showToast(`💀 ${teamName} خلص strikes — الدور للفريق التاني`, 'var(--accent2)');
-    flashScreen('var(--accent2)');
-    // disable input for this team until further notice
-    setTimeout(() => switchLineupTurn(), 800);
+    const otherTeam = team === 1 ? 2 : 1;
+    const otherStrikes = lineupState.strikes[otherTeam] || 0;
+
+    if (otherStrikes >= MAX) {
+      // Both teams exhausted — end game
+      showToast('💀 كلا الفريقين خلصت strikes!', 'var(--accent2)');
+      setTimeout(() => endLineupGame(false), 800);
+    } else {
+      // Other team still has strikes — give them the turn permanently
+      const otherName = state.teams[otherTeam]?.name || ('فريق '+otherTeam);
+      showToast(`💀 ${teamName} خلص strikes — الدور لـ ${otherName} بشكل دائم`, 'var(--accent2)');
+      flashScreen('var(--accent2)');
+      // Force switch to other team
+      setTimeout(() => {
+        lineupState.currentTeam = otherTeam;
+        const color = otherTeam === 1 ? '#4f8ef7' : '#f7614f';
+        const indEl = document.getElementById('lineup-team-indicator');
+        if (indEl) indEl.innerHTML = `<span style="color:${color};">دور ${otherName} — بشكل دائم 🔒</span>`;
+        const timerEl = document.getElementById('lineup-timer');
+        if (timerEl) { timerEl.innerText = 30; timerEl.style.color = '#ef4444'; }
+        const inputEl = document.getElementById('lineup-guess-input');
+        if (inputEl) { inputEl.disabled = true; inputEl.style.opacity = '0.5'; inputEl.value = ''; }
+        const guessBtn = document.getElementById('lineup-guess-btn');
+        if (guessBtn) { guessBtn.disabled = true; guessBtn.style.opacity = '0.5'; guessBtn.style.cursor = 'not-allowed'; }
+        // Show start button again
+        const startArea = document.getElementById('lineup-start-area');
+        if (startArea) startArea.style.display = 'block';
+        lineupState.timerStarted = false;
+      }, 800);
+    }
   } else {
     switchLineupTurn();
   }
