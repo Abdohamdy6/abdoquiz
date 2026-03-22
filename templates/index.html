@@ -2744,6 +2744,7 @@ function buildGameBoard(fogMode) {
       cat._lineupIndices.forEach((idx, li) => {
         const lq = cat.questions[idx];
         if (!lq) return;
+        if (lq) lq._matchNumber = li; // 0 = first game (team1 starts), 1 = second (team2 starts)
         const doneClass = lq.isDone ? ' done done-nobody' : '';
         armsHTML += `<div class="q-pair" style="width:100%; margin-bottom:6px;">
           <button class="q-btn pts-600${doneClass}" id="qbtn-${ci}-${idx}" onclick="openQuestion(${ci},${idx})" style="height:52px; width:100%; font-size:14px;">
@@ -5277,7 +5278,8 @@ function setupLineupGame(q) {
   lineupState.interval = null;
   lineupState.q = q;
   lineupState.guessed = [];
-  lineupState.currentTeam = 1;
+  // First match → team1 starts, second match → team2 starts (fairness)
+  lineupState.currentTeam = (q._matchNumber === 1) ? 2 : 1;
   lineupState.points = {1: 0, 2: 0};
   lineupState.strikes = {1: 0, 2: 0};
   lineupState.timerStarted = false;
@@ -5483,7 +5485,8 @@ function startLineupTimer() {
     }
     if (lineupState.timer <= 0) {
       SFX.play('red');
-      switchLineupTurn();
+      showToast(`⏱ وقت ${state.teams[lineupState.currentTeam]?.name || "الفريق"} خلص!`, '#f59e0b');
+      lineupAddStrike(lineupState.currentTeam);
     }
   }, 1000);
 }
@@ -5513,9 +5516,13 @@ function switchLineupTurn() {
     if (inputEl) { inputEl.disabled = true; inputEl.style.opacity = '0.5'; inputEl.value = ''; }
     const guessBtn = document.getElementById('lineup-guess-btn');
     if (guessBtn) { guessBtn.disabled = true; guessBtn.style.opacity = '0.5'; guessBtn.style.cursor = 'not-allowed'; }
-    const startArea = document.getElementById('lineup-start-area');
-    if (startArea) startArea.style.display = 'block';
-    lineupState.timerStarted = false;
+    // Auto-start since this team keeps their turn
+    if (lineupState.timerStarted) {
+      setTimeout(() => startLineupTimer(), 600);
+    } else {
+      const startArea = document.getElementById('lineup-start-area');
+      if (startArea) startArea.style.display = 'block';
+    }
     return;
   }
 
@@ -5537,9 +5544,9 @@ function switchLineupTurn() {
   const guessBtn = document.getElementById('lineup-guess-btn');
   if (guessBtn) { guessBtn.disabled = true; guessBtn.style.opacity = '0.5'; guessBtn.style.cursor = 'not-allowed'; }
 
-  // بعد أول ضغطة "ابدأ الوقت" الأدوار بتتنقل أوتوماتيك
+  // Auto-start timer for all turns after the first
   if (lineupState.timerStarted) {
-    setTimeout(() => startLineupTimer(), 400);
+    setTimeout(() => startLineupTimer(), 600);
   } else {
     const startArea = document.getElementById('lineup-start-area');
     if (startArea) startArea.style.display = 'block';
@@ -5679,9 +5686,13 @@ function lineupAddStrike(team) {
         const guessBtn = document.getElementById('lineup-guess-btn');
         if (guessBtn) { guessBtn.disabled = true; guessBtn.style.opacity = '0.5'; guessBtn.style.cursor = 'not-allowed'; }
         // Show start button again
-        const startArea = document.getElementById('lineup-start-area');
-        if (startArea) startArea.style.display = 'block';
-        lineupState.timerStarted = false;
+        // Auto-start for other team since timerStarted is already true
+        if (lineupState.timerStarted) {
+          setTimeout(() => startLineupTimer(), 300);
+        } else {
+          const startArea = document.getElementById('lineup-start-area');
+          if (startArea) startArea.style.display = 'block';
+        }
       }, 800);
     }
   } else {
