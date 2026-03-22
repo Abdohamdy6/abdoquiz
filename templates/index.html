@@ -1386,6 +1386,38 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 .line-solid-y { width:20px; height:3px; background:#ffd700; }
 .line-solid-r { width:20px; height:4px; background:#ef4444; }
 
+/* ══════════════════════════════════════════ GOAL SORT ══════════════════════════════════════════ */
+#goal-sort-ui { display:none; width:100%; flex-direction:column; align-items:center; gap:10px; margin-top:12px; margin-bottom:8px; user-select:none; }
+.gs-match-header { width:100%; background:var(--surface2); border-radius:10px; padding:8px 14px; border-top:3px solid var(--accent); text-align:center; }
+.gs-match-title { font-size:15px; font-weight:700; color:white; margin-bottom:3px; }
+.gs-match-meta  { font-size:11px; color:#aaa; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+.gs-score-badge { background:rgba(0,212,170,.12); border:1px solid rgba(0,212,170,.3); color:#00d4aa; border-radius:10px; padding:1px 9px; font-size:12px; font-weight:700; }
+.gs-hint        { font-size:12px; color:var(--text-dim); text-align:center; padding:4px 0 2px; }
+#gs-list        { width:100%; display:flex; flex-direction:column; gap:8px; padding:2px 0; }
+.gs-card { display:flex; align-items:center; gap:10px; background:var(--surface2); border:2px solid var(--border); border-radius:12px; padding:10px 14px; cursor:grab; transition:border-color .2s,box-shadow .2s,transform .15s; touch-action:none; position:relative; will-change:transform; }
+.gs-card:active { cursor:grabbing; }
+.gs-card.gs-dragging { border-color:var(--accent); box-shadow:0 8px 28px rgba(108,99,255,.45); transform:scale(1.035); z-index:999; opacity:.92; }
+.gs-card.gs-over    { border-color:var(--accent2); background:rgba(255,107,157,.08); }
+.gs-card.gs-correct { border-color:#00d4aa !important; background:rgba(0,212,170,.1) !important; animation:gs-correct-pop .45s cubic-bezier(.34,1.56,.64,1); }
+.gs-card.gs-wrong   { border-color:#ef4444 !important; background:rgba(239,68,68,.1)  !important; animation:gs-shake .4s ease; }
+@keyframes gs-correct-pop { 0%{transform:scale(1)} 45%{transform:scale(1.07)} 100%{transform:scale(1)} }
+@keyframes gs-shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-7px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(4px)} }
+.gs-rank { min-width:28px; height:28px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--text-dim); flex-shrink:0; transition:all .3s; }
+.gs-info { flex:1; min-width:0; }
+.gs-scorer   { font-size:14px; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gs-assister { font-size:11px; color:var(--text-dim); margin-top:2px; }
+.gs-team-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px; display:inline-block; }
+.gs-minute { min-width:48px; text-align:center; font-size:18px; font-weight:900; color:var(--text-dim); flex-shrink:0; transition:color .3s; }
+.gs-minute.gs-revealed { color:#f0b429; animation:gs-min-pop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes gs-min-pop { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.25);opacity:1} 100%{transform:scale(1)} }
+.gs-handle { font-size:18px; color:var(--border); cursor:grab; padding:0 2px; flex-shrink:0; transition:color .2s; }
+.gs-card:hover .gs-handle { color:var(--accent); }
+.gs-card.gs-moving { transition:transform .55s cubic-bezier(.4,0,.2,1); pointer-events:none; }
+#gs-result { display:none; width:100%; text-align:center; font-size:15px; font-weight:700; padding:8px 12px; border-radius:10px; animation:fade-up .35s ease; }
+#gs-result.gs-full-correct { display:block; background:rgba(0,212,170,.15);  border:1px solid #00d4aa; color:#00d4aa; }
+#gs-result.gs-partial      { display:block; background:rgba(240,180,41,.12); border:1px solid #f0b429; color:#f0b429; }
+#gs-result.gs-all-wrong    { display:block; background:rgba(239,68,68,.12);  border:1px solid #ef4444; color:#ef4444; }
+
 </style>
 </head>
 <body>
@@ -1960,6 +1992,21 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
                   <button id="btn-replay-goal" onclick="gmReset();playGoalAnimation()" style="display:none;padding:8px 20px;font-size:15px;background:#4f8ef7;color:white;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;">↺ إعادة</button>
               </div>
           </div>
+
+          <!-- GOAL SORT UI -->
+          <div id="goal-sort-ui" style="display:none; width:100%; flex-direction:column; align-items:center; gap:10px; margin-top:12px; margin-bottom:8px;">
+            <div class="gs-match-header">
+              <div class="gs-match-title" id="gs-title">-</div>
+              <div class="gs-match-meta">
+                <span id="gs-competition">-</span>
+                <span class="gs-score-badge" id="gs-score">-</span>
+              </div>
+            </div>
+            <div class="gs-hint">اسحب الكارتات وعيد ترتيبها من الأقدم للأحدث ⬆️</div>
+            <div id="gs-list"></div>
+            <div id="gs-result"></div>
+          </div>
+
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
       </div>
@@ -2799,7 +2846,16 @@ function openFogQuestion(catIndex) {
   state.currentQ = { catIndex, qIndex: qi, q, cat, isDouble, btnEl: dummyBtn, isFog: true };
   state.selectedWinner = null;
 
-  if (isDouble) {
+  if (q.type === 'globe') {
+    // Fog picked a globe question — open globe round instead
+    const realBtn = { classList: { contains: ()=>false, add: ()=>{}, remove: ()=>{} }, innerHTML: '' };
+    if (isDouble) {
+      showDoubleDrama(() => openGlobeRound(q, catIndex, qi, realBtn));
+    } else {
+      SFX.play('open');
+      openGlobeRound(q, catIndex, qi, realBtn);
+    }
+  } else if (isDouble) {
     showDoubleDrama(() => _openQuestionModal(isDouble, q, cat));
   } else {
     SFX.play('open');
@@ -3209,6 +3265,48 @@ function updateMiniScore(bumpTeam) {
 // QUESTION MODAL
 // ============================================================
 function _openQuestionModal(isDouble, q, cat) {
+  // ── GOAL SORT ──────────────────────────────────────────────────────────────
+  if (q.type === 'goal_sort') {
+    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container']
+      .forEach(id => { const el = document.getElementById(id); if (el) { el.style.display = 'none'; } });
+    const gsUi = document.getElementById('goal-sort-ui');
+    if (gsUi) gsUi.style.display = 'flex';
+
+    document.getElementById('modal-cat-label').textContent = cat.category;
+    document.getElementById('modal-q-text').textContent    = q.q;
+
+    setupGoalSort(q);
+
+    const pts   = isDouble ? q.points * 2 : q.points;
+    const badge = document.getElementById('modal-pts-badge');
+    badge.textContent      = `${pts} نقطة${isDouble ? ' ⚡' : ''}`;
+    badge.style.background = q.points===200 ? 'rgba(79,142,247,.2)' : q.points===400 ? 'rgba(0,212,170,.2)' : 'rgba(255,215,0,.2)';
+    badge.style.color      = q.points===200 ? '#4f8ef7' : q.points===400 ? '#00d4aa' : '#ffd700';
+
+    const doubleBadge = document.getElementById('double-badge');
+    const modalBox    = document.querySelector('#q-modal .modal-box');
+    if (isDouble) { doubleBadge.classList.add('shown'); modalBox.classList.add('is-double'); }
+    else          { doubleBadge.classList.remove('shown'); modalBox.classList.remove('is-double'); }
+
+    document.getElementById('answer-section').classList.remove('visible');
+    document.getElementById('scoring-section').classList.remove('visible');
+    document.getElementById('answer-text').textContent = q.answer || q.a || '';
+    document.getElementById('btn-confirm').disabled = true;
+
+    updatePowerBanners(); updateMiniScore();
+    document.getElementById('phase-pre').style.display  = 'block';
+    document.getElementById('phase-main').style.display = 'none';
+    document.getElementById('phase-pass').style.display = 'none';
+    document.getElementById('timer-num').textContent    = '-';
+    document.getElementById('timer-num').style.color   = '';
+    document.getElementById('timer-label').textContent  = `سؤال ${state.teams[state.currentTurn].name}`;
+    document.getElementById('timer-team-indicator').textContent = '';
+    setTimerRing(60, 60, 'main');
+    refreshModalPowers(); buildScoringPlayers();
+    document.getElementById('q-modal').classList.add('open');
+    return;
+  }
+
   // تحويل المسار للعبة التشكيلات
   if (q.type === 'lineup') {
     setupLineupGame(q);
@@ -3625,6 +3723,16 @@ function passToTeam2() {
 }
 
 function skipToReveal() {
+  // ── GOAL SORT hook ─────────────────────────────────────────────────────────
+  if (state.currentQ && state.currentQ.q.type === 'goal_sort') {
+    clearInterval(state.timerInterval);
+    document.getElementById('phase-pre').style.display  = 'none';
+    document.getElementById('phase-main').style.display = 'none';
+    document.getElementById('phase-pass').style.display = 'none';
+    gsReveal();
+    return;
+  }
+
   clearInterval(state.timerInterval);
   document.getElementById('phase-pre').style.display = 'none';
   document.getElementById('phase-main').style.display = 'none';
@@ -5561,6 +5669,8 @@ async function checkLineupGuessAI() {
   if (!guess) return;
   if (lineupState.isJudging) return; // منع الـ double submission
   lineupState.isJudging = true;
+  // Snapshot currentTeam NOW — before any turn switch happens
+  const judgingTeam = lineupState.currentTeam;
 
   // إيقاف التايمر لمنع الظلم أثناء تفكير الـ AI
   clearInterval(lineupState.interval);
@@ -5599,9 +5709,9 @@ async function checkLineupGuessAI() {
     }
 
     if (foundIdx !== -1) {
-      // ✅ إجابة صح
+      // ✅ إجابة صح — use snapshot team, not currentTeam (may have changed)
       SFX.play('score');
-      const t = lineupState.currentTeam;
+      const t = judgingTeam;
       const teamColor = t === 1 ? '#4f8ef7' : '#f7614f';
       const teamName = state.teams[t].name;
       showToast(`✅ صح! ${lineupState.q.players[foundIdx].name}`, teamColor);
@@ -5629,11 +5739,11 @@ async function checkLineupGuessAI() {
         switchLineupTurn();
       }
     } else {
-      // ❌ إجابة غلط — add strike
+      // ❌ إجابة غلط — add strike to snapshot team
       SFX.play('red');
       showToast(`❌ غلط! "${guess}" مش في التشكيلة`, 'var(--accent2)');
       inputEl.value = '';
-      lineupAddStrike(lineupState.currentTeam);
+      lineupAddStrike(judgingTeam);
     }
   } catch (e) {
     console.error('AI Error:', e);
@@ -5641,10 +5751,31 @@ async function checkLineupGuessAI() {
     startLineupTimer();
   } finally {
     lineupState.isJudging = false;
-    inputEl.disabled = false;
-    btn.innerText = 'إجابة!';
-    btn.style.background = '#00d4aa';
-    inputEl.focus();
+    // Only re-enable if this team still has the turn
+    // (currentTeam may have changed due to switchLineupTurn inside try block)
+    if (lineupState.currentTeam === judgingTeam && !lineupState.interval) {
+      // timer not running yet (will be started by auto-start or manually)
+      // just reset button, don't re-enable input (startLineupTimer handles it)
+    } else if (lineupState.currentTeam === judgingTeam) {
+      inputEl.disabled = false;
+      inputEl.style.opacity = '1';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      btn.innerText = 'إجابة!';
+      btn.style.background = '#00d4aa';
+      inputEl.focus();
+    } else {
+      // turn switched — disable & reset input for old team
+      inputEl.disabled = true;
+      inputEl.style.opacity = '0.5';
+      inputEl.value = '';
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.style.cursor = 'not-allowed';
+      btn.innerText = 'إجابة!';
+      btn.style.background = '#00d4aa';
+    }
   }
 }
 
@@ -6642,25 +6773,10 @@ function gConfirmScore(){
     basePts = Math.floor(basePts / 2);
   }
 
-  // BOMB
+  // BOMB — disabled for globe (globe always gives points, bomb needs a wrong answer)
   if (ap && ap.type === 'bomb') {
-    if (winner.team > 0) {
-      basePts = basePts * 2;
-      showToast(`💣 القنبلة — نقاط مضاعفة! +${basePts}`, '#ef4444');
-      flashScreen('#ef4444');
-      spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 30);
-    } else {
-      const deduct = isDouble ? _gState.q.points * 2 : _gState.q.points;
-      state.scores[ap.team] = Math.max(0, state.scores[ap.team] - deduct);
-      document.getElementById('score-team1').textContent = state.scores[1];
-      document.getElementById('score-team2').textContent = state.scores[2];
-      animateScoreEl(ap.team);
-      SFX.play('red');
-      flashScreen('#ef4444');
-      spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ef4444', 35);
-      showToast(`💣 القنبلة انفجرت! −${deduct} من ${state.teams[ap.team].name}`, '#ef4444');
-      updateMiniScore(ap.team);
-    }
+    showToast('💣 القنبلة لا تعمل مع الخريطة!', '#f59e0b');
+    // neutralise bomb without penalty
   }
 
   // Award points & track player
@@ -6798,6 +6914,270 @@ function gConfirmScore(){
   `;
   document.head.appendChild(s);
 })();
+
+// ════════════════════════════════════════════════════════════════
+// GOAL SORT — State & Logic
+// ════════════════════════════════════════════════════════════════
+const gsState = { order:[], revealed:false, dragEl:null, origIdx:null };
+
+function setupGoalSort(q) {
+  const ui = document.getElementById('goal-sort-ui');
+  if (!ui) return;
+  gsState.revealed = false;
+  gsState.order    = q.goals.map((_,i) => i);
+  document.getElementById('gs-title').textContent       = q.match_info?.title       || '';
+  document.getElementById('gs-competition').textContent = q.match_info?.competition  || '';
+  document.getElementById('gs-score').textContent       = q.match_info?.score ? `النتيجة: ${q.match_info.score}` : '';
+  const res = document.getElementById('gs-result');
+  res.className = ''; res.style.display = 'none';
+  gsRenderCards(q);
+}
+
+function gsRenderCards(q) {
+  const list = document.getElementById('gs-list');
+  list.innerHTML = '';
+  gsState.order.forEach((goalIdx, pos) => {
+    const goal = q.goals[goalIdx];
+    const tc   = goal.is_home ? '#4f8ef7' : '#f7614f';
+    const bg   = goal.is_home ? 'rgba(79,142,247,.2)' : 'rgba(247,97,79,.2)';
+    const card = document.createElement('div');
+    card.className       = 'gs-card';
+    card.dataset.goalIdx = goalIdx;
+    card.dataset.pos     = pos;
+    card.innerHTML = `
+      <span class="gs-handle">⋮⋮</span>
+      <div class="gs-rank">${pos + 1}</div>
+      <div class="gs-info">
+        <div class="gs-scorer">⚽ ${goal.scorer}</div>
+        ${goal.assister ? `<div class="gs-assister">🎯 ${goal.assister}</div>` : ''}
+        <span class="gs-team-badge" style="background:${bg};color:${tc};border:1px solid ${tc}44;">${goal.team}</span>
+      </div>
+      <div class="gs-minute" id="gs-min-${goalIdx}">??'</div>`;
+    gsDragBind(card);
+    list.appendChild(card);
+  });
+}
+
+function gsDragBind(card) {
+  card.addEventListener('pointerdown', e => {
+    if (gsState.revealed) return;
+    e.preventDefault();
+    gsState.dragEl  = card;
+    gsState.origIdx = parseInt(card.dataset.pos);
+    card.classList.add('gs-dragging');
+    card.setPointerCapture(e.pointerId);
+
+    const onMove = ev => {
+      ev.preventDefault();
+      const list = document.getElementById('gs-list');
+      list.querySelectorAll('.gs-card').forEach(c => c.classList.remove('gs-over'));
+      let tp = gsState.order.length;
+      [...list.querySelectorAll('.gs-card:not(.gs-dragging)')].forEach(c => {
+        const r = c.getBoundingClientRect();
+        if (ev.clientY < r.top + r.height / 2) { const p = parseInt(c.dataset.pos); if (p < tp) tp = p; }
+      });
+      const t = list.querySelector(`.gs-card[data-pos="${tp}"]`);
+      if (t && !t.classList.contains('gs-dragging')) t.classList.add('gs-over');
+    };
+
+    const onUp = ev => {
+      card.removeEventListener('pointermove', onMove);
+      card.removeEventListener('pointerup',   onUp);
+      card.removeEventListener('pointercancel', onUp);
+      const list = document.getElementById('gs-list');
+      list.querySelectorAll('.gs-card').forEach(c => c.classList.remove('gs-over'));
+      card.classList.remove('gs-dragging');
+
+      let newPos = gsState.order.length;
+      const others = [...list.querySelectorAll('.gs-card:not(.gs-dragging)')];
+      for (const c of others) {
+        const r = c.getBoundingClientRect();
+        if (ev.clientY < r.top + r.height / 2) { newPos = parseInt(c.dataset.pos); break; }
+      }
+      if (newPos > gsState.origIdx) newPos--;
+      if (newPos !== gsState.origIdx) {
+        const moved = gsState.order.splice(gsState.origIdx, 1)[0];
+        gsState.order.splice(newPos, 0, moved);
+      }
+      gsState.dragEl = null;
+      gsRenderCards(state.currentQ.q);
+    };
+
+    card.addEventListener('pointermove', onMove, { passive: false });
+    card.addEventListener('pointerup',   onUp);
+    card.addEventListener('pointercancel', onUp);
+  }, { passive: false });
+}
+
+async function gsReveal() {
+  if (gsState.revealed) return;
+  gsState.revealed = true;
+  const q            = state.currentQ.q;
+  const correctOrder = q.correct_order;
+  const list         = document.getElementById('gs-list');
+
+  // ── 1. كشف الدقائق واحدة واحدة ───────────────────────────
+  for (const card of list.querySelectorAll('.gs-card')) {
+    await new Promise(r => setTimeout(r, 200));
+    const gIdx = parseInt(card.dataset.goalIdx);
+    const el   = document.getElementById(`gs-min-${gIdx}`);
+    if (el) { el.textContent = `${q.goals[gIdx].minute}'`; el.classList.add('gs-revealed'); }
+  }
+  await new Promise(r => setTimeout(r, 350));
+
+  // ── 2. تلوين صح / غلط ────────────────────────────────────
+  let correct = 0;
+  gsState.order.forEach((goalIdx, pos) => {
+    const card = list.querySelector(`.gs-card[data-goal-idx="${goalIdx}"]`);
+    if (!card) return;
+    if (correctOrder[pos] === goalIdx) { card.classList.add('gs-correct'); correct++; }
+    else card.classList.add('gs-wrong');
+  });
+  await new Promise(r => setTimeout(r, 500));
+
+  // ── 3. FLIP animation — تحريك الكارتات للترتيب الصح ─────
+  const cardEls     = [...list.querySelectorAll('.gs-card')];
+  const beforeRects = cardEls.map(c => c.getBoundingClientRect());
+  correctOrder.forEach(gi => {
+    const c = list.querySelector(`.gs-card[data-goal-idx="${gi}"]`);
+    if (c) list.appendChild(c);
+  });
+  cardEls.forEach(c => {
+    const oldRect = beforeRects[cardEls.indexOf(c)];
+    if (!oldRect) return;
+    const dy = oldRect.top - c.getBoundingClientRect().top;
+    if (Math.abs(dy) > 2) {
+      c.style.transform = `translateY(${dy}px)`;
+      c.classList.add('gs-moving');
+      void c.offsetHeight;
+      c.style.transform = '';
+    }
+  });
+  setTimeout(() => {
+    cardEls.forEach(c => c.classList.remove('gs-moving'));
+    [...list.querySelectorAll('.gs-card')].forEach((c, i) => {
+      const rk = c.querySelector('.gs-rank');
+      if (!rk) return;
+      rk.textContent       = i + 1;
+      rk.style.background  = '#1b5e20';
+      rk.style.color       = '#a6e3a1';
+      rk.style.borderColor = '#00d4aa';
+    });
+  }, 600);
+
+  // ── 4. حساب النقاط النسبية ────────────────────────────────
+  const n        = correctOrder.length;
+  const basePts  = state.currentQ.isDouble ? q.points * 2 : q.points;
+  const earnedPts = correct === 0 ? 0 : Math.round((correct / n) * basePts);
+  gsState.earnedPts    = earnedPts;
+  gsState.correctCount = correct;
+  gsState.totalCount   = n;
+
+  // ── 5. عرض نتيجة الترتيب ─────────────────────────────────
+  await new Promise(r => setTimeout(r, 750));
+  const res = document.getElementById('gs-result');
+  if (correct === n) {
+    res.className   = 'gs-full-correct';
+    res.textContent = `🎉 ترتيب صح 100%! +${earnedPts} نقطة`;
+    if (typeof spawnParticles === 'function') spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ffd700', 50);
+    if (typeof SFX !== 'undefined') SFX.play('fanfare');
+  } else if (correct > 0) {
+    res.className   = 'gs-partial';
+    res.textContent = `👏 صح ${correct} من ${n} — +${earnedPts} نقطة`;
+    if (typeof SFX !== 'undefined') SFX.play('double');
+  } else {
+    res.className   = 'gs-all-wrong';
+    res.textContent = `❌ مفيش إجابة صح — 0 نقطة`;
+    if (typeof SFX !== 'undefined') SFX.play('nobody');
+  }
+
+  // ── 6. إظهار نافذة السكور المخصصة بعد ثانية ─────────────
+  setTimeout(() => gsShowScoring(earnedPts), 900);
+}
+
+function gsShowScoring(pts) {
+  document.getElementById('goal-sort-ui').style.display = 'none';
+  document.getElementById('answer-text').textContent = state.currentQ.q.answer || state.currentQ.q.a || '';
+  document.getElementById('answer-section').classList.add('visible');
+
+  // إخفاء عناصر الـ scoring العادية غير الضرورية
+  const redPowers = document.getElementById('powers-red');
+  if (redPowers) redPowers.style.display = 'none';
+  const nobodyBtn = document.querySelector('.btn-nobody');
+  if (nobodyBtn) nobodyBtn.style.display = 'none';
+
+  // إظهار فريق الدور فقط
+  const cur = state.currentTurn;
+  document.querySelector('.scoring-team-col.t1').style.display = cur === 1 ? 'block' : 'none';
+  document.querySelector('.scoring-team-col.t2').style.display = cur === 2 ? 'block' : 'none';
+
+  // تحديث badge النقاط
+  const badge = document.getElementById('modal-pts-badge');
+  if (badge) {
+    badge.textContent      = pts > 0 ? `+${pts} نقطة 🎯` : '0 نقطة ❌';
+    badge.style.background = pts > 0 ? 'rgba(0,212,170,.2)'   : 'rgba(239,68,68,.15)';
+    badge.style.color      = pts > 0 ? '#00d4aa'              : '#ef4444';
+  }
+
+  // زرار التأكيد — مفعّل تلقائياً بالنقاط المحسوبة
+  const confirmBtn = document.getElementById('btn-confirm');
+  if (confirmBtn) {
+    confirmBtn.textContent = pts > 0 ? `✓ إضافة ${pts} نقطة` : '✓ إنهاء (0 نقطة)';
+    confirmBtn.disabled    = false;
+    confirmBtn.onclick     = () => gsConfirmScore(pts);
+  }
+
+  document.getElementById('scoring-section').classList.add('visible');
+}
+
+function gsConfirmScore(pts) {
+  const cur = state.currentTurn;
+  const q   = state.currentQ;
+
+  // إضافة النقاط
+  if (pts > 0) {
+    state.scores[cur] += pts;
+    document.getElementById('score-team1').textContent = state.scores[1];
+    document.getElementById('score-team2').textContent = state.scores[2];
+    animateScoreEl(cur);
+    const color = cur === 1 ? 'var(--team1)' : 'var(--team2)';
+    flashScreen(color);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, color, 30);
+    SFX.play('score');
+    updateMiniScore(cur);
+  }
+
+  // إعادة عناصر الـ scoring للوضع الطبيعي للأسئلة اللاحقة
+  const redPowers = document.getElementById('powers-red');
+  if (redPowers) redPowers.style.display = '';
+  const nobodyBtn = document.querySelector('.btn-nobody');
+  if (nobodyBtn) nobodyBtn.style.display = '';
+  document.querySelector('.scoring-team-col.t1').style.display = '';
+  document.querySelector('.scoring-team-col.t2').style.display = '';
+  const confirmBtn = document.getElementById('btn-confirm');
+  if (confirmBtn) { confirmBtn.onclick = () => confirmScore(); confirmBtn.disabled = true; confirmBtn.textContent = 'تأكيد وإضافة النقاط ✓'; }
+
+  // تسجيل السؤال كمُنتهى
+  state.gameData[q.catIndex].questions[q.qIndex].isDone = true;
+  const key = `${q.catIndex}-${q.qIndex}`;
+  state.questionAnswers[key] = { team: cur, playerName: null, pts };
+  if (!q.isFog) {
+    q.btnEl.classList.add('done', `done-t${cur}`);
+    const label = gsState.correctCount === gsState.totalCount ? '✓' : `${gsState.correctCount}/${gsState.totalCount}`;
+    q.btnEl.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">${label}</span></span>`;
+  }
+
+  state.currentTurn = cur === 1 ? 2 : 1;
+  state.activePower = null;
+  state.mutedPlayer = null;
+
+  saveGameState();
+  updateTurnIndicator();
+  updatePowerBanners();
+  document.getElementById('q-modal').classList.remove('open');
+  clearInterval(state.timerInterval);
+  checkGameOver();
+}
 
 </script>
 <!-- ═══════════════════════════════════════════════════════
