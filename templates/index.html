@@ -3950,10 +3950,15 @@ function showEndgameSequence() {
   const winningTeam = losingTeam === 1 ? 2 : losingTeam === 2 ? 1 : null;
   const isDraw      = losingTeam === null;
 
-  const loserHasWager  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('finalWager')  && !state.finalWagerDone;
-  const loserHasWheel  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('wheel')        && !state.wheelDone;
-  const winnerHasWager = winningTeam && state.teamPowerPool[winningTeam]?.includes('finalWager')  && !state.finalWagerDone;
-  const winnerHasWheel = winningTeam && state.teamPowerPool[winningTeam]?.includes('wheel')       && !state.wheelDone;
+  // كاتيجوريز مؤهلة للعجلة والرهان (مفيهاش lineup أو globe أو goal_sort)
+  const hasEligibleCatsForWheel = state.selectedCategories.some((c, ci) =>
+    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort')
+  );
+
+  const loserHasWager  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('finalWager')  && !state.finalWagerDone && hasEligibleCatsForWheel;
+  const loserHasWheel  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('wheel')        && !state.wheelDone     && hasEligibleCatsForWheel;
+  const winnerHasWager = winningTeam && state.teamPowerPool[winningTeam]?.includes('finalWager')  && !state.finalWagerDone && hasEligibleCatsForWheel;
+  const winnerHasWheel = winningTeam && state.teamPowerPool[winningTeam]?.includes('wheel')       && !state.wheelDone     && hasEligibleCatsForWheel;
 
   // If both teams have endgame powers → ask LOSER only (about their power)
   // Losing team's power takes priority
@@ -3961,8 +3966,8 @@ function showEndgameSequence() {
 
   if (isDraw) {
     // In a draw, if any team has finalWager, ask them (wheel is pointless in draw)
-    const t1Wager = state.teamPowerPool[1]?.includes('finalWager') && !state.finalWagerDone;
-    const t2Wager = state.teamPowerPool[2]?.includes('finalWager') && !state.finalWagerDone;
+    const t1Wager = state.teamPowerPool[1]?.includes('finalWager') && !state.finalWagerDone && hasEligibleCatsForWheel;
+    const t2Wager = state.teamPowerPool[2]?.includes('finalWager') && !state.finalWagerDone && hasEligibleCatsForWheel;
     if (t1Wager || t2Wager) {
       const askTeam = t1Wager ? 1 : 2;
       showEndgameChoice(askTeam, 'finalWager');
@@ -4278,9 +4283,9 @@ async function startFinalWager() {
   SFX.play('doubledrama');
 
   // Use selectedCategories which contains the actual file paths
-  // استبعاد كاتيجوري التشكيلات من الرهان الأخير
+  // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من الرهان الأخير
   const playedCats = state.selectedCategories
-    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe'))
+    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort'))
     .map(c => ({ file: c.file, name: c.name }));
 
   // Build map of in-game question indices per file to exclude them
@@ -4464,7 +4469,10 @@ function fwJudge(result) {
 
   setTimeout(() => {
     ov.classList.remove('active');
-    const hasWheel = (state.powers[1].wheel || state.powers[2].wheel) && !state.wheelDone;
+    const hasEligible = state.selectedCategories.some((c, ci) =>
+      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort')
+    );
+    const hasWheel = (state.powers[1].wheel || state.powers[2].wheel) && !state.wheelDone && hasEligible;
     setTimeout(hasWheel ? showWheelOrEnd : showEndGame, 400);
   }, 1800);
 }
@@ -4723,9 +4731,9 @@ function drawCatWheel(rotationDeg) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const cx = canvas.width/2, cy = canvas.height/2, r = cx - 4;
-  // استبعاد كاتيجوري التشكيلات من العجلة
+  // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const cats = state.selectedCategories.filter((c, i) =>
-    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe')
+    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort')
   );
   const n = cats.length;
   const arc = (Math.PI * 2) / n;
@@ -4782,10 +4790,10 @@ function spinCatWheel() {
   drawCatWheel(0);
   SFX.play('start');
 
-  // استبعاد كاتيجوري التشكيلات من العجلة
+  // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const eligibleIndices = state.selectedCategories
     .map((c, i) => i)
-    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe'));
+    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort'));
   const n = eligibleIndices.length || state.selectedCategories.length;
   const randomPick = Math.floor(Math.random() * n);
   const catIdx = eligibleIndices[randomPick] ?? randomPick;
