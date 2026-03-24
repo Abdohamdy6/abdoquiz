@@ -19,8 +19,11 @@ QUESTIONS_DIR = BASE_DIR / "questions"
 # ==========================================
 # إعدادات قاعدة البيانات MongoDB
 # ==========================================
-# في Vercel هنحط الرابط ده في الـ Environment Variables
-MONGO_URI ="mongodb+srv://abdohamdy6:abdo123456@cluster0.qzwpsf2.mongodb.net/?appName=Cluster0"
+# بيتم استدعاء الرابط بأمان من إعدادات Vercel
+MONGO_URI = os.environ.get("MONGO_URI")
+if not MONGO_URI:
+    print("⚠️ تحذير: لم يتم العثور على MONGO_URI في المتغيرات")
+
 client = MongoClient(MONGO_URI)
 db = client["hamdy_quiz_db"]
 users_col = db["users"]
@@ -381,15 +384,16 @@ def final_wager_question():
 
 
 @app.route("/api/gemini-judge", methods=["POST"])
-def gemini_judge():
-    """Proxy endpoint: يستقبل التخمين وقائمة اللاعبين ويتصل بـ Gemini سيرفر-سايد"""
+def ai_judge():
+    """Proxy endpoint: يستقبل التخمين وقائمة اللاعبين ويتصل بـ Groq سيرفر-سايد"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
-    api_key = os.environ.get("GEMINI_API_KEY", "")
+    # استدعاء مفتاح الـ API بأمان من المتغيرات، ولو مش موجود هيرجع خطأ بدل ما يعطل الكود
+    api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
-        return jsonify({"error": "GEMINI_API_KEY not set"}), 500
+        return jsonify({"error": "لم يتم العثور على مفتاح الـ API في الإعدادات"}), 500
 
     body = request.json
     guess = body.get("guess", "")
@@ -404,35 +408,43 @@ def gemini_judge():
 إذا كانت الإجابة خاطئة تماماً، قم بالرد بكلمة NO فقط.'''
 
     payload = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.1}
+        "model": "llama3-8b-8192",
+        "messages": [
+            {"role": "system", "content": "أنت حكم صارم ودقيق في مباريات كرة القدم."},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.1
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    url = "https://api.groq.com/openai/v1/chat/completions"
 
     MAX_RETRIES = 3
     last_error = None
 
     for attempt in range(MAX_RETRIES):
         try:
-            req = urllib_req.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            req = urllib_req.Request(url, data=payload, headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}"
+            })
             with urllib_req.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            ai_response = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            
+            ai_response = data["choices"][0]["message"]["content"].strip()
             return jsonify({"result": ai_response})
+            
         except urllib.error.HTTPError as e:
             last_error = e
             error_body = e.read().decode("utf-8", errors="ignore")
-            print(f"Gemini HTTPError attempt {attempt+1}: {e.code} - {error_body}")
+            print(f"Groq HTTPError attempt {attempt+1}: {e.code} - {error_body}")
             if e.code == 429 and attempt < MAX_RETRIES - 1:
-                wait = 2 ** attempt  # 1s, 2s
-                print(f"Rate limited, retrying in {wait}s...")
+                wait = 2 ** attempt
                 time.sleep(wait)
                 continue
-            return jsonify({"error": f"Gemini {e.code}: {error_body[:200]}"}), 500
+            return jsonify({"error": f"AI Error {e.code}: {error_body[:200]}"}), 500
         except Exception as e:
             last_error = e
-            print(f"Gemini error attempt {attempt+1}: {e}")
+            print(f"Groq error attempt {attempt+1}: {e}")
             if attempt < MAX_RETRIES - 1:
                 time.sleep(1)
                 continue
