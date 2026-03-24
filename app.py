@@ -423,10 +423,12 @@ def ai_judge():
 
     for attempt in range(MAX_RETRIES):
         try:
-            req = urllib_req.Request(url, data=payload, headers={
+                        req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}"
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
             })
+
             with urllib_req.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             
