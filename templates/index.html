@@ -1562,7 +1562,36 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 .jn-context-team{font-size:16px;font-weight:900;color:white;letter-spacing:.5px;}
 .jn-context-season{font-size:12px;color:var(--text-dim);margin-top:3px;}
 .jn-jersey-wrap{position:relative;width:170px;height:190px;cursor:default;}
-.jn-jersey-svg{width:100%;height:100%;filter:drop-shadow(0 12px 28px rgba(0,0,0,.55));}
+/* تصميم التيشيرت الـ 3D الجديد */
+.premium-jersey {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4)); 
+}
+.jersey-shape {
+  width: 100%; height: 100%;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 25%, 90% 45%, 75% 35%, 75% 100%, 25% 100%, 25% 35%, 10% 45%, 0% 25%);
+  position: relative; overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.7);
+}
+.jersey-lighting {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 35%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 80%, rgba(0,0,0,0.7) 100%);
+  z-index: 2; pointer-events: none;
+}
+.jersey-collar {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  width: 55px; height: 35px; border-radius: 50%;
+  border: 6px solid var(--accent-color);
+  background: #1a1a1a; z-index: 3;
+  box-shadow: inset 0 5px 10px rgba(0,0,0,0.8), 0 2px 5px rgba(0,0,0,0.5);
+}
+.jersey-name {
+  position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
+  font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 900;
+  color: var(--accent-color); letter-spacing: 2px; z-index: 4;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
 .jn-number-area{
   position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);
   font-family:'Cairo',sans-serif;font-size:54px;font-weight:900;
@@ -1570,6 +1599,7 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
   transition:all .5s cubic-bezier(.34,1.56,.64,1);
   text-shadow:none;pointer-events:none;
   letter-spacing:-2px;
+  z-index: 5; /* تمت إضافتها */
 }
 .jn-number-area.revealed{
   color:white;
@@ -7466,61 +7496,33 @@ function gsConfirmScore(pts) {
 // JERSEY NUMBER — فقرة أرقام القمصان
 // ════════════════════════════════════════════════════════
 function makeJerseySVG(color1, color2, accentColor, stripes, label) {
-  const c1 = color1 || '#1a3a6e';
-  const c2 = color2 || '#ffffff';
-  const ac = accentColor || c2;
+    const c1 = color1 || '#1a3a6e';
+    const c2 = color2 || '#ffffff';
+    const ac = accentColor || c2;
 
-  // ألوان المناطق
-  let bodyFill    = c1;
-  let sleeveFill  = c2;
-  let collarFill  = ac;
+    let backgroundStyle = '';
+    
+    if (stripes === 'vertical') {
+        backgroundStyle = `repeating-linear-gradient(to right, ${c1} 0%, ${c1} 20%, ${c2} 20%, ${c2} 40%)`;
+    } else if (stripes === 'horizontal') {
+        backgroundStyle = `repeating-linear-gradient(to bottom, ${c1} 0%, ${c1} 20%, ${c2} 20%, ${c2} 40%)`;
+    } else if (stripes === 'diagonal') {
+        backgroundStyle = `repeating-linear-gradient(135deg, ${c1} 0%, ${c1} 20%, ${c2} 20%, ${c2} 40%)`;
+    } else if (stripes === 'halves') {
+        backgroundStyle = `linear-gradient(to right, ${c1} 50%, ${c2} 50%)`;
+    } else {
+        // سادة
+        backgroundStyle = `radial-gradient(circle at 50% 30%, ${c1}, ${c2 !== '#ffffff' ? c2 : c1})`;
+    }
 
-  // أنماط القميص
-  let bodyPattern = '';
-  let patternDef  = '';
-  if (stripes === 'vertical') {
-    patternDef = `<pattern id="jstripes" x="0" y="0" width="8" height="1" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="${c1}"/><rect x="4" width="4" height="1" fill="${c2}"/>
-    </pattern>`;
-    bodyFill = 'url(#jstripes)';
-  } else if (stripes === 'horizontal') {
-    patternDef = `<pattern id="jstripes" x="0" y="0" width="1" height="10" patternUnits="userSpaceOnUse">
-      <rect width="1" height="5" fill="${c1}"/><rect y="5" width="1" height="5" fill="${c2}"/>
-    </pattern>`;
-    bodyFill = 'url(#jstripes)';
-  } else if (stripes === 'diagonal') {
-    patternDef = `<pattern id="jstripes" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="10" x2="10" y2="0" stroke="${c2}" stroke-width="4"/>
-    </pattern>`;
-    bodyFill = c1; bodyPattern = `<path class="jsvg-body" d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="url(#jstripes)" opacity=".7"/>`;
-  }
-
-  return `<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" class="jn-jersey-svg">
-  <defs>
-    ${patternDef}
-    <filter id="jglow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="jsheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="rgba(255,255,255,.15)"/>
-      <stop offset="50%" stop-color="rgba(255,255,255,.04)"/>
-      <stop offset="100%" stop-color="rgba(0,0,0,.1)"/>
-    </linearGradient>
-  </defs>
-  <!-- shadow -->
-  <ellipse cx="24" cy="54" rx="16" ry="3" fill="rgba(0,0,0,.35)"/>
-  <!-- كم أيسر -->
-  <path d="M2,22 L8,13 L16,11 L13,24 Z" fill="${sleeveFill}" opacity=".9"/>
-  <!-- كم أيمن -->
-  <path d="M46,22 L40,13 L32,11 L35,24 Z" fill="${sleeveFill}" opacity=".9"/>
-  <!-- جسم القميص -->
-  <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="${bodyFill}"/>
-  ${bodyPattern}
-  <!-- الياقة -->
-  <path d="M18,6 Q24,11 30,6 Q27,3 24,3 Q21,3 18,6 Z" fill="${collarFill}"/>
-  <!-- بريق -->
-  <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="url(#jsheen)"/>
-  <!-- اسم اللاعب -->
-  ${label ? `<text x="24" y="44" text-anchor="middle" font-family="Cairo,sans-serif" font-size="4.5" font-weight="900" fill="${ac}" opacity=".85" letter-spacing="1">${label.toUpperCase().substring(0,12)}</text>` : ''}
-</svg>`;
+    return `
+    <div class="premium-jersey" style="--accent-color: ${ac};">
+        <div class="jersey-collar"></div>
+        <div class="jersey-shape" style="background: ${backgroundStyle};">
+            <div class="jersey-lighting"></div>
+            ${label ? `<div class="jersey-name">${label.toUpperCase().substring(0,12)}</div>` : ''}
+        </div>
+    </div>`;
 }
 
 function setupJerseyNumber(q) {
