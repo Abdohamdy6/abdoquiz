@@ -4,8 +4,9 @@ import re
 import os
 import random
 import uuid
-import time
 import urllib.request as urllib_req
+import urllib.error
+import time
 from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
 from pymongo import MongoClient
@@ -407,42 +408,37 @@ def gemini_judge():
         "generationConfig": {"temperature": 0.1}
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key={api_key}"
 
-    # ✅ Retry Logic: بيحاول 3 مرات لو Gemini مشغول أو بيدي 503
-    max_retries = 3
-    for attempt in range(max_retries):
+    MAX_RETRIES = 3
+    last_error = None
+
+    for attempt in range(MAX_RETRIES):
         try:
             req = urllib_req.Request(url, data=payload, headers={"Content-Type": "application/json"})
             with urllib_req.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             ai_response = data["candidates"][0]["content"]["parts"][0]["text"].strip()
             return jsonify({"result": ai_response})
-
-        except urllib_req.HTTPError as e:
-            error_body = e.read().decode("utf-8") if e.fp else ""
-            print(f"Gemini HTTP error attempt {attempt + 1}: {e.code} - {error_body}")
-            # لو 503 أو 429 (rate limit) → انتظر وحاول تاني
-            if e.code in (503, 429, 500) and attempt < max_retries - 1:
-                time.sleep(2 ** attempt)  # 1s, 2s, 4s
+        except urllib.error.HTTPError as e:
+            last_error = e
+            error_body = e.read().decode("utf-8", errors="ignore")
+            print(f"Gemini HTTPError attempt {attempt+1}: {e.code} - {error_body}")
+            if e.code == 429 and attempt < MAX_RETRIES - 1:
+                wait = 2 ** attempt  # 1s, 2s
+                print(f"Rate limited, retrying in {wait}s...")
+                time.sleep(wait)
                 continue
-            return jsonify({"error": f"Gemini error {e.code}: AI مشغول، حاول تاني بعد شوية"}), 503
-
-        except urllib_req.URLError as e:
-            print(f"Gemini URL error attempt {attempt + 1}: {e}")
-            if attempt < max_retries - 1:
-                time.sleep(2 ** attempt)
-                continue
-            return jsonify({"error": "تعذر الوصول لـ Gemini، تحقق من الاتصال"}), 503
-
+            return jsonify({"error": f"Gemini {e.code}: {error_body[:200]}"}), 500
         except Exception as e:
-            print(f"Gemini unexpected error attempt {attempt + 1}: {e}")
-            if attempt < max_retries - 1:
-                time.sleep(2 ** attempt)
+            last_error = e
+            print(f"Gemini error attempt {attempt+1}: {e}")
+            if attempt < MAX_RETRIES - 1:
+                time.sleep(1)
                 continue
             return jsonify({"error": str(e)}), 500
 
-    return jsonify({"error": "فشل الاتصال بـ Gemini بعد عدة محاولات"}), 503
+    return jsonify({"error": str(last_error)}), 500
 
 
 @app.route("/api/lineup-count")
