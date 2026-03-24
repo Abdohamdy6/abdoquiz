@@ -4,6 +4,7 @@ import re
 import os
 import random
 import uuid
+import time
 import urllib.request as urllib_req
 from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -406,17 +407,42 @@ def gemini_judge():
         "generationConfig": {"temperature": 0.1}
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key={api_key}"
-    req = urllib_req.Request(url, data=payload, headers={"Content-Type": "application/json"})
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key={api_key}"
 
-    try:
-        with urllib_req.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        ai_response = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        return jsonify({"result": ai_response})
-    except Exception as e:
-        print(f"Gemini error: {e}")
-        return jsonify({"error": str(e)}), 500
+    # ✅ Retry Logic: بيحاول 3 مرات لو Gemini مشغول أو بيدي 503
+    max_retries = 3
+    for attempt in range(max_retries):
+        try:
+            req = urllib_req.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib_req.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            ai_response = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return jsonify({"result": ai_response})
+
+        except urllib_req.HTTPError as e:
+            error_body = e.read().decode("utf-8") if e.fp else ""
+            print(f"Gemini HTTP error attempt {attempt + 1}: {e.code} - {error_body}")
+            # لو 503 أو 429 (rate limit) → انتظر وحاول تاني
+            if e.code in (503, 429, 500) and attempt < max_retries - 1:
+                time.sleep(2 ** attempt)  # 1s, 2s, 4s
+                continue
+            return jsonify({"error": f"Gemini error {e.code}: AI مشغول، حاول تاني بعد شوية"}), 503
+
+        except urllib_req.URLError as e:
+            print(f"Gemini URL error attempt {attempt + 1}: {e}")
+            if attempt < max_retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            return jsonify({"error": "تعذر الوصول لـ Gemini، تحقق من الاتصال"}), 503
+
+        except Exception as e:
+            print(f"Gemini unexpected error attempt {attempt + 1}: {e}")
+            if attempt < max_retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            return jsonify({"error": str(e)}), 500
+
+    return jsonify({"error": "فشل الاتصال بـ Gemini بعد عدة محاولات"}), 503
 
 
 @app.route("/api/lineup-count")
