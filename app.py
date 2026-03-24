@@ -21,8 +21,10 @@ QUESTIONS_DIR = BASE_DIR / "questions"
 # ==========================================
 # بيتم استدعاء الرابط بأمان من إعدادات Vercel
 MONGO_URI = os.environ.get("MONGO_URI")
+
+# التعديل هنا: لو ملقاش الرابط، هيوقف الكود ويرمي إيرور واضح بدل ما يروح لـ localhost
 if not MONGO_URI:
-    print("⚠️ تحذير: لم يتم العثور على MONGO_URI في المتغيرات")
+    raise ValueError("CRITICAL ERROR: MONGO_URI is missing from Vercel Environment Variables!")
 
 client = MongoClient(MONGO_URI)
 db = client["hamdy_quiz_db"]
@@ -390,7 +392,7 @@ def ai_judge():
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
-    # استدعاء مفتاح الـ API بأمان من المتغيرات، ولو مش موجود هيرجع خطأ بدل ما يعطل الكود
+    # استدعاء مفتاح الـ API بأمان من المتغيرات
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         return jsonify({"error": "لم يتم العثور على مفتاح الـ API في الإعدادات"}), 500
@@ -423,12 +425,12 @@ def ai_judge():
 
     for attempt in range(MAX_RETRIES):
         try:
-                        req = urllib_req.Request(url, data=payload, headers={
+            # إضافة User-Agent لتخطي نظام حماية Cloudflare (حل مشكلة Error 403 / 1010)
+            req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}",
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
             })
-
             with urllib_req.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             
