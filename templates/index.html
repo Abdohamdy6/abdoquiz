@@ -1562,42 +1562,7 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 .jn-context-team{font-size:16px;font-weight:900;color:white;letter-spacing:.5px;}
 .jn-context-season{font-size:12px;color:var(--text-dim);margin-top:3px;}
 .jn-jersey-wrap{position:relative;width:170px;height:190px;cursor:default;}
-/* تصميم التيشيرت الـ 3D الجديد */
-.jn-jersey-svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
-  transition: transform 0.3s ease;
-}
-.jn-jersey-wrap:hover .jn-jersey-svg {
-  transform: scale(1.05) translateY(-5px);
-}
-.jn-number-area {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: 'Impact', 'Cairo', sans-serif;
-  font-size: 58px;
-  font-weight: 900;
-  color: rgba(255,255,255,0.15);
-  transition: all 0.5s cubic-bezier(.34,1.56,.64,1);
-  pointer-events: none;
-  z-index: 5;
-}
-.jn-number-area.revealed {
-  color: white; /* لون الرقم بعد الكشف */
-  text-shadow: 
-    2px 2px 0px rgba(0,0,0,0.7),
-    -1px -1px 0px rgba(255,255,255,0.3),
-    0 5px 15px rgba(0,0,0,0.5);
-}
-.jersey-name {
-  position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
-  font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 900;
-  color: var(--accent-color); letter-spacing: 2px; z-index: 4;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-}
+.jn-jersey-svg{width:100%;height:100%;filter:drop-shadow(0 12px 28px rgba(0,0,0,.55));}
 .jn-number-area{
   position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);
   font-family:'Cairo',sans-serif;font-size:54px;font-weight:900;
@@ -1605,7 +1570,6 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
   transition:all .5s cubic-bezier(.34,1.56,.64,1);
   text-shadow:none;pointer-events:none;
   letter-spacing:-2px;
-  z-index: 5; /* تمت إضافتها */
 }
 .jn-number-area.revealed{
   color:white;
@@ -7502,67 +7466,63 @@ function gsConfirmScore(pts) {
 // JERSEY NUMBER — فقرة أرقام القمصان
 // ════════════════════════════════════════════════════════
 function makeJerseySVG(color1, color2, accentColor, stripes, label) {
-    const c1 = color1 || '#1a3a6e';
-    const c2 = color2 || '#ffffff';
-    const ac = accentColor || c2;
+  const c1 = color1 || '#1a3a6e';
+  const c2 = color2 || '#ffffff';
+  const ac = accentColor || c2;
 
-    let bodyFill    = c1;
-    let sleeveFill  = c1; // توحيد لون الأكمام مع اللون الأساسي ليكون أشيك
-    let collarFill  = ac;
+  // ألوان المناطق
+  let bodyFill    = c1;
+  let sleeveFill  = c2;
+  let collarFill  = ac;
 
-    let bodyPattern = '';
-    let patternDef  = '';
+  // أنماط القميص
+  let bodyPattern = '';
+  let patternDef  = '';
+  if (stripes === 'vertical') {
+    patternDef = `<pattern id="jstripes" x="0" y="0" width="8" height="1" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="${c1}"/><rect x="4" width="4" height="1" fill="${c2}"/>
+    </pattern>`;
+    bodyFill = 'url(#jstripes)';
+  } else if (stripes === 'horizontal') {
+    patternDef = `<pattern id="jstripes" x="0" y="0" width="1" height="10" patternUnits="userSpaceOnUse">
+      <rect width="1" height="5" fill="${c1}"/><rect y="5" width="1" height="5" fill="${c2}"/>
+    </pattern>`;
+    bodyFill = 'url(#jstripes)';
+  } else if (stripes === 'diagonal') {
+    patternDef = `<pattern id="jstripes" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="10" x2="10" y2="0" stroke="${c2}" stroke-width="4"/>
+    </pattern>`;
+    bodyFill = c1; bodyPattern = `<path class="jsvg-body" d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="url(#jstripes)" opacity=".7"/>`;
+  }
 
-    if (stripes === 'vertical') {
-        patternDef = `<pattern id="jstripes" x="0" y="0" width="8" height="1" patternUnits="userSpaceOnUse">
-          <rect width="4" height="1" fill="${c1}"/><rect x="4" width="4" height="1" fill="${c2}"/>
-        </pattern>`;
-        bodyFill = 'url(#jstripes)';
-    } else if (stripes === 'horizontal') {
-        patternDef = `<pattern id="jstripes" x="0" y="0" width="1" height="10" patternUnits="userSpaceOnUse">
-          <rect width="1" height="5" fill="${c1}"/><rect y="5" width="1" height="5" fill="${c2}"/>
-        </pattern>`;
-        bodyFill = 'url(#jstripes)';
-    } else if (stripes === 'diagonal') {
-        patternDef = `<pattern id="jstripes" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-          <rect width="10" height="10" fill="${c1}"/>
-          <line x1="-2" y1="12" x2="12" y2="-2" stroke="${c2}" stroke-width="4"/>
-        </pattern>`;
-        bodyFill = 'url(#jstripes)';
-    } else if (stripes === 'halves') {
-        patternDef = `<linearGradient id="jhalves" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="50%" stop-color="${c1}"/><stop offset="50%" stop-color="${c2}"/>
-        </linearGradient>`;
-        bodyFill = 'url(#jhalves)';
-    }
-
-    return `<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" class="jn-jersey-svg">
-      <defs>
-        ${patternDef}
-        <linearGradient id="fabric-3d" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#000000" stop-opacity="0.4"/>
-          <stop offset="15%" stop-color="#ffffff" stop-opacity="0.1"/>
-          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25"/>
-          <stop offset="85%" stop-color="#000000" stop-opacity="0.1"/>
-          <stop offset="100%" stop-color="#000000" stop-opacity="0.5"/>
-        </linearGradient>
-      </defs>
-      
-      <ellipse cx="24" cy="54" rx="16" ry="2.5" fill="rgba(0,0,0,.4)"/>
-      
-      <path d="M2,22 L8,13 L16,11 L13,24 Z" fill="${sleeveFill}"/>
-      <path d="M46,22 L40,13 L32,11 L35,24 Z" fill="${sleeveFill}"/>
-      
-      <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="${bodyFill}"/>
-      
-      <path d="M2,22 L8,13 L16,11 L13,24 Z M46,22 L40,13 L32,11 L35,24 Z M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" 
-            fill="url(#fabric-3d)" style="pointer-events:none;"/>
-      
-      <path d="M18,6 Q24,11 30,6 Q27,3 24,3 Q21,3 18,6 Z" fill="${collarFill}" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
-      
-      ${label ? `<text x="24" y="44" text-anchor="middle" font-family="Cairo,sans-serif" font-size="4" font-weight="900" fill="${ac}" opacity=".9" letter-spacing="0.5">${label.toUpperCase().substring(0,12)}</text>` : ''}
-    </svg>`;
+  return `<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" class="jn-jersey-svg">
+  <defs>
+    ${patternDef}
+    <filter id="jglow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="jsheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,.15)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,.04)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,.1)"/>
+    </linearGradient>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="24" cy="54" rx="16" ry="3" fill="rgba(0,0,0,.35)"/>
+  <!-- كم أيسر -->
+  <path d="M2,22 L8,13 L16,11 L13,24 Z" fill="${sleeveFill}" opacity=".9"/>
+  <!-- كم أيمن -->
+  <path d="M46,22 L40,13 L32,11 L35,24 Z" fill="${sleeveFill}" opacity=".9"/>
+  <!-- جسم القميص -->
+  <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="${bodyFill}"/>
+  ${bodyPattern}
+  <!-- الياقة -->
+  <path d="M18,6 Q24,11 30,6 Q27,3 24,3 Q21,3 18,6 Z" fill="${collarFill}"/>
+  <!-- بريق -->
+  <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="url(#jsheen)"/>
+  <!-- اسم اللاعب -->
+  ${label ? `<text x="24" y="44" text-anchor="middle" font-family="Cairo,sans-serif" font-size="4.5" font-weight="900" fill="${ac}" opacity=".85" letter-spacing="1">${label.toUpperCase().substring(0,12)}</text>` : ''}
+</svg>`;
 }
+
 function setupJerseyNumber(q) {
   const ui = document.getElementById('jersey-number-ui');
   if (!ui) return;
