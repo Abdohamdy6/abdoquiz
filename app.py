@@ -410,7 +410,7 @@ def ai_judge():
 إذا كانت الإجابة خاطئة تماماً، قم بالرد بكلمة NO فقط.'''
 
     payload = json.dumps({
-        "model": "llama3-8b-8192",
+        "model": "llama-3.1-8b-instant",
         "messages": [
             {"role": "system", "content": "أنت حكم صارم ودقيق في مباريات كرة القدم."},
             {"role": "user", "content": prompt}
