@@ -5937,15 +5937,27 @@ async function checkLineupGuessAI() {
 إذا كانت الإجابة صحيحة، قم بالرد فقط وفقط بالاسم الصحيح من القائمة كما هو مكتوب بالضبط بدون أي إضافات.
 إذا كانت الإجابة خاطئة تماماً، قم بالرد بكلمة NO فقط.`;
 
-  try {
+  const callGeminiWithRetry = async (retries = 2) => {
     const response = await fetch('/api/gemini-judge', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': authData.token },
       body: JSON.stringify({ guess, remaining: remainingPlayers.map(p => p.name) })
     });
     const data = await response.json();
-    if (!response.ok || data.error) throw new Error(data.error || 'Server error');
-    const aiResponse = data.result.trim();
+    if (!response.ok || data.error) {
+      const errMsg = data.error || 'Server error';
+      if ((errMsg.includes('429') || errMsg.includes('503')) && retries > 0) {
+        showToast('⏳ AI مشغول، بحاول تاني...', '#f59e0b');
+        await new Promise(r => setTimeout(r, 2000));
+        return callGeminiWithRetry(retries - 1);
+      }
+      throw new Error(errMsg);
+    }
+    return data.result.trim();
+  };
+
+  try {
+    const aiResponse = await callGeminiWithRetry();
 
     let foundIdx = -1;
     if (aiResponse !== 'NO') {
