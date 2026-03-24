@@ -408,7 +408,7 @@ def gemini_judge():
         "generationConfig": {"temperature": 0.1}
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite-preview:generateContent?key={api_key}"
 
     MAX_RETRIES = 3
     last_error = None
