@@ -402,7 +402,8 @@ def ai_judge():
     remaining = body.get("remaining", [])
     remaining_str = ", ".join(remaining)
 
-        prompt = f'''أنت حكم دقيق جداً وصارم في لعبة مسابقات كرة قدم.
+    # الـ Prompt الجديد الأكثر صرامة لمنع الأخطاء العشوائية
+    prompt = f'''أنت حكم دقيق جداً وصارم في لعبة مسابقات كرة قدم.
 اللاعب قام بتخمين الاسم التالي: "{guess}".
 قائمة اللاعبين المتاحين هي: [{remaining_str}].
 
@@ -417,9 +418,8 @@ def ai_judge():
 - إذا كان التخمين خاطئاً، اكتب فقط كلمة NO بحروف كبيرة.
 '''
 
-
     payload = json.dumps({
-        "model": "llama-3.1-8b-instant",
+        "model": "llama-3.1-8b-instant", # الموديل الجديد المحدث
         "messages": [
             {"role": "system", "content": "أنت حكم صارم ودقيق في مباريات كرة القدم."},
             {"role": "user", "content": prompt}
@@ -434,7 +434,7 @@ def ai_judge():
 
     for attempt in range(MAX_RETRIES):
         try:
-            # إضافة User-Agent لتخطي نظام حماية Cloudflare (حل مشكلة Error 403 / 1010)
+            # إضافة User-Agent لتخطي نظام حماية Cloudflare
             req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}",
