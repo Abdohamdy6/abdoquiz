@@ -1387,36 +1387,214 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 .line-solid-r { width:20px; height:4px; background:#ef4444; }
 
 /* ══════════════════════════════════════════ GOAL SORT ══ */
-#goal-sort-ui{display:none;width:100%;flex-direction:column;align-items:center;gap:10px;margin-top:12px;margin-bottom:8px;user-select:none;}
-.gs-match-header{width:100%;background:var(--surface2);border-radius:10px;padding:8px 14px;border-top:3px solid var(--accent);text-align:center;}
-.gs-match-title{font-size:15px;font-weight:700;color:white;margin-bottom:3px;}
+#goal-sort-ui{display:none;width:100%;flex-direction:column;align-items:center;gap:10px;margin-top:10px;margin-bottom:8px;user-select:none;}
+
+/* header */
+.gs-match-header{
+  width:100%;border-radius:14px;padding:10px 16px;text-align:center;
+  background:linear-gradient(135deg,rgba(108,99,255,.13),rgba(255,107,157,.08));
+  border:1px solid rgba(108,99,255,.25);
+  box-shadow:0 4px 20px rgba(108,99,255,.12), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(8px);
+}
+.gs-match-title{font-size:15px;font-weight:800;color:white;margin-bottom:4px;letter-spacing:.3px;}
 .gs-match-meta{font-size:11px;color:#aaa;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-.gs-score-badge{background:rgba(0,212,170,.12);border:1px solid rgba(0,212,170,.3);color:#00d4aa;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;}
-.gs-hint{font-size:12px;color:var(--text-dim);text-align:center;padding:4px 0 2px;}
-#gs-list{width:100%;display:flex;flex-direction:column;gap:8px;padding:2px 0;}
-.gs-card{display:flex;align-items:center;gap:10px;background:var(--surface2);border:2px solid var(--border);border-radius:12px;padding:10px 14px;cursor:grab;transition:border-color .2s,box-shadow .2s,transform .15s;touch-action:none;position:relative;will-change:transform;}
+.gs-score-badge{
+  background:rgba(0,212,170,.12);border:1px solid rgba(0,212,170,.35);
+  color:#00d4aa;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:800;
+  box-shadow:0 0 8px rgba(0,212,170,.15);
+}
+
+/* hint */
+.gs-hint{
+  font-size:11.5px;color:var(--text-dim);text-align:center;padding:3px 0;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.gs-hint::before,.gs-hint::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(108,99,255,.3),transparent);}
+
+/* drop zone ghost */
+#gs-drop-zone{
+  height:0;overflow:hidden;transition:height .2s cubic-bezier(.4,0,.2,1);
+  background:linear-gradient(135deg,rgba(108,99,255,.06),rgba(255,107,157,.04));
+  border:2px dashed rgba(108,99,255,.4);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(108,99,255,.5);font-size:12px;font-weight:700;
+}
+#gs-drop-zone.active{height:62px;}
+
+/* list */
+#gs-list{width:100%;display:flex;flex-direction:column;gap:6px;padding:2px 0;position:relative;}
+
+/* card */
+.gs-card{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(26,26,38,.7);
+  border:1.5px solid rgba(42,42,62,.8);
+  border-radius:13px;padding:9px 13px;
+  cursor:grab;
+  transition:border-color .18s,box-shadow .18s,transform .18s,background .18s,opacity .18s;
+  touch-action:none;position:relative;will-change:transform;
+  backdrop-filter:blur(6px);
+}
+.gs-card::before{
+  content:'';position:absolute;inset:0;border-radius:13px;opacity:0;
+  background:linear-gradient(135deg,rgba(108,99,255,.08),rgba(255,107,157,.05));
+  transition:opacity .18s;pointer-events:none;
+}
+.gs-card:hover::before{opacity:1;}
+.gs-card:hover{border-color:rgba(108,99,255,.4);transform:translateY(-1px);box-shadow:0 4px 16px rgba(108,99,255,.12);}
 .gs-card:active{cursor:grabbing;}
-.gs-card.gs-dragging{border-color:var(--accent);box-shadow:0 8px 28px rgba(108,99,255,.45);transform:scale(1.035);z-index:999;opacity:.92;}
-.gs-card.gs-over{border-color:var(--accent2);background:rgba(255,107,157,.08);}
-.gs-card.gs-correct{border-color:#00d4aa !important;background:rgba(0,212,170,.1) !important;animation:gs-correct-pop .45s cubic-bezier(.34,1.56,.64,1);}
-.gs-card.gs-wrong{border-color:#ef4444 !important;background:rgba(239,68,68,.1) !important;animation:gs-shake .4s ease;}
-@keyframes gs-correct-pop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
-@keyframes gs-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
-.gs-rank{min-width:28px;height:28px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--text-dim);flex-shrink:0;transition:all .3s;}
+
+/* dragging state */
+.gs-card.gs-dragging{
+  border-color:var(--accent) !important;
+  box-shadow:0 12px 40px rgba(108,99,255,.55),0 0 0 1px rgba(108,99,255,.3);
+  transform:scale(1.04) translateY(-2px) rotate(.4deg) !important;
+  z-index:999;opacity:.95;
+  background:rgba(108,99,255,.12) !important;
+}
+
+/* over (where it will drop) */
+.gs-card.gs-over{
+  border-color:rgba(108,99,255,.5) !important;
+  background:rgba(108,99,255,.06) !important;
+  box-shadow:0 0 0 3px rgba(108,99,255,.15) inset;
+}
+
+/* result states */
+.gs-card.gs-correct{
+  border-color:#00d4aa !important;
+  background:rgba(0,212,170,.08) !important;
+  animation:gs-correct-pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+.gs-card.gs-wrong{
+  border-color:#ef4444 !important;
+  background:rgba(239,68,68,.08) !important;
+  animation:gs-shake .42s ease;
+}
+
+@keyframes gs-correct-pop{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.05)}
+  65%{transform:scale(.98)}
+  100%{transform:scale(1)}
+}
+@keyframes gs-shake{
+  0%,100%{transform:translateX(0)}
+  18%{transform:translateX(-8px)}
+  36%{transform:translateX(8px)}
+  54%{transform:translateX(-5px)}
+  72%{transform:translateX(4px)}
+  86%{transform:translateX(-2px)}
+}
+
+/* rank badge */
+.gs-rank{
+  min-width:30px;height:30px;border-radius:50%;
+  background:rgba(42,42,62,.8);
+  border:1.5px solid rgba(60,60,90,.9);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--text-dim);
+  flex-shrink:0;transition:all .3s;font-family:'Cairo',sans-serif;
+}
+.gs-card.gs-correct .gs-rank{background:#0d3d2e;color:#4ade80;border-color:#00d4aa;}
+.gs-card.gs-wrong .gs-rank{background:#3d0d0d;color:#f87171;border-color:#ef4444;}
+
+/* info */
 .gs-info{flex:1;min-width:0;}
-.gs-scorer{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gs-scorer{font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .gs-assister{font-size:11px;color:var(--text-dim);margin-top:2px;}
-.gs-team-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;display:inline-block;}
-.gs-minute{min-width:48px;text-align:center;font-size:18px;font-weight:900;color:var(--text-dim);flex-shrink:0;transition:color .3s;}
-.gs-minute.gs-revealed{color:#f0b429;animation:gs-min-pop .5s cubic-bezier(.34,1.56,.64,1);}
-@keyframes gs-min-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
-.gs-handle{font-size:18px;color:var(--border);cursor:grab;padding:0 2px;flex-shrink:0;transition:color .2s;}
-.gs-card:hover .gs-handle{color:var(--accent);}
-.gs-card.gs-moving{transition:transform .55s cubic-bezier(.4,0,.2,1);pointer-events:none;}
-#gs-result{display:none;width:100%;text-align:center;font-size:15px;font-weight:700;padding:8px 12px;border-radius:10px;animation:fade-up .35s ease;}
-#gs-result.gs-full-correct{display:block;background:rgba(0,212,170,.15);border:1px solid #00d4aa;color:#00d4aa;}
-#gs-result.gs-partial{display:block;background:rgba(240,180,41,.12);border:1px solid #f0b429;color:#f0b429;}
-#gs-result.gs-all-wrong{display:block;background:rgba(239,68,68,.12);border:1px solid #ef4444;color:#ef4444;}
+.gs-team-badge{
+  font-size:10px;font-weight:700;padding:2px 9px;border-radius:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:130px;display:inline-block;margin-top:3px;
+}
+
+/* minute display */
+.gs-minute{
+  min-width:50px;text-align:center;font-size:18px;font-weight:900;
+  color:rgba(120,120,160,.6);flex-shrink:0;
+  transition:color .3s,text-shadow .3s;
+  font-family:'Cairo',sans-serif;
+}
+.gs-minute.gs-revealed{
+  color:#f0b429;
+  text-shadow:0 0 12px rgba(240,180,41,.5);
+  animation:gs-min-pop .55s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes gs-min-pop{
+  0%{transform:scale(.2) rotate(-10deg);opacity:0}
+  50%{transform:scale(1.3) rotate(2deg);opacity:1}
+  75%{transform:scale(.95) rotate(0deg)}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* handle */
+.gs-handle{
+  font-size:16px;color:rgba(60,60,90,.9);cursor:grab;
+  padding:0 3px;flex-shrink:0;transition:color .2s;
+  display:flex;flex-direction:column;gap:2px;align-items:center;
+}
+.gs-handle-dot{width:4px;height:4px;border-radius:50%;background:currentColor;}
+.gs-card:hover .gs-handle{color:rgba(108,99,255,.7);}
+
+/* moving card (FLIP animation) */
+.gs-card.gs-moving{transition:transform .5s cubic-bezier(.34,.05,.2,1.1);pointer-events:none;}
+
+/* result banner */
+#gs-result{
+  display:none;width:100%;text-align:center;
+  font-size:14px;font-weight:700;padding:10px 14px;border-radius:12px;
+  animation:gs-result-enter .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes gs-result-enter{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:none}}
+#gs-result.gs-full-correct{display:block;background:linear-gradient(135deg,rgba(0,212,170,.12),rgba(0,212,170,.06));border:1px solid rgba(0,212,170,.35);color:#00d4aa;box-shadow:0 0 20px rgba(0,212,170,.1);}
+#gs-result.gs-partial{display:block;background:linear-gradient(135deg,rgba(240,180,41,.1),rgba(240,180,41,.05));border:1px solid rgba(240,180,41,.35);color:#f0b429;box-shadow:0 0 20px rgba(240,180,41,.08);}
+#gs-result.gs-all-wrong{display:block;background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.05));border:1px solid rgba(239,68,68,.3);color:#ef4444;}
+
+/* ══════════════════════════════════════ JERSEY NUMBER ══ */
+#jersey-number-ui{display:none;width:100%;flex-direction:column;align-items:center;gap:14px;margin-top:8px;padding:4px 0;}
+.jn-context{
+  width:100%;text-align:center;
+  background:linear-gradient(135deg,rgba(108,99,255,.1),rgba(255,107,157,.06));
+  border:1px solid rgba(108,99,255,.2);border-radius:12px;padding:10px 16px;
+}
+.jn-context-team{font-size:16px;font-weight:900;color:white;letter-spacing:.5px;}
+.jn-context-season{font-size:12px;color:var(--text-dim);margin-top:3px;}
+.jn-jersey-wrap{position:relative;width:170px;height:190px;cursor:default;}
+.jn-jersey-svg{width:100%;height:100%;filter:drop-shadow(0 12px 28px rgba(0,0,0,.55));}
+.jn-number-area{
+  position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Cairo',sans-serif;font-size:54px;font-weight:900;
+  color:rgba(255,255,255,.15);
+  transition:all .5s cubic-bezier(.34,1.56,.64,1);
+  text-shadow:none;pointer-events:none;
+  letter-spacing:-2px;
+}
+.jn-number-area.revealed{
+  color:white;
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 20px rgba(255,255,255,.3);
+  animation:jn-num-pop .65s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes jn-num-pop{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(-15deg);opacity:0}
+  55%{transform:translate(-50%,-50%) scale(1.25) rotate(3deg);opacity:1}
+  78%{transform:translate(-50%,-50%) scale(.92) rotate(-1deg)}
+  100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}
+}
+.jn-name-bar{
+  position:absolute;bottom:10%;left:50%;transform:translateX(-50%);
+  font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;
+  color:rgba(255,255,255,.8);letter-spacing:2px;text-transform:uppercase;
+  white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis;text-align:center;
+}
+.jn-question-mark{
+  font-family:'Cairo',sans-serif;font-size:54px;font-weight:900;
+  color:rgba(255,255,255,.2);
+  transition:opacity .3s,transform .3s;
+}
+.jn-question-mark.hidden{opacity:0;transform:scale(.5);}
+.jn-hint{font-size:12px;color:var(--text-dim);text-align:center;}
 
 
 </style>
@@ -1995,7 +2173,7 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
           </div>
 
           <!-- GOAL SORT UI -->
-          <div id="goal-sort-ui" style="display:none; width:100%; flex-direction:column; align-items:center; gap:10px; margin-top:12px; margin-bottom:8px;">
+          <div id="goal-sort-ui" style="display:none; width:100%; flex-direction:column; align-items:center; gap:10px; margin-top:10px; margin-bottom:8px;">
             <div class="gs-match-header">
               <div class="gs-match-title" id="gs-title">-</div>
               <div class="gs-match-meta">
@@ -2003,9 +2181,21 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
                 <span class="gs-score-badge" id="gs-score">-</span>
               </div>
             </div>
-            <div class="gs-hint">اسحب الكارتات وعيد ترتيبها من الأقدم للأحدث ⬆️</div>
+            <div class="gs-hint">اسحب الكارتات وعيد ترتيبها من الأقدم للأحدث</div>
             <div id="gs-list"></div>
             <div id="gs-result"></div>
+          </div>
+
+          <!-- JERSEY NUMBER UI -->
+          <div id="jersey-number-ui" style="display:none; width:100%; flex-direction:column; align-items:center; gap:14px; margin-top:8px;">
+            <div class="jn-context">
+              <div class="jn-context-team" id="jn-team-name">-</div>
+              <div class="jn-context-season" id="jn-season">-</div>
+            </div>
+            <div class="jn-jersey-wrap" id="jn-jersey-wrap">
+              <!-- SVG filled by JS -->
+            </div>
+            <div class="jn-hint">ما هو رقم القميص؟ 👕</div>
           </div>
         </div>
         <div class="double-reveal-badge" id="double-badge">⚡ Double Points ⚡</div>
@@ -3267,7 +3457,7 @@ function updateMiniScore(bumpTeam) {
 function _openQuestionModal(isDouble, q, cat) {
   // ── GOAL SORT ──────────────────────────────────────────────────────
   if (q.type === 'goal_sort') {
-    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container']
+    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','jersey-number-ui']
       .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
     const gsUi = document.getElementById('goal-sort-ui');
     if (gsUi) gsUi.style.display = 'flex';
@@ -3310,6 +3500,47 @@ function _openQuestionModal(isDouble, q, cat) {
   // تحويل المسار للعبة التشكيلات
   if (q.type === 'lineup') {
     setupLineupGame(q);
+    document.getElementById('q-modal').classList.add('open');
+    return;
+  }
+
+  // ── JERSEY NUMBER ──────────────────────────────────────────────────
+  if (q.type === 'jersey_number') {
+    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui']
+      .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+    const jnUi = document.getElementById('jersey-number-ui');
+    if (jnUi) jnUi.style.display = 'flex';
+
+    document.getElementById('modal-cat-label').textContent = cat.category;
+    document.getElementById('modal-q-text').textContent    = q.q || 'ما هو رقم قميص هذا اللاعب؟ 👕';
+
+    setupJerseyNumber(q);
+
+    const pts   = isDouble ? q.points * 2 : q.points;
+    const badge = document.getElementById('modal-pts-badge');
+    badge.textContent      = `${pts} نقطة${isDouble ? ' ⚡' : ''}`;
+    badge.style.background = q.points===200?'rgba(79,142,247,.2)':q.points===400?'rgba(0,212,170,.2)':'rgba(255,215,0,.2)';
+    badge.style.color      = q.points===200?'#4f8ef7':q.points===400?'#00d4aa':'#ffd700';
+
+    const doubleBadge = document.getElementById('double-badge');
+    const modalBox    = document.querySelector('#q-modal .modal-box');
+    if (isDouble) { doubleBadge.classList.add('shown'); modalBox.classList.add('is-double'); }
+    else          { doubleBadge.classList.remove('shown'); modalBox.classList.remove('is-double'); }
+
+    document.getElementById('answer-section').classList.remove('visible');
+    document.getElementById('scoring-section').classList.remove('visible');
+    document.getElementById('answer-text').textContent = q.answer || q.a || '';
+    document.getElementById('btn-confirm').disabled = true;
+
+    updatePowerBanners(); updateMiniScore();
+    document.getElementById('phase-pre').style.display  = 'block';
+    document.getElementById('phase-main').style.display = 'none';
+    document.getElementById('phase-pass').style.display = 'none';
+    document.getElementById('timer-num').textContent    = '-';
+    document.getElementById('timer-label').textContent  = `سؤال ${state.teams[state.currentTurn].name}`;
+    document.getElementById('timer-team-indicator').textContent = '';
+    setTimerRing(60, 60, 'main');
+    refreshModalPowers(); buildScoringPlayers();
     document.getElementById('q-modal').classList.add('open');
     return;
   }
@@ -3742,6 +3973,11 @@ function skipToReveal() {
   const goalMapUi = document.getElementById('goal-map-ui');
   if (goalMapUi) goalMapUi.style.display = 'none';
 
+  // كشف رقم القميص
+  if (state.currentQ && state.currentQ.q.type === 'jersey_number') {
+    revealJerseyNumber(state.currentQ.q);
+  }
+
   // دعم مفتاح answer (خرائط الأهداف) إلى جانب مفتاح a العادي
   if (state.currentQ) {
     const cq = state.currentQ.q;
@@ -3952,7 +4188,7 @@ function showEndgameSequence() {
 
   // كاتيجوريز مؤهلة للعجلة والرهان (مفيهاش lineup أو globe أو goal_sort)
   const hasEligibleCatsForWheel = state.selectedCategories.some((c, ci) =>
-    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort')
+    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number')
   );
 
   const loserHasWager  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('finalWager')  && !state.finalWagerDone && hasEligibleCatsForWheel;
@@ -4285,7 +4521,7 @@ async function startFinalWager() {
   // Use selectedCategories which contains the actual file paths
   // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من الرهان الأخير
   const playedCats = state.selectedCategories
-    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort'))
+    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number'))
     .map(c => ({ file: c.file, name: c.name }));
 
   // Build map of in-game question indices per file to exclude them
@@ -4470,7 +4706,7 @@ function fwJudge(result) {
   setTimeout(() => {
     ov.classList.remove('active');
     const hasEligible = state.selectedCategories.some((c, ci) =>
-      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort')
+      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number')
     );
     const hasWheel = (state.powers[1].wheel || state.powers[2].wheel) && !state.wheelDone && hasEligible;
     setTimeout(hasWheel ? showWheelOrEnd : showEndGame, 400);
@@ -4733,7 +4969,7 @@ function drawCatWheel(rotationDeg) {
   const cx = canvas.width/2, cy = canvas.height/2, r = cx - 4;
   // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const cats = state.selectedCategories.filter((c, i) =>
-    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort')
+    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number')
   );
   const n = cats.length;
   const arc = (Math.PI * 2) / n;
@@ -4793,7 +5029,7 @@ function spinCatWheel() {
   // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const eligibleIndices = state.selectedCategories
     .map((c, i) => i)
-    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort'));
+    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number'));
   const n = eligibleIndices.length || state.selectedCategories.length;
   const randomPick = Math.floor(Math.random() * n);
   const catIdx = eligibleIndices[randomPick] ?? randomPick;
@@ -6948,18 +7184,23 @@ function gsRenderCards(q) {
   gsState.order.forEach((goalIdx, pos) => {
     const goal = q.goals[goalIdx];
     const tc   = goal.is_home ? '#4f8ef7' : '#f7614f';
-    const bg   = goal.is_home ? 'rgba(79,142,247,.2)' : 'rgba(247,97,79,.2)';
+    const bg   = goal.is_home ? 'rgba(79,142,247,.15)' : 'rgba(247,97,79,.15)';
+    const border = goal.is_home ? 'rgba(79,142,247,.35)' : 'rgba(247,97,79,.35)';
     const card = document.createElement('div');
     card.className       = 'gs-card';
     card.dataset.goalIdx = goalIdx;
     card.dataset.pos     = pos;
     card.innerHTML = `
-      <span class="gs-handle">⋮⋮</span>
+      <div class="gs-handle" title="اسحب">
+        <span class="gs-handle-dot"></span><span class="gs-handle-dot"></span>
+        <span class="gs-handle-dot"></span><span class="gs-handle-dot"></span>
+        <span class="gs-handle-dot"></span><span class="gs-handle-dot"></span>
+      </div>
       <div class="gs-rank">${pos + 1}</div>
       <div class="gs-info">
         <div class="gs-scorer">⚽ ${goal.scorer}</div>
         ${goal.assister ? `<div class="gs-assister">🎯 ${goal.assister}</div>` : ''}
-        <span class="gs-team-badge" style="background:${bg};color:${tc};border:1px solid ${tc}44;">${goal.team}</span>
+        <span class="gs-team-badge" style="background:${bg};color:${tc};border:1px solid ${border};">${goal.team}</span>
       </div>
       <div class="gs-minute" id="gs-min-${goalIdx}">??'</div>`;
     gsDragBind(card);
@@ -6976,26 +7217,53 @@ function gsDragBind(card) {
     card.classList.add('gs-dragging');
     card.setPointerCapture(e.pointerId);
 
+    // درو placeholder
+    let placeholder = document.createElement('div');
+    placeholder.className = 'gs-card';
+    placeholder.style.cssText = 'border-style:dashed;border-color:rgba(108,99,255,.3);background:rgba(108,99,255,.04);opacity:.5;pointer-events:none;height:' + card.offsetHeight + 'px;';
+    placeholder.dataset.isPlaceholder = '1';
+
+    let autoScrollId = null;
+    const list = document.getElementById('gs-list');
+
     const onMove = ev => {
       ev.preventDefault();
-      const list = document.getElementById('gs-list');
-      list.querySelectorAll('.gs-card').forEach(c => c.classList.remove('gs-over'));
-      let tp = gsState.order.length;
-      [...list.querySelectorAll('.gs-card:not(.gs-dragging)')].forEach(c => {
+      list.querySelectorAll('.gs-card:not(.gs-dragging):not([data-is-placeholder])').forEach(c => c.classList.remove('gs-over'));
+
+      // auto-scroll
+      const margin = 80;
+      const listRect = list.closest('.modal-box, .modal-content, .q-content') || document.body;
+      const scrollEl = card.closest('[style*="overflow"]') || document.querySelector('.modal-content') || document.querySelector('.modal-box') || document.body;
+      const vy = ev.clientY;
+      if (vy < margin) {
+        if (!autoScrollId) autoScrollId = setInterval(() => { scrollEl.scrollTop -= 6; }, 16);
+      } else if (vy > window.innerHeight - margin) {
+        if (!autoScrollId) autoScrollId = setInterval(() => { scrollEl.scrollTop += 6; }, 16);
+      } else {
+        clearInterval(autoScrollId); autoScrollId = null;
+      }
+
+      // حدد المكان
+      let newPos = gsState.order.length;
+      const others = [...list.querySelectorAll('.gs-card:not(.gs-dragging):not([data-is-placeholder])')];
+      for (const c of others) {
         const r = c.getBoundingClientRect();
-        if (ev.clientY < r.top + r.height / 2) { const p = parseInt(c.dataset.pos); if (p < tp) tp = p; }
-      });
-      const t = list.querySelector(`.gs-card[data-pos="${tp}"]`);
-      if (t && !t.classList.contains('gs-dragging')) t.classList.add('gs-over');
+        if (ev.clientY < r.top + r.height / 2) { newPos = parseInt(c.dataset.pos); break; }
+      }
+      const t = list.querySelector(`.gs-card[data-pos="${newPos}"]:not(.gs-dragging)`);
+      if (t) { t.classList.add('gs-over'); t.before(placeholder); }
+      else list.appendChild(placeholder);
     };
 
     const onUp = ev => {
+      clearInterval(autoScrollId);
       card.removeEventListener('pointermove', onMove);
       card.removeEventListener('pointerup',   onUp);
       card.removeEventListener('pointercancel', onUp);
-      const list = document.getElementById('gs-list');
       list.querySelectorAll('.gs-card').forEach(c => c.classList.remove('gs-over'));
+      if (placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
       card.classList.remove('gs-dragging');
+
       let newPos = gsState.order.length;
       const others = [...list.querySelectorAll('.gs-card:not(.gs-dragging)')];
       for (const c of others) {
@@ -7194,6 +7462,95 @@ function gsConfirmScore(pts) {
   checkGameOver();
 }
 
+// ════════════════════════════════════════════════════════
+// JERSEY NUMBER — فقرة أرقام القمصان
+// ════════════════════════════════════════════════════════
+function makeJerseySVG(color1, color2, accentColor, stripes, label) {
+  const c1 = color1 || '#1a3a6e';
+  const c2 = color2 || '#ffffff';
+  const ac = accentColor || c2;
+
+  // ألوان المناطق
+  let bodyFill    = c1;
+  let sleeveFill  = c2;
+  let collarFill  = ac;
+
+  // أنماط القميص
+  let bodyPattern = '';
+  let patternDef  = '';
+  if (stripes === 'vertical') {
+    patternDef = `<pattern id="jstripes" x="0" y="0" width="8" height="1" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="${c1}"/><rect x="4" width="4" height="1" fill="${c2}"/>
+    </pattern>`;
+    bodyFill = 'url(#jstripes)';
+  } else if (stripes === 'horizontal') {
+    patternDef = `<pattern id="jstripes" x="0" y="0" width="1" height="10" patternUnits="userSpaceOnUse">
+      <rect width="1" height="5" fill="${c1}"/><rect y="5" width="1" height="5" fill="${c2}"/>
+    </pattern>`;
+    bodyFill = 'url(#jstripes)';
+  } else if (stripes === 'diagonal') {
+    patternDef = `<pattern id="jstripes" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="10" x2="10" y2="0" stroke="${c2}" stroke-width="4"/>
+    </pattern>`;
+    bodyFill = c1; bodyPattern = `<path class="jsvg-body" d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="url(#jstripes)" opacity=".7"/>`;
+  }
+
+  return `<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" class="jn-jersey-svg">
+  <defs>
+    ${patternDef}
+    <filter id="jglow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="jsheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,.15)"/>
+      <stop offset="50%" stop-color="rgba(255,255,255,.04)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,.1)"/>
+    </linearGradient>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="24" cy="54" rx="16" ry="3" fill="rgba(0,0,0,.35)"/>
+  <!-- كم أيسر -->
+  <path d="M2,22 L8,13 L16,11 L13,24 Z" fill="${sleeveFill}" opacity=".9"/>
+  <!-- كم أيمن -->
+  <path d="M46,22 L40,13 L32,11 L35,24 Z" fill="${sleeveFill}" opacity=".9"/>
+  <!-- جسم القميص -->
+  <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="${bodyFill}"/>
+  ${bodyPattern}
+  <!-- الياقة -->
+  <path d="M18,6 Q24,11 30,6 Q27,3 24,3 Q21,3 18,6 Z" fill="${collarFill}"/>
+  <!-- بريق -->
+  <path d="M8,13 L13,10 Q18,5 24,6 Q30,5 35,10 L40,13 L46,22 L35,24 L35,48 L13,48 L13,24 L2,22 Z" fill="url(#jsheen)"/>
+  <!-- اسم اللاعب -->
+  ${label ? `<text x="24" y="44" text-anchor="middle" font-family="Cairo,sans-serif" font-size="4.5" font-weight="900" fill="${ac}" opacity=".85" letter-spacing="1">${label.toUpperCase().substring(0,12)}</text>` : ''}
+</svg>`;
+}
+
+function setupJerseyNumber(q) {
+  const ui = document.getElementById('jersey-number-ui');
+  if (!ui) return;
+
+  document.getElementById('jn-team-name').textContent   = q.player_info?.team   || q.match_info?.team || '';
+  document.getElementById('jn-season').textContent      = q.player_info?.season || q.match_info?.season || '';
+
+  const wrap = document.getElementById('jn-jersey-wrap');
+  const color1 = q.player_info?.color1 || '#1a3a8c';
+  const color2 = q.player_info?.color2 || '#ffffff';
+  const accent = q.player_info?.accent || color2;
+  const stripes= q.player_info?.stripes|| 'solid';
+  const label  = q.player_info?.player_name_short || q.player_info?.player || '';
+
+  wrap.innerHTML = makeJerseySVG(color1, color2, accent, stripes, label) +
+    `<div class="jn-number-area" id="jn-num-display">?</div>`;
+}
+
+function revealJerseyNumber(q) {
+  const numEl = document.getElementById('jn-num-display');
+  if (!numEl) return;
+  const num = q.answer || q.a || '?';
+  numEl.textContent = num;
+  numEl.classList.add('revealed');
+  if (typeof SFX !== 'undefined') SFX.play('double');
+  if (typeof spawnParticles === 'function')
+    spawnParticles(window.innerWidth/2, window.innerHeight*0.45, '#ffd700', 35);
+}
 
 </script>
 <!-- ═══════════════════════════════════════════════════════
