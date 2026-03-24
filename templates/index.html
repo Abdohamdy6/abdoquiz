@@ -3455,6 +3455,8 @@ function updateMiniScore(bumpTeam) {
 // QUESTION MODAL
 // ============================================================
 function _openQuestionModal(isDouble, q, cat) {
+  // سطر التنظيف الشامل: يخفي كل الواجهات المخصصة قبل عرض السؤال الجديد
+  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
   // ── GOAL SORT ──────────────────────────────────────────────────────
   if (q.type === 'goal_sort') {
     ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','jersey-number-ui']
