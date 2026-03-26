@@ -863,6 +863,29 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
 .btn-confirm-score:hover:not(:disabled) { filter:brightness(1.1); transform:translateY(-1px); }
 .btn-confirm-score:disabled { opacity:.4; cursor:not-allowed; transform:none; }
 
+
+
+/* ========== GUESS THE DIAGNOSIS ========== */
+#diagnosis-ui { display:none; width:100%; flex-direction:column; gap:12px; margin-top:8px; }
+#diagnosis-ui.shown { display:flex; }
+.diagnosis-team-pill { align-self:center; padding:6px 18px; border-radius:20px; font-size:13px; font-weight:800; }
+.diagnosis-case-card { background:linear-gradient(135deg,rgba(108,99,255,.12),rgba(255,107,157,.06)); border:1px solid rgba(108,99,255,.25); border-radius:16px; padding:14px; }
+.diagnosis-case-title { font-size:11px; color:var(--text-dim); letter-spacing:2px; margin-bottom:6px; }
+.diagnosis-progress { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--text-dim); }
+.diagnosis-current-points { font-weight:900; color:var(--gold); }
+.diagnosis-clues { display:flex; flex-direction:column; gap:8px; }
+.diagnosis-clue { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:12px 14px; line-height:1.7; font-size:14px; }
+.diagnosis-clue.current { border-color:rgba(255,215,0,.45); box-shadow:0 0 0 1px rgba(255,215,0,.15) inset; }
+.diagnosis-answer-row { display:flex; gap:8px; }
+.diagnosis-answer-row .input-field { margin-bottom:0; flex:1; }
+.diagnosis-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.diagnosis-hint { font-size:12px; color:var(--text-dim); text-align:center; }
+.diagnosis-result { display:none; text-align:center; padding:12px 14px; border-radius:12px; font-weight:700; }
+.diagnosis-result.shown { display:block; }
+.diagnosis-result.ok { background:rgba(0,212,170,.1); border:1px solid rgba(0,212,170,.3); color:var(--accent3); }
+.diagnosis-result.bad { background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.3); color:var(--card-red); }
+@media (max-width: 768px) { .diagnosis-answer-row { flex-direction:column; } }
+
 /* ========== POWER ACTIVATION MODAL ========== */
 .power-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:1100; justify-content:center; align-items:center; padding: 16px; }
 .power-modal.open { display:flex; }
@@ -2342,6 +2365,30 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
         </div>
       </div>
 
+
+
+      <div id="diagnosis-ui">
+        <div class="diagnosis-team-pill" id="diagnosis-team-pill">دور الفريق</div>
+        <div class="diagnosis-case-card">
+          <div class="diagnosis-case-title">CASE PRESENTATION</div>
+          <div class="diagnosis-progress">
+            <span id="diagnosis-progress-text">Clue 1 / 3</span>
+            <span class="diagnosis-current-points" id="diagnosis-current-points">200 نقطة</span>
+          </div>
+        </div>
+        <div class="diagnosis-clues" id="diagnosis-clues"></div>
+        <div class="diagnosis-answer-row">
+          <input type="text" id="diagnosis-guess-input" class="input-field" placeholder="اكتب التشخيص هنا...">
+          <button class="btn-primary" id="diagnosis-guess-btn" style="max-width:170px;margin:0;" onclick="submitDiagnosisGuess()">تأكيد</button>
+        </div>
+        <div class="diagnosis-actions">
+          <button class="btn-modal btn-start-timer" id="diagnosis-start-btn" onclick="startDiagnosisClueTimer()">⏱ بدأ الوقت</button>
+          <button class="btn-modal btn-reveal" onclick="finishDiagnosisRound(false, true)">إنهاء السؤال</button>
+        </div>
+        <div class="diagnosis-hint" id="diagnosis-hint">كل محاولة خاطئة تكشف clue جديدة وتقلل النقاط.</div>
+        <div class="diagnosis-result" id="diagnosis-result"></div>
+      </div>
+
       <div class="answer-section" id="answer-section">
         <div class="answer-label">الإجابة الصحيحة</div>
         <div class="answer-text" id="answer-text">-</div>
@@ -2588,6 +2635,20 @@ let state = {
   timerPhase: null,
   selectedWinner: null,
   currentTurn: 1,
+};
+
+
+
+let diagnosisState = {
+  active: false,
+  q: null,
+  cat: null,
+  isDouble: false,
+  currentClueIndex: 0,
+  currentValue: 0,
+  timeLeft: 0,
+  interval: null,
+  isJudging: false,
 };
 
 // ============================================================
@@ -3074,6 +3135,18 @@ function buildGameBoard(fogMode) {
           </button>
         </div>`;
       });
+    } else if (cat.questions.length > 0 && cat.questions[0].type === 'diagnosis_clues') {
+      [200,400,600].forEach((pts) => {
+        const qObj = cat.questions.find(q => q.points === pts);
+        if (!qObj) return;
+        const idx = cat.questions.findIndex(x => x.index === qObj.index);
+        const doneClass = qObj.isDone ? ' done done-nobody' : '';
+        armsHTML += `<div class="q-pair" style="width:100%; margin-bottom:6px;">
+          <button class="q-btn pts-${pts}${doneClass}" id="qbtn-${ci}-${idx}" onclick="openQuestion(${ci},${idx})" style="width:100%;">
+            <span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span>
+          </button>
+        </div>`;
+      });
     } else {
       // NORMAL MODE: 6 buttons
       const q200 = cat.questions.filter(q=>q.points===200);
@@ -3541,10 +3614,10 @@ function updateMiniScore(bumpTeam) {
 // ============================================================
 function _openQuestionModal(isDouble, q, cat) {
   // سطر التنظيف الشامل: يخفي كل الواجهات المخصصة قبل عرض السؤال الجديد
-  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui','diagnosis-ui'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
   // ── GOAL SORT ──────────────────────────────────────────────────────
   if (q.type === 'goal_sort') {
-    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','jersey-number-ui']
+    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','jersey-number-ui','diagnosis-ui']
       .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
     const gsUi = document.getElementById('goal-sort-ui');
     if (gsUi) gsUi.style.display = 'flex';
@@ -3593,7 +3666,7 @@ function _openQuestionModal(isDouble, q, cat) {
 
   // ── JERSEY NUMBER ──────────────────────────────────────────────────
   if (q.type === 'jersey_number') {
-    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui']
+    ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','diagnosis-ui']
       .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
     const jnUi = document.getElementById('jersey-number-ui');
     if (jnUi) jnUi.style.display = 'flex';
@@ -4371,11 +4444,23 @@ function openQuestion(catIndex, qIndex) {
   const cat = state.gameData[catIndex];
   const q = cat.questions[qIndex];
   const isLineup = q.type === 'lineup';
+  const isDiagnosis = q.type === 'diagnosis_clues';
 
   // ─── GLOBE ROUND ───
   if (q.type === 'globe') {
     state.currentQ = {catIndex, qIndex, q, cat, isDouble: false, btnEl: btn};
     openGlobeRound(q, catIndex, qIndex, btn);
+    return;
+  }
+
+  const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qIndex;
+
+  if (isDiagnosis) {
+    if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
+    state.currentQ = {catIndex, qIndex, q, cat, isDouble, btnEl: btn};
+    state.selectedWinner = null;
+    if (isDouble) showDoubleDrama(() => openDiagnosisRound(isDouble, q, cat));
+    else { SFX.play('open'); openDiagnosisRound(isDouble, q, cat); }
     return;
   }
 
@@ -4389,8 +4474,6 @@ function openQuestion(catIndex, qIndex) {
     _openQuestionModal(false, q, cat);
     return;
   }
-
-  const isDouble = state.doubleInfo && state.doubleInfo.cat_index===catIndex && state.doubleInfo.q_index===qIndex;
 
   // Handle dictator: if pending, only the forcing team can click (they choose for opponent)
   if (state.dictatorPending) {
@@ -6361,8 +6444,140 @@ function switchLineupTurn() {
   }
 }
 
+// ============================================================
+// GUESS THE DIAGNOSIS
+// ============================================================
+function openDiagnosisRound(isDouble, q, cat) {
+  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.style.display = 'none';
+  });
+  document.getElementById('phase-pre').style.display = 'none';
+  document.getElementById('phase-main').style.display = 'none';
+  document.getElementById('phase-pass').style.display = 'none';
+  document.getElementById('timer-row').style.display = 'none';
+  document.getElementById('answer-section').style.display = 'none';
+  document.getElementById('scoring-section').style.display = 'none';
+  document.getElementById('active-power-banner').classList.remove('shown');
+  diagnosisState.active = true;
+  diagnosisState.q = q;
+  diagnosisState.cat = cat;
+  diagnosisState.isDouble = !!isDouble;
+  diagnosisState.currentClueIndex = 0;
+  diagnosisState.currentValue = (q.clue_values?.[0] || q.points) * (isDouble ? 2 : 1);
+  diagnosisState.timeLeft = q.time_per_clue || 18;
+  diagnosisState.isJudging = false;
+  clearInterval(diagnosisState.interval);
+  document.getElementById('modal-cat-label').textContent = cat.category;
+  document.getElementById('modal-q-text').textContent = q.q || 'What is the most likely diagnosis?';
+  const badge = document.getElementById('modal-pts-badge');
+  badge.textContent = `${q.points}${isDouble ? ' ⚡' : ''} نقطة`;
+  badge.style.background = q.points===200?'rgba(79,142,247,.2)':q.points===400?'rgba(0,212,170,.2)':'rgba(255,215,0,.2)';
+  badge.style.color = q.points===200?'#4f8ef7':q.points===400?'#00d4aa':'#ffd700';
+  const doubleBadge = document.getElementById('double-badge');
+  const modalBox = document.querySelector('#q-modal .modal-box');
+  if (isDouble) { doubleBadge.classList.add('shown'); modalBox.classList.add('is-double'); }
+  else { doubleBadge.classList.remove('shown'); modalBox.classList.remove('is-double'); }
+  updateMiniScore();
+  renderDiagnosisState();
+  document.getElementById('diagnosis-ui').classList.add('shown');
+  document.getElementById('q-modal').classList.add('open');
+  setTimeout(() => document.getElementById('diagnosis-guess-input')?.focus(), 50);
+}
+function renderDiagnosisState() {
+  const q = diagnosisState.q; if (!q) return;
+  const team = state.currentTurn;
+  const teamPill = document.getElementById('diagnosis-team-pill');
+  teamPill.textContent = `دور ${state.teams[team].name}`;
+  teamPill.className = `diagnosis-team-pill ${team===1?'turn-indicator t1':'turn-indicator t2'}`;
+  document.getElementById('diagnosis-progress-text').textContent = `Clue ${diagnosisState.currentClueIndex + 1} / ${q.clues.length}`;
+  document.getElementById('diagnosis-current-points').textContent = `${diagnosisState.currentValue} نقطة`;
+  const cluesWrap = document.getElementById('diagnosis-clues');
+  cluesWrap.innerHTML = '';
+  q.clues.slice(0, diagnosisState.currentClueIndex + 1).forEach((clue, idx) => {
+    const div = document.createElement('div');
+    div.className = `diagnosis-clue${idx === diagnosisState.currentClueIndex ? ' current' : ''}`;
+    div.innerHTML = `<strong style="color:var(--gold)">Clue ${idx + 1}:</strong> ${clue}`;
+    cluesWrap.appendChild(div);
+  });
+  document.getElementById('diagnosis-guess-input').value = '';
+  document.getElementById('diagnosis-start-btn').style.display = 'inline-flex';
+  const res = document.getElementById('diagnosis-result');
+  res.className = 'diagnosis-result';
+  res.textContent = '';
+  document.getElementById('diagnosis-hint').textContent = `لديك ${(q.time_per_clue || 18)} ثانية قبل الانتقال للـ clue التالية.`;
+}
+function startDiagnosisClueTimer() {
+  clearInterval(diagnosisState.interval);
+  diagnosisState.timeLeft = diagnosisState.q.time_per_clue || 18;
+  document.getElementById('diagnosis-start-btn').style.display = 'none';
+  document.getElementById('diagnosis-hint').textContent = `⏳ الوقت المتبقي: ${diagnosisState.timeLeft} ثانية`;
+  diagnosisState.interval = setInterval(() => {
+    diagnosisState.timeLeft--;
+    document.getElementById('diagnosis-hint').textContent = `⏳ الوقت المتبقي: ${diagnosisState.timeLeft} ثانية`;
+    if (diagnosisState.timeLeft <= 0) { clearInterval(diagnosisState.interval); advanceDiagnosisClue(true); }
+  }, 1000);
+}
+function advanceDiagnosisClue(timedOut = false) {
+  clearInterval(diagnosisState.interval);
+  const q = diagnosisState.q; const maxIdx = q.clues.length - 1;
+  if (diagnosisState.currentClueIndex >= maxIdx) { finishDiagnosisRound(false, false); return; }
+  diagnosisState.currentClueIndex++;
+  diagnosisState.currentValue = ((q.clue_values?.[diagnosisState.currentClueIndex]) || Math.round(q.points / 2)) * (diagnosisState.isDouble ? 2 : 1);
+  renderDiagnosisState();
+  const res = document.getElementById('diagnosis-result');
+  res.className = 'diagnosis-result shown bad';
+  res.textContent = timedOut ? 'انتهى الوقت — انتقلت للـ clue التالية.' : 'إجابة غير صحيحة — clue جديدة.';
+}
+async function submitDiagnosisGuess() {
+  const inputEl = document.getElementById('diagnosis-guess-input');
+  const btn = document.getElementById('diagnosis-guess-btn');
+  const guess = inputEl.value.trim();
+  if (!guess || diagnosisState.isJudging) return;
+  diagnosisState.isJudging = true;
+  clearInterval(diagnosisState.interval);
+  inputEl.disabled = true; btn.disabled = true; btn.textContent = 'جاري التحكيم...';
+  try {
+    const response = await fetch('/api/gemini-judge', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authData.token }, body: JSON.stringify({ judge_mode: 'diagnosis', guess, remaining: diagnosisState.q.accepted_answers?.length ? diagnosisState.q.accepted_answers : [diagnosisState.q.a] }) });
+    const data = await response.json();
+    if (!response.ok || data.error) throw new Error(data.error || 'Server error');
+    const aiResponse = (data.result || '').trim();
+    if (aiResponse !== 'NO') finishDiagnosisRound(true, false, aiResponse); else advanceDiagnosisClue(false);
+  } catch (e) {
+    showToast('حصل خطأ في التحكيم', 'var(--accent2)');
+    document.getElementById('diagnosis-start-btn').style.display = 'inline-flex';
+  } finally {
+    diagnosisState.isJudging = false; inputEl.disabled = false; btn.disabled = false; btn.textContent = 'تأكيد';
+  }
+}
+function finishDiagnosisRound(correct, forcedNoPoints = false, matchedAnswer = '') {
+  clearInterval(diagnosisState.interval);
+  const cq = state.currentQ; if (!cq) return;
+  const team = state.currentTurn; const btn = cq.btnEl; const q = diagnosisState.q;
+  let pts = 0;
+  if (correct && !forcedNoPoints) {
+    pts = diagnosisState.currentValue;
+    state.scores[team] += pts;
+    document.getElementById(`score-team${team}`).textContent = state.scores[team];
+    animateScoreEl(team); updateMiniScore(team); SFX.play('score'); flashScreen(team===1?'var(--team1)':'var(--team2)');
+    showToast(`✅ ${matchedAnswer || q.a} — +${pts} نقطة`, team===1?'var(--team1)':'var(--team2)');
+    if (btn) { btn.classList.add('done', `done-t${team}`); btn.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">+${pts}</span></span>`; }
+  } else {
+    showToast(`❌ انتهت الحالة — الإجابة: ${q.a}`, 'var(--accent2)');
+    if (btn) markBtnNobody(btn);
+  }
+  state.gameData[cq.catIndex].questions[cq.qIndex].isDone = true;
+  const key = `${cq.catIndex}-${cq.qIndex}`;
+  state.questionAnswers[key] = { team: correct ? team : 0, playerName: null, pts };
+  state.currentTurn = team === 1 ? 2 : 1;
+  state.activePower = null; state.mutedPlayer = null; state.dictatorPending = null; diagnosisState.active = false;
+  document.getElementById('diagnosis-ui').classList.remove('shown');
+  document.getElementById('q-modal').classList.remove('open');
+  saveGameState(); updateTurnIndicator(); updatePowerBanners(); checkGameOver();
+}
+
 // دالة التحكيم الذكية عبر Gemini AI
 async function checkLineupGuessAI() {
+
   const inputEl = document.getElementById('lineup-guess-input');
   const btn = document.getElementById('lineup-guess-btn');
   const guess = inputEl.value.trim();
