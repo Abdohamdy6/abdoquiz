@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الرهان السري 💸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--border:#2a2a3e;
+  --pink:#ec4899;--gold:#ffd700;--text:#e8e8f0;--dim:#7a7a9a;
+  --green:#00d4aa;--red:#ef4444;--blue:#4f8ef7;--orange:#f7614f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:24px 20px;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(236,72,153,.1) 0%,transparent 65%);}
+.card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:28px 24px;text-align:center;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--pink),#a855f7);}
+.logo{font-family:'Tajawal',sans-serif;font-size:13px;font-weight:900;
+  color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;}
+.big-icon{font-size:52px;margin-bottom:10px;display:block;
+  animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.team-badge{display:inline-block;padding:5px 18px;border-radius:20px;font-size:13px;
+  font-weight:700;margin-bottom:8px;border:1px solid;}
+.team-badge.t1{background:rgba(79,142,247,.15);border-color:rgba(79,142,247,.4);color:var(--blue);}
+.team-badge.t2{background:rgba(247,97,79,.15);border-color:rgba(247,97,79,.4);color:var(--orange);}
+h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--pink);margin-bottom:6px;}
+.sub{color:var(--dim);font-size:13px;margin-bottom:20px;line-height:1.6;}
+.score-row{display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--surface2);border-radius:12px;padding:9px 16px;margin-bottom:18px;}
+.score-lbl{font-size:12px;color:var(--dim);}
+.score-val{font-size:24px;font-weight:900;color:var(--gold);}
+.field{margin-bottom:16px;text-align:right;}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:7px;}
+.num-input{width:100%;background:var(--surface2);border:2px solid var(--border);
+  border-radius:12px;padding:14px;color:var(--text);font-family:'Cairo',sans-serif;
+  font-size:28px;font-weight:900;text-align:center;outline:none;
+  transition:border-color .3s,box-shadow .3s;-moz-appearance:textfield;}
+.num-input::-webkit-outer-spin-button,.num-input::-webkit-inner-spin-button{-webkit-appearance:none;}
+.num-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(236,72,153,.12);}
+.text-input{width:100%;background:var(--surface2);border:2px solid var(--border);
+  border-radius:12px;padding:13px 15px;color:var(--text);font-family:'Cairo',sans-serif;
+  font-size:17px;font-weight:700;outline:none;transition:border-color .3s,box-shadow .3s;
+  resize:none;min-height:70px;}
+.text-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(236,72,153,.12);}
+.quick-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;}
+.qbtn{padding:6px 13px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);
+  color:var(--dim);font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .2s;}
+.qbtn:hover{border-color:var(--pink);color:var(--pink);background:rgba(236,72,153,.07);}
+.q-box{background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;
+  padding:16px;margin-bottom:16px;text-align:right;}
+.q-cat{font-size:11px;color:var(--pink);letter-spacing:1px;margin-bottom:6px;font-weight:700;}
+.q-text{font-size:17px;font-weight:700;line-height:1.55;color:var(--text);}
+.q-img{width:100%;max-height:200px;object-fit:contain;border-radius:10px;
+  margin-top:10px;border:1px solid var(--border);}
+.fpl-mini{background:linear-gradient(135deg,#1d3461,#0f2040);border-radius:12px;
+  padding:12px;margin-top:10px;direction:ltr;text-align:left;}
+.fpl-mini-header{display:flex;justify-content:space-between;font-size:11px;
+  font-weight:700;color:#94a3b8;margin-bottom:8px;}
+.fpl-mini-pts{font-size:30px;font-weight:900;color:var(--green);text-align:center;margin-bottom:8px;}
+.fpl-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.fpl-mini-stat{background:rgba(255,255,255,.05);border-radius:7px;padding:5px;text-align:center;}
+.fpl-mini-val{font-size:16px;font-weight:900;color:white;}
+.fpl-mini-lbl{font-size:9px;color:#94a3b8;margin-top:1px;}
+.fut-mini{background:linear-gradient(135deg,#f9d976 0%,#e9b646 30%,#fff2a8 50%,#e9b646 70%,#f9d976 100%);
+  border-radius:12px;padding:14px;margin-top:10px;direction:ltr;color:#3e2804;
+  box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 10px rgba(255,255,255,.5);}
+.fut-mini-version{font-size:11px;font-weight:900;letter-spacing:1px;text-align:center;
+  border-bottom:1px solid rgba(62,40,4,.2);padding-bottom:6px;margin-bottom:8px;}
+.fut-mini-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.fut-mini-ovr{font-size:36px;font-weight:900;line-height:1;}
+.fut-mini-pos{font-size:14px;font-weight:700;color:#5a3a00;}
+.fut-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:13px;font-weight:800;}
+.fut-mini-stat{display:flex;gap:4px;align-items:center;}
+.fut-mini-stat span:last-child{font-size:11px;font-weight:400;}
+.steps{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .3s;}
+.step-dot.active{background:var(--pink);box-shadow:0 0 6px var(--pink);transform:scale(1.3);}
+.step-dot.done{background:var(--green);}
+.btn{width:100%;padding:14px;border-radius:13px;border:none;
+  background:linear-gradient(135deg,var(--pink),#a855f7);color:white;
+  font-family:'Cairo',sans-serif;font-size:17px;font-weight:900;
+  cursor:pointer;transition:all .3s;box-shadow:0 4px 18px rgba(236,72,153,.35);margin-top:4px;}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(236,72,153,.45);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-out{background:transparent;border:2px solid var(--border);color:var(--dim);
+  box-shadow:none;font-size:14px;padding:11px;}
+.btn-out:hover:not(:disabled){border-color:var(--pink);color:var(--pink);}
+.waiting-dots{display:flex;justify-content:center;gap:8px;margin:18px 0;}
+.wd{width:10px;height:10px;border-radius:50%;background:var(--pink);
+  animation:wd-b 1.4s ease-in-out infinite;}
+.wd:nth-child(2){animation-delay:.2s;}.wd:nth-child(3){animation-delay:.4s;}
+@keyframes wd-b{0%,80%,100%{transform:scale(.6);opacity:.4;}40%{transform:scale(1);opacity:1;}}
+.done-card{background:rgba(0,212,170,.06);border:2px solid rgba(0,212,170,.25);
+  border-radius:14px;padding:18px;margin-top:14px;}
+.done-row{display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.done-row:last-child{border-bottom:none;}
+.done-team{font-size:13px;font-weight:700;}
+.done-wager{font-size:22px;font-weight:900;color:var(--gold);}
+.err-box{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);
+  border-radius:11px;padding:14px;color:var(--red);font-size:13px;}
+[data-state]{display:none;}
+[data-state].show{display:block;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Hamdy Quiz</div>
+
+  <!-- LOADING -->
+  <div data-state="loading" class="show">
+    <span class="big-icon">⏳</span>
+    <h1>جاري التحميل…</h1>
+  </div>
+
+  <!-- ENTRY -->
+  <div data-state="entry">
+    <span class="big-icon">💸</span>
+    <h1>الرهان السري</h1>
+    <p class="sub">ادخل كود الجلسة واختر فريقك</p>
+    <div class="field">
+      <label>كود الجلسة</label>
+      <input class="num-input" id="entry-code" type="text" maxlength="8"
+        placeholder="XXXXXXXX" style="font-size:20px;letter-spacing:4px;text-transform:uppercase;">
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <button class="btn btn-out" style="flex:1;" onclick="selectTeam(1)">فريق ١</button>
+      <button class="btn btn-out" style="flex:1;" onclick="selectTeam(2)">فريق ٢</button>
+    </div>
+    <div id="entry-err" style="color:var(--red);font-size:12px;margin-bottom:10px;display:none;"></div>
+    <button class="btn" onclick="loadSession()">تحميل ▶</button>
+  </div>
+
+  <!-- STEP 1: WAGER -->
+  <div data-state="wager">
+    <div class="steps">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+    <span class="big-icon">💸</span>
+    <div class="team-badge" id="badge-w">فريق ١</div>
+    <h1>راهن بكام؟</h1>
+    <p class="sub">مش حد تاني هيشوف رهانك دلوقتي</p>
+    <div class="score-row">
+      <span class="score-lbl">نقاطك الحالية</span>
+      <span class="score-val" id="score-w">0</span>
+    </div>
+    <div class="field">
+      <label>رهانك — الحد الأقصى <span id="max-lbl">1000</span> نقطة</label>
+      <input class="num-input" id="wager-val" type="number" min="0" placeholder="0">
+    </div>
+    <div class="quick-row" id="quick-row"></div>
+    <button class="btn" onclick="goToQuestion()">التالي — اكتب إجابتك ←</button>
+  </div>
+
+  <!-- STEP 2: QUESTION + ANSWER -->
+  <div data-state="question">
+    <div class="steps">
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+    </div>
+    <div class="team-badge" id="badge-q">فريق ١</div>
+    <h1 style="margin-bottom:4px;">السؤال</h1>
+    <p class="sub" style="margin-bottom:14px;">اقرأ السؤال واكتب إجابتك في سر</p>
+    <div class="q-box">
+      <div class="q-cat" id="q-cat"></div>
+      <div class="q-text" id="q-text">السؤال</div>
+      <img id="q-img" src="" alt="" style="display:none;" class="q-img">
+      <div id="q-fpl" style="display:none;"></div>
+      <div id="q-fut" style="display:none;"></div>
+    </div>
+    <div class="field">
+      <label>إجابتك (في سر 🤫)</label>
+      <textarea class="text-input" id="answer-val" placeholder="اكتب إجابتك هنا…" rows="3"></textarea>
+    </div>
+    <button class="btn" id="btn-submit" onclick="submitAll()">تأكيد الرهان والإجابة 🔒</button>
+    <button class="btn btn-out" style="margin-top:8px;" onclick="setState('wager')">← رجوع للرهان</button>
+  </div>
+
+  <!-- STEP 3: WAITING -->
+  <div data-state="waiting">
+    <div class="steps">
+      <div class="step-dot done"></div>
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+    </div>
+    <span class="big-icon">🔒</span>
+    <h1>تم الإرسال!</h1>
+    <p class="sub">رهانك وإجابتك اتحفظوا — بنستنى الفريق التاني…</p>
+    <div class="waiting-dots"><div class="wd"></div><div class="wd"></div><div class="wd"></div></div>
+    <p style="font-size:11px;color:var(--dim);">الشاشة هتتحدث تلقائياً لما الفريق التاني يجاوب</p>
+  </div>
+
+  <!-- DONE -->
+  <div data-state="done">
+    <span class="big-icon">🎉</span>
+    <h1>الهوست شايف الإجابات!</h1>
+    <p class="sub">الهوست بيحكم دلوقتي على شاشة اللعبة</p>
+    <div class="done-card" id="done-card"></div>
+    <p style="font-size:11px;color:var(--dim);margin-top:12px;">استنوا النتيجة على الشاشة الرئيسية</p>
+  </div>
+
+  <!-- ERROR -->
+  <div data-state="error">
+    <span class="big-icon">❌</span>
+    <h1>خطأ</h1>
+    <div class="err-box" id="err-msg">حدث خطأ</div>
+    <button class="btn" style="margin-top:14px;" onclick="location.reload()">حاول تاني</button>
+  </div>
+</div>
+
+<script>
+let sessionId=null, teamNum=null, maxWager=1000, sessionData=null, pollInt=null, entryTeam=null;
+
+function setState(name) {
+  document.querySelectorAll('[data-state]').forEach(el =>
+    el.classList.toggle('show', el.dataset.state === name));
+}
+
+function selectTeam(t) {
+  entryTeam = t;
+  document.querySelectorAll('[data-state="entry"] .btn-out').forEach((b,i) => {
+    b.style.borderColor = (i+1===t) ? 'var(--pink)' : '';
+    b.style.color       = (i+1===t) ? 'var(--pink)' : '';
+  });
+}
+
+async function loadSession() {
+  const code = document.getElementById('entry-code').value.trim().toUpperCase();
+  const err  = document.getElementById('entry-err');
+  err.style.display = 'none';
+  if (code.length < 6) { err.textContent='أدخل الكود الصح'; err.style.display='block'; return; }
+  if (!entryTeam)      { err.textContent='اختر رقم فريقك'; err.style.display='block'; return; }
+  sessionId = code; teamNum = entryTeam;
+  setState('loading');
+  await fetchAndSetup();
+}
+
+async function fetchAndSetup() {
+  try {
+    const res  = await fetch(`/api/wager/status/${sessionId}`);
+    if (!res.ok) throw new Error('الجلسة غير موجودة');
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    sessionData = data;
+    maxWager    = data.max_wager || 1000;
+    if (data.both_answered) { showDone(data); return; }
+    const myReady = teamNum===1 ? data.team1_ready : data.team2_ready;
+    if (myReady) { startPolling(); setState('waiting'); return; }
+    setupWagerForm(data);
+  } catch(e) { showError(e.message); }
+}
+
+function setupWagerForm(data) {
+  const score = teamNum===1 ? data.team1_score : data.team2_score;
+  const name  = teamNum===1 ? data.team1_name  : data.team2_name;
+  const badge = document.getElementById('badge-w');
+  badge.textContent = name;
+  badge.className   = `team-badge t${teamNum}`;
+  document.getElementById('score-w').textContent = score;
+  document.getElementById('max-lbl').textContent = maxWager.toLocaleString('ar-EG');
+  document.getElementById('wager-val').max = maxWager;
+  const row = document.getElementById('quick-row');
+  row.innerHTML = '';
+  [{l:'٠',v:0},{l:'٢٥٪',v:Math.floor(maxWager*.25)},{l:'٥٠٪',v:Math.floor(maxWager*.5)},
+   {l:'٧٥٪',v:Math.floor(maxWager*.75)},{l:'الكل',v:maxWager}].forEach(p => {
+    const b = document.createElement('button');
+    b.className='qbtn'; b.textContent=p.l;
+    b.onclick = () => document.getElementById('wager-val').value = p.v;
+    row.appendChild(b);
+  });
+  setState('wager');
+}
+
+function goToQuestion() {
+  if (sessionData?.question) renderQuestion(sessionData.question, sessionData.category||'');
+  else {
+    document.getElementById('q-cat').textContent = '❓ سؤال';
+    document.getElementById('q-text').textContent = 'سؤال خارجي — اسمع السؤال من الهوست واكتب إجابتك';
+  }
+  const name = teamNum===1 ? sessionData?.team1_name : sessionData?.team2_name;
+  const badge = document.getElementById('badge-q');
+  badge.textContent = name || `فريق ${teamNum}`;
+  badge.className   = `team-badge t${teamNum}`;
+  setState('question');
+}
+
+function renderQuestion(q, catName) {
+  document.getElementById('q-cat').textContent  = `📂 ${catName}`;
+  document.getElementById('q-text').textContent = q.q || q.question || '';
+  const imgEl=document.getElementById('q-img'), fplEl=document.getElementById('q-fpl'), futEl=document.getElementById('q-fut');
+  imgEl.style.display='none'; imgEl.src='';
+  fplEl.style.display='none'; fplEl.innerHTML='';
+  futEl.style.display='none'; futEl.innerHTML='';
+
+  if (q.fut_stats) {
+    const fs=q.fut_stats, gk=fs.Position==='GK';
+    const sL = gk
+      ? `<div class="fut-mini-stat"><span>${fs.DIV??'—'}</span><span>DIV</span></div><div class="fut-mini-stat"><span>${fs.HAN??'—'}</span><span>HAN</span></div><div class="fut-mini-stat"><span>${fs.KIC??'—'}</span><span>KIC</span></div>`
+      : `<div class="fut-mini-stat"><span>${fs.PAC}</span><span>PAC</span></div><div class="fut-mini-stat"><span>${fs.SHO}</span><span>SHO</span></div><div class="fut-mini-stat"><span>${fs.PAS}</span><span>PAS</span></div>`;
+    const sR = gk
+      ? `<div class="fut-mini-stat"><span>${fs.REF??'—'}</span><span>REF</span></div><div class="fut-mini-stat"><span>${fs.SPD??'—'}</span><span>SPD</span></div><div class="fut-mini-stat"><span>${fs.POS??'—'}</span><span>POS</span></div>`
+      : `<div class="fut-mini-stat"><span>${fs.DRI}</span><span>DRI</span></div><div class="fut-mini-stat"><span>${fs.DEF}</span><span>DEF</span></div><div class="fut-mini-stat"><span>${fs.PHY}</span><span>PHY</span></div>`;
+    futEl.innerHTML=`<div class="fut-mini"><div class="fut-mini-version">${fs.Version||''}</div>
+      <div class="fut-mini-top"><div><div class="fut-mini-ovr">${fs.OVR}</div><div class="fut-mini-pos">${fs.Position}</div></div>
+      <div style="font-size:55px;font-weight:900;opacity:.3;flex:1;text-align:center;">?</div></div>
+      <div class="fut-mini-stats">${sL}${sR}</div></div>`;
+    futEl.style.display='block';
+  } else if (q.stats) {
+    const excl=['Season','الموسم','Position','المركز','Total Points','إجمالي النقاط','Logo'];
+    let grid='';
+    for (const [k,v] of Object.entries(q.stats))
+      if (!excl.includes(k) && v!=='N/A' && v!=='')
+        grid+=`<div class="fpl-mini-stat"><div class="fpl-mini-val">${v}</div><div class="fpl-mini-lbl">${k}</div></div>`;
+    fplEl.innerHTML=`<div class="fpl-mini">
+      <div class="fpl-mini-header"><span>${q.stats['Season']||q.stats['الموسم']||''}</span><span>${q.stats['Position']||q.stats['المركز']||''}</span></div>
+      <div class="fpl-mini-pts">${q.stats['Total Points']||q.stats['إجمالي النقاط']||0}</div>
+      <div class="fpl-mini-grid">${grid}</div></div>`;
+    fplEl.style.display='block';
+  } else {
+    const url = q.zoomed_image_path || q.image;
+    if (url) { imgEl.src = url.startsWith('http') ? url : '/'+url; imgEl.style.display='block'; }
+  }
+}
+
+async function submitAll() {
+  const w   = Math.max(0, Math.min(maxWager, parseInt(document.getElementById('wager-val').value)||0));
+  const ans = document.getElementById('answer-val').value.trim();
+  const ta  = document.getElementById('answer-val');
+  if (!ans) { ta.style.borderColor='var(--red)'; ta.focus(); setTimeout(()=>ta.style.borderColor='',1500); return; }
+  document.getElementById('btn-submit').disabled = true;
+  try {
+    const res  = await fetch('/api/wager/submit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({session_id:sessionId, team:teamNum, wager:w, answer:ans})
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    setState('waiting');
+    startPolling();
+  } catch(e) {
+    document.getElementById('btn-submit').disabled = false;
+    showError(e.message);
+  }
+}
+
+function startPolling() {
+  clearInterval(pollInt);
+  pollInt = setInterval(async () => {
+    try {
+      const data = await (await fetch(`/api/wager/status/${sessionId}`)).json();
+      if (data.both_answered) { clearInterval(pollInt); showDone(data); }
+    } catch(e){}
+  }, 2500);
+}
+
+function showDone(data) {
+  document.getElementById('done-card').innerHTML = `
+    <div class="done-row">
+      <span class="done-team" style="color:var(--blue)">${data.team1_name}</span>
+      <span class="done-wager">${(data.wager1||0).toLocaleString('ar-EG')} نقطة</span>
+    </div>
+    <div class="done-row">
+      <span class="done-team" style="color:var(--orange)">${data.team2_name}</span>
+      <span class="done-wager">${(data.wager2||0).toLocaleString('ar-EG')} نقطة</span>
+    </div>`;
+  setState('done');
+}
+
+function showError(msg) {
+  document.getElementById('err-msg').textContent = msg;
+  setState('error');
+}
+
+window.onload = () => {
+  const p = new URLSearchParams(location.search);
+  const sid = p.get('session'), team = parseInt(p.get('team'));
+  if (sid && (team===1||team===2)) {
+    sessionId=sid.toUpperCase(); teamNum=team;
+    fetchAndSetup();
+  } else { setState('entry'); }
+};
+</script>
+</body>
+</html>
