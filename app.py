@@ -140,11 +140,17 @@ def get_categories_structure(user_id):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/") 
                     used_indices = set(used.get(file_key, []))
 
-                    # --- تشكيلات المباريات الكبرى: كل ماتشين = لعبة واحدة ---
+                    # --- معالجة خاصة لبعض أنماط الكاتيجوري ---
                     is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+                    is_diagnosis = any(q.get("type") == "diagnosis_clues" for q in all_q[:3])
                     if is_lineup:
                         available_lineups = [i for i, q in enumerate(all_q) if i not in used_indices]
                         possible_games = len(available_lineups) // 2
+                    elif is_diagnosis:
+                        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
+                        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
+                        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
+                        possible_games = min(len(available_200), len(available_400), len(available_600))
                     else:
                         # Count available games (each game uses 6 questions: 2x200, 2x400, 2x600)
                         available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
@@ -177,13 +183,21 @@ def pick_questions_for_category(file_rel_path, user_id):
 
     all_q = data.get("questions", [])
 
-    # --- معالجة خاصة لملفات التشكيلات ---
+    # --- معالجة خاصة لبعض أنماط الكاتيجوري ---
     is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+    is_diagnosis = any(q.get("type") == "diagnosis_clues" for q in all_q[:3])
     if is_lineup:
         available = [i for i, q in enumerate(all_q) if i not in used_indices]
         if len(available) < 2:
             return None  # Not enough matches
         all_chosen = random.sample(available, 2)
+    elif is_diagnosis:
+        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
+        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
+        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
+        if len(available_200) < 1 or len(available_400) < 1 or len(available_600) < 1:
+            return None  # Not enough diagnosis cases
+        all_chosen = [random.choice(available_200), random.choice(available_400), random.choice(available_600)]
     else:
         available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
         available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
@@ -477,12 +491,11 @@ def final_wager_question():
 
 @app.route("/api/gemini-judge", methods=["POST"])
 def ai_judge():
-    """Proxy endpoint: يستقبل التخمين وقائمة اللاعبين ويتصل بـ Groq سيرفر-سايد"""
+    """Proxy endpoint: يستقبل التخمين وقائمة الإجابات/اللاعبين ويتصل بـ Groq سيرفر-سايد"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
-    # استدعاء مفتاح الـ API بأمان من المتغيرات
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         return jsonify({"error": "لم يتم العثور على مفتاح الـ API في الإعدادات"}), 500
@@ -490,10 +503,24 @@ def ai_judge():
     body = request.json
     guess = body.get("guess", "")
     remaining = body.get("remaining", [])
+    judge_mode = body.get("judge_mode", "football")
     remaining_str = ", ".join(remaining)
 
-    # الـ Prompt الجديد المتوازن والذكي في التفرقة بين الخطأ الإملائي واللاعبين المختلفين
-    prompt = f'''أنت حكم كرة قدم تتخصص في مطابقة أسماء اللاعبين بحيث تقرر اذا ما كان اللاعب المكتوب بالعربية موجودا ام لا .
+    if judge_mode == "diagnosis":
+        prompt = f'''أنت حكم طبي صارم في لعبة Guess the Diagnosis.
+تخمين المستخدم: "{guess}"
+قائمة الإجابات المقبولة: [{remaining_str}]
+
+اتبع هذه القواعد بدقة:
+1) اسمح باختلافات العربية والإنجليزية والاختصارات الطبية المشهورة إذا كان المقصود واضحًا.
+2) اسمح بالأخطاء الإملائية البسيطة جدًا فقط.
+3) لا تقبل تشخيصًا مختلفًا حتى لو كان قريبًا أو من نفس المجموعة المرضية.
+4) إذا كان التخمين يطابق إجابة واحدة بوضوح، أرجع النص الصحيح من القائمة كما هو بالضبط.
+5) إذا لم يكن هناك تطابق واضح، أرجع NO فقط.
+'''
+        system_prompt = "أنت حكم طبي دقيق جدًا في مطابقة التشخيصات."
+    else:
+        prompt = f'''أنت حكم كرة قدم تتخصص في مطابقة أسماء اللاعبين بحيث تقرر اذا ما كان اللاعب المكتوب بالعربية موجودا ام لا .
 
 تخمين المستخدم: "{guess}"
 قائمة الأسماء المتاحة: [{remaining_str}]
@@ -527,11 +554,12 @@ def ai_judge():
 أو
 - NO
 '''
+        system_prompt = "أنت حكم صارم ودقيق في مباريات كرة القدم."
 
     payload = json.dumps({
         "model": "llama-3.3-70b-versatile", # الموديل الذكي 
         "messages": [
-            {"role": "system", "content": "أنت حكم صارم ودقيق في مباريات كرة القدم."},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.1
