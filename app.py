@@ -1,0 +1,619 @@
+from flask import Flask, render_template, jsonify, request, send_from_directory
+import json
+import re
+import os
+import random
+import uuid
+import urllib.request as urllib_req
+import urllib.error
+import time
+from pathlib import Path
+from werkzeug.security import generate_password_hash, check_password_hash
+from pymongo import MongoClient
+
+app = Flask(__name__)
+
+BASE_DIR = Path(__file__).parent
+QUESTIONS_DIR = BASE_DIR / "questions"
+
+# ==========================================
+# إعدادات قاعدة البيانات MongoDB
+# ==========================================
+# بيتم استدعاء الرابط بأمان من إعدادات Vercel
+MONGO_URI = os.environ.get("MONGO_URI")
+
+# التعديل هنا: لو ملقاش الرابط، هيوقف الكود ويرمي إيرور واضح بدل ما يروح لـ localhost
+if not MONGO_URI:
+    raise ValueError("CRITICAL ERROR: MONGO_URI is missing from Vercel Environment Variables!")
+
+client = MongoClient(MONGO_URI)
+db = client["hamdy_quiz_db"]
+users_col = db["users"]
+used_q_col = db["used_questions"]
+
+
+def smart_load_json(filepath):
+    """
+    ذكي في قراءة JSON - بيتعامل مع:
+    - Comments بـ // أو /* */
+    - Trailing commas
+    - BOM characters
+    - Different encodings
+    """
+    encodings = ['utf-8-sig', 'utf-8', 'cp1256', 'iso-8859-6']
+    content = None
+    for enc in encodings:
+        try:
+            with open(filepath, encoding=enc) as f:
+                content = f.read()
+            break
+        except (UnicodeDecodeError, LookupError):
+            continue
+    if content is None:
+        raise ValueError(f"Could not read file: {filepath}")
+
+    # حل ذكي لمسح التعليقات (//) مع تجاهلها لو كانت داخل نص زي روابط الصور (https://)
+    content = re.sub(r'("(?:\\.|[^"\\])*")|//[^\n]*', lambda m: m.group(1) if m.group(1) else '', content)
+    # حل ذكي لمسح التعليقات المتعددة (/* */) مع تجاهلها داخل النصوص
+    content = re.sub(r'("(?:\\.|[^"\\])*")|/\*.*?\*/', lambda m: m.group(1) if m.group(1) else '', content, flags=re.DOTALL)
+    # Remove trailing commas before } or ]
+    content = re.sub(r',\s*([}\]])', r'\1', content)
+    # Remove BOM if still present
+    content = content.lstrip('\ufeff')
+
+    return json.loads(content)
+
+
+def get_user_by_token():
+    """
+    دالة بتجيب بيانات المستخدم من قاعدة البيانات بناءً على التوكن المبعوت في الهيدر
+    """
+    token = request.headers.get("Authorization")
+    if not token:
+        return None
+    return users_col.find_one({"token": token})
+
+
+# ==========================================
+# Routes: Auth (تسجيل الدخول وحساب جديد)
+# ==========================================
+@app.route("/api/register", methods=["POST"])
+def register():
+    data = request.json
+    username = data.get("username", "").strip()
+    password = data.get("password", "")
+    
+    if not username or not password:
+        return jsonify({"error": "يرجى إدخال اسم المستخدم وكلمة المرور"}), 400
+        
+    if users_col.find_one({"username": username}):
+        return jsonify({"error": "اسم المستخدم موجود بالفعل"}), 400
+        
+    token = str(uuid.uuid4())
+    users_col.insert_one({
+        "username": username,
+        "password": generate_password_hash(password),
+        "token": token
+    })
+    return jsonify({"token": token, "username": username})
+
+
+@app.route("/api/login", methods=["POST"])
+def login():
+    data = request.json
+    username = data.get("username", "").strip()
+    password = data.get("password", "")
+    
+    user = users_col.find_one({"username": username})
+    if user and check_password_hash(user["password"], password):
+        token = str(uuid.uuid4()) # تجديد التوكن للأمان مع كل تسجيل دخول
+        users_col.update_one({"_id": user["_id"]}, {"$set": {"token": token}})
+        return jsonify({"token": token, "username": username})
+        
+    return jsonify({"error": "بيانات الدخول غير صحيحة"}), 400
+
+
+# ==========================================
+# Routes: Game Logic
+# ==========================================
+def get_categories_structure(user_id):
+    """Returns folders as groups with JSON files as categories and filters by user's used questions"""
+    structure = {}
+    if not QUESTIONS_DIR.exists():
+        return structure
+
+    # استدعاء الأسئلة المستخدمة لليوزر ده من قاعدة البيانات
+    used_doc = used_q_col.find_one({"user_id": user_id})
+    used = used_doc.get("used", {}) if used_doc else {}
+
+    for folder in sorted(QUESTIONS_DIR.iterdir()):
+        if folder.is_dir():
+            group_name = folder.name
+            structure[group_name] = []
+            for json_file in sorted(folder.glob("*.json")):
+                try:
+                    data = smart_load_json(json_file)
+                    category_name = data.get("category", json_file.stem)
+                    all_q = data.get("questions", [])
+
+                    # توحيد مسارات الملفات عشان تشتغل صح على كل أنظمة التشغيل (Windows/Linux)
+                    file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/") 
+                    used_indices = set(used.get(file_key, []))
+
+                    # --- تشكيلات المباريات الكبرى: كل ماتشين = لعبة واحدة ---
+                    is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+                    if is_lineup:
+                        available_lineups = [i for i, q in enumerate(all_q) if i not in used_indices]
+                        possible_games = len(available_lineups) // 2
+                    else:
+                        # Count available games (each game uses 6 questions: 2x200, 2x400, 2x600)
+                        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
+                        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
+                        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
+                        possible_games = min(len(available_200) // 2, len(available_400) // 2, len(available_600) // 2)
+
+                    structure[group_name].append({
+                        "name": category_name,
+                        "file": file_key,
+                        "possible_games": possible_games
+                    })
+                except Exception as e:
+                    print(f"Error reading {json_file}: {e}")
+
+    return structure
+
+
+def pick_questions_for_category(file_rel_path, user_id):
+    """Pick 2x200, 2x400, 2x600 unused questions from a file for a specific user"""
+    full_path = BASE_DIR / file_rel_path
+    data = smart_load_json(full_path)
+
+    # جلب سجل الأسئلة المستخدمة للمستخدم من الداتا بيز
+    used_doc = used_q_col.find_one({"user_id": user_id})
+    used = used_doc.get("used", {}) if used_doc else {}
+    
+    file_key = file_rel_path.replace("\\", "/")
+    used_indices = set(used.get(file_key, []))
+
+    all_q = data.get("questions", [])
+
+    # --- معالجة خاصة لملفات التشكيلات ---
+    is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+    if is_lineup:
+        available = [i for i, q in enumerate(all_q) if i not in used_indices]
+        if len(available) < 2:
+            return None  # Not enough matches
+        all_chosen = random.sample(available, 2)
+    else:
+        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
+        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
+        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
+
+        if len(available_200) < 2 or len(available_400) < 2 or len(available_600) < 2:
+            return None  # Not enough questions
+
+        chosen_200 = random.sample(available_200, 2)
+        chosen_400 = random.sample(available_400, 2)
+        chosen_600 = random.sample(available_600, 2)
+        all_chosen = chosen_200 + chosen_400 + chosen_600
+
+    # Mark as used in the dictionary
+    used.setdefault(file_key, [])
+    used[file_key].extend(all_chosen)
+    
+    # تحديث قاعدة البيانات بالأسئلة الجديدة اللي اتلعبت
+    used_q_col.update_one(
+        {"user_id": user_id},
+        {"$set": {"used": used}},
+        upsert=True
+    )
+
+    questions = []
+    for idx in all_chosen:
+        q = all_q[idx].copy()
+        q["index"] = idx
+        questions.append(q)
+
+    return {
+        "category": data.get("category", ""),
+        "questions": questions
+    }
+
+
+@app.route("/static/images/<filename>")
+def serve_image(filename):
+    return send_from_directory(BASE_DIR / "static" / "images", filename)
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/api/categories")
+def get_categories():
+    user = get_user_by_token()
+    if not user: 
+        return jsonify({"error": "Unauthorized"}), 401
+        
+    structure = get_categories_structure(user["_id"])
+    return jsonify(structure)
+
+
+@app.route("/api/start-game", methods=["POST"])
+def start_game():
+    user = get_user_by_token()
+    if not user: 
+        return jsonify({"error": "Unauthorized"}), 401
+    
+    data = request.json
+    selected_files = data.get("selected_files", [])
+
+    if len(selected_files) != 6:
+        return jsonify({"error": "يجب اختيار 6 كاتيجوريز بالضبط"}), 400
+
+    game_categories = []
+    for file_path in selected_files:
+        result = pick_questions_for_category(file_path, user["_id"])
+        if result is None:
+            return jsonify({"error": f"لا توجد أسئلة كافية في: {file_path}"}), 400
+        game_categories.append(result)
+
+    # Pick one random question for double points
+    all_q_flat = []
+    for ci, cat in enumerate(game_categories):
+        for qi, q in enumerate(cat["questions"]):
+            all_q_flat.append((ci, qi))
+
+    double_index = random.choice(all_q_flat)
+
+    return jsonify({
+        "categories": game_categories,
+        "double_points": {"cat_index": double_index[0], "q_index": double_index[1]}
+    })
+
+
+@app.route("/api/reset-category", methods=["POST"])
+def reset_category():
+    """Reset used questions for a specific file for the logged-in user"""
+    user = get_user_by_token()
+    if not user: 
+        return jsonify({"error": "Unauthorized"}), 401
+    
+    data = request.json
+    file_key = data.get("file").replace("\\", "/")
+    
+    used_doc = used_q_col.find_one({"user_id": user["_id"]})
+    if used_doc and "used" in used_doc and file_key in used_doc["used"]:
+        del used_doc["used"][file_key]
+        used_q_col.update_one({"user_id": user["_id"]}, {"$set": {"used": used_doc["used"]}})
+        
+    return jsonify({"success": True})
+
+
+@app.route("/api/refund-questions", methods=["POST"])
+def refund_questions():
+    """Refund unused questions back to the pool for a user"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    data = request.json
+    refund_data = data.get("refund_data", [])
+    if not refund_data:
+        return jsonify({"success": True})
+    used_doc = used_q_col.find_one({"user_id": user["_id"]})
+    used = used_doc.get("used", {}) if used_doc else {}
+    for item in refund_data:
+        file_key = item.get("file", "").replace("\\", "/")
+        index = item.get("index")
+        if file_key in used and index in used[file_key]:
+            used[file_key].remove(index)
+    used_q_col.update_one({"user_id": user["_id"]}, {"$set": {"used": used}}, upsert=True)
+    return jsonify({"success": True})
+
+
+# ==========================================
+# Routes: Wager Sessions (الرهان السري)
+# ==========================================
+wager_sessions_col = db["wager_sessions"]
+
+@app.route("/api/wager/create", methods=["POST"])
+def create_wager_session():
+    """ينشئ جلسة رهان جديدة ويرجع session_id"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    data = request.json
+    session_id = str(uuid.uuid4())[:8].upper()
+    wager_sessions_col.insert_one({
+        "session_id": session_id,
+        "user_id": user["_id"],
+        "max_wager": data.get("max_wager", 1000),
+        "team1_name": data.get("team1_name", "الفريق الأول"),
+        "team2_name": data.get("team2_name", "الفريق الثاني"),
+        "team1_score": data.get("team1_score", 0),
+        "team2_score": data.get("team2_score", 0),
+        "category": data.get("category", ""),
+        "question": data.get("question", None),
+        "wager1": None,
+        "wager2": None,
+        "answer1": None,
+        "answer2": None,
+        "created_at": time.time()
+    })
+    return jsonify({"session_id": session_id})
+
+@app.route("/api/wager/submit", methods=["POST"])
+def submit_wager():
+    """الفريق يبعت رهانه وإجابته"""
+    data = request.json
+    session_id = data.get("session_id", "").upper()
+    team = data.get("team")  # 1 or 2
+    wager = int(data.get("wager", 0))
+    answer = data.get("answer", "").strip()
+
+    session = wager_sessions_col.find_one({"session_id": session_id})
+    if not session:
+        return jsonify({"error": "الجلسة غير موجودة أو انتهت"}), 404
+
+    max_w = session.get("max_wager", 1000)
+    wager = max(0, min(max_w, wager))
+    wager_sessions_col.update_one(
+        {"session_id": session_id},
+        {"$set": {f"wager{team}": wager, f"answer{team}": answer}}
+    )
+    return jsonify({"success": True})
+
+@app.route("/api/wager/status/<session_id>")
+def wager_status(session_id):
+    """يرجع حالة الجلسة — هل الفريقين راهنوا؟"""
+    session = wager_sessions_col.find_one({"session_id": session_id.upper()}, {"_id": 0, "user_id": 0})
+    if not session:
+        return jsonify({"error": "الجلسة غير موجودة"}), 404
+    both_ready = session.get("wager1") is not None and session.get("wager2") is not None
+    both_answered = session.get("answer1") is not None and session.get("answer2") is not None
+    return jsonify({
+        "both_ready": both_ready,
+        "both_answered": both_answered,
+        "team1_ready": session.get("wager1") is not None,
+        "team2_ready": session.get("wager2") is not None,
+        "wager1": session.get("wager1") if both_ready else None,
+        "wager2": session.get("wager2") if both_ready else None,
+        "answer1": session.get("answer1") if both_answered else None,
+        "answer2": session.get("answer2") if both_answered else None,
+        "team1_name": session.get("team1_name"),
+        "team2_name": session.get("team2_name"),
+        "team1_score": session.get("team1_score"),
+        "team2_score": session.get("team2_score"),
+        "max_wager": session.get("max_wager", 1000),
+        "category": session.get("category", ""),
+        "question": session.get("question") if both_answered else None,
+    })
+
+@app.route("/api/wager/delete/<session_id>", methods=["DELETE"])
+def delete_wager_session(session_id):
+    """حذف الجلسة بعد الانتهاء"""
+    wager_sessions_col.delete_one({"session_id": session_id.upper()})
+    return jsonify({"success": True})
+
+@app.route("/wager")
+def wager_page():
+    """صفحة الرهان السري للفريق"""
+    return render_template("wager.html")
+
+
+@app.route("/api/final-wager-question", methods=["POST"])
+def final_wager_question():
+    """Get a 600pt question from selected categories first, fallback to any category in DB"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    data = request.json
+    played_categories = data.get("played_categories", [])
+    in_game_indices = data.get("in_game_indices", {})
+    if not played_categories:
+        return jsonify({"error": "لا توجد كاتيجوريز متاحة"}), 400
+
+    used_doc = used_q_col.find_one({"user_id": user["_id"]})
+    used = used_doc.get("used", {}) if used_doc else {}
+
+    def try_get_question(file_key, cat_display_name):
+        full_path = BASE_DIR / file_key
+        try:
+            cat_data = smart_load_json(full_path)
+            all_q = cat_data.get("questions", [])
+            used_indices = set(used.get(file_key, []))
+            game_indices = set(in_game_indices.get(file_key, []))
+            excluded = used_indices | game_indices
+            available_600 = [
+                (i, q) for i, q in enumerate(all_q)
+                if q.get("points") == 600 and i not in excluded
+            ]
+            if available_600:
+                idx, q = random.choice(available_600)
+                q = q.copy()
+                q["index"] = idx
+                used.setdefault(file_key, [])
+                used[file_key].append(idx)
+                used_q_col.update_one({"user_id": user["_id"]}, {"$set": {"used": used}}, upsert=True)
+                return {
+                    "question": q,
+                    "category": cat_data.get("category", cat_display_name),
+                    "file": file_key
+                }
+        except Exception as e:
+            print(f"Error in final_wager_question for {file_key}: {e}")
+        return None
+
+    # 1st pass: try selected categories
+    cats_shuffled = list(played_categories)
+    random.shuffle(cats_shuffled)
+    for cat in cats_shuffled:
+        file_key = cat.get("file", "").replace("\\", "/")
+        result = try_get_question(file_key, cat.get("name", ""))
+        if result:
+            return jsonify(result)
+
+    # Fallback: any 600pt question from selected categories not in THIS game (even if played before)
+    for cat in cats_shuffled:
+        file_key = cat.get("file", "").replace("\\", "/")
+        full_path = BASE_DIR / file_key
+        try:
+            cat_data = smart_load_json(full_path)
+            all_q = cat_data.get("questions", [])
+            game_indices = set(in_game_indices.get(file_key, []))
+            available_600 = [(i, q) for i, q in enumerate(all_q) if q.get("points") == 600 and i not in game_indices]
+            if available_600:
+                idx, q = random.choice(available_600)
+                q = q.copy(); q["index"] = idx
+                used.setdefault(file_key, [])
+                if idx not in used[file_key]: used[file_key].append(idx)
+                used_q_col.update_one({"user_id": user["_id"]}, {"$set": {"used": used}}, upsert=True)
+                return jsonify({"question": q, "category": cat_data.get("category", cat.get("name", "")), "file": file_key})
+        except Exception as e:
+            print(f"Error in final_wager_question fallback: {e}")
+
+    return jsonify({"error": "لا توجد أسئلة ٦٠٠ متاحة للرهان في الكاتيجوريز المختارة"}), 400
+
+
+@app.route("/api/gemini-judge", methods=["POST"])
+def ai_judge():
+    """Proxy endpoint: يستقبل التخمين وقائمة اللاعبين ويتصل بـ Groq سيرفر-سايد"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    # استدعاء مفتاح الـ API بأمان من المتغيرات
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        return jsonify({"error": "لم يتم العثور على مفتاح الـ API في الإعدادات"}), 500
+
+    body = request.json
+    guess = body.get("guess", "")
+    remaining = body.get("remaining", [])
+    remaining_str = ", ".join(remaining)
+
+    # الـ Prompt الجديد المتوازن والذكي في التفرقة بين الخطأ الإملائي واللاعبين المختلفين
+    prompt = f'''أنت حكم كرة قدم تتخصص في مطابقة أسماء اللاعبين بحيث تقرر اذا ما كان اللاعب المكتوب بالعربية موجودا ام لا .
+
+تخمين المستخدم: "{guess}"
+قائمة الأسماء المتاحة: [{remaining_str}]
+
+اتبع هذه القواعد بدقة شديدة:
+
+1) الترجمة والتحويل:
+- إذا كان التخمين بالعربية، قم بتحويله صوتياً إلى الإنجليزية (مثال: "ميسي" → "Messi"، "هالاند" → "Haaland").
+- تجاهل اختلافات الكتابة بين العربي والإنجليزي.
+
+2) قبول الأخطاء البسيطة فقط:
+- يُسمح بخطأ إملائي بسيط جداً (حرف أو حرفين كحد أقصى).
+- يُسمح بالاختلافات الصوتية الشائعة (Mohamed / Mohamed / Muhamed).
+- يُسمح بكتابة الاسم الأول فقط أو الأخير فقط إذا كان مميزاً.
+
+3) الرفض الصارم (مهم جداً):
+- إذا كان التخمين يشير إلى لاعب مختلف حقيقي → ارفض فوراً.
+- لا تعتمد على تشابه الحروف فقط.
+- مثال حاسم:
+  - "فاييخو" ≠ "فاسكيز"
+  - "رودري" ≠ "رودريغو"
+
+5) القرار النهائي:
+- إذا كان التخمين يطابق لاعب واحد فقط من القائمة بشكل واضح → ارجع الاسم كما هو بالضبط من القائمة.
+- غير ذلك → ارجع NO فقط.
+
+❗ممنوع تماماً التخمين أو التقريب بين لاعبين مختلفين.
+
+الرد يجب أن يكون:
+- الاسم الصحيح فقط من القائمة
+أو
+- NO
+'''
+
+    payload = json.dumps({
+        "model": "llama-3.3-70b-versatile", # الموديل الذكي 
+        "messages": [
+            {"role": "system", "content": "أنت حكم صارم ودقيق في مباريات كرة القدم."},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.1
+    }).encode("utf-8")
+
+    url = "https://api.groq.com/openai/v1/chat/completions"
+
+    MAX_RETRIES = 3
+    last_error = None
+
+    for attempt in range(MAX_RETRIES):
+        try:
+            # إضافة User-Agent لتخطي نظام حماية Cloudflare
+            req = urllib_req.Request(url, data=payload, headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+            })
+            with urllib_req.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            
+            ai_response = data["choices"][0]["message"]["content"].strip()
+            return jsonify({"result": ai_response})
+            
+        except urllib.error.HTTPError as e:
+            last_error = e
+            error_body = e.read().decode("utf-8", errors="ignore")
+            print(f"Groq HTTPError attempt {attempt+1}: {e.code} - {error_body}")
+            if e.code == 429 and attempt < MAX_RETRIES - 1:
+                wait = 2 ** attempt
+                time.sleep(wait)
+                continue
+            return jsonify({"error": f"AI Error {e.code}: {error_body[:200]}"}), 500
+        except Exception as e:
+            last_error = e
+            print(f"Groq error attempt {attempt+1}: {e}")
+            if attempt < MAX_RETRIES - 1:
+                time.sleep(1)
+                continue
+            return jsonify({"error": str(e)}), 500
+
+    return jsonify({"error": str(last_error)}), 500
+
+
+@app.route("/api/lineup-count")
+def lineup_count():
+    """حساب عدد الألعاب المتبقية لكاتيجوري التشكيلات (كل ماتشين = لعبة واحدة)"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    file_key = request.args.get("file", "").replace("\\", "/")
+    if not file_key:
+        return jsonify({"games": 0})
+
+    try:
+        full_path = BASE_DIR / file_key
+        data = smart_load_json(full_path)
+        all_q = data.get("questions", [])
+
+        used_doc = used_q_col.find_one({"user_id": user["_id"]})
+        used = used_doc.get("used", {}) if used_doc else {}
+        used_indices = set(used.get(file_key, []))
+
+        available = [i for i in range(len(all_q)) if i not in used_indices]
+        games = len(available) // 2
+        return jsonify({"games": games})
+    except Exception as e:
+        print(f"Error in lineup_count: {e}")
+        return jsonify({"games": 1})
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
+
+
+@app.route("/api/wager/set-question/<session_id>", methods=["POST"])
+def set_wager_question(session_id):
+    """يضيف السؤال للجلسة بعد جلبه"""
+    data = request.json
+    wager_sessions_col.update_one(
+        {"session_id": session_id.upper()},
+        {"$set": {"question": data.get("question"), "category": data.get("category", "")}}
+    )
+    return jsonify({"success": True})
