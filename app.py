@@ -617,3 +617,71 @@ def set_wager_question(session_id):
         {"$set": {"question": data.get("question"), "category": data.get("category", "")}}
     )
     return jsonify({"success": True})
+
+# ==========================================
+# Routes: Match History (Leaderboard)
+# ==========================================
+match_history_col = db["match_history"]
+
+@app.route("/api/match/save", methods=["POST"])
+def save_match():
+    """يحفظ نتيجة الماتش في تاريخ الأكونت"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    data = request.json
+    match_doc = {
+        "user_id":     user["_id"],
+        "played_at":   time.time(),
+        "team1_name":  data.get("team1_name", "الفريق الأول"),
+        "team2_name":  data.get("team2_name", "الفريق الثاني"),
+        "team1_score": data.get("team1_score", 0),
+        "team2_score": data.get("team2_score", 0),
+        "winner":      data.get("winner"),
+        "winner_name": data.get("winner_name", ""),
+        "mvp_name":    data.get("mvp_name", ""),
+        "mvp_team":    data.get("mvp_team", ""),
+        "mvp_points":  data.get("mvp_points", 0),
+        "players":     data.get("players", []),
+        "categories":  data.get("categories", []),
+    }
+    result = match_history_col.insert_one(match_doc)
+    return jsonify({"success": True, "match_id": str(result.inserted_id)})
+
+
+@app.route("/api/match/history")
+def get_match_history():
+    """يرجع تاريخ الماتشات مرتبة بأعلى نقاط"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    matches = list(match_history_col.find(
+        {"user_id": user["_id"]},
+        {"_id": 1, "played_at": 1, "team1_name": 1, "team2_name": 1,
+         "team1_score": 1, "team2_score": 1, "winner_name": 1,
+         "winner": 1, "mvp_name": 1, "mvp_points": 1, "categories": 1}
+    ).sort("played_at", -1).limit(50))
+    for m in matches:
+        m["_id"] = str(m["_id"])
+        m["top_score"] = max(m.get("team1_score", 0), m.get("team2_score", 0))
+    matches.sort(key=lambda x: x["top_score"], reverse=True)
+    return jsonify(matches)
+
+
+@app.route("/api/match/<match_id>")
+def get_match_detail(match_id):
+    """يرجع تفاصيل ماتش واحد كامل"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    from bson import ObjectId
+    try:
+        match = match_history_col.find_one(
+            {"_id": ObjectId(match_id), "user_id": user["_id"]},
+            {"_id": 0, "user_id": 0}
+        )
+        if not match:
+            return jsonify({"error": "Not found"}), 404
+        return jsonify(match)
+    except Exception:
+        return jsonify({"error": "Invalid ID"}), 400
