@@ -1597,6 +1597,70 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 .jn-hint{font-size:12px;color:var(--text-dim);text-align:center;}
 
 
+
+/* ========== LEADERBOARD PAGE ========== */
+#leaderboard-page { min-height:100vh; padding:40px 20px; max-width:900px; margin:0 auto; }
+#leaderboard-page.active { display:block !important; }
+.lb-header { text-align:center; margin-bottom:32px; }
+.lb-header h2 { font-size:32px; font-weight:900; background:linear-gradient(135deg,var(--gold),#ffaa00); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.lb-header p { color:var(--text-dim); font-size:14px; margin-top:6px; }
+.lb-list { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+.lb-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:18px;
+  padding:18px 20px; cursor:pointer; transition:all .25s; position:relative; overflow:hidden;
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px;
+}
+.lb-card:hover { border-color:var(--gold); transform:translateY(-2px); box-shadow:0 8px 28px rgba(255,215,0,.15); }
+.lb-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--gold),#ffaa00); opacity:0; transition:opacity .25s; }
+.lb-card:hover::before { opacity:1; }
+.lb-rank { font-size:28px; font-weight:900; font-family:'Tajawal',sans-serif; color:var(--text-dim); min-width:36px; text-align:center; }
+.lb-rank.gold   { color:var(--gold); text-shadow:0 0 10px rgba(255,215,0,.4); }
+.lb-rank.silver { color:#c0c0c0; }
+.lb-rank.bronze { color:#cd7f32; }
+.lb-info { display:flex; flex-direction:column; gap:4px; }
+.lb-teams { font-size:15px; font-weight:700; color:var(--text); }
+.lb-teams span.t1c { color:var(--team1); } .lb-teams span.t2c { color:var(--team2); }
+.lb-meta { font-size:12px; color:var(--text-dim); display:flex; gap:10px; flex-wrap:wrap; }
+.lb-cats { font-size:11px; color:var(--text-dim); margin-top:2px; }
+.lb-score-col { text-align:center; }
+.lb-top-score { font-size:30px; font-weight:900; font-family:'Tajawal',sans-serif; color:var(--gold); line-height:1; }
+.lb-score-lbl { font-size:10px; color:var(--text-dim); margin-top:2px; }
+.lb-winner-badge { display:inline-flex; align-items:center; gap:4px; background:rgba(255,215,0,.1); border:1px solid rgba(255,215,0,.3); border-radius:20px; padding:2px 10px; font-size:11px; font-weight:700; color:var(--gold); }
+.lb-empty { text-align:center; padding:60px 20px; color:var(--text-dim); font-size:15px; }
+
+/* Match Detail Overlay */
+#match-detail-overlay {
+  display:none; position:fixed; inset:0; z-index:1400;
+  background:rgba(0,0,0,.85); backdrop-filter:blur(10px);
+  overflow-y:auto; padding:20px;
+}
+#match-detail-overlay.open { display:flex; align-items:flex-start; justify-content:center; }
+.md-box {
+  background:var(--surface); border-radius:24px; padding:28px; width:100%; max-width:700px;
+  border:1px solid var(--border); box-shadow:0 20px 60px rgba(0,0,0,.5);
+  animation:modal-in .35s cubic-bezier(.34,1.56,.64,1); margin:auto;
+}
+.md-close { float:left; background:transparent; border:1px solid var(--border); color:var(--text-dim); border-radius:8px; padding:5px 12px; cursor:pointer; font-size:13px; font-family:'Cairo'; transition:all .2s; }
+.md-close:hover { border-color:var(--accent2); color:var(--accent2); }
+.md-score-banner { display:flex; align-items:center; justify-content:center; gap:16px; margin:20px 0; padding:20px; background:var(--surface2); border-radius:16px; }
+.md-team-score { text-align:center; }
+.md-team-name-s { font-size:13px; font-weight:700; margin-bottom:4px; }
+.md-score-big { font-size:52px; font-weight:900; font-family:'Tajawal',sans-serif; line-height:1; }
+.md-vs { font-size:20px; color:var(--border); font-weight:300; }
+.md-section { margin-bottom:20px; }
+.md-section h4 { font-size:12px; color:var(--text-dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; padding-right:10px; border-right:3px solid var(--accent); }
+.md-mvp-card { background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,170,0,.05)); border:1px solid rgba(255,215,0,.25); border-radius:14px; padding:16px; text-align:center; }
+.md-players-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.md-team-col { background:var(--surface2); border-radius:12px; padding:14px; }
+.md-team-col.t1 { border-top:2px solid var(--team1); }
+.md-team-col.t2 { border-top:2px solid var(--team2); }
+.md-team-col-name { font-size:11px; font-weight:700; margin-bottom:8px; }
+.t1 .md-team-col-name { color:var(--team1); } .t2 .md-team-col-name { color:var(--team2); }
+.md-player-row { display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:13px; }
+.md-player-row:last-child { border-bottom:none; }
+.md-cats-row { display:flex; flex-wrap:wrap; gap:7px; }
+.md-cat-chip { background:var(--surface2); border:1px solid var(--border); border-radius:20px; padding:4px 12px; font-size:12px; color:var(--text-dim); }
+.md-date { font-size:12px; color:var(--text-dim); text-align:center; margin-bottom:16px; }
 </style>
 </head>
 <body>
@@ -1683,6 +1747,7 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
     </div>
   </div>
   <button class="btn-primary" onclick="goToCategories()">التالي →</button>
+    <button onclick="openLeaderboard()" style="background:transparent;border:1px solid rgba(255,215,0,.35);color:var(--gold);border-radius:10px;padding:10px 22px;font-family:'Cairo',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;margin-top:10px;display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:auto;" onmouseover="this.style.background='rgba(255,215,0,.08)'" onmouseout="this.style.background='transparent'">🏆 سجل الماتشات</button>
 </div>
 
 <div id="categories-page" class="page">
@@ -4407,10 +4472,50 @@ function showEndGame() {
     });
   });
   showPage('end');
-  
+
   // Fanfare + fireworks
   SFX.play('fanfare');
   setTimeout(spawnEndFireworks, 300);
+
+  // حفظ الماتش في السجل
+  _saveMatchToHistory(winner, mvp, maxPts);
+}
+
+async function _saveMatchToHistory(winner, mvp, mvpPts) {
+  try {
+    const winnerKey = winner===1?'team1':winner===2?'team2':'draw';
+    const winnerName = winner>0 ? state.teams[winner].name : '';
+    const mvpTeam = mvp ? (state.teams[1].players.includes(mvp) ? state.teams[1].name : state.teams[2].name) : '';
+    const players = [];
+    [1,2].forEach(t => {
+      state.teams[t].players.forEach(p => {
+        players.push({
+          name: p, team: t,
+          team_name: state.teams[t].name,
+          points: state.playerScores[p]||0,
+          answers: state.playerAnswers[p]||0
+        });
+      });
+    });
+    const categories = state.selectedCategories.map(c => c.name || c.file || '');
+    await fetch('/api/match/save', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':authData.token},
+      body: JSON.stringify({
+        team1_name:  state.teams[1].name,
+        team2_name:  state.teams[2].name,
+        team1_score: state.scores[1],
+        team2_score: state.scores[2],
+        winner:      winnerKey,
+        winner_name: winnerName,
+        mvp_name:    mvp||'',
+        mvp_team:    mvpTeam,
+        mvp_points:  mvpPts||0,
+        players,
+        categories
+      })
+    });
+  } catch(e) { console.warn('Save match error:', e); }
 }
 
 function newGame() {
@@ -4421,6 +4526,156 @@ function newGame() {
   state.mutedPlayer=null; state.dictatorPending=null; state.shieldActive={1:0,2:0};
   state.fogActive=null; state.deadlyCountdownActive=false; state.deadlyTimeLeft=60; state.finalWagerDone=false; state.wheelDone=false;
   showPage('setup');
+}
+
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+async function openLeaderboard() {
+  showPage('leaderboard');
+  const listEl = document.getElementById('lb-list');
+  listEl.innerHTML = '<div class="lb-empty">⏳ جاري التحميل…</div>';
+  try {
+    const res  = await fetch('/api/match/history', {
+      headers: {'Authorization': authData.token}
+    });
+    if (res.status === 401) { logout(); return; }
+    const matches = await res.json();
+    if (!matches.length) {
+      listEl.innerHTML = '<div class="lb-empty">🎮 لا توجد ماتشات محفوظة بعد — العب أول ماتش!</div>';
+      document.getElementById('lb-subtitle').textContent = 'لا توجد بيانات بعد';
+      return;
+    }
+    document.getElementById('lb-subtitle').textContent = `${matches.length} ماتش محفوظ`;
+    listEl.innerHTML = '';
+    matches.forEach((m, i) => {
+      const rankClass = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+      const rankIcon  = i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}`;
+      const date = new Date(m.played_at * 1000).toLocaleDateString('ar-EG', {day:'numeric',month:'short',year:'numeric'});
+      const cats = (m.categories||[]).slice(0,3).join(' · ') + ((m.categories||[]).length>3?'…':'');
+      const winnerTxt = m.winner==='draw' ? '🤝 تعادل' : m.winner_name ? `🏆 ${m.winner_name}` : '';
+      const card = document.createElement('div');
+      card.className = 'lb-card';
+      card.onclick   = () => openMatchDetail(m._id);
+      card.innerHTML = `
+        <div class="lb-rank ${rankClass}">${rankIcon}</div>
+        <div class="lb-info">
+          <div class="lb-teams">
+            <span class="t1c">${m.team1_name}</span>
+            <span style="color:var(--border);margin:0 6px;">vs</span>
+            <span class="t2c">${m.team2_name}</span>
+          </div>
+          <div class="lb-meta">
+            ${winnerTxt ? `<span class="lb-winner-badge">${winnerTxt}</span>` : ''}
+            ${m.mvp_name ? `<span>⭐ MVP: ${m.mvp_name}</span>` : ''}
+            <span>📅 ${date}</span>
+          </div>
+          ${cats ? `<div class="lb-cats">📂 ${cats}</div>` : ''}
+        </div>
+        <div class="lb-score-col">
+          <div class="lb-top-score">${m.top_score}</div>
+          <div class="lb-score-lbl">أعلى نقطة</div>
+          <div style="font-size:12px;color:var(--text-dim);margin-top:3px;">${m.team1_score} — ${m.team2_score}</div>
+        </div>`;
+      listEl.appendChild(card);
+    });
+  } catch(e) {
+    listEl.innerHTML = '<div class="lb-empty" style="color:var(--accent2);">خطأ في التحميل</div>';
+  }
+}
+
+async function openMatchDetail(matchId) {
+  const overlay = document.getElementById('match-detail-overlay');
+  const content = document.getElementById('md-content');
+  content.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-dim);">⏳ جاري التحميل…</div>';
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  try {
+    const res   = await fetch(`/api/match/${matchId}`, {
+      headers: {'Authorization': authData.token}
+    });
+    const match = await res.json();
+    if (match.error) throw new Error(match.error);
+
+    const date = new Date(match.played_at * 1000).toLocaleDateString('ar-EG', {
+      weekday:'long', day:'numeric', month:'long', year:'numeric'
+    });
+    const t1Color = 'var(--team1)', t2Color = 'var(--team2)';
+    const t1Players = (match.players||[]).filter(p=>p.team===1);
+    const t2Players = (match.players||[]).filter(p=>p.team===2);
+
+    const playersHtml = (players, tColor) => players.map(p =>
+      `<div class="md-player-row">
+        <span>${p.name}</span>
+        <span style="color:${tColor};font-weight:700;">${p.points} نقطة <span style="color:var(--text-dim);font-weight:400;font-size:11px;">(${p.answers} إجابة)</span></span>
+      </div>`
+    ).join('');
+
+    const catsHtml = (match.categories||[]).map(c =>
+      `<span class="md-cat-chip">📂 ${c}</span>`
+    ).join('');
+
+    const winnerBadge = match.winner==='draw'
+      ? `<div style="text-align:center;font-size:18px;font-weight:700;color:var(--text-dim);">🤝 تعادل</div>`
+      : `<div style="text-align:center;margin-bottom:10px;"><span class="lb-winner-badge" style="font-size:14px;padding:5px 18px;">🏆 الفائز: ${match.winner_name}</span></div>`;
+
+    content.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h3 style="font-size:20px;font-weight:900;color:var(--text);">تفاصيل الماتش</h3>
+      </div>
+      <div class="md-date">📅 ${date}</div>
+      ${winnerBadge}
+      <div class="md-score-banner">
+        <div class="md-team-score">
+          <div class="md-team-name-s" style="color:${t1Color}">${match.team1_name}</div>
+          <div class="md-score-big" style="color:${t1Color}">${match.team1_score}</div>
+        </div>
+        <div class="md-vs">VS</div>
+        <div class="md-team-score">
+          <div class="md-team-name-s" style="color:${t2Color}">${match.team2_name}</div>
+          <div class="md-score-big" style="color:${t2Color}">${match.team2_score}</div>
+        </div>
+      </div>
+
+      ${match.mvp_name ? `
+      <div class="md-section">
+        <h4>⭐ أفضل لاعب</h4>
+        <div class="md-mvp-card">
+          <div style="font-size:32px;margin-bottom:6px;">🥇</div>
+          <div style="font-size:22px;font-weight:900;color:var(--gold);">${match.mvp_name}</div>
+          <div style="font-size:13px;color:var(--text-dim);margin-top:4px;">${match.mvp_team} • ${match.mvp_points} نقطة</div>
+        </div>
+      </div>` : ''}
+
+      <div class="md-section">
+        <h4>👥 إحصائيات اللاعبين</h4>
+        <div class="md-players-grid">
+          <div class="md-team-col t1">
+            <div class="md-team-col-name">${match.team1_name}</div>
+            ${playersHtml(t1Players, t1Color) || '<div style="color:var(--text-dim);font-size:12px;">لا يوجد بيانات</div>'}
+          </div>
+          <div class="md-team-col t2">
+            <div class="md-team-col-name">${match.team2_name}</div>
+            ${playersHtml(t2Players, t2Color) || '<div style="color:var(--text-dim);font-size:12px;">لا يوجد بيانات</div>'}
+          </div>
+        </div>
+      </div>
+
+      ${catsHtml ? `
+      <div class="md-section">
+        <h4>📂 الكاتيجوريز</h4>
+        <div class="md-cats-row">${catsHtml}</div>
+      </div>` : ''}
+    `;
+  } catch(e) {
+    content.innerHTML = `<div style="color:var(--accent2);text-align:center;padding:30px;">خطأ في التحميل</div>`;
+  }
+}
+
+function closeMatchDetail() {
+  document.getElementById('match-detail-overlay').classList.remove('open');
+  document.body.style.overflow = '';
 }
 
 // ============================================================
@@ -7884,5 +8139,27 @@ function revealJerseyNumber(q) {
     <button onclick="declineShield()" style="flex:1; padding:14px; background:transparent; color:#94a3b8; border:2px solid #334155; border-radius:12px; cursor:pointer; font-family:'Cairo'; font-size:16px; font-weight:700; transition:background 0.2s;">تلقي الهجوم 💥</button>
   </div>
 </div>
+
+<div id="leaderboard-page" class="page">
+  <div style="max-width:900px;margin:0 auto;padding:40px 20px;">
+    <button class="btn-back" onclick="goBack('setup')">← رجوع</button>
+    <div class="lb-header">
+      <h2>🏆 أفضل الماتشات</h2>
+      <p id="lb-subtitle">سجل الإنجازات على هذا الأكونت</p>
+    </div>
+    <div id="lb-list" class="lb-list">
+      <div class="lb-empty">⏳ جاري التحميل…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Match Detail Overlay -->
+<div id="match-detail-overlay">
+  <div class="md-box">
+    <button class="md-close" onclick="closeMatchDetail()">✕ إغلاق</button>
+    <div id="md-content"></div>
+  </div>
+</div>
+
 </body>
 </html>
