@@ -14,100 +14,136 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);
   min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;padding:24px 20px;overflow-x:hidden;}
+  justify-content:flex-start;padding:20px;overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 0%,rgba(236,72,153,.1) 0%,transparent 65%);}
+
 .card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);
-  border-radius:24px;padding:28px 24px;text-align:center;position:relative;
-  box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  border-radius:24px;padding:24px 22px;text-align:center;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);margin-top:10px;}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
   border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--pink),#a855f7);}
+
 .logo{font-family:'Tajawal',sans-serif;font-size:13px;font-weight:900;
-  color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;}
-.big-icon{font-size:52px;margin-bottom:10px;display:block;
-  animation:pulse 2s ease-in-out infinite;}
+  color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;}
+.big-icon{font-size:48px;margin-bottom:8px;display:block;animation:pulse 2s ease-in-out infinite;}
 @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-.team-badge{display:inline-block;padding:5px 18px;border-radius:20px;font-size:13px;
-  font-weight:700;margin-bottom:8px;border:1px solid;}
+
+.team-badge{display:inline-block;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:6px;border:1px solid;}
 .team-badge.t1{background:rgba(79,142,247,.15);border-color:rgba(79,142,247,.4);color:var(--blue);}
 .team-badge.t2{background:rgba(247,97,79,.15);border-color:rgba(247,97,79,.4);color:var(--orange);}
-h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--pink);margin-bottom:6px;}
-.sub{color:var(--dim);font-size:13px;margin-bottom:20px;line-height:1.6;}
+
+h1{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:var(--pink);margin-bottom:5px;}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px;line-height:1.6;}
+
 .score-row{display:flex;align-items:center;justify-content:center;gap:10px;
-  background:var(--surface2);border-radius:12px;padding:9px 16px;margin-bottom:18px;}
+  background:var(--surface2);border-radius:12px;padding:8px 14px;margin-bottom:16px;}
 .score-lbl{font-size:12px;color:var(--dim);}
-.score-val{font-size:24px;font-weight:900;color:var(--gold);}
-.field{margin-bottom:16px;text-align:right;}
-.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:7px;}
+.score-val{font-size:22px;font-weight:900;color:var(--gold);}
+
+.field{margin-bottom:14px;text-align:right;}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;}
 .num-input{width:100%;background:var(--surface2);border:2px solid var(--border);
-  border-radius:12px;padding:14px;color:var(--text);font-family:'Cairo',sans-serif;
-  font-size:28px;font-weight:900;text-align:center;outline:none;
+  border-radius:12px;padding:12px;color:var(--text);font-family:'Cairo',sans-serif;
+  font-size:26px;font-weight:900;text-align:center;outline:none;
   transition:border-color .3s,box-shadow .3s;-moz-appearance:textfield;}
 .num-input::-webkit-outer-spin-button,.num-input::-webkit-inner-spin-button{-webkit-appearance:none;}
 .num-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(236,72,153,.12);}
+
 .text-input{width:100%;background:var(--surface2);border:2px solid var(--border);
-  border-radius:12px;padding:13px 15px;color:var(--text);font-family:'Cairo',sans-serif;
-  font-size:17px;font-weight:700;outline:none;transition:border-color .3s,box-shadow .3s;
-  resize:none;min-height:70px;}
+  border-radius:12px;padding:12px 14px;color:var(--text);font-family:'Cairo',sans-serif;
+  font-size:16px;font-weight:700;outline:none;transition:border-color .3s,box-shadow .3s;
+  resize:none;min-height:64px;}
 .text-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(236,72,153,.12);}
-.quick-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;}
-.qbtn{padding:6px 13px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);
-  color:var(--dim);font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
-  cursor:pointer;transition:all .2s;}
+
+.quick-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
+.qbtn{padding:5px 11px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);
+  color:var(--dim);font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
 .qbtn:hover{border-color:var(--pink);color:var(--pink);background:rgba(236,72,153,.07);}
+
+/* ── TIMER ── */
+.timer-wrap{
+  display:flex;align-items:center;gap:14px;
+  background:var(--surface2);border-radius:14px;padding:12px 16px;
+  margin-bottom:14px;border:1px solid var(--border);
+  transition:border-color .3s,box-shadow .3s;
+}
+.timer-wrap.warning{border-color:rgba(239,68,68,.5);box-shadow:0 0 12px rgba(239,68,68,.15);}
+.timer-ring-wrap{position:relative;width:54px;height:54px;flex-shrink:0;}
+.timer-ring-wrap svg{transform:rotate(-90deg);width:54px;height:54px;}
+.timer-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:4;}
+.timer-fg{fill:none;stroke:var(--pink);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:138;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;transition:color .3s;}
+.timer-info{flex:1;text-align:right;}
+.timer-label{font-size:13px;font-weight:700;color:var(--text);}
+.timer-sublabel{font-size:11px;color:var(--dim);margin-top:2px;}
+
+/* ── TIMEOUT banner ── */
+.timeout-banner{
+  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;
+  padding:10px 14px;color:var(--red);font-size:13px;font-weight:700;
+  margin-bottom:12px;display:none;text-align:center;
+}
+.timeout-banner.show{display:block;}
+
 .q-box{background:var(--surface2);border:1.5px solid var(--border);border-radius:14px;
-  padding:16px;margin-bottom:16px;text-align:right;}
-.q-cat{font-size:11px;color:var(--pink);letter-spacing:1px;margin-bottom:6px;font-weight:700;}
-.q-text{font-size:17px;font-weight:700;line-height:1.55;color:var(--text);}
-.q-img{width:100%;max-height:200px;object-fit:contain;border-radius:10px;
-  margin-top:10px;border:1px solid var(--border);}
-.fpl-mini{background:linear-gradient(135deg,#1d3461,#0f2040);border-radius:12px;
-  padding:12px;margin-top:10px;direction:ltr;text-align:left;}
-.fpl-mini-header{display:flex;justify-content:space-between;font-size:11px;
-  font-weight:700;color:#94a3b8;margin-bottom:8px;}
-.fpl-mini-pts{font-size:30px;font-weight:900;color:var(--green);text-align:center;margin-bottom:8px;}
-.fpl-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
-.fpl-mini-stat{background:rgba(255,255,255,.05);border-radius:7px;padding:5px;text-align:center;}
-.fpl-mini-val{font-size:16px;font-weight:900;color:white;}
+  padding:14px;margin-bottom:14px;text-align:right;}
+.q-cat{font-size:11px;color:var(--pink);letter-spacing:1px;margin-bottom:5px;font-weight:700;}
+.q-text{font-size:16px;font-weight:700;line-height:1.5;color:var(--text);}
+.q-img{width:100%;max-height:190px;object-fit:contain;border-radius:10px;margin-top:8px;border:1px solid var(--border);}
+
+/* FPL */
+.fpl-mini{background:linear-gradient(135deg,#1d3461,#0f2040);border-radius:12px;padding:10px;margin-top:8px;direction:ltr;text-align:left;}
+.fpl-mini-header{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:6px;}
+.fpl-mini-pts{font-size:28px;font-weight:900;color:var(--green);text-align:center;margin-bottom:6px;}
+.fpl-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.fpl-mini-stat{background:rgba(255,255,255,.05);border-radius:6px;padding:4px;text-align:center;}
+.fpl-mini-val{font-size:14px;font-weight:900;color:white;}
 .fpl-mini-lbl{font-size:9px;color:#94a3b8;margin-top:1px;}
+
+/* FUT */
 .fut-mini{background:linear-gradient(135deg,#f9d976 0%,#e9b646 30%,#fff2a8 50%,#e9b646 70%,#f9d976 100%);
-  border-radius:12px;padding:14px;margin-top:10px;direction:ltr;color:#3e2804;
-  box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 10px rgba(255,255,255,.5);}
+  border-radius:12px;padding:12px;margin-top:8px;direction:ltr;color:#3e2804;
+  box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 0 8px rgba(255,255,255,.5);}
 .fut-mini-version{font-size:11px;font-weight:900;letter-spacing:1px;text-align:center;
-  border-bottom:1px solid rgba(62,40,4,.2);padding-bottom:6px;margin-bottom:8px;}
-.fut-mini-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-.fut-mini-ovr{font-size:36px;font-weight:900;line-height:1;}
-.fut-mini-pos{font-size:14px;font-weight:700;color:#5a3a00;}
-.fut-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:13px;font-weight:800;}
-.fut-mini-stat{display:flex;gap:4px;align-items:center;}
-.fut-mini-stat span:last-child{font-size:11px;font-weight:400;}
-.steps{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;}
+  border-bottom:1px solid rgba(62,40,4,.2);padding-bottom:5px;margin-bottom:7px;}
+.fut-mini-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.fut-mini-ovr{font-size:32px;font-weight:900;line-height:1;}
+.fut-mini-pos{font-size:13px;font-weight:700;color:#5a3a00;}
+.fut-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;font-size:12px;font-weight:800;}
+.fut-mini-stat{display:flex;gap:3px;align-items:center;}
+.fut-mini-stat span:last-child{font-size:10px;font-weight:400;}
+
+.steps{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;}
 .step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .3s;}
 .step-dot.active{background:var(--pink);box-shadow:0 0 6px var(--pink);transform:scale(1.3);}
 .step-dot.done{background:var(--green);}
-.btn{width:100%;padding:14px;border-radius:13px;border:none;
+
+.btn{width:100%;padding:13px;border-radius:13px;border:none;
   background:linear-gradient(135deg,var(--pink),#a855f7);color:white;
-  font-family:'Cairo',sans-serif;font-size:17px;font-weight:900;
-  cursor:pointer;transition:all .3s;box-shadow:0 4px 18px rgba(236,72,153,.35);margin-top:4px;}
-.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(236,72,153,.45);}
+  font-family:'Cairo',sans-serif;font-size:16px;font-weight:900;
+  cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(236,72,153,.3);margin-top:4px;}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(236,72,153,.4);}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
 .btn-out{background:transparent;border:2px solid var(--border);color:var(--dim);
-  box-shadow:none;font-size:14px;padding:11px;}
+  box-shadow:none;font-size:14px;padding:10px;}
 .btn-out:hover:not(:disabled){border-color:var(--pink);color:var(--pink);}
-.waiting-dots{display:flex;justify-content:center;gap:8px;margin:18px 0;}
-.wd{width:10px;height:10px;border-radius:50%;background:var(--pink);
-  animation:wd-b 1.4s ease-in-out infinite;}
+
+.waiting-dots{display:flex;justify-content:center;gap:8px;margin:16px 0;}
+.wd{width:10px;height:10px;border-radius:50%;background:var(--pink);animation:wd-b 1.4s ease-in-out infinite;}
 .wd:nth-child(2){animation-delay:.2s;}.wd:nth-child(3){animation-delay:.4s;}
 @keyframes wd-b{0%,80%,100%{transform:scale(.6);opacity:.4;}40%{transform:scale(1);opacity:1;}}
-.done-card{background:rgba(0,212,170,.06);border:2px solid rgba(0,212,170,.25);
-  border-radius:14px;padding:18px;margin-top:14px;}
-.done-row{display:flex;justify-content:space-between;align-items:center;
-  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+
+.done-card{background:rgba(0,212,170,.06);border:2px solid rgba(0,212,170,.25);border-radius:14px;padding:16px;margin-top:12px;}
+.done-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);}
 .done-row:last-child{border-bottom:none;}
 .done-team{font-size:13px;font-weight:700;}
-.done-wager{font-size:22px;font-weight:900;color:var(--gold);}
-.err-box{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);
-  border-radius:11px;padding:14px;color:var(--red);font-size:13px;}
+.done-wager{font-size:20px;font-weight:900;color:var(--gold);}
+
+.err-box{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:11px;padding:12px;color:var(--red);font-size:13px;}
+
 [data-state]{display:none;}
 [data-state].show{display:block;}
 </style>
@@ -132,7 +168,7 @@ h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--p
       <input class="num-input" id="entry-code" type="text" maxlength="8"
         placeholder="XXXXXXXX" style="font-size:20px;letter-spacing:4px;text-transform:uppercase;">
     </div>
-    <div style="display:flex;gap:10px;margin-bottom:16px;">
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
       <button class="btn btn-out" style="flex:1;" onclick="selectTeam(1)">فريق ١</button>
       <button class="btn btn-out" style="flex:1;" onclick="selectTeam(2)">فريق ٢</button>
     </div>
@@ -160,10 +196,10 @@ h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--p
       <input class="num-input" id="wager-val" type="number" min="0" placeholder="0">
     </div>
     <div class="quick-row" id="quick-row"></div>
-    <button class="btn" onclick="goToQuestion()">التالي — اكتب إجابتك ←</button>
+    <button class="btn" onclick="goToQuestion()">التالي — شوف السؤال ←</button>
   </div>
 
-  <!-- STEP 2: QUESTION + ANSWER -->
+  <!-- STEP 2: QUESTION + TIMER + ANSWER -->
   <div data-state="question">
     <div class="steps">
       <div class="step-dot done"></div>
@@ -171,8 +207,28 @@ h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--p
       <div class="step-dot"></div>
     </div>
     <div class="team-badge" id="badge-q">فريق ١</div>
-    <h1 style="margin-bottom:4px;">السؤال</h1>
-    <p class="sub" style="margin-bottom:14px;">اقرأ السؤال واكتب إجابتك في سر</p>
+
+    <!-- Timer -->
+    <div class="timer-wrap" id="timer-wrap">
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 54 54">
+          <circle class="timer-bg" cx="27" cy="27" r="22"/>
+          <circle class="timer-fg" id="timer-fg" cx="27" cy="27" r="22"/>
+        </svg>
+        <div class="timer-num" id="timer-num">30</div>
+      </div>
+      <div class="timer-info">
+        <div class="timer-label" id="timer-label">⏱ عندك 30 ثانية</div>
+        <div class="timer-sublabel" id="timer-sublabel">اقرأ السؤال واكتب إجابتك</div>
+      </div>
+    </div>
+
+    <!-- Timeout banner -->
+    <div class="timeout-banner" id="timeout-banner">
+      ⏰ خلص الوقت! بعت إجابتك فاضية تلقائياً
+    </div>
+
+    <!-- Question -->
     <div class="q-box">
       <div class="q-cat" id="q-cat"></div>
       <div class="q-text" id="q-text">السؤال</div>
@@ -180,12 +236,14 @@ h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--p
       <div id="q-fpl" style="display:none;"></div>
       <div id="q-fut" style="display:none;"></div>
     </div>
+
+    <!-- Answer -->
     <div class="field">
       <label>إجابتك (في سر 🤫)</label>
       <textarea class="text-input" id="answer-val" placeholder="اكتب إجابتك هنا…" rows="3"></textarea>
     </div>
-    <button class="btn" id="btn-submit" onclick="submitAll()">تأكيد الرهان والإجابة 🔒</button>
-    <button class="btn btn-out" style="margin-top:8px;" onclick="setState('wager')">← رجوع للرهان</button>
+    <button class="btn" id="btn-submit" onclick="submitAll()">تأكيد الإجابة 🔒</button>
+    <button class="btn btn-out" style="margin-top:8px;" id="btn-back-wager" onclick="backToWager()">← رجوع للرهان</button>
   </div>
 
   <!-- STEP 3: WAITING -->
@@ -221,13 +279,17 @@ h1{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--p
 </div>
 
 <script>
-let sessionId=null, teamNum=null, maxWager=1000, sessionData=null, pollInt=null, entryTeam=null;
+let sessionId=null, teamNum=null, maxWager=1000, sessionData=null;
+let pollInt=null, entryTeam=null;
+let timerInt=null, timerLeft=30, timerStarted=false;
 
+// ── State ──────────────────────────────────────────────────────
 function setState(name) {
   document.querySelectorAll('[data-state]').forEach(el =>
     el.classList.toggle('show', el.dataset.state === name));
 }
 
+// ── Entry ──────────────────────────────────────────────────────
 function selectTeam(t) {
   entryTeam = t;
   document.querySelectorAll('[data-state="entry"] .btn-out').forEach((b,i) => {
@@ -247,6 +309,7 @@ async function loadSession() {
   await fetchAndSetup();
 }
 
+// ── Fetch session ──────────────────────────────────────────────
 async function fetchAndSetup() {
   try {
     const res  = await fetch(`/api/wager/status/${sessionId}`);
@@ -262,12 +325,12 @@ async function fetchAndSetup() {
   } catch(e) { showError(e.message); }
 }
 
+// ── Wager form ─────────────────────────────────────────────────
 function setupWagerForm(data) {
   const score = teamNum===1 ? data.team1_score : data.team2_score;
   const name  = teamNum===1 ? data.team1_name  : data.team2_name;
   const badge = document.getElementById('badge-w');
-  badge.textContent = name;
-  badge.className   = `team-badge t${teamNum}`;
+  badge.textContent = name; badge.className = `team-badge t${teamNum}`;
   document.getElementById('score-w').textContent = score;
   document.getElementById('max-lbl').textContent = maxWager.toLocaleString('ar-EG');
   document.getElementById('wager-val').max = maxWager;
@@ -283,7 +346,9 @@ function setupWagerForm(data) {
   setState('wager');
 }
 
+// ── Go to question — start timer ───────────────────────────────
 function goToQuestion() {
+  // render question content
   if (sessionData?.question) renderQuestion(sessionData.question, sessionData.category||'');
   else {
     document.getElementById('q-cat').textContent = '❓ سؤال';
@@ -293,13 +358,95 @@ function goToQuestion() {
   const badge = document.getElementById('badge-q');
   badge.textContent = name || `فريق ${teamNum}`;
   badge.className   = `team-badge t${teamNum}`;
+
+  // reset answer + UI
+  document.getElementById('answer-val').value = '';
+  document.getElementById('btn-submit').disabled = false;
+  document.getElementById('btn-back-wager').style.display = '';
+  document.getElementById('timeout-banner').classList.remove('show');
+  document.getElementById('timer-wrap').classList.remove('warning');
+  document.getElementById('answer-val').disabled = false;
+
   setState('question');
+  startTimer();
 }
 
+function backToWager() {
+  stopTimer();
+  setState('wager');
+}
+
+// ── Timer ──────────────────────────────────────────────────────
+function startTimer() {
+  stopTimer();
+  timerLeft = 30;
+  timerStarted = true;
+  updateTimerUI(30);
+
+  timerInt = setInterval(() => {
+    timerLeft--;
+    updateTimerUI(timerLeft);
+    if (timerLeft <= 0) {
+      stopTimer();
+      onTimerEnd();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerInt);
+  timerInt = null;
+}
+
+function updateTimerUI(t) {
+  const circumference = 138; // 2 * π * 22
+  const offset = circumference - (t / 30) * circumference;
+  const fg    = document.getElementById('timer-fg');
+  const numEl = document.getElementById('timer-num');
+  const wrap  = document.getElementById('timer-wrap');
+  const lbl   = document.getElementById('timer-label');
+  const sub   = document.getElementById('timer-sublabel');
+
+  fg.style.strokeDashoffset = offset;
+
+  if (t <= 5) {
+    fg.style.stroke = 'var(--red)';
+    numEl.style.color = 'var(--red)';
+    wrap.classList.add('warning');
+    lbl.textContent = `⚠️ ${t} ثانية متبقية!`;
+  } else if (t <= 10) {
+    fg.style.stroke = '#f59e0b';
+    numEl.style.color = '#f59e0b';
+    wrap.classList.add('warning');
+    lbl.textContent = `⏱ ${t} ثانية`;
+  } else {
+    fg.style.stroke = 'var(--pink)';
+    numEl.style.color = 'var(--text)';
+    wrap.classList.remove('warning');
+    lbl.textContent = `⏱ عندك ${t} ثانية`;
+  }
+  numEl.textContent = t;
+  sub.textContent = t > 0 ? 'اكتب إجابتك وأكدها' : 'انتهى الوقت';
+}
+
+function onTimerEnd() {
+  // تعطيل الرجوع وإظهار banner
+  document.getElementById('btn-back-wager').style.display = 'none';
+  document.getElementById('timeout-banner').classList.add('show');
+  document.getElementById('timer-label').textContent = '⏰ انتهى الوقت!';
+  document.getElementById('timer-sublabel').textContent = 'بعتنا إجابتك تلقائياً';
+
+  // بعت تلقائياً بالإجابة الموجودة (حتى لو فاضية)
+  submitAll(true);
+}
+
+// ── Render question ────────────────────────────────────────────
 function renderQuestion(q, catName) {
   document.getElementById('q-cat').textContent  = `📂 ${catName}`;
   document.getElementById('q-text').textContent = q.q || q.question || '';
-  const imgEl=document.getElementById('q-img'), fplEl=document.getElementById('q-fpl'), futEl=document.getElementById('q-fut');
+  const imgEl=document.getElementById('q-img');
+  const fplEl=document.getElementById('q-fpl');
+  const futEl=document.getElementById('q-fut');
   imgEl.style.display='none'; imgEl.src='';
   fplEl.style.display='none'; fplEl.innerHTML='';
   futEl.style.display='none'; futEl.innerHTML='';
@@ -313,8 +460,10 @@ function renderQuestion(q, catName) {
       ? `<div class="fut-mini-stat"><span>${fs.REF??'—'}</span><span>REF</span></div><div class="fut-mini-stat"><span>${fs.SPD??'—'}</span><span>SPD</span></div><div class="fut-mini-stat"><span>${fs.POS??'—'}</span><span>POS</span></div>`
       : `<div class="fut-mini-stat"><span>${fs.DRI}</span><span>DRI</span></div><div class="fut-mini-stat"><span>${fs.DEF}</span><span>DEF</span></div><div class="fut-mini-stat"><span>${fs.PHY}</span><span>PHY</span></div>`;
     futEl.innerHTML=`<div class="fut-mini"><div class="fut-mini-version">${fs.Version||''}</div>
-      <div class="fut-mini-top"><div><div class="fut-mini-ovr">${fs.OVR}</div><div class="fut-mini-pos">${fs.Position}</div></div>
-      <div style="font-size:55px;font-weight:900;opacity:.3;flex:1;text-align:center;">?</div></div>
+      <div class="fut-mini-top">
+        <div><div class="fut-mini-ovr">${fs.OVR}</div><div class="fut-mini-pos">${fs.Position}</div></div>
+        <div style="font-size:50px;font-weight:900;opacity:.3;flex:1;text-align:center;">?</div>
+      </div>
       <div class="fut-mini-stats">${sL}${sR}</div></div>`;
     futEl.style.display='block';
   } else if (q.stats) {
@@ -324,7 +473,10 @@ function renderQuestion(q, catName) {
       if (!excl.includes(k) && v!=='N/A' && v!=='')
         grid+=`<div class="fpl-mini-stat"><div class="fpl-mini-val">${v}</div><div class="fpl-mini-lbl">${k}</div></div>`;
     fplEl.innerHTML=`<div class="fpl-mini">
-      <div class="fpl-mini-header"><span>${q.stats['Season']||q.stats['الموسم']||''}</span><span>${q.stats['Position']||q.stats['المركز']||''}</span></div>
+      <div class="fpl-mini-header">
+        <span>${q.stats['Season']||q.stats['الموسم']||''}</span>
+        <span>${q.stats['Position']||q.stats['المركز']||''}</span>
+      </div>
       <div class="fpl-mini-pts">${q.stats['Total Points']||q.stats['إجمالي النقاط']||0}</div>
       <div class="fpl-mini-grid">${grid}</div></div>`;
     fplEl.style.display='block';
@@ -334,16 +486,30 @@ function renderQuestion(q, catName) {
   }
 }
 
-async function submitAll() {
+// ── Submit ─────────────────────────────────────────────────────
+async function submitAll(autoSubmit=false) {
+  stopTimer();
   const w   = Math.max(0, Math.min(maxWager, parseInt(document.getElementById('wager-val').value)||0));
   const ans = document.getElementById('answer-val').value.trim();
-  const ta  = document.getElementById('answer-val');
-  if (!ans) { ta.style.borderColor='var(--red)'; ta.focus(); setTimeout(()=>ta.style.borderColor='',1500); return; }
+
+  // لو مش auto submit ولازم يكتب إجابة
+  if (!autoSubmit && !ans) {
+    const ta = document.getElementById('answer-val');
+    ta.style.borderColor='var(--red)'; ta.focus();
+    setTimeout(()=>ta.style.borderColor='',1500);
+    // رجّع التايمر لو قفله
+    if (timerLeft > 0) startTimer();
+    return;
+  }
+
   document.getElementById('btn-submit').disabled = true;
+  document.getElementById('btn-back-wager').style.display = 'none';
+  document.getElementById('answer-val').disabled = true;
+
   try {
-    const res  = await fetch('/api/wager/submit', {
+    const res = await fetch('/api/wager/submit', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({session_id:sessionId, team:teamNum, wager:w, answer:ans})
+      body: JSON.stringify({session_id:sessionId, team:teamNum, wager:w, answer: ans || '(بدون إجابة)'})
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
@@ -351,10 +517,13 @@ async function submitAll() {
     startPolling();
   } catch(e) {
     document.getElementById('btn-submit').disabled = false;
+    document.getElementById('btn-back-wager').style.display = '';
+    document.getElementById('answer-val').disabled = false;
     showError(e.message);
   }
 }
 
+// ── Polling ────────────────────────────────────────────────────
 function startPolling() {
   clearInterval(pollInt);
   pollInt = setInterval(async () => {
@@ -365,6 +534,7 @@ function startPolling() {
   }, 2500);
 }
 
+// ── Show done ──────────────────────────────────────────────────
 function showDone(data) {
   document.getElementById('done-card').innerHTML = `
     <div class="done-row">
@@ -383,6 +553,7 @@ function showError(msg) {
   setState('error');
 }
 
+// ── Init ───────────────────────────────────────────────────────
 window.onload = () => {
   const p = new URLSearchParams(location.search);
   const sid = p.get('session'), team = parseInt(p.get('team'));
