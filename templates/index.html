@@ -5102,29 +5102,47 @@ function fwStartWagerPolling(sessionId) {
       const res  = await fetch(`/api/wager/status/${sessionId}`);
       const data = await res.json();
 
-      // Status indicators
       if (statusEl) {
-        const t1ok = data.team1_ready, t2ok = data.team2_ready;
+        const t1w = data.team1_ready, t2w = data.team2_ready;
+        const t1a = data.team1_answered, t2a = data.team2_answered;
         statusEl.innerHTML = `
-          <span style="color:${t1ok?'var(--accent3)':'var(--text-dim)'};">${t1ok?'✅':'⏳'} ${state.teams[1].name}</span>
-          <span style="color:${t2ok?'var(--accent3)':'var(--text-dim)'};">${t2ok?'✅':'⏳'} ${state.teams[2].name}</span>`;
+          <span style="color:${t1a?'var(--accent3)':t1w?'#f59e0b':'var(--text-dim)'};">${t1a?'✅ إجابة':t1w?'💸 رهان':'⏳'} ${state.teams[1].name}</span>
+          <span style="color:${t2a?'var(--accent3)':t2w?'#f59e0b':'var(--text-dim)'};">${t2a?'✅ إجابة':t2w?'💸 رهان':'⏳'} ${state.teams[2].name}</span>`;
       }
 
-      // Both submitted wager but not yet answered
       if (data.both_ready && !fwState._wagersLoaded) {
         fwState._wagersLoaded = true;
         document.getElementById('fw-wager-1').value = data.wager1 ?? 0;
         document.getElementById('fw-wager-2').value = data.wager2 ?? 0;
-        showToast('💰 الفريقين راهنوا — في استنى إجاباتهم…', 'var(--accent3)');
+        showToast('💰 الفريقين أكدوا الرهان — ننتظر الإجابات من اللينكات', 'var(--accent3)');
       }
 
-      // Both submitted answers
       if (data.both_answered) {
         clearInterval(fwPollInterval);
-        document.getElementById('fw-wager-1').value = data.wager1 ?? 0;
-        document.getElementById('fw-wager-2').value = data.wager2 ?? 0;
+        fwState.wager1 = data.wager1 ?? 0;
+        fwState.wager2 = data.wager2 ?? 0;
+        document.getElementById('fw-wager-1').value = fwState.wager1;
+        document.getElementById('fw-wager-2').value = fwState.wager2;
 
-        // Show team answers to host
+        if (fwState.question) {
+          renderQuestionContent(fwState.question, fwState.category || '', {
+            text: 'fw-q-text', image: 'fw-q-image', board: 'fw-q-board',
+            answerText: 'fw-answer-text', answerImage: 'fw-answer-image',
+            futCard: 'fw-fut-card', fplCard: 'fw-fpl-card'
+          });
+        } else {
+          document.getElementById('fw-q-text').textContent = 'السؤال الخارجي';
+          document.getElementById('fw-answer-text').textContent = '—';
+        }
+
+        document.getElementById('fw-question-box').classList.add('shown');
+        document.getElementById('fw-answer-box').classList.add('shown');
+        document.getElementById('fw-judge-section').style.display = 'grid';
+        document.getElementById('fw-phase-bet').style.display = 'none';
+        document.getElementById('fw-phase-timers').style.display = 'none';
+        const _fwTimerSec = document.getElementById('fw-timer-section');
+        if (_fwTimerSec) _fwTimerSec.style.display = 'none';
+
         const answersBox = document.getElementById('fw-team-answers');
         if (answersBox) {
           document.getElementById('fw-ans-t1-label').textContent = state.teams[1].name;
@@ -5134,85 +5152,22 @@ function fwStartWagerPolling(sessionId) {
           answersBox.style.display = 'block';
         }
 
-        if (statusEl) statusEl.innerHTML = `<span style="color:var(--accent3);font-weight:700;">✅ الفريقين جاوبوا — ابدأ السؤال!</span>`;
+        if (statusEl) statusEl.innerHTML = `<span style="color:var(--accent3);font-weight:700;">✅ الفريقان أجابا — راجع الإجابات واحكم</span>`;
         SFX.play('score');
-        showToast('🔓 الفريقين جاوبوا — ابدأ السؤال!', 'var(--accent3)');
-        fetch(`/api/wager/delete/${sessionId}`, { method:'DELETE' }).catch(()=>{});
+        showToast('📱 وصلت إجابات الفريقين للهوست', 'var(--accent3)');
       }
     } catch(e) {}
   }, 2000);
 }
 
 function fwStartQuestion() {
-  const w1 = parseInt(document.getElementById('fw-wager-1').value) || 0;
-  const w2 = parseInt(document.getElementById('fw-wager-2').value) || 0;
-  const max = 1000;
-  fwState.wager1 = Math.max(0, Math.min(max, w1));
-  fwState.wager2 = Math.max(0, Math.min(max, w2));
-
-  document.getElementById('fw-wager-1').value = fwState.wager1;
-  document.getElementById('fw-wager-2').value = fwState.wager2;
+  // host no longer starts the question manually; kept for backward compatibility
   document.getElementById('fw-phase-bet').style.display = 'none';
-
-  if (fwState.question) {
-    renderQuestionContent(fwState.question, fwState.category || '', {
-      text: 'fw-q-text', image: 'fw-q-image', board: 'fw-q-board',
-      answerText: 'fw-answer-text', answerImage: 'fw-answer-image',
-      futCard: 'fw-fut-card', fplCard: 'fw-fpl-card'
-    });
-  } else {
-    document.getElementById('fw-q-text').textContent = 'اسأل المضيف للحصول على السؤال';
-    document.getElementById('fw-answer-text').textContent = '—';
-  }
-  // Reset fw answer visibility
-  document.getElementById('fw-answer-box').classList.remove('shown');
-  document.getElementById('fw-judge-section').style.display = 'none';
-  document.getElementById('fw-question-box').classList.add('shown');
-  document.getElementById('fw-btn-t1-timer').disabled = false;
-
-  SFX.play('start');
-  flashScreen('#ec4899');
-  spawnParticles(window.innerWidth/2, window.innerHeight/2, '#ec4899', 28);
 }
 
 function fwStartTimer(team) {
-  clearInterval(fwTimerInterval);
-  const other = team === 1 ? 2 : 1;
-  document.getElementById(`fw-btn-t${team}-timer`).disabled = true;
-  document.getElementById('fw-timer-team').textContent = state.teams[team].name;
-  document.getElementById('fw-timer-team').style.color = team===1?'var(--team1)':'var(--team2)';
-
-  let t = 30;
-  document.getElementById('fw-timer-num').textContent = t;
-  const ring = document.getElementById('fw-timer-ring');
-  ring.style.stroke = 'var(--accent)';
-  ring.style.strokeDashoffset = 0;
-
-  SFX.play('start');
-
-  fwTimerInterval = setInterval(() => {
-    t--;
-    document.getElementById('fw-timer-num').textContent = t;
-    ring.style.strokeDashoffset = 188 - (t/30)*188;
-    ring.style.stroke = t<=10?'#ef4444':t<=15?'#f59e0b':'#6c63ff';
-    if (t<=10 && t>0) SFX.play('tick');
-    if (t<=0) {
-      clearInterval(fwTimerInterval);
-      SFX.play('timeout');
-      document.getElementById('fw-timer-label').textContent = 'انتهى الوقت!';
-      // Enable other team timer or reveal
-      if (team===1 && !fwState.t1Answered) {
-        fwState.t1Answered = true;
-        document.getElementById('fw-btn-t2-timer').disabled = false;
-      } else {
-        fwRevealAnswer();
-      }
-    }
-  }, 1000);
-  if (team===1) fwState.t1Answered = true;
-  else fwState.t2Answered = true;
-  // Enable next team's timer
-  if (team===1) document.getElementById('fw-btn-t2-timer').disabled = false;
+  // host timer disabled in final wager review mode
+  return;
 }
 
 function fwRevealAnswer() {
