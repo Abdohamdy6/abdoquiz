@@ -3,7 +3,7 @@ import os
 
 QUESTIONS_DIR = 'questions'
 
-def use_image_proxy():
+def remove_proxy():
     modified_any = False
     for root, dirs, files in os.walk(QUESTIONS_DIR):
         for file in files:
@@ -17,21 +17,21 @@ def use_image_proxy():
                         continue
                 
                 modified = False
-                
                 if "questions" in data:
                     for q in data["questions"]:
                         img_url = q.get("image", "")
-                        if img_url.startswith('http') and 'wsrv.nl' not in img_url:
-                            q["image"] = f"https://wsrv.nl/?url={img_url}"
+                        # لو لقينا البروكسي، نمسحه ونرجع اللينك لأصله
+                        if "wsrv.nl/?url=" in img_url:
+                            q["image"] = img_url.replace("https://wsrv.nl/?url=", "")
                             modified = True
                 
                 if modified:
                     with open(file_path, 'w', encoding='utf-8') as f:
                         json.dump(data, f, ensure_ascii=False, indent=2)
-                    print(f"✅ Updated: {file}")
+                    print(f"✅ Reverted: {file}")
                     modified_any = True
-    
+                    
     if not modified_any:
-        print("👍 All links are already updated!")
+        print("👍 All links are already raw and clean!")
 
-use_image_proxy()
+remove_proxy()
