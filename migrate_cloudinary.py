@@ -3,11 +3,19 @@ import os
 import cloudinary
 import cloudinary.uploader
 
-# سحب المفاتيح السرية من بيئة جيت هاب
+# سحب المفاتيح مع مسح أي مسافات أو علامات تنصيص بالغلط
+cloud_name = (os.environ.get("CLOUD_NAME") or "").strip().strip('"').strip("'")
+api_key = (os.environ.get("API_KEY") or "").strip().strip('"').strip("'")
+api_secret = (os.environ.get("API_SECRET") or "").strip().strip('"').strip("'")
+
+if not cloud_name or not api_key or not api_secret:
+    print("❌ خطأ: المفاتيح مش موجودة! تأكد إنك ضفت الـ Secrets في إعدادات جيت هاب.")
+    exit(1)
+
 cloudinary.config( 
-  cloud_name = os.environ.get("CLOUD_NAME"), 
-  api_key = os.environ.get("API_KEY"), 
-  api_secret = os.environ.get("API_SECRET") 
+  cloud_name = cloud_name, 
+  api_key = api_key, 
+  api_secret = api_secret 
 )
 
 QUESTIONS_DIR = 'questions'
@@ -30,8 +38,10 @@ def migrate_images_to_cloudinary():
                     for q in data["questions"]:
                         img_url = q.get("image", "")
                         
-                        # لو الصورة لينك خارجي (زي imgbb) ومش تبع cloudinary أصلاً
-                        if img_url.startswith('http') and 'res.cloudinary.com' not in img_url:
+                        # ✨ التعديل هنا: نختار فقط اللينكات اللي فيها ibb.co أو البروكسي
+                        # ده هيتجاهل صور الشطرنج وأي صور تانية في اللعبة تماماً
+                        if img_url and ('ibb.co' in img_url or 'wsrv.nl' in img_url):
+                            
                             # تنظيف البروكسي القديم لو موجود
                             actual_url = img_url.replace("https://wsrv.nl/?url=", "") if "wsrv.nl/?url=" in img_url else img_url
                             
@@ -53,6 +63,6 @@ def migrate_images_to_cloudinary():
                     modified_any = True
 
     if not modified_any:
-        print("👍 مفيش صور محتاجة تتنقل، كله تمام!")
+        print("👍 مفيش صور من imgbb محتاجة تتنقل، كله تمام!")
 
 migrate_images_to_cloudinary()
