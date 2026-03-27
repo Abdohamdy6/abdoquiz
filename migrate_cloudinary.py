@@ -3,7 +3,7 @@ import os
 import cloudinary
 import cloudinary.uploader
 
-# بيانات حسابك في Cloudinary اللي بعتها
+# بيانات حسابك
 cloudinary.config( 
   cloud_name = "dorellxj8", 
   api_key = "589819456237323", 
@@ -14,7 +14,7 @@ QUESTIONS_DIR = 'questions'
 
 def start_migration():
     print("🚀 بدأت عملية النقل لـ Cloudinary...")
-    files_updated = 0
+    files_updated_count = 0
     
     for root, dirs, files in os.walk(QUESTIONS_DIR):
         for file in files:
@@ -33,18 +33,12 @@ def start_migration():
                 for q in data["questions"]:
                     img_url = q.get("image", "")
                     
-                    # الفلتر: يرفع بس لو اللينك من imgbb أو فيه البروكسي القديم
-                    # ده بيحمي صور الشطرنج وأي صور تانية في الموقع تماماً
-                    if img_url and ('ibb.co' in img_url or 'wsrv.nl' in img_url):
-                        
-                        # تنظيف اللينك من البروكسي لو موجود عشان يرفع الصورة الأصلية
+                    # نرفع فقط لو اللينك من imgbb أو بروكسي، ومش مرفوع قبل كدا لـ cloudinary
+                    if img_url and ('ibb.co' in img_url or 'wsrv.nl' in img_url) and 'res.cloudinary.com' not in img_url:
                         actual_url = img_url.replace("https://wsrv.nl/?url=", "")
-                        
                         try:
                             print(f"⏳ جاري رفع صورة من {file}: {actual_url}")
-                            # رفع الصورة لـ Cloudinary
                             res = cloudinary.uploader.upload(actual_url)
-                            # تحديث اللينك باللينك الجديد السريع
                             q["image"] = res.get("secure_url")
                             modified = True
                             print(f"✅ تم الرفع: {q['image']}")
@@ -54,15 +48,10 @@ def start_migration():
             if modified:
                 with open(file_path, 'w', encoding='utf-8') as f:
                     json.dump(data, f, ensure_ascii=False, indent=2)
-                files_updated += 1
+                files_updated_count += 1
                 print(f"🔄 تم تحديث ملف: {file}")
 
-    print(f"\n🎉 مبروك! تم الانتهاء من تحديث {files_updated} ملف بنجاح.")
+    print(f"\n🎉 تم الانتهاء! عدد الملفات التي تم تحديثها: {files_updated_count}")
 
 if __name__ == "__main__":
     start_migration()
-
-    if not modified_any:
-        print("👍 مفيش صور محتاجة تتنقل، كله تمام!")
-
-migrate_images_to_cloudinary()
