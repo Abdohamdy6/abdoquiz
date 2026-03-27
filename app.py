@@ -910,7 +910,7 @@ Valid Answers: [{remaining_str}]
 Rules:
 1. Allow standard medical abbreviations, common synonyms, and minor typos.
 2. Reject completely different diagnoses.
-3. If it matches, return the EXACT answer from the list. If not, return: NO
+3. If it matches, return ONLY the EXACT answer from the list. If not, return exactly: NO. Do not add any extra words, punctuation, or explanations.
 
 Examples:
 - Guess: "MI", Answers: ["Myocardial infarction", "Angina"] -> Myocardial infarction
