@@ -605,6 +605,84 @@ def ai_judge():
     judge_mode = body.get("judge_mode", "football")
     remaining_str = ", ".join(remaining)
 
+    def _transliterate_ar_to_en(text):
+        """تحويل صوتي من العربي للإنجليزي مع توحيد الأصوات المتشابهة"""
+        text = (text or "").strip().lower()
+        ar_normalize = [
+            ("أ","a"),("إ","a"),("آ","a"),("ة","h"),("ى","i"),("ئ","y"),("ؤ","w"),
+            ("ث","s"),("ذ","z"),("ظ","z"),("ض","d"),("ص","s"),("ط","t"),
+            ("خ","kh"),("غ","gh"),("ح","h"),("ش","sh"),("ع","a"),("ق","k"),
+        ]
+        for ar, en in ar_normalize:
+            text = text.replace(ar, en)
+        ar_to_en = {
+            "ا":"a","ب":"b","ت":"t","ج":"j","د":"d","ر":"r","ز":"z","س":"s",
+            "ف":"f","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"i",
+            "ء":"","ى":"i","ة":"","ـ":"",
+        }
+        result = "".join(ar_to_en.get(ch, ch) for ch in text)
+        result = re.sub(r'(.)\1+', r'\1', result)
+        result = re.sub(r'[^a-z0-9 ]', '', result)
+        return re.sub(r'\s+', ' ', result).strip()
+
+    def _phonetic_key(text):
+        """مفتاح صوتي: بيشيل الحركات ويوحّد الأصوات المتشابهة"""
+        text = text.lower()
+        subs = [
+            (r'ou|oo', 'u'),(r'ei|ey', 'i'),(r'ai|ay', 'i'),(r'ph', 'f'),
+            (r'ck', 'k'),(r'qu', 'k'),(r'gh', 'g'),(r'sch', 'sh'),
+            (r'tch', 'ch'),(r'[aeiou]+', ''),(r'(.)\1+', r'\1'),
+        ]
+        for p, r in subs:
+            text = re.sub(p, r, text)
+        return re.sub(r'[^a-z]', '', text)
+
+    def _fuzzy_football(guess_raw, candidates):
+        """محاولة مطابقة صوتية ذكية قبل إرسال للـ AI — تدعم عربي وإنجليزي"""
+        # لو الإنجليزي: جرب exact/case-insensitive أولاً
+        guess_lower = guess_raw.strip().lower()
+        for candidate in candidates:
+            if guess_lower == candidate.strip().lower():
+                return candidate
+            # تطابق على الاسم الأخير أو الأول فقط
+            parts = candidate.strip().lower().split()
+            if guess_lower in parts and len(guess_lower) > 2:
+                return candidate
+
+        # تحويل للصوت (يشتغل على عربي وإنجليزي)
+        is_arabic = any('؀' <= ch <= 'ۿ' for ch in guess_raw)
+        guess_en = _transliterate_ar_to_en(guess_raw) if is_arabic else guess_raw.lower()
+        guess_key = _phonetic_key(guess_en)
+        if not guess_key or len(guess_key) < 2:
+            return None
+
+        best_match, best_score = None, 0
+
+        for candidate in candidates:
+            cand_key = _phonetic_key(candidate)
+            if not cand_key:
+                continue
+
+            # تطابق تام
+            if guess_key == cand_key:
+                return candidate
+
+            # أحدهم يحتوي الآخر
+            short, long_ = sorted([guess_key, cand_key], key=len)
+            if short in long_ and len(short) / len(long_) > 0.75:
+                score = len(short) / len(long_)
+                if score > best_score:
+                    best_score, best_match = score, candidate
+
+            # تشابه بالترتيب
+            if abs(len(guess_key) - len(cand_key)) <= 2:
+                common = sum(1 for a, b in zip(guess_key, cand_key) if a == b)
+                score = common / max(len(guess_key), len(cand_key))
+                if score >= 0.82 and score > best_score:
+                    best_score, best_match = score, candidate
+
+        return best_match if best_score > 0.78 else None
+
     def _norm_diag(text):
         text = (text or "").strip().lower()
         text = re.sub(r"[^a-z0-9\u0600-\u06ff\s]+", " ", text)
@@ -639,58 +717,65 @@ def ai_judge():
 '''
         system_prompt = "أنت حكم طبي دقيق جدًا في مطابقة التشخيصات مع قبول الاختصارات والمرادفات الشائعة فقط."
     else:
-        prompt = f'''المستخدم كتب اسم لاعب بالعربي. القائمة دايماً بالإنجليزي.
-مهمتك: حدد هل اللاعب العربي ده موجود في القائمة الإنجليزية أم لا.
+        # ── محاولة مطابقة صوتية سريعة قبل الـ AI ──
+        fuzzy_result = _fuzzy_football(guess, remaining)
+        if fuzzy_result:
+            return jsonify({"result": fuzzy_result})
 
-تخمين المستخدم (بالعربي): "{guess}"
-القائمة الإنجليزية المتاحة: [{remaining_str}]
+        prompt = f'''أنت خبير كرة قدم. المستخدم كتب اسم لاعب (بالعربي أو الإنجليزي) والقائمة دايماً بالإنجليزي.
 
-الخطوة 1 — تعرف على اللاعب:
-استخدم معرفتك بكرة القدم وحدد: من هو اللاعب الحقيقي الذي يقصده المستخدم؟
-مثال: "صلاح" → Mohamed Salah اللاعب المصري في ليفربول
-مثال: "هالاند" → Erling Haaland اللاعب النرويجي في مانشستر سيتي
-مثال: "بنزيمة" → Karim Benzema اللاعب الفرنسي الجزائري الأصل
-مثال: "مبابي" أو "كيليان" → Kylian Mbappe
-مثال: "ليفا" أو "ليفاندوفسكي" → Robert Lewandowski
-مثال: "رونالدو" → Cristiano Ronaldo (أو Ronaldo Nazario لو السياق ماضي)
-مثال: "نيمار" → Neymar Jr
-مثال: "دي برويني" أو "كيفن" → Kevin De Bruyne
-مثال: "فيرجيل" أو "فان ديك" → Virgil van Dijk
-مثال: "ثياغو سيلفا" → Thiago Silva
-مثال: "كانتي" أو "انتي" → N'Golo Kante
-مثال: "زيدان" → Zinedine Zidane
-مثال: "شيفتشينكو" → Andriy Shevchenko
-مثال: "اونانا" أو "أندريه" → Andre Onana
-مثال: "بيدري" → Pedri
-مثال: "جافي" → Gavi
-مثال: "يامال" أو "لامين" → Lamine Yamal
-مثال: "فيني" أو "فينيسيوس" → Vinicius Jr
-مثال: "رودريجو" (البرازيلي) → Rodrygo — غير "رودري" (الإسباني) → Rodri
-مثال: "دمبيلي" → Ousmane Dembele
-مثال: "راشفورد" → Marcus Rashford
-مثال: "بوكايو" أو "ساكا" → Bukayo Saka
-مثال: "كيليان" = "مبابي" = Mbappe
-مثال: "محمد صلاح" = "صلاح" = "مو صلاح" = Mohamed Salah = Mo Salah = Salah
+تخمين المستخدم: "{guess}"
+القائمة الإنجليزية: [{remaining_str}]
+
+مهمتك في خطوتين:
+
+الخطوة 1 — تعرف على اللاعب الحقيقي:
+فكر: من هو اللاعب الذي يقصده المستخدم؟ استخدم معرفتك الكاملة بكرة القدم.
+- التخمين ممكن يكون بالعربي أو الإنجليزي أو مزيج — كل ده مقبول تماماً
+- لو الإنجليزي: "Salah" أو "salah" أو "SALAH" أو "Mo Salah" أو "M.Salah" كلها نفس الشخص
+- لو الإنجليزي مع خطأ إملائي بسيط: "Haland" بدل "Haaland"، "Benzama" بدل "Benzema" — نفس اللاعب
+- لو العربي: الأسماء ممكن تكون مكتوبة بأي طريقة عربية، بما فيها أخطاء إملائية أو نطق مختلف
+- أمثلة على التحويل:
+  صلاح / محمد صلاح / مو صلاح → Mohamed Salah / Salah / Mo Salah
+  هالاند / إيرلينج → Erling Haaland / Haaland
+  مبابي / كيليان → Kylian Mbappe / Mbappe
+  بنزيمة → Karim Benzema / Benzema
+  ليفاندوفسكي / ليفا / روبرت → Robert Lewandowski / Lewandowski
+  دي برويني / كيفن → Kevin De Bruyne / De Bruyne
+  فان ديك / فيرجيل → Virgil van Dijk / Van Dijk
+  كانتي / انتي → N'Golo Kante / Kante
+  رونالدو / كريستيانو / CR7 → Cristiano Ronaldo / Ronaldo
+  فيني / فينيسيوس → Vinicius Jr / Vinicius
+  يامال / لامين → Lamine Yamal / Yamal
+  جافي → Gavi
+  بيدري → Pedri
+  ثياغو → Thiago / Thiago Silva / Thiago Alcantara (حسب السياق)
+  اونانا → Andre Onana / Onana
+  دمبيلي → Ousmane Dembele / Dembele
+  ساكا / بوكايو → Bukayo Saka / Saka
+  راشفورد → Marcus Rashford / Rashford
+  جيوكريش / جيوكريس / جيواريش → Djokovic أو أي اسم صوتياً مشابه (كن مرناً جداً في الأسماء الصعبة والأجنبية)
+
+قاعدة ذهبية للأسماء الصعبة والأجنبية (برتغالية، فرنسية، أفريقية، إلخ):
+- الأسماء الغريبة ممكن تتكتب بالعربي بأشكال كتير، كن متسامحاً جداً مع اختلاف حرف أو حرفين.
+- فرق حرف واحد أو صوت واحد في اسم غريب = نفس اللاعب غالباً.
+- مثال: "جيوكريش" و"جيوكريس" و"جيوكريز" كلها نفس الشخص.
 
 الخطوة 2 — ابحث في القائمة:
-بعد ما حددت اللاعب، دور على اسمه الإنجليزي في القائمة.
-- الأسماء في القائمة قد تكون: اسم كامل / لقب / اسم أخير فقط / أول اسم فقط
-- كلها محتملة ومقبولة طالما نفس الشخص
+بعد تحديد اللاعب، دور على اي شكل من أشكال اسمه في القائمة (اسم كامل / لقب / اسم أخير فقط).
 
-الخطوة 3 — القرار:
-- لو لقيته → ارجع اسمه بالضبط كما هو مكتوب في القائمة (copy-paste)
-- لو مش موجود أو مش متأكد → ارجع NO
+القرار:
+- لو لقيته: ارجع اسمه بالضبط كما هو في القائمة (copy-paste حرفي)
+- لو مش موجود أو مش متأكد: ارجع NO
 
-قاعدة ذهبية: لاعبان مختلفان حقيقيان = ارفض حتى لو أسماؤهم متشابهة.
-رودري (Rodri) ≠ رودريجو (Rodrygo) — لاعبان مختلفان
-فاييخو ≠ فاسكيز — لاعبان مختلفان
+تحذير: لاعبان مختلفان حقيقيان = ارفض حتى لو الأسماء متشابهة (رودري ≠ رودريغو).
 
 الرد: اسم واحد فقط من القائمة أو NO — بدون أي كلام إضافي.
 '''
-        system_prompt = "أنت موسوعة كرة قدم بشرية. تعرف كل لاعب في التاريخ باسمه العربي والإنجليزي ولقبه وجنسيته ونادية. مهمتك تحديد هوية اللاعب من الاسم العربي ثم إيجاده في القائمة الإنجليزية."
+        system_prompt = "أنت موسوعة كرة قدم. تعرف كل لاعب بالعربي والإنجليزي. التخمين ممكن يكون بأي لغة — عربي أو إنجليزي أو مزيج. مهمتك تحديد هوية اللاعب ثم إيجاده في القائمة الإنجليزية. كن مرناً جداً مع الأسماء الصعبة والأجنبية — فرق حرف واحد في اسم غريب = نفس اللاعب."
 
     payload = json.dumps({
-        "model": "llama-3.3-70b-versatile", # الموديل الذكي 
+        "model": "moonshotai/kimi-k2-instruct", # أذكى موديل على Groq 
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt}
