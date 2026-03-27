@@ -637,44 +637,245 @@ def ai_judge():
             text = re.sub(p, r, text)
         return re.sub(r'[^a-z]', '', text)
 
+    # ══════════════════════════════════════════════════════
+    # قاموس الأسماء الأوروبية الصعبة:
+    # مفتاح = أشكال النطق العربي الشائعة (lowercase)
+    # قيمة = الاسم الإنجليزي الأصلي أو جزء منه (lowercase)
+    # الـ fuzzy بيبحث في القاموس ده أولاً قبل أي حسابات
+    # ══════════════════════════════════════════════════════
+    HARD_NAMES = {
+        # بلجيكي / هولندي
+        "الدرفيلد": "alderweireld", "الدرويلد": "alderweireld",
+        "الدرفيرلد": "alderweireld", "الديرفيلد": "alderweireld",
+        "فان بيرسي": "van persie", "فان بيرسى": "van persie",
+        "فيرتونغن": "vertonghen", "فيرتونجن": "vertonghen",
+        "دي بروين": "de bruyne", "دي برويني": "de bruyne", "دي برين": "de bruyne",
+        "ازار": "hazard", "هازار": "hazard", "ايزار": "hazard",
+        "لوكاكو": "lukaku", "لوكاكيو": "lukaku", "لوكاكو": "lukaku",
+        "كومباني": "kompany", "كومباني": "kompany",
+        "فيتسيل": "witsel", "ويتسيل": "witsel",
+        "دنبيلي": "dembele", "دمبيلي": "dembele", "دومبيلي": "dembele",
+        "كيان": "tielemans", "تيليمانس": "tielemans",
+        "كاستاني": "castagne", "كارسداورب": "carsdalorp",
+        # ألماني / نمساوي
+        "كيميتش": "kimmich", "كيميش": "kimmich", "كيميتش": "kimmich",
+        "جوريتزكا": "goretzka", "جوريتسكا": "goretzka", "جوريتشكا": "goretzka",
+        "نويير": "neuer", "نوير": "neuer",
+        "ميولر": "muller", "مولر": "muller", "ميلر": "muller",
+        "ليفاندوفسكي": "lewandowski", "ليفاندوفسكى": "lewandowski",
+        "ليفا": "lewandowski", "ليفاندوفسك": "lewandowski",
+        "ريبيري": "ribery", "ريبري": "ribery",
+        "روبن": "robben", "روبين": "robben",
+        "هوميلس": "hummels", "هوميلز": "hummels",
+        "بوتينج": "boateng", "بواتينج": "boateng",
+        "شفاينشتايغر": "schweinsteiger", "شفاينشتيجر": "schweinsteiger",
+        "كروس": "kroos", "توني كروس": "kroos",
+        "درازلر": "draxler", "دراكسلر": "draxler",
+        "سانيه": "sane", "ساني": "sane",
+        "هافرتز": "havertz", "هافيرتز": "havertz",
+        "وارنر": "werner", "ويرنر": "werner",
+        "شولتس": "schulz", "زيلكه": "selke",
+        "زيملر": "simmler",
+        "فولاند": "volland",
+        "جنابري": "gnabry", "جنابري": "gnabry",
+        "كلوسه": "klose", "كلوزه": "klose",
+        "بالاك": "ballack",
+        "فريدريش": "friedrich",
+        # إسباني / كتالوني
+        "رودريجو": "rodrygo", "رودريغو": "rodrygo",
+        "رودري": "rodri",
+        "فاييخو": "vallejo",
+        "فاسكيز": "vazquez", "فازكويز": "vazquez",
+        "كوندي": "kounde", "كونديه": "kounde",
+        "جافي": "gavi",
+        "بيدري": "pedri",
+        "يامال": "yamal", "لامين": "yamal", "لامين يامال": "yamal",
+        "فيني": "vinicius", "فينيسيوس": "vinicius", "فينيشيوس": "vinicius",
+        "اسينسيو": "asensio", "اسينثيو": "asensio",
+        "موراتا": "morata",
+        "فيران": "ferran torres", "فيران توريس": "ferran torres",
+        "اولمو": "olmo", "داني اولمو": "olmo",
+        "ياماسا": "yamasaki",
+        # برتغالي / برازيلي
+        "فيرمينو": "firmino", "فيرمينيو": "firmino",
+        "ميليتاو": "militao", "ميليتاوف": "militao",
+        "ديبالا": "dybala", "دي بالا": "dybala",
+        "فابينيو": "fabinho", "فابينيو": "fabinho",
+        "اليسون": "alisson",
+        "ثياغو": "thiago",
+        "رافينيا": "raphinha", "رافينيا": "raphinha",
+        "ريتشارليسون": "richarlison", "ريتشارلسون": "richarlison",
+        "فريد": "fred",
+        "كاسيميرو": "casemiro", "كاسيميرو": "casemiro",
+        "ويليان": "willian",
+        "كوتينيو": "coutinho", "كوتينهو": "coutinho",
+        # فرنسي / أفريقي الأصل
+        "مبابي": "mbappe", "كيليان": "mbappe", "كيلي": "mbappe",
+        "بنزيمة": "benzema", "بنزيما": "benzema",
+        "جيرو": "giroud",
+        "بوغبا": "pogba",
+        "كانتي": "kante", "انتي": "kante", "كانتي": "kante",
+        "زيدان": "zidane",
+        "تريزيجيه": "trezeguet",
+        "ريبيري": "ribery",
+        "فارانه": "varane", "فاران": "varane",
+        "لوريس": "lloris",
+        "ديمبيلي": "dembele", "دمبيلي": "dembele",
+        "كومان": "koeman",
+        "ماتيدي": "matuidi",
+        "ليمار": "lemar",
+        "نزو": "enzo fernandez",
+        "تيليمانس": "tielemans",
+        "سيسوكو": "sissoko",
+        "اوسمان": "dembele",
+        # إيطالي
+        "فيراتي": "verratti", "فيراتى": "verratti",
+        "إيمسي": "immobile", "ايموبيلي": "immobile",
+        "بيلوتي": "belotti",
+        "باراتشي": "barella", "باريلا": "barella",
+        "كيسا": "chiesa",
+        "بوتاتشي": "bonucci", "بونوتشي": "bonucci",
+        "كيليني": "chiellini",
+        "دوناروما": "donnarumma", "دوناروما": "donnarumma",
+        "توري": "totti",
+        "بيرلو": "pirlo",
+        "دي روسي": "de rossi",
+        "كاساني": "cassano",
+        "فيولا": "viola",
+        "زانيولو": "zaniolo",
+        "بيتاني": "veretout",
+        # إنجليزي / بريطاني
+        "راشفورد": "rashford", "راشفورد": "rashford",
+        "ساكا": "saka", "بوكايو": "saka",
+        "ماونت": "mount", "مونت": "mount",
+        "سانشو": "sancho", "سانتشو": "sancho",
+        "ستيرلينج": "sterling",
+        "هندرسون": "henderson",
+        "ميلنر": "milner",
+        "لينجارد": "lingard",
+        "تريبيير": "trippier",
+        "ووكر": "walker",
+        "ماجواير": "maguire", "ماكواير": "maguire",
+        "شو": "shaw",
+        "بيلينجهام": "bellingham", "بيلينجهام": "bellingham",
+        "فودين": "foden",
+        "فيل فودين": "foden",
+        "جيمس": "james",
+        "ريس جيمس": "james",
+        # هولندي
+        "فان ديك": "van dijk", "فيرجيل": "van dijk",
+        "دي ليخت": "de ligt", "دي ليت": "de ligt",
+        "دي يونج": "de jong", "دي يونغ": "de jong",
+        "دي بيك": "van de beek", "فان دي بيك": "van de beek",
+        "ستيجن": "ter stegen",
+        "بيبي": "depay", "ديباي": "depay", "ميمفيس": "depay",
+        "رابهيلوت": "raphael varane",
+        # سكندنافي / شمال أوروبا
+        "هالاند": "haaland", "إيرلينج": "haaland",
+        "اريكسن": "eriksen", "إريكسن": "eriksen", "إريكسون": "eriksen",
+        "سبالتي": "spaletti",
+        "لينهارت": "lindelof", "ليندلوف": "lindelof",
+        "فورسبرغ": "forsberg",
+        "ايكسن": "eksen",
+        "بيرج": "berg",
+        # أوروبا الشرقية
+        "فلاهوفيتش": "vlahovic", "فلاهوفيش": "vlahovic",
+        "زيليتسكي": "zinchenko", "زاليتسكي": "zinchenko",
+        "جوانتيك": "jovic",
+        "ميليفوييفيتش": "milivojevic",
+        "لازوفيتش": "lazovic",
+        "تاديتش": "tadic",
+        "بيوانيتش": "brekalo",
+        "بيريسيتش": "perisic", "بريسيتش": "perisic",
+        "مودريتش": "modric", "مودريش": "modric",
+        "راكيتيتش": "rakitic", "راكيتيش": "rakitic",
+        "ماندزوكيتش": "mandzukic", "ماندزوكيش": "mandzukic",
+        "سريتش": "srna",
+        "جيوكريش": "djokovic", "جيوكريس": "djokovic",
+        # أفريقي
+        "أوبامايانج": "aubameyang", "أوباميانج": "aubameyang", "أوبامياك": "aubameyang",
+        "اونانا": "onana", "أندريه أونانا": "onana",
+        "محرز": "mahrez",
+        "منير": "munir",
+        "بولاهي": "brahimi",
+        "سليماني": "slimani",
+        "فيكير": "fekir",
+        "زيلالي": "zelalem",
+        "توريه": "toure", "يايا توريه": "yaya toure",
+        "دروجبا": "drogba",
+        "إيسكو": "isco",
+        "ايتو": "eto o", "إيتو": "eto o",
+        "مانه": "mane", "ساديو": "mane",
+        "ديالو": "diallo",
+        "مينيه": "mendy",
+        "كوليبالي": "koulibaly",
+        "فناندي": "fanende",
+    }
+
+    def _lookup_hard_name(guess_ar, candidates):
+        """
+        بيبحث في قاموس الأسماء الصعبة ويرجع الاسم الصحيح من القائمة لو لقاه.
+        الفكرة: بيحول التخمين لمفتاح إنجليزي من القاموس،
+        ثم بيدور على أي candidate يحتوي على المفتاح ده.
+        """
+        guess_clean = guess_ar.strip().lower()
+        # جرب التطابق المباشر في القاموس
+        en_key = HARD_NAMES.get(guess_clean)
+        if not en_key:
+            # جرب بعد إزالة المسافات الزائدة أو الـ ال-التعريف
+            guess_no_al = re.sub(r'^ال', '', guess_clean).strip()
+            en_key = HARD_NAMES.get(guess_no_al)
+        if not en_key:
+            # جرب كل كلمة في التخمين منفردة
+            for word in guess_clean.split():
+                en_key = HARD_NAMES.get(word)
+                if en_key:
+                    break
+        if not en_key:
+            return None
+        # دور على الـ en_key في الـ candidates
+        for candidate in candidates:
+            if en_key in candidate.lower():
+                return candidate
+        return None
+
     def _fuzzy_football(guess_raw, candidates):
-        """محاولة مطابقة صوتية ذكية قبل إرسال للـ AI — تدعم عربي وإنجليزي"""
-        # لو الإنجليزي: جرب exact/case-insensitive أولاً
+        """محاولة مطابقة ذكية قبل إرسال للـ AI — ثلاث طبقات"""
+
+        # ── طبقة 1: قاموس الأسماء الصعبة ──
+        is_arabic = any('؀' <= ch <= 'ۿ' for ch in guess_raw)
+        if is_arabic:
+            hard = _lookup_hard_name(guess_raw, candidates)
+            if hard:
+                return hard
+
+        # ── طبقة 2: exact / case-insensitive / substring ──
         guess_lower = guess_raw.strip().lower()
         for candidate in candidates:
             if guess_lower == candidate.strip().lower():
                 return candidate
-            # تطابق على الاسم الأخير أو الأول فقط
             parts = candidate.strip().lower().split()
             if guess_lower in parts and len(guess_lower) > 2:
                 return candidate
 
-        # تحويل للصوت (يشتغل على عربي وإنجليزي)
-        is_arabic = any('؀' <= ch <= 'ۿ' for ch in guess_raw)
+        # ── طبقة 3: مطابقة صوتية ──
         guess_en = _transliterate_ar_to_en(guess_raw) if is_arabic else guess_raw.lower()
         guess_key = _phonetic_key(guess_en)
         if not guess_key or len(guess_key) < 2:
             return None
 
         best_match, best_score = None, 0
-
         for candidate in candidates:
             cand_key = _phonetic_key(candidate)
             if not cand_key:
                 continue
-
-            # تطابق تام
             if guess_key == cand_key:
                 return candidate
-
-            # أحدهم يحتوي الآخر
             short, long_ = sorted([guess_key, cand_key], key=len)
             if short in long_ and len(short) / len(long_) > 0.75:
                 score = len(short) / len(long_)
                 if score > best_score:
                     best_score, best_match = score, candidate
-
-            # تشابه بالترتيب
             if abs(len(guess_key) - len(cand_key)) <= 2:
                 common = sum(1 for a, b in zip(guess_key, cand_key) if a == b)
                 score = common / max(len(guess_key), len(cand_key))
@@ -754,12 +955,29 @@ def ai_judge():
   دمبيلي → Ousmane Dembele / Dembele
   ساكا / بوكايو → Bukayo Saka / Saka
   راشفورد → Marcus Rashford / Rashford
-  جيوكريش / جيوكريس / جيواريش → Djokovic أو أي اسم صوتياً مشابه (كن مرناً جداً في الأسماء الصعبة والأجنبية)
+  جيوكريش / جيوكريس / جيواريش → أي اسم صوتياً مشابه (كن مرناً جداً)
+  الدرفيلد / الدرويلد / الدرفيرلد → Alderweireld (اسم بلجيكي صعب)
+  فان بيرسي / فان بيرسى → Robin van Persie
+  فيرمينو / فيرمينيو → Roberto Firmino
+  اريكسن / إريكسن / إريكسون → Christian Eriksen
+  دي خيا / دي خيه → David de Gea
+  كيميتش / كيميش / كيميتش → Joshua Kimmich
+  جوريتزكا / جوريتسكا → Leon Goretzka
+  زيليتسكي / زاليتسكي → Oleksandr Zinchenko
+  فلاهوفيتش / فلاهوفيش → Dusan Vlahovic
+  ميليتاو / ميليتاوف → Eder Militao
+  لوكاكو / لوكاكيو → Romelu Lukaku
+  ديبالا / دي بالا → Paulo Dybala
+  ماونت / مونت → Mason Mount
+  سانشو / سانتشو → Jadon Sancho
+  كوندي / كونديه → Jules Kounde
+  أوبامايانج / أوباميانج / أوبامياك → Pierre-Emerick Aubameyang
 
-قاعدة ذهبية للأسماء الصعبة والأجنبية (برتغالية، فرنسية، أفريقية، إلخ):
-- الأسماء الغريبة ممكن تتكتب بالعربي بأشكال كتير، كن متسامحاً جداً مع اختلاف حرف أو حرفين.
-- فرق حرف واحد أو صوت واحد في اسم غريب = نفس اللاعب غالباً.
-- مثال: "جيوكريش" و"جيوكريس" و"جيوكريز" كلها نفس الشخص.
+قاعدة ذهبية للأسماء الصعبة والأجنبية (بلجيكية، هولندية، ألمانية، برتغالية، أفريقية، إلخ):
+- الأسماء الأوروبية الصعبة بتتكتب بالعربي بأشكال كتير جداً، كن متسامحاً جداً.
+- فرق حرف أو حرفين في اسم أجنبي صعب = نفس اللاعب تقريباً دايماً.
+- ركز على الجذر الصوتي للاسم، مش التهجئة الحرفية.
+- مثال: "الدرفيلد" و"الدرويلد" كلاهما Alderweireld — الصوت العام متشابه.
 
 الخطوة 2 — ابحث في القائمة:
 بعد تحديد اللاعب، دور على اي شكل من أشكال اسمه في القائمة (اسم كامل / لقب / اسم أخير فقط).
