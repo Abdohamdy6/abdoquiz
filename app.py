@@ -359,30 +359,110 @@ def create_wager_session():
     })
     return jsonify({"session_id": session_id})
 
-@app.route("/api/wager/submit", methods=["POST"])
-def submit_wager():
-    """الفريق يبعت رهانه وإجابته"""
-    data = request.json
-    session_id = data.get("session_id", "").upper()
-    team = data.get("team")  # 1 or 2
-    wager = int(data.get("wager", 0))
-    answer = data.get("answer", "").strip()
 
-    session = wager_sessions_col.find_one({"session_id": session_id})
+def _get_wager_session_or_404(session_id):
+    session = wager_sessions_col.find_one({"session_id": session_id.upper()})
     if not session:
-        return jsonify({"error": "الجلسة غير موجودة أو انتهت"}), 404
+        return None, (jsonify({"error": "الجلسة غير موجودة أو انتهت"}), 404)
+    return session, None
 
+
+def _clean_team_value(team):
+    try:
+        team = int(team)
+    except Exception:
+        return None
+    return team if team in (1, 2) else None
+
+
+@app.route("/api/wager/submit-wager", methods=["POST"])
+def submit_wager_only():
+    """الفريق يبعت قيمة الرهان فقط ثم يفتح له السؤال على لينكه"""
+    data = request.json or {}
+    session_id = (data.get("session_id") or "").upper()
+    team = _clean_team_value(data.get("team"))
+    if not session_id or not team:
+        return jsonify({"error": "بيانات غير صالحة"}), 400
+
+    session, err = _get_wager_session_or_404(session_id)
+    if err:
+        return err
+
+    try:
+        wager = int(data.get("wager", 0))
+    except Exception:
+        wager = 0
     max_w = session.get("max_wager", 1000)
     wager = max(0, min(max_w, wager))
+
+    wager_sessions_col.update_one(
+        {"session_id": session_id},
+        {"$set": {f"wager{team}": wager}}
+    )
+    return jsonify({
+        "success": True,
+        "wager": wager,
+        "question": session.get("question"),
+        "category": session.get("category", ""),
+        "max_wager": max_w,
+    })
+
+
+@app.route("/api/wager/submit-answer", methods=["POST"])
+def submit_wager_answer():
+    """الفريق يبعت إجابته بعد ما يكون راهن بالفعل"""
+    data = request.json or {}
+    session_id = (data.get("session_id") or "").upper()
+    team = _clean_team_value(data.get("team"))
+    answer = str(data.get("answer", "")).strip()
+    if not session_id or not team:
+        return jsonify({"error": "بيانات غير صالحة"}), 400
+
+    session, err = _get_wager_session_or_404(session_id)
+    if err:
+        return err
+
+    if session.get(f"wager{team}") is None:
+        return jsonify({"error": "يجب تأكيد الرهان أولاً"}), 400
+
+    wager_sessions_col.update_one(
+        {"session_id": session_id},
+        {"$set": {f"answer{team}": answer}}
+    )
+    return jsonify({"success": True})
+
+
+@app.route("/api/wager/submit", methods=["POST"])
+def submit_wager():
+    """Backward-compatible endpoint: لو وصله wager+answer معاً يحفظ الاثنين"""
+    data = request.json or {}
+    session_id = (data.get("session_id") or "").upper()
+    team = _clean_team_value(data.get("team"))
+    if not session_id or not team:
+        return jsonify({"error": "بيانات غير صالحة"}), 400
+
+    session, err = _get_wager_session_or_404(session_id)
+    if err:
+        return err
+
+    try:
+        wager = int(data.get("wager", 0))
+    except Exception:
+        wager = 0
+    answer = str(data.get("answer", "")).strip()
+    max_w = session.get("max_wager", 1000)
+    wager = max(0, min(max_w, wager))
+
     wager_sessions_col.update_one(
         {"session_id": session_id},
         {"$set": {f"wager{team}": wager, f"answer{team}": answer}}
     )
     return jsonify({"success": True})
 
+
 @app.route("/api/wager/status/<session_id>")
 def wager_status(session_id):
-    """يرجع حالة الجلسة — هل الفريقين راهنوا؟"""
+    """يرجع حالة جلسة الرهان ويكشف السؤال للينكات السرية بعد تأكيد الرهان"""
     session = wager_sessions_col.find_one({"session_id": session_id.upper()}, {"_id": 0, "user_id": 0})
     if not session:
         return jsonify({"error": "الجلسة غير موجودة"}), 404
@@ -393,8 +473,10 @@ def wager_status(session_id):
         "both_answered": both_answered,
         "team1_ready": session.get("wager1") is not None,
         "team2_ready": session.get("wager2") is not None,
-        "wager1": session.get("wager1") if both_ready else None,
-        "wager2": session.get("wager2") if both_ready else None,
+        "team1_answered": session.get("answer1") is not None,
+        "team2_answered": session.get("answer2") is not None,
+        "wager1": session.get("wager1") if session.get("wager1") is not None else None,
+        "wager2": session.get("wager2") if session.get("wager2") is not None else None,
         "answer1": session.get("answer1") if both_answered else None,
         "answer2": session.get("answer2") if both_answered else None,
         "team1_name": session.get("team1_name"),
@@ -403,14 +485,16 @@ def wager_status(session_id):
         "team2_score": session.get("team2_score"),
         "max_wager": session.get("max_wager", 1000),
         "category": session.get("category", ""),
-        "question": session.get("question") if both_answered else None,
+        "question": session.get("question"),
     })
+
 
 @app.route("/api/wager/delete/<session_id>", methods=["DELETE"])
 def delete_wager_session(session_id):
     """حذف الجلسة بعد الانتهاء"""
     wager_sessions_col.delete_one({"session_id": session_id.upper()})
     return jsonify({"success": True})
+
 
 @app.route("/wager")
 def wager_page():
