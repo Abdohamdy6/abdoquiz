@@ -902,95 +902,49 @@ def ai_judge():
             ans_norm = _norm_diag(ans)
             if guess_compact and guess_compact == ans_norm.replace(" ", ""):
                 return jsonify({"result": ans})
-        prompt = f'''أنت حكم طبي صارم لكن مرن لغوياً في لعبة Guess the Diagnosis.
-تخمين المستخدم: "{guess}"
-قائمة الإجابات المقبولة: [{remaining_str}]
+                
+        system_prompt = "You are a strict medical judge validating diagnosis guesses."
+        prompt = f"""User Guess: "{guess}"
+Valid Answers: [{remaining_str}]
 
-اتبع هذه القواعد بدقة:
-1) اسمح باختلافات العربية والإنجليزية والاختصارات الطبية الشائعة جدًا إذا كان المقصود واضحًا.
-2) اسمح بالمرادفات الطبية الشائعة والتهجئات الأمريكية/البريطانية والاسم الكامل مقابل الاختصار والعكس.
-3) اسمح بالأخطاء الإملائية البسيطة جدًا فقط.
-4) لا تقبل تشخيصًا مختلفًا حتى لو كان قريبًا أو من نفس المجموعة المرضية أو من نفس العرض.
-5) إذا كان التخمين يطابق إجابة واحدة بوضوح، أرجع النص الصحيح من القائمة كما هو بالضبط.
-6) إذا لم يكن هناك تطابق واضح، أرجع NO فقط.
+Rules:
+1. Allow standard medical abbreviations, common synonyms, and minor typos.
+2. Reject completely different diagnoses.
+3. If it matches, return the EXACT answer from the list. If not, return: NO
 
-أمثلة قبول: MI = Myocardial infarction, DKA = Diabetic ketoacidosis, COPD = Chronic obstructive pulmonary disease, GERD = Gastroesophageal reflux disease, SLE = Systemic lupus erythematosus, ACS = Acute coronary syndrome, PE = Pulmonary embolism.
-'''
-        system_prompt = "أنت حكم طبي دقيق جدًا في مطابقة التشخيصات مع قبول الاختصارات والمرادفات الشائعة فقط."
+Examples:
+- Guess: "MI", Answers: ["Myocardial infarction", "Angina"] -> Myocardial infarction
+- Guess: "التهاب الزائدة", Answers: ["Appendicitis", "Gastritis"] -> Appendicitis
+- Guess: "Flu", Answers: ["Common cold", "COVID-19"] -> NO
+
+Now, process this:
+Guess: "{guess}"
+Answers: [{remaining_str}]"""
+
     else:
         # ── محاولة مطابقة صوتية سريعة قبل الـ AI ──
         fuzzy_result = _fuzzy_football(guess, remaining)
         if fuzzy_result:
             return jsonify({"result": fuzzy_result})
 
-        prompt = f'''أنت خبير كرة قدم. المستخدم كتب اسم لاعب (بالعربي أو الإنجليزي) والقائمة دايماً بالإنجليزي.
+        system_prompt = "You are a football expert assistant. Match the user's guessed player name to the exact name in the English roster."
+        prompt = f"""User Guess: "{guess}"
+English Roster: [{remaining_str}]
 
-تخمين المستخدم: "{guess}"
-القائمة الإنجليزية: [{remaining_str}]
+Rules:
+1. Be highly flexible with Arabic/English transliterations, nicknames, and typos.
+2. If it's the same real-world player, return the EXACT text from the roster.
+3. If not, return: NO
 
-مهمتك في خطوتين:
+Examples:
+- Guess: "Mo Salah", Roster: ["Mohamed Salah", "Mane"] -> Mohamed Salah
+- Guess: "هالاند", Roster: ["Erling Haaland", "Foden"] -> Erling Haaland
+- Guess: "KDB", Roster: ["Kevin De Bruyne", "Rodri"] -> Kevin De Bruyne
+- Guess: "ميسي", Roster: ["Ronaldo", "Neymar"] -> NO
 
-الخطوة 1 — تعرف على اللاعب الحقيقي:
-فكر: من هو اللاعب الذي يقصده المستخدم؟ استخدم معرفتك الكاملة بكرة القدم.
-- التخمين ممكن يكون بالعربي أو الإنجليزي أو مزيج — كل ده مقبول تماماً
-- لو الإنجليزي: "Salah" أو "salah" أو "SALAH" أو "Mo Salah" أو "M.Salah" كلها نفس الشخص
-- لو الإنجليزي مع خطأ إملائي بسيط: "Haland" بدل "Haaland"، "Benzama" بدل "Benzema" — نفس اللاعب
-- لو العربي: الأسماء ممكن تكون مكتوبة بأي طريقة عربية، بما فيها أخطاء إملائية أو نطق مختلف
-- أمثلة على التحويل:
-  صلاح / محمد صلاح / مو صلاح → Mohamed Salah / Salah / Mo Salah
-  هالاند / إيرلينج → Erling Haaland / Haaland
-  مبابي / كيليان → Kylian Mbappe / Mbappe
-  بنزيمة → Karim Benzema / Benzema
-  ليفاندوفسكي / ليفا / روبرت → Robert Lewandowski / Lewandowski
-  دي برويني / كيفن → Kevin De Bruyne / De Bruyne
-  فان ديك / فيرجيل → Virgil van Dijk / Van Dijk
-  كانتي / انتي → N'Golo Kante / Kante
-  رونالدو / كريستيانو / CR7 → Cristiano Ronaldo / Ronaldo
-  فيني / فينيسيوس → Vinicius Jr / Vinicius
-  يامال / لامين → Lamine Yamal / Yamal
-  جافي → Gavi
-  بيدري → Pedri
-  ثياغو → Thiago / Thiago Silva / Thiago Alcantara (حسب السياق)
-  اونانا → Andre Onana / Onana
-  دمبيلي → Ousmane Dembele / Dembele
-  ساكا / بوكايو → Bukayo Saka / Saka
-  راشفورد → Marcus Rashford / Rashford
-  جيوكريش / جيوكريس / جيواريش → أي اسم صوتياً مشابه (كن مرناً جداً)
-  الدرفيلد / الدرويلد / الدرفيرلد → Alderweireld (اسم بلجيكي صعب)
-  فان بيرسي / فان بيرسى → Robin van Persie
-  فيرمينو / فيرمينيو → Roberto Firmino
-  اريكسن / إريكسن / إريكسون → Christian Eriksen
-  دي خيا / دي خيه → David de Gea
-  كيميتش / كيميش / كيميتش → Joshua Kimmich
-  جوريتزكا / جوريتسكا → Leon Goretzka
-  زيليتسكي / زاليتسكي → Oleksandr Zinchenko
-  فلاهوفيتش / فلاهوفيش → Dusan Vlahovic
-  ميليتاو / ميليتاوف → Eder Militao
-  لوكاكو / لوكاكيو → Romelu Lukaku
-  ديبالا / دي بالا → Paulo Dybala
-  ماونت / مونت → Mason Mount
-  سانشو / سانتشو → Jadon Sancho
-  كوندي / كونديه → Jules Kounde
-  أوبامايانج / أوباميانج / أوبامياك → Pierre-Emerick Aubameyang
-
-قاعدة ذهبية للأسماء الصعبة والأجنبية (بلجيكية، هولندية، ألمانية، برتغالية، أفريقية، إلخ):
-- الأسماء الأوروبية الصعبة بتتكتب بالعربي بأشكال كتير جداً، كن متسامحاً جداً.
-- فرق حرف أو حرفين في اسم أجنبي صعب = نفس اللاعب تقريباً دايماً.
-- ركز على الجذر الصوتي للاسم، مش التهجئة الحرفية.
-- مثال: "الدرفيلد" و"الدرويلد" كلاهما Alderweireld — الصوت العام متشابه.
-
-الخطوة 2 — ابحث في القائمة:
-بعد تحديد اللاعب، دور على اي شكل من أشكال اسمه في القائمة (اسم كامل / لقب / اسم أخير فقط).
-
-القرار:
-- لو لقيته: ارجع اسمه بالضبط كما هو في القائمة (copy-paste حرفي)
-- لو مش موجود أو مش متأكد: ارجع NO
-
-تحذير: لاعبان مختلفان حقيقيان = ارفض حتى لو الأسماء متشابهة (رودري ≠ رودريغو).
-
-الرد: اسم واحد فقط من القائمة أو NO — بدون أي كلام إضافي.
-'''
-        system_prompt = "أنت موسوعة كرة قدم. تعرف كل لاعب بالعربي والإنجليزي. التخمين ممكن يكون بأي لغة — عربي أو إنجليزي أو مزيج. مهمتك تحديد هوية اللاعب ثم إيجاده في القائمة الإنجليزية. كن مرناً جداً مع الأسماء الصعبة والأجنبية — فرق حرف واحد في اسم غريب = نفس اللاعب."
+Now, process this:
+Guess: "{guess}"
+Roster: [{remaining_str}]"""
 
     payload = json.dumps({
         "model": "moonshotai/kimi-k2-instruct", # أذكى موديل على Groq 
