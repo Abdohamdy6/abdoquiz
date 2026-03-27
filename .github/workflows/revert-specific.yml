@@ -1,0 +1,27 @@
+name: Revert Specific Commit
+
+on:
+  workflow_dispatch: # تشغيل يدوي
+
+permissions:
+  contents: write
+
+jobs:
+  revert-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # عشان يشوف التاريخ القديم للكوميتات
+
+      - name: Revert 60dde0d
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          
+          # الأمر ده هيعمل "عكس" اللي حصل في الكوميت ده بالظبط
+          # لو كان مسح ملفات، هيرجعها تاني
+          git revert 60dde0d --no-edit
+          
+          git push
