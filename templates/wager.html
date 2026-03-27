@@ -196,7 +196,7 @@ h1{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:var(--p
       <input class="num-input" id="wager-val" type="number" min="0" placeholder="0">
     </div>
     <div class="quick-row" id="quick-row"></div>
-    <button class="btn" onclick="goToQuestion()">التالي — شوف السؤال ←</button>
+    <button class="btn" onclick="submitWagerAndGoToQuestion()">تأكيد الرهان — شوف السؤال ←</button>
   </div>
 
   <!-- STEP 2: QUESTION + TIMER + ANSWER -->
@@ -282,6 +282,7 @@ h1{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:var(--p
 let sessionId=null, teamNum=null, maxWager=1000, sessionData=null;
 let pollInt=null, entryTeam=null;
 let timerInt=null, timerLeft=30, timerStarted=false;
+let wagerLocked=false;
 
 // ── State ──────────────────────────────────────────────────────
 function setState(name) {
@@ -319,8 +320,23 @@ async function fetchAndSetup() {
     sessionData = data;
     maxWager    = data.max_wager || 1000;
     if (data.both_answered) { showDone(data); return; }
-    const myReady = teamNum===1 ? data.team1_ready : data.team2_ready;
-    if (myReady) { startPolling(); setState('waiting'); return; }
+
+    const myWagerReady  = teamNum===1 ? !!data.team1_ready : !!data.team2_ready;
+    const myAnswerReady = teamNum===1 ? !!data.team1_answered : !!data.team2_answered;
+
+    if (myAnswerReady) {
+      startPolling();
+      setState('waiting');
+      return;
+    }
+
+    if (myWagerReady) {
+      wagerLocked = true;
+      document.getElementById('wager-val').value = teamNum===1 ? (data.wager1 ?? 0) : (data.wager2 ?? 0);
+      openQuestionState(data, true);
+      return;
+    }
+
     setupWagerForm(data);
   } catch(e) { showError(e.message); }
 }
@@ -347,31 +363,49 @@ function setupWagerForm(data) {
 }
 
 // ── Go to question — start timer ───────────────────────────────
-function goToQuestion() {
-  // render question content
+function openQuestionState(data=sessionData, locked=false) {
+  sessionData = data || sessionData;
   if (sessionData?.question) renderQuestion(sessionData.question, sessionData.category||'');
   else {
     document.getElementById('q-cat').textContent = '❓ سؤال';
-    document.getElementById('q-text').textContent = 'سؤال خارجي — اسمع السؤال من الهوست واكتب إجابتك';
+    document.getElementById('q-text').textContent = 'اسأل الهوست للحصول على السؤال';
   }
   const name = teamNum===1 ? sessionData?.team1_name : sessionData?.team2_name;
   const badge = document.getElementById('badge-q');
   badge.textContent = name || `فريق ${teamNum}`;
   badge.className   = `team-badge t${teamNum}`;
 
-  // reset answer + UI
   document.getElementById('answer-val').value = '';
   document.getElementById('btn-submit').disabled = false;
-  document.getElementById('btn-back-wager').style.display = '';
   document.getElementById('timeout-banner').classList.remove('show');
   document.getElementById('timer-wrap').classList.remove('warning');
   document.getElementById('answer-val').disabled = false;
+  document.getElementById('btn-back-wager').style.display = locked ? 'none' : '';
 
   setState('question');
   startTimer();
 }
 
+async function submitWagerAndGoToQuestion() {
+  const w = Math.max(0, Math.min(maxWager, parseInt(document.getElementById('wager-val').value)||0));
+  try {
+    const res = await fetch('/api/wager/submit-wager', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({session_id:sessionId, team:teamNum, wager:w})
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) throw new Error(data.error || 'تعذر حفظ الرهان');
+    wagerLocked = true;
+    document.getElementById('wager-val').value = data.wager ?? w;
+    sessionData = { ...(sessionData||{}), ...data, question: data.question, category: data.category };
+    openQuestionState(sessionData, true);
+  } catch(e) {
+    showError(e.message);
+  }
+}
+
 function backToWager() {
+  if (wagerLocked) return;
   stopTimer();
   setState('wager');
 }
@@ -489,15 +523,12 @@ function renderQuestion(q, catName) {
 // ── Submit ─────────────────────────────────────────────────────
 async function submitAll(autoSubmit=false) {
   stopTimer();
-  const w   = Math.max(0, Math.min(maxWager, parseInt(document.getElementById('wager-val').value)||0));
   const ans = document.getElementById('answer-val').value.trim();
 
-  // لو مش auto submit ولازم يكتب إجابة
   if (!autoSubmit && !ans) {
     const ta = document.getElementById('answer-val');
     ta.style.borderColor='var(--red)'; ta.focus();
     setTimeout(()=>ta.style.borderColor='',1500);
-    // رجّع التايمر لو قفله
     if (timerLeft > 0) startTimer();
     return;
   }
@@ -507,17 +538,16 @@ async function submitAll(autoSubmit=false) {
   document.getElementById('answer-val').disabled = true;
 
   try {
-    const res = await fetch('/api/wager/submit', {
+    const res = await fetch('/api/wager/submit-answer', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({session_id:sessionId, team:teamNum, wager:w, answer: ans || '(بدون إجابة)'})
+      body: JSON.stringify({session_id:sessionId, team:teamNum, answer: ans || '(بدون إجابة)'})
     });
     const data = await res.json();
-    if (data.error) throw new Error(data.error);
+    if (!res.ok || data.error) throw new Error(data.error || 'تعذر حفظ الإجابة');
     setState('waiting');
     startPolling();
   } catch(e) {
     document.getElementById('btn-submit').disabled = false;
-    document.getElementById('btn-back-wager').style.display = '';
     document.getElementById('answer-val').disabled = false;
     showError(e.message);
   }
