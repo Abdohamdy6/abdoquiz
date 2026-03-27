@@ -1,0 +1,4001 @@
+{
+  "category": "Guess The Diagnosis",
+  "questions": [
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Iron deficiency anemia",
+      "accepted_answers": [
+        "Iron deficiency anemia",
+        "IDA",
+        "Iron deficiency anaemia",
+        "فقر الدم بسبب نقص الحديد",
+        "أنيميا نقص الحديد",
+        "نقص الحديد"
+      ],
+      "clues": [
+        "A 45-year-old female presents to the clinic complaining of progressive fatigue, weakness, and an unusual craving for ice (pica) over the past few months.",
+        "On physical examination, her vital signs are stable, but she is noted to have pale conjunctivae and brittle, spoon-shaped nails (koilonychia).",
+        "Laboratory results reveal a microcytic, hypochromic anemia with a significantly low serum ferritin level and elevated total iron-binding capacity (TIBC)."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute appendicitis",
+      "accepted_answers": [
+        "Acute appendicitis",
+        "Appendicitis",
+        "التهاب الزائدة",
+        "التهاب الزائدة الدودية",
+        "AA"
+      ],
+      "clues": [
+        "A 22-year-old male presents to the emergency department with a 12-hour history of dull, achy periumbilical pain that has now localized to the right lower quadrant.",
+        "He reports associated nausea, one episode of vomiting, and complete loss of appetite (anorexia) since the pain started.",
+        "On physical exam, he has a low-grade fever, marked point tenderness at McBurney's point, and a positive Rovsing's sign."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Diabetic ketoacidosis",
+      "accepted_answers": [
+        "Diabetic ketoacidosis",
+        "DKA",
+        "حماض كيتوني سكري",
+        "الحماض الكيتوني السكري"
+      ],
+      "clues": [
+        "A 19-year-old male with a known history of type 1 diabetes is brought in with severe nausea, vomiting, and diffuse abdominal pain for the past 24 hours.",
+        "On examination, he appears dehydrated, tachycardic, tachypneic with deep and rapid breathing (Kussmaul respirations), and has a distinct fruity odor to his breath.",
+        "Laboratory results reveal a blood glucose of 450 mg/dL, a high anion gap metabolic acidosis, and strongly positive serum and urine ketones."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute cholecystitis",
+      "accepted_answers": [
+        "Acute cholecystitis",
+        "Cholecystitis",
+        "التهاب المرارة الحاد"
+      ],
+      "clues": [
+        "A 42-year-old obese female presents with severe, colicky right upper quadrant abdominal pain that started suddenly after eating a large, fatty meal.",
+        "She reports feeling nauseated, has vomited twice, and complains that the pain occasionally radiates to her right shoulder and scapula.",
+        "Physical exam reveals a temperature of 38.5°C and an inspiratory arrest upon deep palpation of the right subcostal margin (positive Murphy's sign). Ultrasound shows gallbladder wall thickening."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Community acquired pneumonia",
+      "accepted_answers": [
+        "Community acquired pneumonia",
+        "CAP",
+        "Pneumonia",
+        "التهاب رئوي مكتسب من المجتمع",
+        "التهاب رئوي",
+        "community-acquired pneumonia"
+      ],
+      "clues": [
+        "A 65-year-old man presents with a 3-day history of high fever, shaking chills, shortness of breath, and a productive cough with rust-colored sputum.",
+        "Vital signs show a temperature of 39°C, HR of 110 bpm, and RR of 24 breaths/min. Lung auscultation reveals bronchial breath sounds and crackles in the right lower lobe.",
+        "A chest X-ray confirms a dense lobar consolidation in the right lower lobe, and his CBC shows marked leukocytosis with a left shift."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Asthma exacerbation",
+      "accepted_answers": [
+        "Asthma exacerbation",
+        "Asthma",
+        "Acute asthma exacerbation",
+        "نوبة ربو",
+        "تفاقم ربو"
+      ],
+      "clues": [
+        "A 12-year-old boy is brought to the urgent care clinic with sudden-onset shortness of breath, chest tightness, and a dry cough that woke him from sleep.",
+        "His mother notes he had a recent viral upper respiratory infection and was playing outside in the cold air earlier today. Physical exam reveals diffuse, bilateral expiratory wheezing.",
+        "He shows immediate clinical improvement and a significant increase in his peak expiratory flow rate (PEFR) following the administration of a short-acting inhaled beta-agonist."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute gastroenteritis",
+      "accepted_answers": [
+        "Acute gastroenteritis",
+        "Gastroenteritis",
+        "نزلة معوية",
+        "التهاب معدة وأمعاء حاد",
+        "AGE"
+      ],
+      "clues": [
+        "A 28-year-old male presents with a 24-hour history of diffuse, crampy abdominal pain, accompanied by multiple episodes of non-bloody, watery diarrhea and generalized weakness.",
+        "He mentions that his symptoms started about 12 hours after eating at a new seafood restaurant. He has also vomited three times today.",
+        "Physical exam shows mild diffuse abdominal tenderness without guarding or rebound. His mucous membranes are slightly dry, indicating mild dehydration. Stool cultures are sent but typically not required for self-limiting cases."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute pyelonephritis",
+      "accepted_answers": [
+        "Pyelonephritis",
+        "Acute pyelonephritis",
+        "التهاب حويضة وكلية",
+        "التهاب الكلية والحويضة"
+      ],
+      "clues": [
+        "A 32-year-old female presents to the emergency department complaining of sudden-onset high fever, chills, nausea, and severe right-sided flank pain.",
+        "She reports a 3-day history of increased urinary frequency, urgency, and burning upon urination (dysuria) prior to the onset of the fever.",
+        "Physical examination is significant for severe right costovertebral angle (CVA) tenderness. Urinalysis shows numerous leukocytes, leukocyte esterase, nitrites, and WBC casts."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Gastroesophageal reflux disease",
+      "accepted_answers": [
+        "GERD",
+        "Gastroesophageal reflux disease",
+        "ارتجاع مريئي",
+        "ارتجاع معدي مريئي",
+        "acid reflux"
+      ],
+      "clues": [
+        "A 50-year-old overweight male complains of a burning sensation in his chest (heartburn) that occurs frequently, especially after eating spicy foods or large meals.",
+        "He mentions that the pain often worsens when he lies down to sleep at night and is occasionally accompanied by an acidic, sour taste in his mouth.",
+        "His physical examination and ECG are completely normal. A trial of a proton pump inhibitor (PPI) for two weeks completely resolves his symptoms."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Migraine",
+      "accepted_answers": [
+        "Migraine",
+        "الشقيقة",
+        "صداع نصفي",
+        "Migraine headache"
+      ],
+      "clues": [
+        "A 27-year-old female presents with recurrent episodes of severe, throbbing headache that is completely localized to the left side of her head.",
+        "During these episodes, she feels extremely nauseated, sometimes vomits, and has to lie down in a dark, quiet room because light and sound worsen the pain.",
+        "She mentions that about 30 minutes before the headache starts, she sometimes sees flashing lights or zigzag lines in her vision (visual aura)."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Benign paroxysmal positional vertigo",
+      "accepted_answers": [
+        "Benign paroxysmal positional vertigo",
+        "BPPV",
+        "دوار الوضعة الانتيابي الحميد"
+      ],
+      "clues": [
+        "A 60-year-old man presents complaining of sudden, intense spells of dizziness where he feels like the room is spinning around him.",
+        "He notes that these episodes only last for about 20 to 30 seconds and are predictably triggered when he rolls over in bed or tilts his head back to look up.",
+        "He has no hearing loss, tinnitus, or other neurological deficits. The Dix-Hallpike maneuver is performed in the clinic and reproduces his vertigo along with visible horizontal nystagmus."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cellulitis",
+      "accepted_answers": [
+        "Cellulitis",
+        "التهاب نسيج خلوي",
+        "التهاب خلوي"
+      ],
+      "clues": [
+        "A 55-year-old diabetic male presents with a 2-day history of a rapidly expanding, painful, red, and swollen area on his right lower leg.",
+        "On examination, the affected skin is warm to the touch, highly tender, and has poorly defined, flat borders without any palpable fluid collection or abscess.",
+        "He has a low-grade fever and ipsilateral inguinal lymphadenopathy. A small cut is noted on his foot, which likely served as the portal of entry for the bacteria."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute gout",
+      "accepted_answers": [
+        "Gout",
+        "Acute gout",
+        "النقرس",
+        "نوبة نقرس",
+        "Gouty arthritis"
+      ],
+      "clues": [
+        "A 48-year-old male who regularly consumes alcohol and a meat-heavy diet wakes up in the middle of the night with excruciating pain in his right big toe.",
+        "On physical examination, the first metatarsophalangeal (MTP) joint is exquisitely tender, severely swollen, erythematous, and warm to the touch (podagra).",
+        "A diagnostic arthrocentesis is performed, and synovial fluid analysis under polarized light microscopy reveals needle-shaped, negatively birefringent crystals."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hypothyroidism",
+      "accepted_answers": [
+        "Hypothyroidism",
+        "قصور الغدة الدرقية",
+        "خمول الغدة الدرقية",
+        "Hashimoto thyroiditis"
+      ],
+      "clues": [
+        "A 35-year-old female presents to her physician complaining of progressive fatigue, unexplained weight gain of 5 kg, and feeling cold all the time despite wearing warm clothes.",
+        "During the clinical interview, she also mentions having severe constipation, thinning hair, and feeling unusually forgetful or 'foggy' over the last few months.",
+        "Physical exam reveals coarse, dry skin and delayed relaxation of deep tendon reflexes. Laboratory tests show an elevated TSH level with a low free T4."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hyperthyroidism",
+      "accepted_answers": [
+        "Hyperthyroidism",
+        "Thyrotoxicosis",
+        "فرط نشاط الغدة الدرقية",
+        "تسمم درقي",
+        "Graves disease"
+      ],
+      "clues": [
+        "A 30-year-old female presents complaining of significant, unintentional weight loss despite having a ravenous appetite, frequent palpitations, and constant anxiety.",
+        "She mentions she feels hot all the time, sweats profusely, and has frequent loose bowel movements. On exam, you notice a fine tremor when she extends her hands.",
+        "Physical examination also reveals a diffusely enlarged, non-tender thyroid gland (goiter) and exophthalmos. Labs confirm an undetectable TSH and high free T4."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Congestive heart failure",
+      "accepted_answers": [
+        "Heart failure",
+        "Congestive heart failure",
+        "فشل قلبي",
+        "هبوط قلب",
+        "CHF"
+      ],
+      "clues": [
+        "A 70-year-old man with a history of hypertension and a previous myocardial infarction presents with worsening shortness of breath on exertion and excessive fatigue.",
+        "He reports that he needs to sleep propped up on three pillows at night to breathe comfortably (orthopnea) and has noticed his shoes are getting too tight recently.",
+        "Physical exam shows bilateral pitting edema in the lower extremities, elevated jugular venous pressure (JVP), and auscultation reveals an S3 gallop and bibasilar lung crackles."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Atrial fibrillation",
+      "accepted_answers": [
+        "Atrial fibrillation",
+        "AF",
+        "رجفان أذيني",
+        "الرجفان الأذيني",
+        "AFib"
+      ],
+      "clues": [
+        "A 68-year-old female with hypertension presents to the clinic complaining of intermittent 'fluttering' sensations in her chest and mild lightheadedness over the last week.",
+        "Upon checking her vital signs, the nurse notes that her heart rate is rapid (120 bpm) and her pulse feels completely 'irregularly irregular'.",
+        "A 12-lead ECG is obtained, which reveals narrow QRS complexes, an irregularly irregular RR interval, and an absence of distinct P waves."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute ischemic stroke",
+      "accepted_answers": [
+        "Acute ischemic stroke",
+        "Ischemic stroke",
+        "جلطة مخ",
+        "سكتة دماغية إقفارية",
+        "CVA"
+      ],
+      "clues": [
+        "A 72-year-old man with a history of atrial fibrillation suddenly develops weakness on the right side of his body while eating dinner, prompting his family to call an ambulance.",
+        "In the emergency room, the physician notes a right-sided facial droop sparing the forehead, right-sided hemiparesis, and difficulty speaking (expressive aphasia).",
+        "An urgent non-contrast CT scan of the head is performed and shows no evidence of acute hemorrhage, confirming the need to consider immediate thrombolytic therapy."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Bell palsy",
+      "accepted_answers": [
+        "Bell palsy",
+        "شلل بيل",
+        "شلل وجهي محيطي",
+        "Bell's palsy"
+      ],
+      "clues": [
+        "A 35-year-old pregnant woman wakes up in the morning and notices she is unable to smile symmetrically or close her left eye properly.",
+        "She rushes to the clinic, fearing a stroke. On examination, she has unilateral facial weakness on the left side, which surprisingly includes the inability to wrinkle her left forehead.",
+        "A full neurological exam shows absolutely no weakness or numbness in her arms or legs, confirming this is an isolated lower motor neuron lesion of cranial nerve VII."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Peptic ulcer disease",
+      "accepted_answers": [
+        "Peptic ulcer disease",
+        "PUD",
+        "قرحة هضمية",
+        "قرحة معدة",
+        "Gastric ulcer",
+        "Duodenal ulcer"
+      ],
+      "clues": [
+        "A 45-year-old male who frequently takes ibuprofen for chronic lower back pain presents with a persistent, gnawing, burning pain in his upper abdomen (epigastric region).",
+        "He notices a pattern: the pain typically wakes him up at night and paradoxically improves shortly after he eats food or drinks milk, only to return a few hours later.",
+        "A urea breath test is positive, and an upper GI endoscopy reveals a well-demarcated mucosal defect in the first portion of the duodenum."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Upper GI bleeding",
+      "accepted_answers": [
+        "Upper GI bleeding",
+        "Upper gastrointestinal bleeding",
+        "UGIB",
+        "نزيف علوي بالجهاز الهضمي",
+        "نزيف معدي معوي علوي",
+        "upper GI bleed"
+      ],
+      "clues": [
+        "A 55-year-old male with a history of heavy alcohol use is brought to the ER after vomiting a large amount of bright red blood (hematemesis).",
+        "He also reports passing dark, tarry, and foul-smelling stools (melena) for the past two days, and currently feels extremely dizzy when standing.",
+        "His vital signs show marked tachycardia and hypotension. An urgent upper endoscopy is ordered to locate the source and stop the active hemorrhage."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Urticaria",
+      "accepted_answers": [
+        "Urticaria",
+        "Hives",
+        "شرى",
+        "أرتيكاريا"
+      ],
+      "clues": [
+        "A 24-year-old female presents to the dermatology clinic complaining of an intensely itchy skin rash that appeared suddenly this morning.",
+        "On examination, you observe multiple raised, erythematous, and edematous wheals of varying sizes scattered across her trunk and arms.",
+        "She notes that individual lesions seem to appear, migrate, and completely resolve within 24 hours without leaving any scars, only to appear elsewhere."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Anaphylaxis",
+      "accepted_answers": [
+        "Anaphylaxis",
+        "تأق",
+        "حساسية مفرطة",
+        "Anaphylactic shock"
+      ],
+      "clues": [
+        "A 15-year-old boy is rushed to the emergency department just 15 minutes after accidentally eating a cookie containing peanuts at a school party.",
+        "He is struggling to breathe, complaining of a tight throat, and physical exam reveals diffuse wheezing, stridor, and severe facial angioedema.",
+        "His blood pressure is dropping rapidly (hypotension). The nurse immediately prepares an intramuscular injection of epinephrine (adrenaline) to save his life."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Scabies",
+      "accepted_answers": [
+        "Scabies",
+        "الجرب"
+      ],
+      "clues": [
+        "A 10-year-old child is brought to the clinic by his mother due to an intensely pruritic rash that is significantly worse at night, disrupting his sleep.",
+        "On examination, you notice small, erythematous papules and tiny, thread-like grey lines (burrows) heavily concentrated in the web spaces of his fingers and wrists.",
+        "The mother mentions that she and the child's older brother have just started developing a very similar itchy rash over the past few days."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Major depressive disorder",
+      "accepted_answers": [
+        "Depression",
+        "Major depressive disorder",
+        "MDD",
+        "اكتئاب",
+        "اضطراب اكتئابي جسيم"
+      ],
+      "clues": [
+        "A 34-year-old woman presents to her primary care physician stating she has felt a persistent, overwhelming sadness and emptiness every day for the last two months.",
+        "She reports extreme fatigue, waking up unusually early at 3 AM unable to return to sleep, and a complete loss of interest in her previously loved hobbies (anhedonia).",
+        "She has lost 4 kg without dieting, struggles to concentrate at work, and admits to occasional passive thoughts that life is no longer worth living."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Panic attack",
+      "accepted_answers": [
+        "Panic attack",
+        "Panic disorder",
+        "نوبة هلع",
+        "اضطراب هلع"
+      ],
+      "clues": [
+        "A 29-year-old male rushes into the ER terrified, complaining of sudden, intense chest tightness, a racing heart (palpitations), and shortness of breath.",
+        "He states the symptoms came out of nowhere while he was watching TV, peaking in intensity within 10 minutes. He expresses a profound fear that he is having a heart attack and dying.",
+        "A full cardiac workup, including an ECG and troponin levels, is completely normal. His symptoms gradually resolve on their own after about 20 minutes."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute viral hepatitis",
+      "accepted_answers": [
+        "Acute viral hepatitis",
+        "Viral hepatitis",
+        "التهاب كبدي فيروسي حاد",
+        "التهاب كبد فيروسي"
+      ],
+      "clues": [
+        "A 26-year-old female who recently returned from a backpacking trip in Southeast Asia presents with profound fatigue, low-grade fever, and a sudden aversion to smoking.",
+        "On physical exam, you notice a yellowish discoloration of her sclera (icterus), and she reports that her urine has turned a very dark, tea-like color over the past 2 days.",
+        "Laboratory investigations reveal markedly elevated serum aminotransferases (ALT and AST in the thousands) and a significantly elevated direct bilirubin."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Nephrolithiasis",
+      "accepted_answers": [
+        "Nephrolithiasis",
+        "Renal colic",
+        "Kidney stone",
+        "حصوة كلى",
+        "مغص كلوي"
+      ],
+      "clues": [
+        "A 40-year-old man arrives at the emergency department writhing in agony, unable to find a comfortable position, complaining of severe, sudden, unilateral flank pain.",
+        "He states the colicky pain radiates downwards from his back into his right groin and testicle. He is actively vomiting due to the severity of the pain.",
+        "A non-contrast CT scan of the abdomen and pelvis is performed after a simple urinalysis reveals significant microscopic hematuria without signs of infection."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Constipation",
+      "accepted_answers": [
+        "Constipation",
+        "إمساك"
+      ],
+      "clues": [
+        "A 65-year-old female complains of significant abdominal discomfort and bloating, noting that she has only had two bowel movements in the entire past week.",
+        "She describes her stools as small, hard, and lumpy (Bristol stool scale type 1), requiring excessive straining and leaving her with a feeling of incomplete evacuation.",
+        "Her physician advises increasing her daily water intake, starting a high-fiber diet, and prescribes a bulk-forming laxative like psyllium husk."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Chronic obstructive pulmonary disease",
+      "accepted_answers": [
+        "Chronic obstructive pulmonary disease",
+        "COPD",
+        "مرض الانسداد الرئوي المزمن",
+        "COAD"
+      ],
+      "clues": [
+        "A 68-year-old male with a 45-pack-year smoking history presents with slowly worsening shortness of breath on exertion and a chronic daily cough.",
+        "He mentions that he regularly coughs up thick white sputum, especially in the mornings, and physical exam reveals a 'barrel chest' and prolonged expiratory phase with distant breath sounds.",
+        "Pulmonary function tests (Spirometry) confirm an irreversible obstructive pattern with a post-bronchodilator FEV1/FVC ratio strictly less than 0.70."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute otitis media",
+      "accepted_answers": [
+        "Acute otitis media",
+        "Otitis media",
+        "AOM",
+        "التهاب أذن وسطى حاد"
+      ],
+      "clues": [
+        "A 3-year-old boy is brought to the pediatrician by his parents because he has been unusually irritable, crying, and constantly tugging at his right ear since yesterday.",
+        "His parents report that he had a runny nose and mild cough (URTI) earlier in the week, and he currently has a fever of 38.8°C.",
+        "Otoscopic examination reveals a bulging, intensely erythematous right tympanic membrane with an absent light reflex and reduced mobility on pneumatic otoscopy."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute cystitis",
+      "accepted_answers": [
+        "Cystitis",
+        "Acute cystitis",
+        "Lower UTI",
+        "التهاب مثانة",
+        "التهاب بولي سفلي"
+      ],
+      "clues": [
+        "A 24-year-old sexually active female presents to the clinic complaining of a sudden onset of a strong, frequent urge to urinate, passing only small amounts each time.",
+        "She reports a severe burning sensation during urination (dysuria) and mild discomfort in her lower abdomen (suprapubic region).",
+        "Crucially, she is afebrile and lacks any back or flank pain. A urine dipstick in the clinic is strongly positive for leukocyte esterase and nitrites."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Osteoarthritis",
+      "accepted_answers": [
+        "Osteoarthritis",
+        "OA",
+        "خشونة المفاصل",
+        "التهاب المفاصل التنكسي"
+      ],
+      "clues": [
+        "A 68-year-old obese woman complains of chronic, aching pain in both of her knees that progressively worsens throughout the day, especially after walking or climbing stairs.",
+        "She notes that her knees feel stiff when she wakes up, but this morning stiffness reliably resolves within 15 to 20 minutes of moving around.",
+        "Physical exam reveals hard, bony enlargements at the distal interphalangeal joints (Heberden's nodes). An X-ray of her knees shows joint space narrowing and osteophyte formation."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Streptococcal pharyngitis",
+      "accepted_answers": [
+        "Pharyngitis",
+        "Strep throat",
+        "Streptococcal pharyngitis",
+        "التهاب الحلق",
+        "التهاب اللوزتين"
+      ],
+      "clues": [
+        "A 12-year-old girl is brought to the clinic with a sudden onset of a severe sore throat, pain upon swallowing (odynophagia), and a fever of 39°C.",
+        "When taking the history, the physician specifically notes the complete absence of any cough, rhinorrhea, or conjunctivitis.",
+        "Physical examination reveals enlarged, swollen tonsils covered in patchy white exudates, accompanied by tender anterior cervical lymphadenopathy. A rapid antigen detection test is ordered."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Conjunctivitis",
+      "accepted_answers": [
+        "Conjunctivitis",
+        "Pink eye",
+        "التهاب الملتحمة",
+        "العين الوردية"
+      ],
+      "clues": [
+        "A 5-year-old boy is sent home from kindergarten because his right eye is noticeably red, irritated, and actively tearing.",
+        "His mother reports that when he woke up this morning, his eyelids were completely stuck together with a thick, yellowish crust.",
+        "Despite the redness and purulent discharge, the child confirms his vision is perfectly normal, and there is no severe eye pain or photophobia."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tinea corporis",
+      "accepted_answers": [
+        "Tinea corporis",
+        "Ringworm",
+        "سعفة جسدية",
+        "القوباء الحلقية"
+      ],
+      "clues": [
+        "A 19-year-old wrestler comes to the student health center complaining of an increasingly itchy rash on his right forearm that has been present for two weeks.",
+        "On inspection, you see a well-demarcated, annular (ring-shaped) erythematous plaque with a scaly, raised border and clear, normal-looking skin in the center.",
+        "The physician suspects a dermatophyte infection and confirms the diagnosis by performing a KOH preparation of skin scrapings, which reveals segmented hyphae."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Varicella",
+      "accepted_answers": [
+        "Varicella",
+        "Chickenpox",
+        "جدري الماء",
+        "الجديري المائي"
+      ],
+      "clues": [
+        "An unvaccinated 6-year-old girl develops a mild fever and malaise, followed a day later by a widespread, extremely itchy skin rash.",
+        "The rash started on her face and trunk before spreading outwards. On examination, the lesions are often described classically as 'dew drops on a rose petal'.",
+        "A key diagnostic feature is observing lesions in multiple different stages of development simultaneously: some are red macules, some are fluid-filled vesicles, and older ones are crusted over."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Infectious mononucleosis",
+      "accepted_answers": [
+        "Infectious mononucleosis",
+        "Mono",
+        "Glandular fever",
+        "كثرة الوحيدات العدوائية",
+        "حمى غدية"
+      ],
+      "clues": [
+        "A 17-year-old high school student presents with a one-week history of profound, exhausting fatigue, low-grade fever, and a severe sore throat.",
+        "Physical examination reveals exudative pharyngitis, massive posterior cervical lymphadenopathy, and a palpably enlarged spleen (splenomegaly).",
+        "A complete blood count with differential reveals absolute lymphocytosis, and the peripheral smear shows a high number of large, atypical lymphocytes. A heterophile antibody test (Monospot) is ordered."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Biliary colic",
+      "accepted_answers": [
+        "Biliary colic",
+        "Symptomatic cholelithiasis",
+        "مغص مراري"
+      ],
+      "clues": [
+        "A 44-year-old female presents with episodic, intense, dull pain in the right upper quadrant of her abdomen that consistently occurs about 30 minutes after eating fried foods.",
+        "She notes that the pain builds to a peak, stays steady for about 1-2 hours, and then completely resolves on its own without intervention.",
+        "Crucially, she has no fever, no jaundice, and her white blood cell count and liver function tests are completely normal. An ultrasound shows gallstones without gallbladder wall thickening."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Irritable bowel syndrome",
+      "accepted_answers": [
+        "Irritable bowel syndrome",
+        "IBS",
+        "متلازمة القولون العصبي",
+        "قولون عصبي"
+      ],
+      "clues": [
+        "A 28-year-old female medical student complains of a 6-month history of recurrent, crampy lower abdominal pain that frequently flares up during stressful exam periods.",
+        "She reports a fluctuating bowel habit, alternating between episodes of diarrhea and constipation. Notably, her abdominal pain is almost always relieved immediately after defecation.",
+        "Despite her chronic symptoms, she has no alarm features like weight loss or bleeding. Extensive workups including colonoscopy, celiac serology, and inflammatory markers are entirely normal."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tension headache",
+      "accepted_answers": [
+        "Tension headache",
+        "Tension-type headache",
+        "صداع التوتر",
+        "صداع توتري"
+      ],
+      "clues": [
+        "A 32-year-old software engineer complains of frequent headaches that tend to occur towards the end of a long workday sitting in front of his computer.",
+        "He describes the pain as a dull, constant, bilateral ache, often feeling like a 'tight band' wrapping around his forehead and the back of his neck.",
+        "Unlike migraines, the pain does not worsen with physical activity, and he firmly denies having any nausea, vomiting, or sensitivity to light (photophobia)."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute bronchitis",
+      "accepted_answers": [
+        "Acute bronchitis",
+        "التهاب شعبي حاد",
+        "التهاب القصبات الحاد"
+      ],
+      "clues": [
+        "A 35-year-old healthy male presents with a bothersome, productive cough that has persisted for the last 2 weeks, occasionally bringing up yellow-green sputum.",
+        "He states the cough started a few days after recovering from a typical 'common cold' with a runny nose and sore throat. He currently has no fever and no shortness of breath.",
+        "Lung auscultation is mostly clear, perhaps with scattered mild wheezes that clear after coughing. A chest X-ray is performed to rule out pneumonia and is completely normal."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Essential hypertension",
+      "accepted_answers": [
+        "Essential hypertension",
+        "Primary hypertension",
+        "Hypertension",
+        "ارتفاع ضغط الدم",
+        "ضغط دم مرتفع"
+      ],
+      "clues": [
+        "A 50-year-old asymptomatic male visits his physician for a routine annual physical check-up. He feels perfectly fine and has no specific complaints.",
+        "During triage, the nurse records his blood pressure as 155/95 mmHg. A review of his records shows it was 150/92 mmHg at a visit 6 months ago. He is asked to keep a home diary, which confirms the elevated readings.",
+        "A comprehensive workup including a basic metabolic panel, TSH, urinalysis, and renal ultrasound shows absolutely no underlying medical cause for his high readings."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Type 2 Diabetes Mellitus",
+      "accepted_answers": [
+        "Type 2 Diabetes Mellitus",
+        "Type 2 diabetes",
+        "T2DM",
+        "داء السكري من النوع الثاني",
+        "سكر نوع تاني"
+      ],
+      "clues": [
+        "A 48-year-old overweight male presents to the clinic noting that for the past few months, he is constantly thirsty (polydipsia) and has to urinate very frequently, even waking up multiple times at night.",
+        "During his physical examination, the physician notes dark, velvety patches of thickened skin in the folds of his neck and armpits (acanthosis nigricans), a sign of severe insulin resistance.",
+        "A point-of-care random blood sugar test reads 220 mg/dL. A follow-up laboratory test confirms a Hemoglobin A1c (HbA1c) level of 8.2%."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Plantar fasciitis",
+      "accepted_answers": [
+        "Plantar fasciitis",
+        "التهاب اللفافة الأخمصية",
+        "شوكة عظمية",
+        "التهاب اللفافة"
+      ],
+      "clues": [
+        "A 45-year-old factory worker who stands for long hours complains of a sharp, stabbing pain in the bottom of his right heel.",
+        "He gives a very classic history: the pain is excruciatingly sharp during his very first steps out of bed in the morning, but it tends to loosen up and improve after walking for a few minutes.",
+        "Physical examination reveals focal, exquisite point tenderness directly over the medial tubercle of the calcaneus (heel bone) upon deep palpation."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Carpal tunnel syndrome",
+      "accepted_answers": [
+        "Carpal tunnel syndrome",
+        "CTS",
+        "متلازمة النفق الرسغي",
+        "اختناق عصب اليد"
+      ],
+      "clues": [
+        "A 40-year-old pregnant woman in her third trimester complains of bothersome numbness, tingling, and aching pain in her right hand.",
+        "She notes that the tingling specifically affects her thumb, index, and middle fingers. The symptoms often wake her up in the middle of the night, prompting her to 'shake out' her hand for relief.",
+        "Physical exam demonstrates a positive Tinel's sign (tapping the volar wrist produces tingling) and a positive Phalen's maneuver (forced wrist flexion reproduces symptoms)."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acne vulgaris",
+      "accepted_answers": [
+        "Acne vulgaris",
+        "Acne",
+        "حب الشباب",
+        "عد شائع"
+      ],
+      "clues": [
+        "A 15-year-old boy visits the dermatologist distressed about a widespread skin condition affecting his face, upper chest, and back.",
+        "On close inspection, the physician identifies multiple non-inflammatory lesions: open comedones (blackheads) and closed comedones (whiteheads) scattered across the T-zone.",
+        "In addition to the comedones, there are several inflamed, erythematous papules and pustules. The doctor prescribes a topical retinoid and benzoyl peroxide."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Allergic rhinitis",
+      "accepted_answers": [
+        "Allergic rhinitis",
+        "Hay fever",
+        "حساسية الأنف",
+        "التهاب الأنف التحسسي"
+      ],
+      "clues": [
+        "A 20-year-old college student presents every spring with paroxysms of sneezing, copious clear and watery nasal discharge, and intensely itchy eyes.",
+        "You notice he frequently rubs his nose upwards with the palm of his hand (the 'allergic salute') and has dark, swollen circles under his eyes ('allergic shiners').",
+        "An intranasal examination reveals pale, bluish, and severely swollen (boggy) nasal turbinates. His symptoms respond exceptionally well to an intranasal corticosteroid spray."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemorrhoids",
+      "accepted_answers": [
+        "Hemorrhoids",
+        "Piles",
+        "بواسير"
+      ],
+      "clues": [
+        "A 35-year-old male with a long history of chronic constipation presents to the clinic frightened after noticing blood in his toilet bowl.",
+        "He describes the bleeding as completely painless, consisting of bright red blood that drips directly into the toilet and coats the toilet paper after straining during a bowel movement.",
+        "He also mentions feeling a soft, fleshy mass prolapsing from his anus during defecation, which he has to manually push back inside. A digital rectal exam and anoscopy confirm the source."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Deep vein thrombosis",
+      "accepted_answers": [
+        "Deep vein thrombosis",
+        "DVT",
+        "جلطة الساق",
+        "خثار وريدي عميق"
+      ],
+      "clues": [
+        "A 42-year-old woman presents to the ER with a painful, swollen right calf that developed gradually over the past 3 days.",
+        "She recently returned from a 14-hour international flight and takes oral contraceptive pills. On exam, her right calf is visibly larger than the left, red, warm, and tender to squeeze.",
+        "A D-dimer test is significantly elevated. The physician immediately orders a venous duplex ultrasound of the lower extremities, which reveals a non-compressible popliteal vein."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pulmonary embolism",
+      "accepted_answers": [
+        "Pulmonary embolism",
+        "PE",
+        "جلطة رئوية",
+        "انصمام رئوي"
+      ],
+      "clues": [
+        "A 65-year-old male presents to the ER with sudden-onset shortness of breath and sharp, pleuritic chest pain that worsens when he takes a deep breath.",
+        "He recently underwent a total right hip replacement surgery two weeks ago and has been mostly bedbound since then.",
+        "His vital signs reveal significant tachycardia (115 bpm) and tachypnea, with an oxygen saturation of 88% on room air.",
+        "An ECG shows sinus tachycardia with a classic, but rare, S1Q3T3 pattern. A CT pulmonary angiogram confirms a filling defect."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute myocardial infarction",
+      "accepted_answers": [
+        "Acute myocardial infarction",
+        "Myocardial infarction",
+        "MI",
+        "Heart attack",
+        "احتشاء عضلة القلب",
+        "جلطة في القلب"
+      ],
+      "clues": [
+        "A 58-year-old man with a history of type 2 diabetes and smoking complains of severe, crushing substernal chest pressure that started 45 minutes ago.",
+        "He is profusely sweating (diaphoretic), nauseated, and notes that the pain radiates down his left arm and up into his jaw.",
+        "The pain is not relieved by resting or taking three doses of sublingual nitroglycerin.",
+        "A stat 12-lead ECG reveals ST-segment elevations in leads II, III, and aVF, and his initial high-sensitivity cardiac troponin levels are markedly elevated."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Subarachnoid hemorrhage",
+      "accepted_answers": [
+        "Subarachnoid hemorrhage",
+        "SAH",
+        "نزيف تحت العنكبوتية",
+        "subarachnoid haemorrhage"
+      ],
+      "clues": [
+        "A 45-year-old woman is brought to the emergency department by ambulance after suddenly collapsing at home.",
+        "Before losing consciousness, she grabbed her head and screamed that she was experiencing the 'worst headache of her entire life'.",
+        "On physical examination, she is confused, photophobic, and has marked nuchal rigidity (neck stiffness).",
+        "A non-contrast head CT shows hyperdense material filling the basal cisterns and sulci. A ruptured berry aneurysm is highly suspected."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Bacterial meningitis",
+      "accepted_answers": [
+        "Meningitis",
+        "Bacterial meningitis",
+        "التهاب السحايا",
+        "حمى شوكية"
+      ],
+      "clues": [
+        "A 19-year-old college student living in a dormitory is brought to the clinic with a high fever, severe generalized headache, and profound lethargy over the past 24 hours.",
+        "On examination, he screams in pain when the doctor attempts to passively flex his neck (positive Brudzinski's sign).",
+        "He is very sensitive to the bright lights in the exam room (photophobia) and has a petechial rash spreading across his torso.",
+        "A lumbar puncture is performed, and the CSF analysis shows cloudy fluid, low glucose, high protein, and a massive neutrophilic pleocytosis."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Septic arthritis",
+      "accepted_answers": [
+        "Septic arthritis",
+        "التهاب مفصل إنتاني",
+        "التهاب مفصل صديدي"
+      ],
+      "clues": [
+        "A 30-year-old male with a history of intravenous drug use presents with acute, severe pain and swelling in his right knee that began 24 hours ago.",
+        "He has a high fever (39.5°C) and is absolutely unable to bear weight on the right leg. The knee is visibly erythematous and hot to the touch.",
+        "Any passive or active range of motion of the knee joint elicits excruciating, intolerable pain.",
+        "A stat diagnostic arthrocentesis yields thick, purulent synovial fluid with a white blood cell count of over 80,000/mm³, mostly PMNs."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Rheumatoid arthritis",
+      "accepted_answers": [
+        "Rheumatoid arthritis",
+        "RA",
+        "التهاب مفاصل روماتويدي",
+        "الروماتويد"
+      ],
+      "clues": [
+        "A 42-year-old female presents to the rheumatology clinic complaining of persistent, dull, aching pain and stiffness in her hands and wrists for the past 4 months.",
+        "She notes that the stiffness is most severe when she wakes up in the morning and typically lasts for at least an hour and a half before her joints loosen up.",
+        "Physical exam shows symmetrical, soft, boggy swelling and tenderness of the MCP and PIP joints, completely sparing the DIP joints.",
+        "Laboratory tests are strongly positive for both Rheumatoid Factor (RF) and anti-cyclic citrullinated peptide (anti-CCP) antibodies."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Systemic lupus erythematosus",
+      "accepted_answers": [
+        "Systemic lupus erythematosus",
+        "SLE",
+        "الذئبة الحمراء",
+        "ذئبة حمامية جهازية",
+        "Lupus"
+      ],
+      "clues": [
+        "A 24-year-old African American female presents with profound fatigue, low-grade fever, and diffuse joint pain involving her knees and wrists over the past several months.",
+        "She mentions that her skin is highly sensitive to the sun, and recently she developed a fixed, erythematous rash across her cheeks and the bridge of her nose.",
+        "A routine urinalysis reveals significant proteinuria and cellular casts, indicating active glomerulonephritis.",
+        "Her serological workup shows a very high titer of Antinuclear Antibodies (ANA) and highly specific anti-double-stranded DNA (anti-dsDNA) antibodies."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Ulcerative colitis",
+      "accepted_answers": [
+        "Ulcerative colitis",
+        "UC",
+        "التهاب القولون التقرحي"
+      ],
+      "clues": [
+        "A 26-year-old male presents to the gastroenterology clinic complaining of a 3-month history of frequent, small-volume diarrhea mixed with bright red blood and mucus.",
+        "He frequently experiences crampy lower abdominal pain that is temporarily relieved by defecation, and he has an intense, constant urge to go to the bathroom (tenesmus).",
+        "He has lost 5 kg unintentionally and occasionally experiences migratory joint pains. A stool test for infections is completely negative.",
+        "A colonoscopy reveals continuous, uniform mucosal inflammation, erythema, and superficial ulcerations extending proximally from the rectum up to the splenic flexure."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Crohn disease",
+      "accepted_answers": [
+        "Crohn disease",
+        "Crohn's disease",
+        "داء كرون"
+      ],
+      "clues": [
+        "A 22-year-old female presents with a 6-month history of chronic, non-bloody diarrhea, severe right lower quadrant abdominal pain, and an unintentional 8 kg weight loss.",
+        "On physical examination, there is a palpable, tender mass in the right lower quadrant, and an inspection of the perianal area reveals a complex skin tag and a draining fistula.",
+        "Laboratory studies show a microcytic anemia, elevated C-reactive protein (CRP), and normal stool cultures.",
+        "A colonoscopy with ileoscopy demonstrates deep, linear 'cobblestone' ulcerations with patches of completely normal mucosa in between (skip lesions)."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Celiac disease",
+      "accepted_answers": [
+        "Celiac disease",
+        "السيلياك",
+        "الداء البطني",
+        "حساسية القمح",
+        "Celiac sprue"
+      ],
+      "clues": [
+        "A 32-year-old woman complains of chronic fatigue, excessive flatulence, severe abdominal bloating, and frequent, foul-smelling, bulky stools (steatorrhea).",
+        "Her CBC reveals an iron-deficiency anemia that has not responded to oral iron supplementation over the last 6 months.",
+        "She recently developed an intensely itchy, blistering skin rash on her elbows and knees, diagnosed by a dermatologist as dermatitis herpetiformis.",
+        "Serological testing is highly positive for anti-tissue transglutaminase (anti-tTG) IgA antibodies. A duodenal biopsy shows severe villous atrophy."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Myasthenia gravis",
+      "accepted_answers": [
+        "Myasthenia gravis",
+        "MG",
+        "الوهن العضلي الوبيل"
+      ],
+      "clues": [
+        "A 28-year-old female presents to the neurology clinic complaining of double vision (diplopia) and drooping of her eyelids (ptosis) that progressively worsens toward the end of the day.",
+        "She also notes that her jaw gets extremely tired halfway through chewing a tough meal, and her voice becomes nasal after talking for a long time.",
+        "A bedside ice pack test is performed by placing an ice pack over her closed drooping eyelid for 2 minutes, which dramatically, though temporarily, improves the ptosis.",
+        "Serological testing confirms the presence of autoantibodies directed against the postsynaptic nicotinic acetylcholine receptors at the neuromuscular junction."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Guillain-Barre syndrome",
+      "accepted_answers": [
+        "Guillain-Barre syndrome",
+        "GBS",
+        "متلازمة غيلان باريه"
+      ],
+      "clues": [
+        "A 35-year-old man comes to the ER because of progressive weakness and a tingling sensation in his feet that has now spread up to his thighs over the last 3 days.",
+        "He mentions recovering from a severe bout of watery diarrhea caused by Campylobacter jejuni about two weeks prior to the onset of these neurological symptoms.",
+        "Neurological examination reveals a symmetrical, ascending, flaccid paralysis with a complete absence of deep tendon reflexes (areflexia) in his lower extremities.",
+        "A lumbar puncture is performed, and the CSF analysis demonstrates a classically elevated protein level with a completely normal white blood cell count (albuminocytologic dissociation)."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Multiple sclerosis",
+      "accepted_answers": [
+        "Multiple sclerosis",
+        "MS",
+        "التصلب المتعدد",
+        "التصلب اللويحي"
+      ],
+      "clues": [
+        "A 29-year-old female presents to the emergency department with a 2-day history of blurry vision and pain with eye movement in her left eye, suggestive of acute optic neuritis.",
+        "She recalls experiencing a strange episode of severe numbness and tingling in her right arm 6 months ago that completely resolved on its own after three weeks.",
+        "Physical examination reveals a positive Lhermitte's sign—an electric shock-like sensation radiating down her spine when she bends her neck forward.",
+        "An MRI of the brain and cervical spine reveals multiple hyperintense, ovoid, demyelinating plaques in the periventricular white matter, demonstrating dissemination in both time and space."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cushing syndrome",
+      "accepted_answers": [
+        "Cushing syndrome",
+        "Cushing's syndrome",
+        "متلازمة كوشينغ"
+      ],
+      "clues": [
+        "A 42-year-old woman is referred to endocrinology due to recent, rapid weight gain centrally located around her abdomen, face, and back of the neck.",
+        "She has recently developed new-onset hypertension, type 2 diabetes, and complains of severe proximal muscle weakness, making it hard for her to stand up from a chair.",
+        "On examination, her face is remarkably round and red (moon facies), and she has wide, purple stretch marks (violaceous striae) across her lower abdomen.",
+        "Diagnostic testing reveals a high 24-hour urine free cortisol and a failure to suppress serum cortisol levels following a low-dose dexamethasone suppression test."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Addison disease",
+      "accepted_answers": [
+        "Addison disease",
+        "Primary adrenal insufficiency",
+        "قصور كظري أولي",
+        "مرض أديسون",
+        "Addison's disease"
+      ],
+      "clues": [
+        "A 38-year-old male presents with a 4-month history of profound, debilitating fatigue, lack of appetite (anorexia), nausea, and a 6 kg unintentional weight loss.",
+        "He frequently feels dizzy when standing up, and his wife has noticed that his skin has become significantly darker, especially in the creases of his palms and over his knuckles.",
+        "A basic metabolic panel reveals a classic electrolyte pattern: low sodium (hyponatremia), high potassium (hyperkalemia), and a non-anion gap metabolic acidosis.",
+        "An 8 AM serum cortisol level is dangerously low, while his plasma ACTH level is markedly elevated. A Cosyntropin stimulation test confirms the diagnosis."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pheochromocytoma",
+      "accepted_answers": [
+        "Pheochromocytoma",
+        "ورم القواتم"
+      ],
+      "clues": [
+        "A 40-year-old man presents to the clinic complaining of terrifying, sudden spells of a pounding heart, severe throbbing headache, and profuse sweating.",
+        "During these 15-minute episodes, he feels a sense of impending doom and his wife noted his face turns extremely pale (pallor).",
+        "In the clinic, his blood pressure is remarkably high at 210/115 mmHg, though he states it is entirely normal between these sporadic spells.",
+        "A 24-hour urine collection reveals massively elevated levels of fractionated metanephrines, and an abdominal CT identifies a 4 cm mass in the right adrenal medulla."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Primary hyperparathyroidism",
+      "accepted_answers": [
+        "Hyperparathyroidism",
+        "Primary hyperparathyroidism",
+        "فرط نشاط جارات الدرق"
+      ],
+      "clues": [
+        "A 55-year-old postmenopausal woman presents with a history of recurrent calcium oxalate kidney stones and complains of vague, generalized bone pain.",
+        "She has been feeling increasingly lethargic, frequently constipated, and her family notes she has been unusually depressed and forgetful.",
+        "Routine laboratory workup reveals a significantly elevated serum calcium level (hypercalcemia) and a low serum phosphorus level (hypophosphatemia).",
+        "A targeted hormone panel shows an inappropriately elevated intact Parathyroid Hormone (PTH) level, pointing to a solitary benign adenoma in her neck."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "SIADH",
+      "accepted_answers": [
+        "SIADH",
+        "Syndrome of inappropriate ADH secretion",
+        "متلازمة الإفراز غير الملائم للـ ADH"
+      ],
+      "clues": [
+        "A 65-year-old male with a heavy smoking history is admitted to the hospital after experiencing a generalized tonic-clonic seizure at home.",
+        "His admission labs show a dangerously low serum sodium level (118 mEq/L), but his physical exam reveals he is completely euvolemic, with no edema or signs of dehydration.",
+        "Further lab work demonstrates a very low serum osmolality, but his urine osmolality is inappropriately concentrated, and his urine sodium is high (>40 mEq/L).",
+        "A chest X-ray and subsequent CT scan reveal a central lung mass, strongly suggesting a paraneoplastic syndrome caused by Small Cell Lung Cancer (SCLC)."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Diabetes insipidus",
+      "accepted_answers": [
+        "Diabetes insipidus",
+        "DI",
+        "سكري كاذب"
+      ],
+      "clues": [
+        "A 25-year-old male presents to the clinic complaining of an unquenchable, constant thirst (polydipsia) and the need to urinate massive amounts of clear urine (polyuria).",
+        "He specifically craves ice-cold water and states that his frequent trips to the bathroom at night are causing severe sleep deprivation.",
+        "His serum sodium level is slightly elevated (hypernatremia), while his urine specific gravity is extremely low, indicating very dilute urine despite his dehydration.",
+        "Following a water deprivation test, his urine fails to concentrate. However, after giving subcutaneous desmopressin (DDAVP), his urine osmolality rapidly increases."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Nephrotic syndrome",
+      "accepted_answers": [
+        "Nephrotic syndrome",
+        "متلازمة نفروزية"
+      ],
+      "clues": [
+        "A 40-year-old man presents to the clinic with profound, generalized swelling, particularly noticeable as severe pitting edema in his legs and a visibly puffy face in the morning.",
+        "He notes that his urine looks extremely frothy in the toilet bowl, almost like beer foam. He firmly denies any gross hematuria or flank pain.",
+        "A comprehensive metabolic panel reveals a very low serum albumin level (hypoalbuminemia) and remarkably high serum cholesterol and triglycerides.",
+        "A 24-hour urine collection quantifies massive protein excretion, measuring over 4.5 grams per day, indicating a severe disruption of the glomerular filtration barrier."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Post-streptococcal glomerulonephritis",
+      "accepted_answers": [
+        "Post-streptococcal glomerulonephritis",
+        "PSGN",
+        "Nephritic syndrome",
+        "التهاب كبيبات الكلى بعد العقدية",
+        "متلازمة نفريتية"
+      ],
+      "clues": [
+        "A 9-year-old boy is brought to the pediatrician by his mother because she noticed his urine is the color of cola and his face looks puffy, especially around the eyes.",
+        "He has a mild fever and his blood pressure is significantly elevated for his age (135/85 mmHg).",
+        "His mother mentions that he had a severe, untreated sore throat about two weeks ago.",
+        "Urinalysis reveals macroscopic hematuria, subnephrotic proteinuria, and red blood cell (RBC) casts."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute interstitial nephritis",
+      "accepted_answers": [
+        "Acute interstitial nephritis",
+        "AIN",
+        "التهاب كُلوي خلالي حاد"
+      ],
+      "clues": [
+        "A 45-year-old female presents with a low-grade fever, a generalized maculopapular rash, and decreasing urine output over the last three days.",
+        "She recently started taking a new nonsteroidal anti-inflammatory drug (NSAID) and a penicillin-based antibiotic for a tooth infection.",
+        "Laboratory tests show a sudden, acute rise in her serum creatinine and blood urea nitrogen (BUN).",
+        "Urinalysis reveals white blood cell casts and a high presence of eosinophils in the urine (eosinophiluria)."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Disseminated intravascular coagulation",
+      "accepted_answers": [
+        "Disseminated intravascular coagulation",
+        "DIC",
+        "اعتلال تخثر منتشر داخل الأوعية"
+      ],
+      "clues": [
+        "A 32-year-old pregnant woman in her third trimester presents with sudden, severe placental abruption leading to massive hemorrhage and shock.",
+        "Shortly after admission, the nurses notice that she is continuously bleeding from her IV sites and has developed diffuse petechiae and purpura.",
+        "Her laboratory profile shows severe thrombocytopenia, profoundly prolonged PT and aPTT, and severely decreased fibrinogen levels.",
+        "A peripheral blood smear shows numerous schistocytes, and her D-dimer levels are massively elevated, indicating widespread coagulation and fibrinolysis."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemolytic uremic syndrome",
+      "accepted_answers": [
+        "Hemolytic uremic syndrome",
+        "HUS",
+        "متلازمة انحلال الدم اليوريمية"
+      ],
+      "clues": [
+        "A 4-year-old boy is brought to the emergency room with extreme lethargy, pale skin (pallor), and significantly decreased urine output.",
+        "His parents report that he had a severe bout of bloody diarrhea and abdominal cramps five days ago after eating an undercooked hamburger at a family barbecue.",
+        "His laboratory workup shows severe thrombocytopenia and a microangiopathic hemolytic anemia with numerous schistocytes on the peripheral smear.",
+        "His serum creatinine is sharply elevated indicating acute kidney injury (AKI), but his coagulation studies (PT/aPTT) are completely normal."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Immune thrombocytopenia",
+      "accepted_answers": [
+        "Immune thrombocytopenia",
+        "ITP",
+        "نقص صفائح مناعي",
+        "idiopathic thrombocytopenic purpura"
+      ],
+      "clues": [
+        "A 28-year-old otherwise healthy woman visits her primary care doctor after noticing unexplained bruising (ecchymosis) on her legs and a rash of tiny red dots (petechiae) around her ankles.",
+        "She feels perfectly well, denies any fever, weight loss, or joint pain, and has no history of recent trauma.",
+        "Her complete blood count (CBC) shows isolated, severe thrombocytopenia (platelet count of 15,000/mm³) with perfectly normal hemoglobin and white blood cell counts.",
+        "A peripheral blood smear shows a lack of platelets but normal morphology otherwise, and she is diagnosed with an autoimmune destruction of platelets."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Aplastic anemia",
+      "accepted_answers": [
+        "Aplastic anemia",
+        "فشل نخاع",
+        "لاتنسج نخاعي"
+      ],
+      "clues": [
+        "A 20-year-old male complains of severe fatigue, frequent nosebleeds, and recurrent bacterial infections over the past month.",
+        "On physical examination, he appears very pale, has scattered petechiae, but lacks any palpable lymphadenopathy or hepatosplenomegaly.",
+        "His complete blood count (CBC) reveals severe pancytopenia: low hemoglobin, profound neutropenia, and marked thrombocytopenia.",
+        "A bone marrow biopsy is performed, which shows a markedly hypocellular marrow space largely replaced by fat cells, with no abnormal or malignant cells present."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemochromatosis",
+      "accepted_answers": [
+        "Hemochromatosis",
+        "داء ترسب الأصبغة الدموية"
+      ],
+      "clues": [
+        "A 55-year-old male presents with generalized weakness, vague abdominal pain, and an aching pain in his joints, particularly his knuckles (MCP joints).",
+        "His physical examination is notable for a distinct, diffuse bronze discoloration of his skin, and his liver edge is palpable 3 cm below the costal margin.",
+        "He has recently been diagnosed with atypical, late-onset type 1 diabetes and has an unexplained restrictive cardiomyopathy on echocardiogram.",
+        "Laboratory testing reveals a massively elevated serum ferritin level, transferrin saturation > 60%, and genetic testing confirms a homozygous C282Y mutation in the HFE gene."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Infective endocarditis",
+      "accepted_answers": [
+        "Infective endocarditis",
+        "التهاب شغاف",
+        "IE",
+        "bacterial endocarditis"
+      ],
+      "clues": [
+        "A 35-year-old male with a known history of intravenous heroin use presents to the emergency department with a persistent high fever, chills, and night sweats for the past two weeks.",
+        "On physical examination, the physician auscultates a new, loud holosystolic murmur radiating to the axilla.",
+        "Inspection of his extremities reveals painful, raised red nodules on the pads of his fingers (Osler nodes) and painless erythematous lesions on his palms (Janeway lesions).",
+        "Multiple sets of blood cultures grow Staphylococcus aureus, and a transesophageal echocardiogram (TEE) reveals a large, mobile vegetation on the mitral valve."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute pericarditis",
+      "accepted_answers": [
+        "Pericarditis",
+        "Acute pericarditis",
+        "التهاب تامور"
+      ],
+      "clues": [
+        "A 40-year-old male presents with sudden, sharp, severe retrosternal chest pain that he describes as 'stabbing'.",
+        "He specifically notes that the pain is significantly worsened when he lies flat on his back or takes a deep breath, but it drastically improves when he sits up and leans forward.",
+        "He recently recovered from a mild viral upper respiratory infection. On auscultation, a high-pitched, scratchy, grating sound is heard over the left sternal border.",
+        "His 12-lead ECG is diagnostic, showing widespread, diffuse ST-segment elevations and PR-segment depressions across multiple vascular territories."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cardiac tamponade",
+      "accepted_answers": [
+        "Cardiac tamponade",
+        "اندحاس قلبي"
+      ],
+      "clues": [
+        "A 50-year-old woman with a known history of advanced breast cancer presents to the ER with extreme shortness of breath, dizziness, and a feeling of impending doom.",
+        "Her vital signs reveal significant hypotension (85/50 mmHg) and severe tachycardia (130 bpm).",
+        "On physical examination, the physician notes markedly distended neck veins (elevated JVP) and distant, very muffled heart sounds on auscultation (Beck's triad).",
+        "Her blood pressure drops by more than 10 mmHg during inspiration (pulsus paradoxus), and an urgent echocardiogram shows a large pericardial effusion with right ventricular collapse during diastole."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Aortic dissection",
+      "accepted_answers": [
+        "Aortic dissection",
+        "تسلخ الأبهر",
+        "تسلخ الشريان الأورطي"
+      ],
+      "clues": [
+        "A 62-year-old man with a long-standing history of poorly controlled hypertension suddenly experiences agonizing, tearing chest pain.",
+        "He describes the pain as maximally intense at its onset, radiating directly to his back, straight between his shoulder blades.",
+        "Physical examination reveals a significant discrepancy in blood pressure between his right and left arms (a difference of 30 mmHg in systolic pressure).",
+        "A chest X-ray shows a widened mediastinum, and an urgent CT angiogram of the chest confirms a false lumen with an intimal flap in the ascending aorta."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tension pneumothorax",
+      "accepted_answers": [
+        "Tension pneumothorax",
+        "استرواح صدر ضاغط"
+      ],
+      "clues": [
+        "A 22-year-old tall, thin male is brought into the trauma bay after a severe motor vehicle collision where his chest struck the steering wheel.",
+        "He is in severe respiratory distress, visibly cyanotic, and his blood pressure is rapidly dropping (hypotensive shock).",
+        "Physical exam reveals absent breath sounds and hyperresonance to percussion over the entire right hemithorax.",
+        "Crucially, the physician notices that his trachea is visibly deviated to the left side, and immediately performs a needle decompression in the 2nd intercostal space."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute respiratory distress syndrome",
+      "accepted_answers": [
+        "ARDS",
+        "Acute respiratory distress syndrome",
+        "متلازمة الضائقة التنفسية الحادة"
+      ],
+      "clues": [
+        "A 45-year-old female is currently in the intensive care unit recovering from severe acute pancreatitis.",
+        "On hospital day 3, she develops sudden, severe shortness of breath and profound hypoxemia (low oxygen levels) that does not improve even with 100% oxygen via a non-rebreather mask.",
+        "A stat chest X-ray reveals bilateral, diffuse, fluffy alveolar infiltrates ('white-out' lungs), but her heart size is entirely normal.",
+        "An echocardiogram shows completely normal left ventricular function, indicating the pulmonary edema is non-cardiogenic and secondary to severe inflammatory alveolar-capillary damage."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Endometriosis",
+      "accepted_answers": [
+        "Endometriosis",
+        "بطانة الرحم المهاجرة",
+        "انتباذ بطاني رحمي"
+      ],
+      "clues": [
+        "A 29-year-old nulliparous woman complains of severe, debilitating pelvic pain that consistently starts a few days before her menstrual period and lasts throughout her bleeding (dysmenorrhea).",
+        "She also reports deep pelvic pain during sexual intercourse (dyspareunia) and pain during defecation specifically when she is menstruating.",
+        "She and her husband have been trying to conceive for over two years without success (primary infertility).",
+        "A diagnostic laparoscopy is performed, revealing multiple 'powder-burn' lesions and 'chocolate cysts' (endometriomas) scattered across her ovaries and pelvic peritoneum."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Ectopic pregnancy",
+      "accepted_answers": [
+        "Ectopic pregnancy",
+        "حمل خارج الرحم"
+      ],
+      "clues": [
+        "A 26-year-old female presents to the emergency department with sudden, sharp, and severe pain in her right lower quadrant.",
+        "She reports that her last menstrual period was six weeks ago, and she has had some light vaginal spotting over the last two days.",
+        "While in the waiting room, she feels extremely dizzy and faints (syncope), and her blood pressure drops to 85/50 mmHg.",
+        "A stat quantitative beta-hCG is positive (3,500 mIU/mL), but a transvaginal ultrasound shows an empty uterus and a complex adnexal mass with free fluid in the pouch of Douglas."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Polycystic ovary syndrome",
+      "accepted_answers": [
+        "Polycystic ovary syndrome",
+        "PCOS",
+        "تكيس المبايض",
+        "متلازمة تكيس المبايض"
+      ],
+      "clues": [
+        "A 24-year-old female presents to the gynecology clinic complaining that she only has three to four menstrual periods a year (oligomenorrhea).",
+        "She has been struggling with significant, unwanted dark hair growth on her face, chest, and lower abdomen (hirsutism) and severe, persistent cystic acne.",
+        "She is overweight (BMI 32) and notices dark, velvety patches of skin on the back of her neck (acanthosis nigricans), indicating insulin resistance.",
+        "A pelvic ultrasound reveals bilaterally enlarged ovaries with multiple small, peripherally arranged cysts resembling a 'string of pearls'."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pelvic inflammatory disease",
+      "accepted_answers": [
+        "Pelvic inflammatory disease",
+        "PID",
+        "مرض التهاب الحوض",
+        "التهاب الحوض"
+      ],
+      "clues": [
+        "A 21-year-old sexually active female presents with bilateral lower abdominal pain, a fever of 38.5°C, and a foul-smelling, purulent vaginal discharge.",
+        "She reports that the pain has been progressively worsening over the last week and is exacerbated by movement or sexual intercourse.",
+        "During her bimanual pelvic exam, she experiences severe, excruciating pain when the physician gently moves her cervix (cervical motion tenderness or 'chandelier sign').",
+        "A nucleic acid amplification test (NAAT) of the cervical swab eventually comes back positive for Chlamydia trachomatis."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Preeclampsia",
+      "accepted_answers": [
+        "Preeclampsia",
+        "تسمم الحمل",
+        "مقدمات الارتعاج"
+      ],
+      "clues": [
+        "A 32-year-old pregnant woman, currently at 34 weeks of gestation, comes in for a routine prenatal visit complaining of a new, severe, unrelenting headache.",
+        "She also mentions experiencing 'flashing lights' and 'spots' in her vision, along with a constant, dull pain in her upper right abdomen.",
+        "Her blood pressure, which was previously normal, is now severely elevated at 165/110 mmHg.",
+        "A urine dipstick shows 3+ protein, and her laboratory workup reveals mildly elevated liver enzymes and a dropping platelet count, prompting the team to prepare for early delivery."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Myxedema coma",
+      "accepted_answers": [
+        "Myxedema coma",
+        "غيبوبة الوذمة المخاطية",
+        "Severe hypothyroidism"
+      ],
+      "clues": [
+        "A 68-year-old woman with a known history of Hashimoto's thyroiditis is brought to the ER in the middle of winter by her daughter because she is extremely lethargic and confused.",
+        "She has recently stopped taking her levothyroxine due to financial reasons and developed a severe respiratory infection a few days ago.",
+        "On examination, she is profoundly hypothermic (temperature 34°C), bradycardic (HR 45 bpm), and hypoventilating. Her face is severely puffy, and she has non-pitting edema.",
+        "Her lab results show severe hyponatremia, hypoglycemia, an undetectable Free T4, and a TSH of 150 mIU/L. She is immediately given intravenous thyroid hormone replacement."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Thyroid storm",
+      "accepted_answers": [
+        "Thyroid storm",
+        "عاصفة الغدة الدرقية",
+        "Thyrotoxic crisis"
+      ],
+      "clues": [
+        "A 35-year-old woman with a known history of Graves' disease is rushed to the emergency room following an emergency appendectomy, now presenting in a highly agitated, delirious state.",
+        "Her vital signs are alarming: she has a dangerously high fever of 40.5°C, extreme tachycardia (160 bpm), and her blood pressure is 180/90 mmHg.",
+        "She is profusely sweating, vomiting, and has severe diarrhea, leading to clinical signs of severe dehydration and impending cardiovascular collapse.",
+        "The physician rapidly administers a beta-blocker (propranolol), propylthiouracil (PTU), high-dose iodine, and intravenous glucocorticoids to halt the massive release and peripheral conversion of T3/T4."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Primary biliary cholangitis",
+      "accepted_answers": [
+        "Primary biliary cholangitis",
+        "PBC",
+        "التهاب الأقنية الصفراوية الأولي",
+        "primary biliary cirrhosis"
+      ],
+      "clues": [
+        "A 52-year-old female presents to the hepatology clinic with a chief complaint of severe, relentless, and generalized itching (pruritus) that is worse at night and ruins her sleep.",
+        "She also complains of extreme, debilitating fatigue and notes that her eyes and mouth have felt unusually dry lately (sicca symptoms).",
+        "Laboratory tests show a dramatically elevated alkaline phosphatase (ALP) and Gamma-glutamyl transferase (GGT), while her AST and ALT are only mildly elevated.",
+        "The diagnosis is strongly confirmed when her blood work comes back highly positive for Anti-Mitochondrial Antibodies (AMA), indicating autoimmune destruction of small intrahepatic bile ducts."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Primary sclerosing cholangitis",
+      "accepted_answers": [
+        "Primary sclerosing cholangitis",
+        "PSC",
+        "التهاب الأقنية الصفراوية المصلب الأولي"
+      ],
+      "clues": [
+        "A 40-year-old male with a long-standing history of Ulcerative Colitis presents with gradually worsening jaundice, dark urine, and right upper quadrant abdominal ache.",
+        "His laboratory results reveal a classic cholestatic pattern with a markedly elevated alkaline phosphatase (ALP) and direct hyperbilirubinemia.",
+        "He tests positive for p-ANCA, but negative for AMA, which helps differentiate this from other autoimmune liver diseases.",
+        "A Magnetic Resonance Cholangiopancreatography (MRCP) is performed and demonstrates multifocal strictures and dilations of both intrahepatic and extrahepatic bile ducts, giving a characteristic 'beaded' appearance."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Wilson disease",
+      "accepted_answers": [
+        "Wilson disease",
+        "داء ويلسون"
+      ],
+      "clues": [
+        "A 19-year-old college student is brought to the clinic by his friends because he has been acting strangely, showing sudden personality changes, severe depression, and a declining academic performance.",
+        "Over the last month, he has also developed a noticeable resting tremor, a stiff, unsteady gait, and his speech has become slurred (dysarthria).",
+        "Routine lab work unexpectedly reveals mildly elevated liver transaminases, suggesting an underlying, asymptomatic chronic hepatitis.",
+        "An ophthalmologic slit-lamp examination reveals golden-brown rings encircling the iris of both eyes (Kayser-Fleischer rings), and his serum ceruloplasmin levels are found to be very low."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Alpha-1 antitrypsin deficiency",
+      "accepted_answers": [
+        "Alpha-1 antitrypsin deficiency",
+        "AATD",
+        "نقص ألفا-1 أنتيتريبسين"
+      ],
+      "clues": [
+        "A 38-year-old male, who has never smoked a cigarette in his life, presents to the pulmonologist with progressive, worsening shortness of breath on exertion.",
+        "A chest X-ray and high-resolution CT scan reveal severe, panacinar emphysema that is peculiarly concentrated in the lower lobes of both lungs.",
+        "His medical history is also notable for an episode of unexplained neonatal jaundice, and his current liver enzymes are mildly elevated.",
+        "A liver biopsy is performed to investigate the transaminitis, and it shows PAS-positive, diastase-resistant globules within the periportal hepatocytes."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Autoimmune hepatitis",
+      "accepted_answers": [
+        "Autoimmune hepatitis",
+        "التهاب كبد مناعي ذاتي"
+      ],
+      "clues": [
+        "A 26-year-old female presents with fatigue, lethargy, and a mild, dull pain in her right upper quadrant that has persisted for several weeks.",
+        "Physical examination reveals a mild yellowish tint to her sclerae, and her laboratory results show significantly elevated liver transaminases (ALT 600 U/L, AST 550 U/L) with normal alkaline phosphatase.",
+        "A comprehensive viral hepatitis panel (Hep A, B, C, E) is completely negative, but her total serum IgG levels are markedly elevated.",
+        "Serological testing returns highly positive for Anti-Smooth Muscle Antibodies (ASMA) and Antinuclear Antibodies (ANA), prompting a liver biopsy that shows classic interface hepatitis."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Achalasia",
+      "accepted_answers": [
+        "Achalasia",
+        "تعذر الارتخاء المريئي"
+      ],
+      "clues": [
+        "A 45-year-old man presents to the gastroenterologist complaining of a progressive, agonizing difficulty swallowing (dysphagia) that surprisingly affects both solid foods and liquids equally.",
+        "He notes that undigested food frequently comes back up into his mouth (regurgitation) hours after eating, especially when he lies down to sleep.",
+        "He has lost 10 kg over the last year because eating has become so difficult and unpleasant.",
+        "A barium swallow study reveals a massively dilated esophagus that abruptly tapers to a smooth, symmetric 'bird's beak' appearance at the lower esophageal sphincter."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Boerhaave syndrome",
+      "accepted_answers": [
+        "Boerhaave syndrome",
+        "Esophageal rupture",
+        "تمزق المريء التلقائي",
+        "متلازمة بورهاف"
+      ],
+      "clues": [
+        "A 55-year-old man is rushed to the ER after a heavy night of binge drinking that ended with multiple bouts of violent, forceful vomiting.",
+        "He is now complaining of excruciating, tearing retrosternal chest pain that radiates directly to his back.",
+        "On physical examination, he is tachycardic, tachypneic, and the physician feels a distinct 'crackling' sensation under the skin of his neck and upper chest (subcutaneous emphysema).",
+        "A water-soluble contrast esophagram (Gastrografin) is urgently performed and demonstrates extravasation of contrast from the distal esophagus into the left pleural cavity."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Zenker diverticulum",
+      "accepted_answers": [
+        "Zenker diverticulum",
+        "Zenker's diverticulum",
+        "رتج زنكر"
+      ],
+      "clues": [
+        "A 75-year-old man visits his doctor complaining of bad breath (halitosis) and a feeling like there is a lump stuck in the back of his throat when he eats.",
+        "He mentions that he frequently regurgitates small amounts of foul-smelling, undigested food that he ate several days ago.",
+        "Occasionally, he experiences a gurgling sound in his neck when swallowing and has recently had an episode of aspiration pneumonia.",
+        "A barium swallow study demonstrates a large posterior outpouching of the pharyngeal mucosa emerging just above the cricopharyngeus muscle."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Toxic megacolon",
+      "accepted_answers": [
+        "Toxic megacolon",
+        "توسع قولون سمي"
+      ],
+      "clues": [
+        "A 30-year-old female with a known history of severe, active Ulcerative Colitis is admitted to the hospital with worsening bloody diarrhea and severe abdominal cramps.",
+        "On hospital day 2, she suddenly stops having bowel movements, her abdomen becomes massively distended, and she develops a high fever and altered mental status.",
+        "Her vital signs show shock: heart rate of 140 bpm, blood pressure 85/50 mmHg, and lab results reveal severe leukocytosis and anemia.",
+        "A plain abdominal X-ray is urgently obtained, showing a massively dilated transverse colon measuring 8 cm in diameter with a loss of normal haustral markings, putting her at imminent risk of perforation."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Brugada syndrome",
+      "accepted_answers": [
+        "Brugada syndrome",
+        "متلازمة بروغادا"
+      ],
+      "clues": [
+        "A 32-year-old healthy male of Southeast Asian descent presents to the cardiology clinic after a terrifying episode where he suddenly fainted (syncope) without any warning while resting.",
+        "He has no past medical history, his physical exam is completely normal, and an echocardiogram shows a structurally perfect heart with normal ejection fraction.",
+        "However, his family history is highly significant: his seemingly healthy older brother died suddenly and inexplicably in his sleep at age 35.",
+        "His resting 12-lead ECG is diagnostic, displaying a distinct pseudo-right bundle branch block and downsloping ST-segment elevations in leads V1 to V3 (coved-type ST elevation)."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Thrombotic thrombocytopenic purpura",
+      "accepted_answers": [
+        "Thrombotic thrombocytopenic purpura",
+        "TTP",
+        "فرفرية نقص الصفيحات الخثارية"
+      ],
+      "clues": [
+        "A 35-year-old previously healthy female presents to the emergency department with a 3-day history of extreme fatigue and a low-grade fever.",
+        "Her family notes that she has been acting confused, speaking nonsensically, and had a brief episode of transient right-sided weakness yesterday.",
+        "Physical examination reveals scattered petechiae and purpura over her lower extremities, with a normal abdominal exam (no splenomegaly).",
+        "Laboratory results show profound thrombocytopenia and a severe microangiopathic hemolytic anemia with numerous schistocytes, yet her PT and aPTT are completely normal.",
+        "A specialized blood test reveals a severe deficiency in the ADAMTS13 metalloproteinase enzyme."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute intermittent porphyria",
+      "accepted_answers": [
+        "Acute intermittent porphyria",
+        "AIP",
+        "البورفيريا الحادة المتقطعة"
+      ],
+      "clues": [
+        "A 28-year-old female is admitted to the surgical ward with excruciating, diffuse abdominal pain that is entirely out of proportion to her benign physical exam.",
+        "Despite the severe pain, an exploratory laparoscopy finds absolutely no surgical cause, and her appendix, gallbladder, and ovaries are entirely normal.",
+        "On post-op day 2, she develops a strange peripheral motor neuropathy in her upper limbs and begins experiencing visual hallucinations and paranoia.",
+        "The nurse notes a very peculiar finding: a sample of the patient's urine left by the window has turned a dark, port-wine color upon exposure to light and air.",
+        "Further history reveals she recently started a sulfonamide antibiotic, and laboratory testing confirms massively elevated urinary porphobilinogen (PBG)."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Granulomatosis with polyangiitis",
+      "accepted_answers": [
+        "Granulomatosis with polyangiitis",
+        "GPA",
+        "Wegener granulomatosis",
+        "التهاب أوعية حبيبي مع التهاب جيوب وكلى",
+        "Wegener's"
+      ],
+      "clues": [
+        "A 45-year-old male presents to the clinic complaining of chronic, unrelenting sinusitis, frequent severe nosebleeds (epistaxis), and recurrent otitis media for the past 6 months.",
+        "He now presents with a new onset of coughing up blood (hemoptysis) and progressively worsening shortness of breath.",
+        "A chest X-ray reveals multiple bilateral nodular opacities, several of which have cavitated.",
+        "A routine urinalysis performed during admission shows dysmorphic red blood cells and RBC casts, indicating a rapidly progressive glomerulonephritis.",
+        "Serological testing is highly positive for cytoplasmic antineutrophil cytoplasmic antibodies (c-ANCA) directed against proteinase 3 (PR3)."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Goodpasture syndrome",
+      "accepted_answers": [
+        "Goodpasture syndrome",
+        "Anti-GBM disease",
+        "متلازمة غودباستر"
+      ],
+      "clues": [
+        "A 30-year-old male smoker is admitted to the intensive care unit with acute, life-threatening hemoptysis and severe hypoxemia.",
+        "Simultaneously, his urine output drops dramatically, and his serum creatinine doubles within 48 hours, signaling acute renal failure.",
+        "A chest radiograph shows diffuse, bilateral alveolar infiltrates consistent with massive pulmonary hemorrhage.",
+        "An urgent renal biopsy is performed, demonstrating a crescentic glomerulonephritis with a smooth, linear deposition of IgG along the glomerular basement membrane on immunofluorescence.",
+        "His blood serum tests highly positive for circulating antibodies directed against the alpha-3 chain of type IV collagen."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Multiple endocrine neoplasia type 1",
+      "accepted_answers": [
+        "Multiple endocrine neoplasia type 1",
+        "MEN1",
+        "متلازمة الأورام الصماء المتعددة النوع الأول",
+        "Wermer syndrome"
+      ],
+      "clues": [
+        "A 35-year-old male presents to the urologist with his third episode of bilateral calcium kidney stones this year.",
+        "During his workup, he mentions that he has been suffering from severe, recurrent peptic ulcers that have not responded to high doses of proton pump inhibitors.",
+        "He also complains of a recent loss of peripheral vision in both eyes (bitemporal hemianopsia) and a loss of libido.",
+        "Laboratory investigations reveal a fasting hypercalcemia with an inappropriately high PTH level, and his serum prolactin is markedly elevated.",
+        "An upper endoscopy confirms multiple ulcers extending into the jejunum, and a fasting serum gastrin level is massively elevated, completing the classic triad of the '3 Ps'."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Carcinoid syndrome",
+      "accepted_answers": [
+        "Carcinoid syndrome",
+        "متلازمة السرطاوي"
+      ],
+      "clues": [
+        "A 50-year-old woman complains of sudden, intensely warm, red flushing of her face, neck, and upper chest that occurs several times a day.",
+        "She also suffers from severe, explosive, watery diarrhea that is secretory in nature and does not improve with fasting.",
+        "During one of these flushing episodes in the clinic, she develops acute bronchospasm with audible wheezing.",
+        "An echocardiogram demonstrates a thickened, retracted tricuspid valve causing severe tricuspid regurgitation, while the left-sided heart valves are entirely normal.",
+        "A 24-hour urine collection is diagnostic, showing massively elevated levels of 5-hydroxyindoleacetic acid (5-HIAA)."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemophagocytic lymphohistiocytosis",
+      "accepted_answers": [
+        "Hemophagocytic lymphohistiocytosis",
+        "HLH",
+        "متلازمة تنشيط البلاعم",
+        "Macrophage activation syndrome"
+      ],
+      "clues": [
+        "A 10-year-old boy is admitted with a persistent, unremitting fever of 40°C that has not responded to multiple courses of broad-spectrum antibiotics.",
+        "Physical examination reveals massive hepatosplenomegaly, and a CBC shows severe pancytopenia across all three cell lines.",
+        "A lipid panel reveals marked hypertriglyceridemia, and coagulation studies show severe hypofibrinogenemia.",
+        "His serum ferritin level is extraordinarily elevated, measuring over 15,000 ng/mL, indicating a severe hyperinflammatory state.",
+        "A bone marrow aspirate reveals the hallmark finding: benign but overactive macrophages actively engulfing red blood cells, platelets, and white blood cells."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Paroxysmal nocturnal hemoglobinuria",
+      "accepted_answers": [
+        "Paroxysmal nocturnal hemoglobinuria",
+        "PNH",
+        "البيلة الهيموغلوبينية الليلية الانتيابية"
+      ],
+      "clues": [
+        "A 32-year-old male complains of chronic fatigue and states that his urine is frequently a dark, cola color when he first wakes up, but clears up gradually throughout the day.",
+        "He has a history of an unusual, unprovoked unprovoked deep vein thrombosis in his hepatic vein (Budd-Chiari syndrome) two years ago.",
+        "His CBC shows a normocytic anemia, a very high reticulocyte count, and his LDH is markedly elevated, indicating intravascular hemolysis.",
+        "A Direct Antiglobulin Test (Coombs test) is completely negative, ruling out an autoimmune etiology for his hemolysis.",
+        "Flow cytometry of his peripheral blood erythrocytes confirms an acquired deficiency of the GPI-anchored surface proteins CD55 and CD59."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cryptococcal meningitis",
+      "accepted_answers": [
+        "Cryptococcal meningitis",
+        "التهاب سحايا بالمستخفيات"
+      ],
+      "clues": [
+        "A 40-year-old male with untreated, advanced HIV (CD4 count < 50 cells/mm³) presents with an insidious, progressively worsening headache over the past three weeks.",
+        "Unlike typical bacterial infections, he has only a very low-grade fever, minimal neck stiffness, but his family notes subtle personality changes and confusion.",
+        "A lumbar puncture is performed, and the opening pressure is remarkably elevated at 350 mm H2O.",
+        "An India ink preparation of the cerebrospinal fluid reveals numerous heavily encapsulated, budding yeast cells.",
+        "A rapid latex agglutination test on the CSF is strongly positive for a specific capsular polysaccharide antigen."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tuberculous meningitis",
+      "accepted_answers": [
+        "Tuberculous meningitis",
+        "TB meningitis",
+        "التهاب سحايا درني",
+        "tubercular meningitis"
+      ],
+      "clues": [
+        "A 25-year-old female presents with a 4-week history of malaise, low-grade fever, night sweats, and a persistent, dull headache.",
+        "On physical examination, she has mild nuchal rigidity and a newly developed right-sided abducens nerve (CN VI) palsy.",
+        "A lumbar puncture shows a clear CSF with a lymphocyte-predominant pleocytosis, extremely low glucose, and very high protein.",
+        "A contrast-enhanced MRI of her brain reveals thick, diffuse enhancement heavily concentrated around the basal cisterns of the brain.",
+        "An acid-fast bacilli (AFB) smear of the CSF is negative, but a targeted PCR test on the fluid comes back positive for the causative organism."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Normal pressure hydrocephalus",
+      "accepted_answers": [
+        "Normal pressure hydrocephalus",
+        "NPH",
+        "استسقاء دماغي بضغط طبيعي"
+      ],
+      "clues": [
+        "A 75-year-old man is brought to the neurologist by his daughter due to progressive difficulty walking over the last six months.",
+        "His daughter describes his gait as very slow, wide-based, and shuffling, as if his feet are 'magnetically glued to the floor'.",
+        "Recently, he has developed new-onset urinary incontinence and a mild but noticeable decline in his short-term memory and executive function.",
+        "An MRI of his brain reveals massively enlarged lateral ventricles that are entirely out of proportion to the degree of cerebral cortical atrophy.",
+        "A high-volume lumbar puncture is performed (removing 30-40 cc of CSF), which dramatically, though temporarily, improves his walking speed and stride length."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pseudotumor cerebri",
+      "accepted_answers": [
+        "Pseudotumor cerebri",
+        "Idiopathic intracranial hypertension",
+        "IIH",
+        "ارتفاع ضغط داخل القحف مجهول السبب"
+      ],
+      "clues": [
+        "A 26-year-old obese female presents with a constant, daily, throbbing headache that is often worse in the morning or when she coughs.",
+        "She also complains of a continuous 'whooshing' sound in her ears that matches her heartbeat (pulsatile tinnitus).",
+        "She reports frightening episodes where her vision completely blacks out for a few seconds when she bends over to tie her shoes (transient visual obscurations).",
+        "A dilated fundoscopic examination reveals severe, bilateral papilledema, prompting immediate concern for an intracranial mass.",
+        "However, an MRI and MR venogram are completely normal, but a subsequent lumbar puncture reveals an opening pressure of 330 mm H2O with normal CSF composition."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Behcet disease",
+      "accepted_answers": [
+        "Behcet disease",
+        "داء بهجت",
+        "Behcet's syndrome"
+      ],
+      "clues": [
+        "A 30-year-old male of Turkish descent presents to the rheumatology clinic complaining of incredibly painful, recurrent aphthous ulcers in his mouth that occur almost monthly.",
+        "During the interview, he reluctantly admits to also suffering from recurrent, scarring ulcers on his scrotum.",
+        "His medical history is significant for two episodes of a painful, red eye with blurry vision, diagnosed by an ophthalmologist as anterior uveitis.",
+        "Examination of his lower legs reveals tender, erythematous, nodular lesions consistent with erythema nodosum.",
+        "A specialized test is performed where his forearm skin is pricked with a sterile needle; 48 hours later, a prominent pustule forms at the exact site (a positive pathergy test)."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Ankylosing spondylitis",
+      "accepted_answers": [
+        "Ankylosing spondylitis",
+        "التهاب الفقار اللاصق",
+        "AS"
+      ],
+      "clues": [
+        "A 24-year-old male presents with a 2-year history of a dull, aching lower back pain that radiates into alternating buttocks.",
+        "Unlike mechanical back pain, he explicitly states his pain is most severe when he wakes up in the morning and paradoxically feels much better after he goes for a run or works out.",
+        "On physical examination, the physician notes a significantly reduced chest expansion upon deep inspiration and a loss of the normal lumbar lordosis.",
+        "An X-ray of his pelvis reveals bilateral fusion and sclerosis of the sacroiliac joints, and his lumbar spine shows a classic 'bamboo spine' appearance.",
+        "Genetic testing reveals he is strongly positive for the Human Leukocyte Antigen (HLA)-B27."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Renal tubular acidosis type 1",
+      "accepted_answers": [
+        "Renal tubular acidosis type 1",
+        "Distal renal tubular acidosis",
+        "Type 1 RTA",
+        "الحماض الأنبوبي الكلوي البعيد"
+      ],
+      "clues": [
+        "A 35-year-old female presents with severe, generalized muscle weakness and a history of recurrent calcium phosphate kidney stones.",
+        "Her basic metabolic panel reveals a severe hypokalemia (K+ 2.5 mEq/L) and a serum bicarbonate level of 14 mEq/L.",
+        "An arterial blood gas (ABG) confirms a metabolic acidosis, and calculating the serum anion gap reveals it is completely normal.",
+        "Despite the presence of severe systemic acidosis, her urine pH remains inappropriately alkaline at 6.5.",
+        "The underlying pathology is an inability of the alpha-intercalated cells in the distal nephron to secrete hydrogen ions (H+) into the tubular lumen."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tumor lysis syndrome",
+      "accepted_answers": [
+        "Tumor lysis syndrome",
+        "متلازمة تحلل الورم",
+        "TLS"
+      ],
+      "clues": [
+        "A 15-year-old boy with a large mediastinal mass is newly diagnosed with T-cell acute lymphoblastic leukemia (T-ALL) and receives his first dose of aggressive induction chemotherapy.",
+        "Within 24 hours of starting treatment, his urine output drops sharply, and he develops nausea, vomiting, and generalized muscle cramps.",
+        "A stat ECG reveals tall, peaked T-waves and a widened QRS complex, signaling a life-threatening hyperkalemia.",
+        "His laboratory panel also shows a massive spike in serum uric acid, elevated phosphorus, and a rapidly climbing serum creatinine (acute kidney injury).",
+        "Because phosphorus aggressively binds to calcium in the blood, he also develops a severe secondary hypocalcemia, leading to positive Chvostek and Trousseau signs."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Superior vena cava syndrome",
+      "accepted_answers": [
+        "Superior vena cava syndrome",
+        "SVC syndrome",
+        "متلازمة الوريد الأجوف العلوي"
+      ],
+      "clues": [
+        "A 65-year-old man with a 50-pack-year smoking history presents with worsening shortness of breath, a chronic cough, and a noticeably hoarse voice.",
+        "He complains of a constant feeling of fullness in his head and notes that his face looks extremely puffy and red, especially when he wakes up in the morning.",
+        "On physical examination, there is marked facial and neck edema (facial plethora) without any swelling in his legs.",
+        "When the physician asks him to raise his arms above his head (Pemberton's sign), his facial redness and swelling visibly worsen, and he develops stridor.",
+        "An inspection of his upper chest reveals visibly engorged, dilated superficial collateral veins, indicating an obstruction of major venous return to the right atrium."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute mesenteric ischemia",
+      "accepted_answers": [
+        "Mesenteric ischemia",
+        "Acute mesenteric ischemia",
+        "نقص تروية المساريقا الحاد"
+      ],
+      "clues": [
+        "A 72-year-old woman with a history of poorly controlled atrial fibrillation and heart failure is brought to the ER screaming in agony due to sudden, severe abdominal pain.",
+        "The pain is poorly localized, and despite her agonizing screams, a physical examination of her abdomen is surprisingly soft, non-rigid, and without rebound tenderness (pain out of proportion to exam).",
+        "She has vomited twice and recently passed a small amount of dark, bloody stool.",
+        "Her laboratory results show an elevated white blood cell count and a profound high anion gap metabolic acidosis driven by a markedly elevated serum lactate level.",
+        "A CT angiography of the abdomen is urgently performed and reveals an abrupt cutoff of contrast in the proximal superior mesenteric artery (SMA) due to an embolic clot."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Myelodysplastic syndrome",
+      "accepted_answers": [
+        "Myelodysplastic syndrome",
+        "MDS",
+        "متلازمة خلل التنسج النقوي"
+      ],
+      "clues": [
+        "A 75-year-old male presents to the clinic complaining of worsening fatigue, shortness of breath on exertion, and noticing multiple bruises on his arms without any trauma.",
+        "A complete blood count (CBC) reveals pancytopenia with a notably macrocytic anemia (MCV 108 fL).",
+        "A nutritional workup is performed, showing his serum Vitamin B12, folate, and thyroid function tests are completely normal.",
+        "A peripheral blood smear reveals characteristic pseudo-Pelger-Huët anomalies (neutrophils with only two nuclear lobes resembling sunglasses).",
+        "A bone marrow biopsy shows a paradoxically hypercellular marrow packed with abnormally shaped, dysplastic precursor cells, indicating ineffective hematopoiesis with a risk of transforming into AML."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Heparin induced thrombocytopenia",
+      "accepted_answers": [
+        "Heparin induced thrombocytopenia",
+        "HIT",
+        "نقص صفائح محرض بالهيبارين"
+      ],
+      "clues": [
+        "A 65-year-old man is recovering in the hospital from a massive pulmonary embolism and has been receiving a continuous infusion of unfractionated heparin for the past 6 days.",
+        "During morning rounds, the physician notes that the patient's platelet count has suddenly plummeted from a baseline of 250,000/mm³ to 110,000/mm³.",
+        "The nurse reports a newly formed, painful, necrotic skin lesion exactly at the site where he was previously receiving subcutaneous heparin injections.",
+        "Despite his critically low platelet count, he develops a new, cold, pulseless right leg, indicating a paradoxical, life-threatening arterial thrombosis.",
+        "The physician immediately stops all heparin products, starts a direct thrombin inhibitor (like Argatroban), and sends a blood test for antibodies against Platelet Factor 4 (PF4) complexes."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Giant cell arteritis",
+      "accepted_answers": [
+        "Giant cell arteritis",
+        "Temporal arteritis",
+        "GCA",
+        "التهاب الشريان الصدغي",
+        "التهاب الشرايين ذو الخلايا العملاقة"
+      ],
+      "clues": [
+        "A 75-year-old female presents to the clinic with a new, severe, unilateral, throbbing headache over her right temple.",
+        "She reports severe pain in her jaw muscles when chewing her food (jaw claudication) and a highly tender scalp when brushing her hair.",
+        "She recently experienced a terrifying, transient episode of complete blindness in her right eye (amaurosis fugax).",
+        "Her laboratory results show a massively elevated Erythrocyte Sedimentation Rate (ESR) and C-Reactive Protein (CRP).",
+        "A temporal artery biopsy is urgently performed, revealing granulomatous inflammation with multinucleated giant cells and intimal thickening."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Adult polycystic kidney disease",
+      "accepted_answers": [
+        "Adult polycystic kidney disease",
+        "ADPKD",
+        "Autosomal dominant polycystic kidney disease",
+        "تكيس كلى وراثي سائد"
+      ],
+      "clues": [
+        "A 45-year-old male presents for a routine check-up and is found to have severe, asymptomatic hypertension that requires three medications to control.",
+        "He reports occasional dull flank pain and episodes of painless gross hematuria. His father died of End-Stage Renal Disease (ESRD) at age 55.",
+        "On deep abdominal palpation, the physician feels large, bilateral, irregular, and nodular flank masses.",
+        "An abdominal ultrasound reveals massively enlarged kidneys completely replaced by numerous fluid-filled cysts, along with a few cysts in the liver.",
+        "The physician urgently orders a brain MRA because this condition carries a high risk of life-threatening ruptured berry aneurysms."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Multiple endocrine neoplasia type 2A",
+      "accepted_answers": [
+        "Multiple endocrine neoplasia type 2",
+        "MEN2",
+        "MEN2A",
+        "متلازمة الأورام الصماء المتعددة النوع الثاني"
+      ],
+      "clues": [
+        "A 35-year-old female presents to her physician after noticing a hard, painless lump in the anterior aspect of her neck.",
+        "During her history, she describes severe, episodic spells of palpitations, pounding headaches, and profuse sweating, leading to a diagnosis of a pheochromocytoma.",
+        "Routine blood work shows an elevated serum calcium level with a high parathyroid hormone (PTH), indicating primary hyperparathyroidism.",
+        "A fine-needle aspiration of the neck lump reveals Medullary Thyroid Carcinoma, and her serum calcitonin is markedly elevated.",
+        "Genetic testing confirms an activating mutation in the RET proto-oncogene."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Sarcoidosis",
+      "accepted_answers": [
+        "Sarcoidosis",
+        "الساركويد",
+        "غرناوية"
+      ],
+      "clues": [
+        "A 30-year-old African American female presents with a 3-month history of a persistent dry cough, progressive shortness of breath, and fatigue.",
+        "She recently visited an ophthalmologist for a painful, red eye with blurred vision, which was diagnosed as anterior uveitis.",
+        "Physical examination reveals tender, red, nodular swellings over the anterior aspect of her shins (erythema nodosum).",
+        "A routine chest X-ray demonstrates classic, symmetric, bilateral hilar lymphadenopathy (BHL).",
+        "Her serum ACE levels are elevated, and a transbronchial biopsy reveals non-caseating granulomas with no evidence of mycobacteria or fungi."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Amyotrophic lateral sclerosis",
+      "accepted_answers": [
+        "Amyotrophic lateral sclerosis",
+        "ALS",
+        "Lou Gehrig's disease",
+        "التصلب الجانبي الضموري"
+      ],
+      "clues": [
+        "A 55-year-old male presents with progressive, painless weakness in his hands, complaining that he frequently drops his coffee mug.",
+        "His wife notes that his speech has become slightly slurred, and she often sees his tongue and arm muscles twitching involuntarily (fasciculations).",
+        "On neurological exam, he has severe muscle atrophy and weakness in his arms (Lower Motor Neuron signs).",
+        "Paradoxically, an exam of his legs reveals spasticity, hyperreflexia, and a positive Babinski sign (Upper Motor Neuron signs).",
+        "Despite his profound motor deficits, his sensation, bowel/bladder control, and cognitive functions are completely and perfectly intact."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Primary hyperaldosteronism",
+      "accepted_answers": [
+        "Primary hyperaldosteronism",
+        "Conn syndrome",
+        "متلازمة كون",
+        "فرط الألدوستيرونية الأولي"
+      ],
+      "clues": [
+        "A 40-year-old male presents to the clinic with severely elevated blood pressure (175/105 mmHg) that is completely refractory to three different antihypertensive medications.",
+        "He frequently complains of severe muscle cramps, profound weakness, and a constant tingling sensation in his fingers.",
+        "His basic metabolic panel reveals a significant, unexplained hypokalemia (K+ 2.8 mEq/L) and a metabolic alkalosis.",
+        "A specialized hormonal workup reveals a markedly elevated plasma aldosterone concentration and a completely suppressed plasma renin activity.",
+        "A high-resolution abdominal CT scan identifies a 2 cm solitary, unilateral adrenal adenoma."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acromegaly",
+      "accepted_answers": [
+        "Acromegaly",
+        "ضخامة النهايات",
+        "العملقة"
+      ],
+      "clues": [
+        "A 45-year-old male visits his doctor complaining of excessive, foul-smelling sweating and severe snoring leading to sleep apnea.",
+        "He mentions a strange observation: over the last few years, he has had to resize his wedding ring twice, and his shoe size has increased.",
+        "On physical exam, you notice coarse facial features, a prominent jaw (prognathism), an enlarged tongue (macroglossia), and widely spaced teeth.",
+        "He has recently been diagnosed with new-onset type 2 diabetes and hypertension.",
+        "Laboratory tests show a remarkably elevated Insulin-like Growth Factor 1 (IGF-1), and Growth Hormone fails to suppress following an oral glucose tolerance test."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Osmotic demyelination syndrome",
+      "accepted_answers": [
+        "Osmotic demyelination syndrome",
+        "Central pontine myelinolysis",
+        "CPM",
+        "زوال الميالين الجسري المركزي",
+        "متلازمة زوال الميالين التناضحي"
+      ],
+      "clues": [
+        "A 50-year-old alcoholic male is admitted to the emergency department confused and seizing, with a dangerously low serum sodium level of 108 mEq/L.",
+        "The medical team aggressively treats him with 3% hypertonic saline, rapidly raising his sodium level to 125 mEq/L within 12 hours.",
+        "Initially, his confusion clears, but three days later, he suddenly develops severe difficulty speaking (dysarthria) and swallowing (dysphagia).",
+        "His condition rapidly deteriorates into flaccid quadriparesis, leaving him completely paralyzed in all four limbs.",
+        "He enters a terrifying 'locked-in' state where he is completely conscious and awake but can only communicate by moving his eyes vertically."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Wernicke encephalopathy",
+      "accepted_answers": [
+        "Wernicke encephalopathy",
+        "اعتلال فيرنيكي الدماغي",
+        "Wernicke's encephalopathy"
+      ],
+      "clues": [
+        "A 45-year-old severely malnourished male with a known, long-standing alcohol use disorder is found wandering the streets completely confused.",
+        "In the emergency department, he makes up wildly elaborate stories about where he has been to cover up his memory loss (confabulation).",
+        "A neurological exam reveals a wide-based, unsteady, staggering gait (ataxia) and severe bilateral nystagmus.",
+        "When asked to follow a finger with his eyes, he cannot look outward (bilateral lateral rectus palsy/ophthalmoplegia).",
+        "The physician strictly orders the nurse to administer an intravenous infusion of Thiamine (Vitamin B1) before giving him any IV glucose."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Zollinger-Ellison syndrome",
+      "accepted_answers": [
+        "Zollinger-Ellison syndrome",
+        "Gastrinoma",
+        "متلازمة زولينجر إليسون",
+        "ورم غاستريني"
+      ],
+      "clues": [
+        "A 40-year-old male presents with severe, burning epigastric pain that wakes him up at night, alongside a chronic, high-volume secretory diarrhea.",
+        "An upper endoscopy reveals not one, but multiple large peptic ulcers that unusually extend far past the duodenal bulb into the jejunum.",
+        "Despite being on maximum doses of proton pump inhibitors (PPIs) for months, his ulcers refuse to heal.",
+        "His fasting serum gastrin level is massively elevated, measuring greater than 1,000 pg/mL.",
+        "A secretin stimulation test is performed; paradoxically, secretin causes a massive spike in his gastrin levels rather than suppressing it, pointing to a neuroendocrine tumor."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Budd-Chiari syndrome",
+      "accepted_answers": [
+        "Budd-Chiari syndrome",
+        "Hepatic vein thrombosis",
+        "متلازمة بود خياري",
+        "خثار الوريد الكبدي"
+      ],
+      "clues": [
+        "A 35-year-old female with a known history of Polycythemia Vera presents to the ER with a sudden onset of excruciating right upper quadrant pain.",
+        "Over the next 48 hours, her abdomen swells massively, developing tense, severe ascites.",
+        "Physical examination reveals a markedly enlarged, tender liver (hepatomegaly), but importantly, her jugular venous pressure (JVP) is completely normal.",
+        "Her liver enzymes (AST and ALT) are moderately elevated, and she begins to develop mild jaundice.",
+        "A Doppler ultrasound of the abdomen demonstrates a complete absence of blood flow within the hepatic veins, confirming a post-hepatic outflow obstruction."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Whipple disease",
+      "accepted_answers": [
+        "Whipple disease",
+        "Whipple's disease",
+        "داء ويبل"
+      ],
+      "clues": [
+        "A 50-year-old male farmer presents with a 2-year history of chronic diarrhea, bulky foul-smelling stools (steatorrhea), and a 15 kg weight loss.",
+        "He also complains of a migratory polyarthritis affecting his knees and ankles, along with chronic low-grade fevers and hyperpigmentation of his skin.",
+        "Recently, he developed strange neurological symptoms, including a continuous, rhythmic convergence of his eyes synchronized with jaw chewing motions (oculomasticatory myorhythmia).",
+        "An upper endoscopy is performed, and a biopsy of the duodenum shows blunted villi.",
+        "Under the microscope, the lamina propria is heavily infiltrated with PAS-positive, diastase-resistant foamy macrophages containing the Tropheryma whipplei bacillus."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Alport syndrome",
+      "accepted_answers": [
+        "Alport syndrome",
+        "متلازمة ألبورت"
+      ],
+      "clues": [
+        "A 15-year-old boy is referred to nephrology because of multiple episodes of painless gross hematuria that consistently occur 1-2 days after a mild viral cold.",
+        "His family history is highly significant: his maternal uncle required a kidney transplant in his 30s.",
+        "During his physical examination, he wears hearing aids, and audiometry confirms bilateral, high-frequency sensorineural hearing loss.",
+        "An ophthalmologic exam reveals a conical protrusion of the lens into the anterior chamber of the eye (anterior lenticonus).",
+        "A renal biopsy evaluated under an electron microscope shows alternating areas of thinning and splitting, creating a classic 'basket-weave' appearance of the Glomerular Basement Membrane."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Polyarteritis nodosa",
+      "accepted_answers": [
+        "Polyarteritis nodosa",
+        "PAN",
+        "التهاب الشرايين العقدي المتعدد"
+      ],
+      "clues": [
+        "A 45-year-old male with a known history of chronic Hepatitis B infection presents with fever, weight loss, and severe, diffuse muscle and joint pain.",
+        "He suddenly develops a severe right foot drop and left wrist drop, diagnosed neurologically as mononeuritis multiplex.",
+        "An inspection of his skin reveals a purplish, lace-like discoloration of his legs (livedo reticularis) and multiple subcutaneous nodules.",
+        "He has new-onset, severe hypertension, but a chest X-ray and respiratory exam are completely normal (characteristic sparing of the lungs).",
+        "A mesenteric angiogram demonstrates multiple small aneurysms and constrictions, giving the arteries a classic 'string of pearls' or 'rosary' appearance."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Kawasaki disease",
+      "accepted_answers": [
+        "Kawasaki disease",
+        "Mucocutaneous lymph node syndrome",
+        "داء كاواساكي"
+      ],
+      "clues": [
+        "A 3-year-old boy is brought to the pediatrician because he has had a persistent, high fever of 39.5°C for the past 6 days that does not respond to paracetamol.",
+        "On examination, his eyes are extremely red but have no purulent discharge (bilateral non-exudative conjunctivitis).",
+        "His lips are cracked, bleeding, and vividly red, and his tongue looks like the surface of a strawberry with prominent papillae.",
+        "The doctor notes a polymorphous rash on his trunk, significant unilateral cervical lymphadenopathy, and peeling (desquamation) of the skin on his fingertips.",
+        "He is immediately admitted for IV Immunoglobulin (IVIG) and high-dose aspirin, and a stat echocardiogram is ordered to rule out life-threatening coronary artery aneurysms."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Takayasu arteritis",
+      "accepted_answers": [
+        "Takayasu arteritis",
+        "Pulseless disease",
+        "التهاب شريان تاكاياسو"
+      ],
+      "clues": [
+        "A 25-year-old Asian female presents to the clinic complaining of profound fatigue, unexpected weight loss, and severe night sweats over the past two months.",
+        "She mentions a strange symptom: her left arm becomes incredibly painful, weak, and cold whenever she tries to carry heavy groceries (arm claudication).",
+        "When the nurse attempts to take her vital signs, her left radial pulse is completely absent, while her right radial pulse is strong.",
+        "Her blood pressure is 140/90 in the right arm, but completely unrecordable in the left arm.",
+        "Auscultation of her neck and chest reveals loud bruits over her subclavian arteries and aorta, indicating granulomatous thickening of the aortic arch."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Eosinophilic granulomatosis with polyangiitis",
+      "accepted_answers": [
+        "Eosinophilic granulomatosis with polyangiitis",
+        "EGPA",
+        "Churg-Strauss syndrome",
+        "متلازمة تشيرغ ستراوس"
+      ],
+      "clues": [
+        "A 40-year-old male with a long, severe history of adult-onset asthma and chronic allergic rhinitis presents with worsening systemic symptoms.",
+        "He has recently developed scattered, non-blanching red spots (palpable purpura) all over his lower legs.",
+        "During his neurological exam, the physician notes a new-onset right wrist drop, indicating a peripheral neuropathy (mononeuritis multiplex).",
+        "His complete blood count shows an extraordinarily high level of circulating eosinophils (>1,500 cells/mcL).",
+        "Serological testing returns highly positive for perinuclear anti-neutrophil cytoplasmic antibodies (p-ANCA) directed against myeloperoxidase (MPO)."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Von Hippel-Lindau disease",
+      "accepted_answers": [
+        "Von Hippel-Lindau disease",
+        "VHL",
+        "داء فون هيبل لينداو"
+      ],
+      "clues": [
+        "A 30-year-old male presents with painless gross hematuria, and a CT scan reveals massive, bilateral clear cell Renal Cell Carcinomas.",
+        "His past medical history is notable for a retinal hemangioblastoma that was successfully treated with laser therapy in his early twenties.",
+        "His family history reveals that his father died suddenly from a massive hemorrhage of a cerebellar hemangioblastoma.",
+        "During his admission, he experiences episodes of severe hypertension and sweating; a 24-hour urine test confirms elevated metanephrines (pheochromocytoma).",
+        "Genetic sequencing confirms an autosomal dominant deletion mutation of a tumor suppressor gene located on chromosome 3p."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tuberous sclerosis",
+      "accepted_answers": [
+        "Tuberous sclerosis",
+        "Tuberous sclerosis complex",
+        "التصلب الحدبي"
+      ],
+      "clues": [
+        "A 5-year-old girl with a history of severe infantile spasms and significant developmental delay is brought to the pediatric neurology clinic.",
+        "A physical examination of her face reveals multiple small, red, acne-like papules clustered over her nose and cheeks (facial angiofibromas / adenoma sebaceum).",
+        "Using a Wood's lamp in a dark room, the doctor identifies three hypopigmented, leaf-shaped macules ('ash-leaf spots') on her trunk.",
+        "An inspection of her lower back reveals an area of thickened, leathery, rough skin resembling an orange peel (Shagreen patch).",
+        "Her medical file notes that she was diagnosed with a benign cardiac rhabdomyoma during a fetal ultrasound before she was born."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Neurofibromatosis type 1",
+      "accepted_answers": [
+        "Neurofibromatosis type 1",
+        "NF1",
+        "Von Recklinghausen disease",
+        "الورم الليفي العصبي من النوع الأول"
+      ],
+      "clues": [
+        "A 12-year-old boy presents for a routine physical examination, and the physician notes several large, light brown, flat spots on his trunk and back.",
+        "Counting them, the doctor finds exactly 8 of these 'café-au-lait' macules, all measuring greater than 15 mm.",
+        "A closer inspection reveals dense clusters of freckling hidden in his armpits (axillary) and groin (inguinal) areas.",
+        "An ophthalmology consult is ordered, and a slit-lamp examination reveals multiple asymptomatic, pigmented hamartomas on his iris (Lisch nodules).",
+        "The boy has several soft, fleshy, benign skin tumors growing along his peripheral nerve sheaths, and genetic testing confirms a mutation on chromosome 17."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Marfan syndrome",
+      "accepted_answers": [
+        "Marfan syndrome",
+        "متلازمة مارفان"
+      ],
+      "clues": [
+        "A 20-year-old male is rushed to the emergency room with sudden, agonizing, tearing chest pain radiating to his back.",
+        "The patient is exceptionally tall and thin, with unusually long arms, legs, and spider-like fingers (arachnodactyly).",
+        "On physical examination, his chest wall caves inward (pectus excavatum), his joints are highly hypermobile, and he has a high-arched palate.",
+        "An eye exam reveals that the lens of his eye is completely dislocated upwards and outwards (ectopia lentis).",
+        "An emergent CT scan confirms an aortic root dilation and dissection. His condition is caused by an autosomal dominant mutation in the FBN1 gene affecting fibrillin."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemophilia A",
+      "accepted_answers": [
+        "Hemophilia A",
+        "Classic hemophilia",
+        "Factor VIII deficiency",
+        "الهيموفيليا أ",
+        "نزف الدم الوراثي"
+      ],
+      "clues": [
+        "A 6-year-old boy is brought to the ER with a massively swollen, tense, and exquisitely painful right knee (hemarthrosis) after a very minor trip and fall.",
+        "His mother mentions that he had severe, prolonged, life-threatening bleeding after a routine tooth extraction two years ago.",
+        "His laboratory workup shows a perfectly normal platelet count, normal bleeding time, and a completely normal Prothrombin Time (PT).",
+        "However, his activated Partial Thromboplastin Time (aPTT) is markedly prolonged.",
+        "A mixing study with normal plasma completely corrects the aPTT, and specific factor assays confirm a severe deficiency in Factor VIII."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Systemic sclerosis",
+      "accepted_answers": [
+        "Systemic sclerosis",
+        "Scleroderma",
+        "Diffuse systemic sclerosis",
+        "تصلب الجلد",
+        "تصلب الجلد الجهازي"
+      ],
+      "clues": [
+        "A 45-year-old female presents to the rheumatologist complaining that the skin on her fingers, face, and chest has become incredibly tight, hard, and shiny.",
+        "She notes that when it gets cold, her fingers painfully turn stark white, then blue, then beat-red (severe Raynaud's phenomenon).",
+        "She suffers from severe, daily heartburn and difficulty swallowing (dysphagia) due to smooth muscle atrophy in her lower esophagus.",
+        "She is urgently admitted to the hospital when her blood pressure suddenly skyrockets to 220/120 mmHg accompanied by acute kidney injury (scleroderma renal crisis).",
+        "Her serological testing is strongly positive for Anti-Scl-70 (anti-topoisomerase I) antibodies."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Dermatomyositis",
+      "accepted_answers": [
+        "Dermatomyositis",
+        "التهاب الجلد والعضلات"
+      ],
+      "clues": [
+        "A 50-year-old female complains of progressive difficulty combing her hair, lifting objects, and standing up from a chair, indicating severe proximal muscle weakness.",
+        "She recently developed a striking, violaceous, purplish rash encircling both of her eyes, accompanied by significant periorbital edema (heliotrope rash).",
+        "On inspection of her hands, the physician notes scaly, erythematous, raised papules perfectly overlying her metacarpophalangeal (MCP) joints (Gottron papules).",
+        "Her lab work shows significantly elevated levels of Creatine Kinase (CK) and aldolase, and she tests positive for Anti-Jo-1 antibodies.",
+        "The physician urgently schedules her for age-appropriate cancer screenings, as this condition carries a massive risk for underlying, occult malignancies."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Mycosis fungoides",
+      "accepted_answers": [
+        "Mycosis fungoides",
+        "Cutaneous T-cell lymphoma",
+        "الفطر الفُطاراني",
+        "لمفوما تائية الخلايا الجلدية"
+      ],
+      "clues": [
+        "A 60-year-old male has been battling a scaly, intensely itchy, eczema-like rash on his trunk for over 5 years that never responds to topical steroids.",
+        "Over time, the flat, red patches progressively thickened into indurated plaques, and recently began transforming into large, protruding, mushroom-like skin tumors.",
+        "A skin biopsy is finally performed, revealing a dense infiltration of atypical lymphocytes invading the epidermis.",
+        "Under high magnification, these atypical CD4+ T-cells possess highly irregular, highly folded 'cerebriform' nuclei.",
+        "These malignant cells are seen forming characteristic clusters within the epidermis known as Pautrier microabscesses."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Syringomyelia",
+      "accepted_answers": [
+        "Syringomyelia",
+        "تكهف النخاع"
+      ],
+      "clues": [
+        "A 30-year-old male presents to the clinic with severe, deep burn marks on both of his hands, stating he casually touched a boiling pot but literally felt zero pain.",
+        "A detailed neurological exam reveals a bizarre, bilateral loss of pain and temperature sensation distributed precisely over his shoulders, arms, and upper back.",
+        "Despite this 'cape-like' loss of pain, his sense of fine touch, vibration, and proprioception in his arms are completely 100% normal.",
+        "He has noticeable muscle atrophy and weakness in his intrinsic hand muscles.",
+        "An MRI of the cervical spine is diagnostic, revealing a fluid-filled cavity expanding within the central canal of the spinal cord, often associated with a Chiari I malformation."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Brown-Sequard syndrome",
+      "accepted_answers": [
+        "Brown-Sequard syndrome",
+        "Brown-Séquard syndrome",
+        "متلازمة براون سيكوارد"
+      ],
+      "clues": [
+        "A 25-year-old male is brought to the trauma bay after being viciously stabbed in the middle of his back, slightly to the right side of his spine.",
+        "Neurological examination of his right leg reveals spastic paralysis, hyperreflexia, and a complete loss of vibration and position sense (proprioception).",
+        "However, examination of his left leg reveals completely normal motor function, but a total loss of pain and temperature sensation.",
+        "At the exact level of the lesion on the right side, he has flaccid paralysis and a complete loss of all sensation.",
+        "This classic presentation indicates a clean, traumatic hemisection of the spinal cord."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Lambert-Eaton myasthenic syndrome",
+      "accepted_answers": [
+        "Lambert-Eaton myasthenic syndrome",
+        "Lambert-Eaton syndrome",
+        "LEMS",
+        "متلازمة لامبرت إيتون"
+      ],
+      "clues": [
+        "A 60-year-old male with a 40-pack-year smoking history complains of profound weakness in his legs, making it incredibly difficult for him to stand up from a seated position.",
+        "In stark contrast to Myasthenia Gravis, he mentions that his muscle strength actually improves significantly after he repeats a movement or exercises for a few minutes.",
+        "On physical examination, his deep tendon reflexes are completely absent but momentarily return after 10 seconds of maximum voluntary muscle contraction.",
+        "He also complains of severe dry mouth, constipation, and impotence, highlighting a significant autonomic nervous system dysfunction.",
+        "A chest CT reveals a central lung mass (Small Cell Lung Cancer), and serology confirms autoantibodies directed against presynaptic voltage-gated calcium channels."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Huntington disease",
+      "accepted_answers": [
+        "Huntington disease",
+        "Huntington's chorea",
+        "داء هنتنغتون",
+        "رقاص هنتنغتون"
+      ],
+      "clues": [
+        "A 40-year-old male is brought to the neurologist by his wife because of sudden, irregular, jerky, and dance-like involuntary movements of his arms and face.",
+        "His wife is deeply distressed because he has undergone profound personality changes, becoming aggressive, severely depressed, and showing signs of early-onset dementia.",
+        "His medical history reveals that his father died in a psychiatric facility in his late 50s after displaying very similar symptoms.",
+        "An MRI of his brain reveals a striking, severe atrophy of the caudate nucleus, leading to ex vacuo enlargement of the frontal horns of the lateral ventricles.",
+        "Genetic testing confirms an autosomal dominant expansion of CAG trinucleotide repeats on chromosome 4."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Vasovagal syncope",
+      "accepted_answers": [
+        "Vasovagal syncope",
+        "Neurocardiogenic syncope",
+        "إغماء وعائي مبهمي",
+        "الغشي الوعائي المبهمي"
+      ],
+      "clues": [
+        "A 22-year-old medical student is observing his very first open-abdominal surgery in a hot, crowded operating room.",
+        "He suddenly starts feeling extremely nauseous, breaks out in a cold sweat (diaphoresis), and feels a severe tunneling of his vision accompanied by a ringing in his ears.",
+        "His heart rate rapidly drops to 45 bpm, and his blood pressure plummets as his parasympathetic tone surges and sympathetic tone withdraws.",
+        "He loses consciousness and collapses to the floor, but wakes up completely alert and oriented less than 15 seconds later.",
+        "A tilt-table test performed later by a cardiologist successfully reproduces the exact same symptoms and hemodynamic changes."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    }
+  ]
+}
