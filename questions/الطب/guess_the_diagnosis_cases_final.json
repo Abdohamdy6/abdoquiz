@@ -1,0 +1,2651 @@
+{
+  "category": "Guess The Diagnosis",
+  "questions": [
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Iron deficiency anemia",
+      "accepted_answers": [
+        "Iron deficiency anemia",
+        "IDA",
+        "Iron deficiency anaemia",
+        "Anemia due to iron deficiency",
+        "فقر الدم بسبب نقص الحديد",
+        "أنيميا نقص الحديد",
+        "نقص الحديد"
+      ],
+      "clues": [
+        "Case: A patient presents with microcytic hypochromic anemia.",
+        "On further assessment: Low ferritin and high TIBC.",
+        "Most suggestive clue: Common cause is chronic blood loss."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute appendicitis",
+      "accepted_answers": [
+        "Acute appendicitis",
+        "Appendicitis",
+        "التهاب الزائدة",
+        "التهاب الزائدة الدودية",
+        "AA"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with periumbilical pain migrating to right lower quadrant.",
+        "Additional clue: Anorexia with nausea.",
+        "Key finding in the case: McBurney point tenderness."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Diabetic ketoacidosis",
+      "accepted_answers": [
+        "Diabetic ketoacidosis",
+        "DKA",
+        "حماض كيتوني سكري",
+        "الحماض الكيتوني السكري"
+      ],
+      "clues": [
+        "In this case, the main presentation is type 1 diabetic with vomiting and abdominal pain.",
+        "Further details: High anion gap metabolic acidosis with ketones.",
+        "This final clue strongly points to: Kussmaul breathing."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute cholecystitis",
+      "accepted_answers": [
+        "Acute cholecystitis",
+        "Cholecystitis",
+        "التهاب المرارة الحاد"
+      ],
+      "clues": [
+        "Case: A patient presents with right upper quadrant pain after fatty meal.",
+        "On further assessment: Fever with leukocytosis.",
+        "Most suggestive clue: Positive Murphy sign."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Community acquired pneumonia",
+      "accepted_answers": [
+        "Community acquired pneumonia",
+        "CAP",
+        "Pneumonia",
+        "التهاب رئوي مكتسب من المجتمع",
+        "التهاب رئوي",
+        "community-acquired pneumonia"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with fever, cough and pleuritic chest pain.",
+        "Additional clue: Crackles on chest examination.",
+        "Key finding in the case: New infiltrate on chest X-ray."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Asthma exacerbation",
+      "accepted_answers": [
+        "Asthma exacerbation",
+        "Asthma",
+        "Acute asthma exacerbation",
+        "نوبة ربو",
+        "تفاقم ربو"
+      ],
+      "clues": [
+        "In this case, the main presentation is episodic wheeze and shortness of breath.",
+        "Further details: Symptoms worse at night or with triggers.",
+        "This final clue strongly points to: Improves with bronchodilator."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Chronic obstructive pulmonary disease",
+      "accepted_answers": [
+        "Chronic obstructive pulmonary disease",
+        "COPD",
+        "مرض الانسداد الرئوي المزمن",
+        "COAD"
+      ],
+      "clues": [
+        "Case: A patient presents with long smoking history.",
+        "On further assessment: Chronic cough with sputum.",
+        "Most suggestive clue: Hyperinflation and reduced FEV1/FVC."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute gastroenteritis",
+      "accepted_answers": [
+        "Acute gastroenteritis",
+        "Gastroenteritis",
+        "نزلة معوية",
+        "التهاب معدة وأمعاء حاد",
+        "AGE"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with vomiting and diarrhea.",
+        "Additional clue: Recent contaminated food exposure.",
+        "Key finding in the case: Usually self-limited dehydration risk."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pyelonephritis",
+      "accepted_answers": [
+        "Pyelonephritis",
+        "Acute pyelonephritis",
+        "التهاب حويضة وكلية",
+        "التهاب الكلية والحويضة"
+      ],
+      "clues": [
+        "In this case, the main presentation is fever with flank pain.",
+        "Further details: Costovertebral angle tenderness.",
+        "This final clue strongly points to: Urine shows pyuria and bacteriuria."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cystitis",
+      "accepted_answers": [
+        "Cystitis",
+        "UTI",
+        "Acute cystitis",
+        "التهاب مثانة",
+        "التهاب بولي سفلي",
+        "lower UTI"
+      ],
+      "clues": [
+        "Case: A patient presents with dysuria and urinary frequency.",
+        "On further assessment: Suprapubic discomfort.",
+        "Most suggestive clue: No flank pain or systemic toxicity."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Migraine",
+      "accepted_answers": [
+        "Migraine",
+        "الشقيقة",
+        "صداع نصفي"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with recurrent unilateral throbbing headache.",
+        "Additional clue: Associated photophobia or nausea.",
+        "Key finding in the case: May have aura."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Benign paroxysmal positional vertigo",
+      "accepted_answers": [
+        "Benign paroxysmal positional vertigo",
+        "BPPV",
+        "دوار الوضعة الانتيابي الحميد"
+      ],
+      "clues": [
+        "In this case, the main presentation is brief vertigo triggered by head movement.",
+        "Further details: No hearing loss.",
+        "This final clue strongly points to: Positive Dix-Hallpike."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute otitis media",
+      "accepted_answers": [
+        "Acute otitis media",
+        "Otitis media",
+        "التهاب أذن وسطى حاد"
+      ],
+      "clues": [
+        "Case: A patient presents with child with ear pain after URTI.",
+        "On further assessment: Bulging erythematous tympanic membrane.",
+        "Most suggestive clue: Fever and irritability."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cellulitis",
+      "accepted_answers": [
+        "Cellulitis",
+        "التهاب نسيج خلوي"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with warm red tender skin swelling.",
+        "Additional clue: Usually unilateral lower limb.",
+        "Key finding in the case: Diffuse borders without abscess fluctuation."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Gout",
+      "accepted_answers": [
+        "Gout",
+        "Acute gout",
+        "النقرس",
+        "نوبة نقرس"
+      ],
+      "clues": [
+        "In this case, the main presentation is sudden severe pain in first MTP joint.",
+        "Further details: Red hot swollen joint.",
+        "This final clue strongly points to: Needle-shaped negatively birefringent crystals."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hypoglycemia",
+      "accepted_answers": [
+        "Hypoglycemia",
+        "انخفاض سكر الدم",
+        "هبوط سكر"
+      ],
+      "clues": [
+        "Case: A patient presents with sweating, tremor and confusion.",
+        "On further assessment: Low blood glucose improves after glucose.",
+        "Most suggestive clue: May occur with insulin use."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hypothyroidism",
+      "accepted_answers": [
+        "Hypothyroidism",
+        "قصور الغدة الدرقية",
+        "خمول الغدة الدرقية"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with fatigue, weight gain and cold intolerance.",
+        "Additional clue: Dry skin and constipation.",
+        "Key finding in the case: High TSH with low free T4."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hyperthyroidism",
+      "accepted_answers": [
+        "Hyperthyroidism",
+        "Thyrotoxicosis",
+        "فرط نشاط الغدة الدرقية",
+        "تسمم درقي"
+      ],
+      "clues": [
+        "In this case, the main presentation is weight loss with palpitations and heat intolerance.",
+        "Further details: Fine tremor and anxiety.",
+        "This final clue strongly points to: Low TSH with high T4/T3."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "GERD",
+      "accepted_answers": [
+        "GERD",
+        "Gastroesophageal reflux disease",
+        "ارتجاع مريئي",
+        "ارتجاع معدي مريئي",
+        "gastro-oesophageal reflux disease",
+        "acid reflux"
+      ],
+      "clues": [
+        "Case: A patient presents with burning retrosternal pain after meals.",
+        "On further assessment: Worse when lying down.",
+        "Most suggestive clue: Improves with antacids or PPIs."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute pancreatitis",
+      "accepted_answers": [
+        "Acute pancreatitis",
+        "Pancreatitis",
+        "التهاب بنكرياس حاد",
+        "التهاب البنكرياس الحاد"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with severe epigastric pain radiating to back.",
+        "Additional clue: Elevated lipase or amylase.",
+        "Key finding in the case: Common causes gallstones and alcohol."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Heart failure",
+      "accepted_answers": [
+        "Heart failure",
+        "Congestive heart failure",
+        "فشل قلبي",
+        "هبوط قلب",
+        "CHF",
+        "CCF"
+      ],
+      "clues": [
+        "In this case, the main presentation is dyspnea, orthopnea and leg edema.",
+        "Further details: Bibasal crackles and raised JVP.",
+        "This final clue strongly points to: Reduced ejection fraction or congestion on imaging."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Atrial fibrillation",
+      "accepted_answers": [
+        "Atrial fibrillation",
+        "AF",
+        "رجفان أذيني",
+        "الرجفان الأذيني",
+        "AFib",
+        "a fib"
+      ],
+      "clues": [
+        "Case: A patient presents with irregularly irregular pulse.",
+        "On further assessment: Palpitations or embolic risk.",
+        "Most suggestive clue: No distinct P waves on ECG."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute ischemic stroke",
+      "accepted_answers": [
+        "Acute ischemic stroke",
+        "Ischemic stroke",
+        "جلطة مخ",
+        "سكتة دماغية إقفارية",
+        "ischaemic stroke",
+        "CVA"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with sudden focal neurologic deficit.",
+        "Additional clue: One-sided weakness or aphasia.",
+        "Key finding in the case: Urgent brain imaging needed."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Bell palsy",
+      "accepted_answers": [
+        "Bell palsy",
+        "شلل بيل",
+        "شلل وجهي محيطي"
+      ],
+      "clues": [
+        "In this case, the main presentation is acute unilateral facial weakness including forehead.",
+        "Further details: No limb weakness.",
+        "This final clue strongly points to: Usually idiopathic lower motor neuron facial palsy."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Peptic ulcer disease",
+      "accepted_answers": [
+        "Peptic ulcer disease",
+        "PUD",
+        "قرحة هضمية",
+        "قرحة معدة",
+        "قرحة اثنا عشر"
+      ],
+      "clues": [
+        "Case: A patient presents with epigastric pain related to meals.",
+        "On further assessment: Risk factors include NSAIDs or H. pylori.",
+        "Most suggestive clue: May present with melena."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Upper GI bleeding",
+      "accepted_answers": [
+        "Upper GI bleeding",
+        "Upper gastrointestinal bleeding",
+        "UGIB",
+        "نزيف علوي بالجهاز الهضمي",
+        "نزيف معدي معوي علوي",
+        "upper GI bleed"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with hematemesis or melena.",
+        "Additional clue: Tachycardia and postural symptoms.",
+        "Key finding in the case: Needs resuscitation and endoscopy."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Urticaria",
+      "accepted_answers": [
+        "Urticaria",
+        "Hives",
+        "شرى",
+        "أرتيكاريا"
+      ],
+      "clues": [
+        "In this case, the main presentation is itchy transient raised wheals.",
+        "Further details: Lesions migrate quickly.",
+        "This final clue strongly points to: Often allergic or idiopathic."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Anaphylaxis",
+      "accepted_answers": [
+        "Anaphylaxis",
+        "تأق",
+        "حساسية مفرطة"
+      ],
+      "clues": [
+        "Case: A patient presents with acute reaction after allergen exposure.",
+        "On further assessment: Hypotension with wheeze or angioedema.",
+        "Most suggestive clue: Immediate IM adrenaline indicated."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Scabies",
+      "accepted_answers": [
+        "Scabies",
+        "الجرب"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with intense nocturnal itching.",
+        "Additional clue: Burrows in finger webs.",
+        "Key finding in the case: Contacts often similarly affected."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Depression",
+      "accepted_answers": [
+        "Depression",
+        "Major depressive disorder",
+        "اكتئاب",
+        "اضطراب اكتئابي جسيم"
+      ],
+      "clues": [
+        "In this case, the main presentation is persistent low mood and anhedonia.",
+        "Further details: Sleep or appetite disturbance.",
+        "This final clue strongly points to: Symptoms lasting at least two weeks."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Panic attack",
+      "accepted_answers": [
+        "Panic attack",
+        "Panic disorder",
+        "نوبة هلع",
+        "اضطراب هلع"
+      ],
+      "clues": [
+        "Case: A patient presents with sudden intense fear with palpitations.",
+        "On further assessment: Chest tightness and sense of doom.",
+        "Most suggestive clue: Peaks within minutes."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute viral hepatitis",
+      "accepted_answers": [
+        "Acute viral hepatitis",
+        "Viral hepatitis",
+        "التهاب كبدي فيروسي حاد",
+        "التهاب كبد فيروسي"
+      ],
+      "clues": [
+        "Clinical case: A patient is seen with jaundice and dark urine.",
+        "Additional clue: Elevated transaminases.",
+        "Key finding in the case: History may suggest contaminated food or blood exposure."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Nephrolithiasis",
+      "accepted_answers": [
+        "Nephrolithiasis",
+        "Renal colic",
+        "Kidney stone",
+        "حصوة كلى",
+        "مغص كلوي"
+      ],
+      "clues": [
+        "In this case, the main presentation is colicky flank pain radiating to groin.",
+        "Further details: Microscopic hematuria.",
+        "This final clue strongly points to: Restless patient unable to stay still."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 200,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Constipation",
+      "accepted_answers": [
+        "Constipation",
+        "إمساك"
+      ],
+      "clues": [
+        "Case: A patient presents with infrequent hard stools.",
+        "On further assessment: Straining and incomplete evacuation.",
+        "Most suggestive clue: May improve with fiber and hydration."
+      ],
+      "clue_values": [
+        200,
+        120,
+        60
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pulmonary embolism",
+      "accepted_answers": [
+        "Pulmonary embolism",
+        "PE",
+        "جلطة رئوية",
+        "انصمام رئوي"
+      ],
+      "clues": [
+        "A clinical scenario starts with acute pleuritic chest pain and dyspnea.",
+        "Additional clue: Tachycardia after recent surgery or immobilization.",
+        "Further details: CT pulmonary angiography may confirm filling defect.",
+        "Key finding in the case: ABG may show hypoxemia with respiratory alkalosis."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute coronary syndrome",
+      "accepted_answers": [
+        "Acute coronary syndrome",
+        "ACS",
+        "ذبحة غير مستقرة",
+        "احتشاء عضلة القلب",
+        "متلازمة الشريان التاجي الحادة"
+      ],
+      "clues": [
+        "You are evaluating a patient with central chest pressure lasting more than 20 minutes.",
+        "Further details: Risk factors include diabetes, smoking, hypertension.",
+        "On further assessment: ECG and troponin are key.",
+        "This final clue strongly points to: May radiate to jaw or left arm."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Subarachnoid hemorrhage",
+      "accepted_answers": [
+        "Subarachnoid hemorrhage",
+        "SAH",
+        "نزيف تحت العنكبوتية",
+        "subarachnoid haemorrhage"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with sudden thunderclap headache.",
+        "On further assessment: Neck stiffness or photophobia.",
+        "Additional clue: CT brain may be initially positive.",
+        "Most suggestive clue: Often from ruptured berry aneurysm."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Meningitis",
+      "accepted_answers": [
+        "Meningitis",
+        "التهاب سحايا"
+      ],
+      "clues": [
+        "A clinical scenario starts with fever with headache and neck stiffness.",
+        "Additional clue: Photophobia and altered mental status may occur.",
+        "Further details: CSF analysis is diagnostic.",
+        "Key finding in the case: Start empiric antibiotics urgently."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Septic arthritis",
+      "accepted_answers": [
+        "Septic arthritis",
+        "التهاب مفصل إنتاني",
+        "التهاب مفصل صديدي"
+      ],
+      "clues": [
+        "You are evaluating a patient with acute hot swollen painful joint.",
+        "Further details: Markedly limited range of motion.",
+        "On further assessment: Synovial fluid shows very high WBC count.",
+        "This final clue strongly points to: Needs urgent drainage and antibiotics."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Rheumatoid arthritis",
+      "accepted_answers": [
+        "Rheumatoid arthritis",
+        "RA",
+        "التهاب مفاصل روماتويدي"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with symmetrical small joint inflammatory arthritis.",
+        "On further assessment: Morning stiffness longer than one hour.",
+        "Additional clue: Positive RF or anti-CCP may be present.",
+        "Most suggestive clue: Can cause ulnar deviation over time."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Systemic lupus erythematosus",
+      "accepted_answers": [
+        "Systemic lupus erythematosus",
+        "SLE",
+        "الذئبة الحمراء",
+        "ذئبة حمامية جهازية",
+        "lupus"
+      ],
+      "clues": [
+        "A clinical scenario starts with multisystem autoimmune disease in a young woman.",
+        "Additional clue: Photosensitive rash and arthralgia.",
+        "Further details: Low complement with positive ANA/anti-dsDNA.",
+        "Key finding in the case: Can involve kidneys."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Ulcerative colitis",
+      "accepted_answers": [
+        "Ulcerative colitis",
+        "UC",
+        "التهاب القولون التقرحي"
+      ],
+      "clues": [
+        "You are evaluating a patient with chronic bloody diarrhea.",
+        "Further details: Disease starts in rectum and is continuous.",
+        "On further assessment: Associated with primary sclerosing cholangitis.",
+        "This final clue strongly points to: Biopsy shows mucosal inflammation."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Crohn disease",
+      "accepted_answers": [
+        "Crohn disease",
+        "Crohn's disease",
+        "داء كرون"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with chronic abdominal pain and diarrhea.",
+        "On further assessment: Can affect any GI segment with skip lesions.",
+        "Additional clue: Perianal disease or fistulas may occur.",
+        "Most suggestive clue: Transmural inflammation."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Celiac disease",
+      "accepted_answers": [
+        "Celiac disease",
+        "السيلياك",
+        "الداء البطني",
+        "حساسية القمح"
+      ],
+      "clues": [
+        "A clinical scenario starts with chronic diarrhea, bloating and weight loss.",
+        "Additional clue: Iron deficiency may be a clue.",
+        "Further details: Anti-tTG positive.",
+        "Key finding in the case: Triggered by gluten and improves on gluten-free diet."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Myasthenia gravis",
+      "accepted_answers": [
+        "Myasthenia gravis",
+        "الوهن العضلي الوبيل"
+      ],
+      "clues": [
+        "You are evaluating a patient with fluctuating muscle weakness worsens with use.",
+        "Further details: Ptosis and diplopia are common.",
+        "On further assessment: Improves with rest.",
+        "This final clue strongly points to: Associated with acetylcholine receptor antibodies."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Guillain-Barre syndrome",
+      "accepted_answers": [
+        "Guillain-Barre syndrome",
+        "GBS",
+        "متلازمة غيلان باريه"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with ascending weakness after recent infection.",
+        "On further assessment: Areflexia is typical.",
+        "Additional clue: May progress to respiratory failure.",
+        "Most suggestive clue: CSF shows albuminocytologic dissociation."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Multiple sclerosis",
+      "accepted_answers": [
+        "Multiple sclerosis",
+        "MS",
+        "التصلب المتعدد"
+      ],
+      "clues": [
+        "A clinical scenario starts with neurologic deficits separated in time and space.",
+        "Additional clue: Optic neuritis may occur.",
+        "Further details: MRI shows demyelinating plaques.",
+        "Key finding in the case: Often affects young women."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cushing syndrome",
+      "accepted_answers": [
+        "Cushing syndrome",
+        "متلازمة كوشينغ"
+      ],
+      "clues": [
+        "You are evaluating a patient with weight gain with central obesity.",
+        "Further details: Purple striae and proximal muscle weakness.",
+        "On further assessment: Hypertension and glucose intolerance.",
+        "This final clue strongly points to: Excess cortisol state."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Addison disease",
+      "accepted_answers": [
+        "Addison disease",
+        "Primary adrenal insufficiency",
+        "قصور كظري أولي",
+        "مرض أديسون",
+        "Addison's disease"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with fatigue, weight loss and hypotension.",
+        "On further assessment: Hyperpigmentation may be present.",
+        "Additional clue: Hyponatremia with hyperkalemia.",
+        "Most suggestive clue: Low cortisol with high ACTH."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pheochromocytoma",
+      "accepted_answers": [
+        "Pheochromocytoma",
+        "ورم القواتم"
+      ],
+      "clues": [
+        "A clinical scenario starts with episodic headache, sweating and palpitations.",
+        "Additional clue: Paroxysmal hypertension.",
+        "Further details: Elevated plasma metanephrines.",
+        "Key finding in the case: Adrenal catecholamine-secreting tumor."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hyperparathyroidism",
+      "accepted_answers": [
+        "Hyperparathyroidism",
+        "Primary hyperparathyroidism",
+        "فرط نشاط جارات الدرق"
+      ],
+      "clues": [
+        "You are evaluating a patient with hypercalcemia with kidney stones or bone pain.",
+        "Further details: PTH is inappropriately elevated.",
+        "On further assessment: May cause constipation and psychiatric symptoms.",
+        "This final clue strongly points to: Commonly due to adenoma."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "SIADH",
+      "accepted_answers": [
+        "SIADH",
+        "Syndrome of inappropriate ADH secretion",
+        "متلازمة الإفراز غير الملائم للـ ADH",
+        "syndrome of inappropriate antidiuretic hormone secretion"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with euvolemic hyponatremia.",
+        "On further assessment: Urine osmolality is inappropriately high.",
+        "Additional clue: Can be triggered by small cell lung cancer or CNS disease.",
+        "Most suggestive clue: Serum uric acid may be low."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Diabetes insipidus",
+      "accepted_answers": [
+        "Diabetes insipidus",
+        "DI",
+        "سكري كاذب"
+      ],
+      "clues": [
+        "A clinical scenario starts with polyuria with polydipsia.",
+        "Additional clue: Hypernatremia if water access is limited.",
+        "Further details: Urine is very dilute.",
+        "Key finding in the case: May respond to desmopressin if central."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Nephrotic syndrome",
+      "accepted_answers": [
+        "Nephrotic syndrome",
+        "متلازمة نفروزية"
+      ],
+      "clues": [
+        "You are evaluating a patient with generalized edema and frothy urine.",
+        "Further details: Heavy proteinuria over 3.5 g/day.",
+        "On further assessment: Hypoalbuminemia with hyperlipidemia.",
+        "This final clue strongly points to: Hypercoagulable state may occur."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Nephritic syndrome",
+      "accepted_answers": [
+        "Nephritic syndrome",
+        "متلازمة نفريتية"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with hematuria with RBC casts.",
+        "On further assessment: Hypertension and reduced renal function.",
+        "Additional clue: Subnephrotic proteinuria.",
+        "Most suggestive clue: Often follows glomerular inflammation."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute interstitial nephritis",
+      "accepted_answers": [
+        "Acute interstitial nephritis",
+        "AIN",
+        "التهاب كُلوي خلالي حاد"
+      ],
+      "clues": [
+        "A clinical scenario starts with recent drug exposure such as antibiotics or NSAIDs.",
+        "Additional clue: Acute kidney injury with rash or fever.",
+        "Further details: Eosinophils may appear in urine.",
+        "Key finding in the case: Interstitial inflammatory process."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Disseminated intravascular coagulation",
+      "accepted_answers": [
+        "Disseminated intravascular coagulation",
+        "DIC",
+        "اعتلال تخثر منتشر داخل الأوعية"
+      ],
+      "clues": [
+        "You are evaluating a patient with bleeding and thrombosis together.",
+        "Further details: Low platelets and low fibrinogen.",
+        "On further assessment: Elevated D-dimer and prolonged PT/PTT.",
+        "This final clue strongly points to: Can occur in sepsis or obstetric catastrophe."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemolytic uremic syndrome",
+      "accepted_answers": [
+        "Hemolytic uremic syndrome",
+        "HUS",
+        "متلازمة انحلال الدم اليوريمية",
+        "haemolytic uraemic syndrome"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with child with bloody diarrhea followed by AKI.",
+        "On further assessment: Microangiopathic hemolytic anemia.",
+        "Additional clue: Thrombocytopenia present.",
+        "Most suggestive clue: Often after shiga-toxin E. coli."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Immune thrombocytopenia",
+      "accepted_answers": [
+        "Immune thrombocytopenia",
+        "ITP",
+        "نقص صفائح مناعي",
+        "idiopathic thrombocytopenic purpura"
+      ],
+      "clues": [
+        "A clinical scenario starts with isolated thrombocytopenia.",
+        "Additional clue: Mucocutaneous bleeding or petechiae.",
+        "Further details: Normal coagulation profile.",
+        "Key finding in the case: Often autoimmune destruction of platelets."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Aplastic anemia",
+      "accepted_answers": [
+        "Aplastic anemia",
+        "فشل نخاع",
+        "لاتنسج نخاعي"
+      ],
+      "clues": [
+        "You are evaluating a patient with pancytopenia.",
+        "Further details: Low reticulocyte count.",
+        "On further assessment: Bone marrow hypocellular.",
+        "This final clue strongly points to: Presents with fatigue, infection and bleeding."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemochromatosis",
+      "accepted_answers": [
+        "Hemochromatosis",
+        "داء ترسب الأصبغة الدموية"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with diabetes, skin darkening and liver disease.",
+        "On further assessment: High ferritin and transferrin saturation.",
+        "Additional clue: Can cause cardiomyopathy or hypogonadism.",
+        "Most suggestive clue: Iron overload disorder."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Infective endocarditis",
+      "accepted_answers": [
+        "Infective endocarditis",
+        "التهاب شغاف",
+        "IE",
+        "bacterial endocarditis"
+      ],
+      "clues": [
+        "A clinical scenario starts with persistent fever with new murmur.",
+        "Additional clue: Risk increased with valvular disease or IV drug use.",
+        "Further details: Positive blood cultures.",
+        "Key finding in the case: May have peripheral stigmata or embolic phenomena."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pericarditis",
+      "accepted_answers": [
+        "Pericarditis",
+        "Acute pericarditis",
+        "التهاب تامور"
+      ],
+      "clues": [
+        "You are evaluating a patient with sharp chest pain worse on inspiration.",
+        "Further details: Improves when sitting forward.",
+        "On further assessment: Diffuse ST elevation may be seen.",
+        "This final clue strongly points to: Pericardial friction rub."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cardiac tamponade",
+      "accepted_answers": [
+        "Cardiac tamponade",
+        "اندحاس قلبي"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with hypotension with raised JVP.",
+        "On further assessment: Muffled heart sounds may be present.",
+        "Additional clue: Pulsus paradoxus can occur.",
+        "Most suggestive clue: Echo shows pericardial effusion causing chamber collapse."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Aortic dissection",
+      "accepted_answers": [
+        "Aortic dissection",
+        "تسلخ الأبهر",
+        "تسلخ الشريان الأورطي"
+      ],
+      "clues": [
+        "A clinical scenario starts with sudden tearing chest pain radiating to back.",
+        "Additional clue: Unequal blood pressures or pulse deficits.",
+        "Further details: Widened mediastinum may be seen.",
+        "Key finding in the case: Emergency CT angiography or TEE."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tension pneumothorax",
+      "accepted_answers": [
+        "Tension pneumothorax",
+        "استرواح صدر ضاغط"
+      ],
+      "clues": [
+        "You are evaluating a patient with sudden severe dyspnea with pleuritic pain.",
+        "Further details: Hypotension and tracheal deviation.",
+        "On further assessment: Unilateral absent breath sounds.",
+        "This final clue strongly points to: Immediate needle decompression needed."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 400,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "ARDS",
+      "accepted_answers": [
+        "ARDS",
+        "Acute respiratory distress syndrome",
+        "متلازمة الضائقة التنفسية الحادة"
+      ],
+      "clues": [
+        "Case presentation: A patient comes with severe hypoxemia refractory to oxygen.",
+        "On further assessment: Bilateral infiltrates not explained by heart failure.",
+        "Additional clue: Occurs after sepsis, trauma or pancreatitis.",
+        "Most suggestive clue: Low lung compliance."
+      ],
+      "clue_values": [
+        400,
+        280,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Thrombotic thrombocytopenic purpura",
+      "accepted_answers": [
+        "Thrombotic thrombocytopenic purpura",
+        "TTP",
+        "فرفرية نقص الصفيحات الخثارية"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with microangiopathic hemolytic anemia with thrombocytopenia.",
+        "Additional clue: Neurologic symptoms and renal involvement can occur.",
+        "Further details: ADAMTS13 activity is severely reduced.",
+        "Key finding in the case: Plasma exchange is urgent."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Acute intermittent porphyria",
+      "accepted_answers": [
+        "Acute intermittent porphyria",
+        "AIP",
+        "البورفيريا الحادة المتقطعة"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of recurrent severe abdominal pain with no surgical cause.",
+        "Further details: Neuropsychiatric symptoms and peripheral neuropathy.",
+        "On further assessment: Dark urine on standing may occur.",
+        "Additional clue: Precipitated by drugs, fasting or hormones.",
+        "This final clue strongly points to: Porphobilinogen elevated."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Granulomatosis with polyangiitis",
+      "accepted_answers": [
+        "Granulomatosis with polyangiitis",
+        "GPA",
+        "Wegener granulomatosis",
+        "التهاب أوعية حبيبي مع التهاب جيوب وكلى",
+        "wegeners"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with upper airway disease with sinusitis or epistaxis.",
+        "On further assessment: Pulmonary nodules or hemoptysis.",
+        "Additional clue: Rapidly progressive glomerulonephritis.",
+        "Further details: c-ANCA/PR3 often positive.",
+        "Most suggestive clue: Necrotizing granulomatous vasculitis."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Goodpasture syndrome",
+      "accepted_answers": [
+        "Goodpasture syndrome",
+        "Anti-GBM disease",
+        "متلازمة غودباستر"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with hemoptysis with glomerulonephritis.",
+        "Additional clue: Rapid fall in renal function.",
+        "Further details: Anti-GBM antibodies present.",
+        "On further assessment: Linear IgG deposition on biopsy.",
+        "Key finding in the case: Pulmonary-renal syndrome."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Primary sclerosing cholangitis",
+      "accepted_answers": [
+        "Primary sclerosing cholangitis",
+        "PSC",
+        "التهاب الأقنية الصفراوية المصلب الأولي"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of cholestatic liver enzymes.",
+        "Further details: Often associated with ulcerative colitis.",
+        "On further assessment: MRCP shows multifocal strictures and beading.",
+        "Additional clue: Risk of cholangiocarcinoma.",
+        "This final clue strongly points to: Pruritus and jaundice may occur."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Wilson disease",
+      "accepted_answers": [
+        "Wilson disease",
+        "داء ويلسون"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with young patient with liver disease and neuropsychiatric changes.",
+        "On further assessment: Kayser-Fleischer rings may be present.",
+        "Additional clue: Low ceruloplasmin.",
+        "Further details: High urinary copper excretion.",
+        "Most suggestive clue: ATP7B disorder."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Autoimmune hepatitis",
+      "accepted_answers": [
+        "Autoimmune hepatitis",
+        "التهاب كبد مناعي ذاتي"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with young woman with transaminitis.",
+        "Additional clue: Positive ANA or anti-smooth muscle antibodies.",
+        "Further details: High IgG.",
+        "On further assessment: Interface hepatitis on biopsy.",
+        "Key finding in the case: Responds to steroids."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Primary biliary cholangitis",
+      "accepted_answers": [
+        "Primary biliary cholangitis",
+        "PBC",
+        "التهاب الأقنية الصفراوية الأولي",
+        "primary biliary cirrhosis"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of middle-aged woman with pruritus and cholestasis.",
+        "Further details: Antimitochondrial antibodies positive.",
+        "On further assessment: Associated with sicca symptoms.",
+        "Additional clue: Destruction of small intrahepatic bile ducts.",
+        "This final clue strongly points to: Can lead to cirrhosis."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Myelodysplastic syndrome",
+      "accepted_answers": [
+        "Myelodysplastic syndrome",
+        "MDS",
+        "متلازمة خلل التنسج النقوي"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with older patient with cytopenias.",
+        "On further assessment: Macrocytosis despite normal B12/folate sometimes.",
+        "Additional clue: Dysplastic marrow morphology.",
+        "Further details: Risk of progression to AML.",
+        "Most suggestive clue: Ineffective hematopoiesis."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Paroxysmal nocturnal hemoglobinuria",
+      "accepted_answers": [
+        "Paroxysmal nocturnal hemoglobinuria",
+        "PNH",
+        "البيلة الهيموغلوبينية الليلية الانتيابية",
+        "paroxysmal nocturnal haemoglobinuria"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with coombs-negative intravascular hemolysis.",
+        "Additional clue: Dark morning urine.",
+        "Further details: Unusual venous thrombosis may occur.",
+        "On further assessment: Flow cytometry shows CD55/CD59 deficiency.",
+        "Key finding in the case: PIGA mutation."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Hemophagocytic lymphohistiocytosis",
+      "accepted_answers": [
+        "Hemophagocytic lymphohistiocytosis",
+        "HLH",
+        "متلازمة تنشيط البلاعم"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of persistent fever and splenomegaly.",
+        "Further details: Very high ferritin.",
+        "On further assessment: Cytopenias with hypertriglyceridemia.",
+        "Additional clue: Hemophagocytosis may be seen.",
+        "This final clue strongly points to: Severe hyperinflammatory syndrome."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Heparin induced thrombocytopenia",
+      "accepted_answers": [
+        "Heparin induced thrombocytopenia",
+        "HIT",
+        "نقص صفائح محرض بالهيبارين"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with platelet fall 5 to 10 days after heparin exposure.",
+        "On further assessment: Paradoxical thrombosis more than bleeding.",
+        "Additional clue: PF4 antibodies implicated.",
+        "Further details: Stop all heparin immediately.",
+        "Most suggestive clue: Use non-heparin anticoagulant."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Cryptococcal meningitis",
+      "accepted_answers": [
+        "Cryptococcal meningitis",
+        "التهاب سحايا بالمستخفيات"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with subacute headache in advanced HIV.",
+        "Additional clue: Raised opening pressure.",
+        "Further details: India ink or cryptococcal antigen positive.",
+        "On further assessment: Often due to Cryptococcus neoformans.",
+        "Key finding in the case: Needs amphotericin-based therapy."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tuberculous meningitis",
+      "accepted_answers": [
+        "Tuberculous meningitis",
+        "التهاب سحايا درني",
+        "TB meningitis",
+        "tubercular meningitis"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of subacute meningitic illness.",
+        "Further details: Low CSF glucose with high protein.",
+        "On further assessment: Lymphocytic predominance.",
+        "Additional clue: Basal meningeal enhancement may be seen.",
+        "This final clue strongly points to: May coexist with pulmonary or systemic TB."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Temporal arteritis",
+      "accepted_answers": [
+        "Temporal arteritis",
+        "Giant cell arteritis",
+        "التهاب الشريان الصدغي",
+        "التهاب الشرايين ذو الخلايا العملاقة",
+        "GCA"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with older patient with new headache.",
+        "On further assessment: Jaw claudication and scalp tenderness.",
+        "Additional clue: Visual loss risk.",
+        "Further details: ESR often very high.",
+        "Most suggestive clue: Treat immediately with steroids."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Normal pressure hydrocephalus",
+      "accepted_answers": [
+        "Normal pressure hydrocephalus",
+        "NPH",
+        "استسقاء دماغي بضغط طبيعي"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with triad of gait disturbance, urinary incontinence and cognitive decline.",
+        "Additional clue: Ventriculomegaly on imaging.",
+        "Further details: Pressure may be normal on LP.",
+        "On further assessment: Can improve after CSF drainage.",
+        "Key finding in the case: Magnetic gait typical."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Pseudotumor cerebri",
+      "accepted_answers": [
+        "Pseudotumor cerebri",
+        "Idiopathic intracranial hypertension",
+        "IIH",
+        "ارتفاع ضغط داخل القحف مجهول السبب"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of young obese woman with headache.",
+        "Further details: Transient visual obscurations and papilledema.",
+        "On further assessment: Neuroimaging usually normal.",
+        "Additional clue: LP opening pressure elevated.",
+        "This final clue strongly points to: Acetazolamide often used."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Behcet disease",
+      "accepted_answers": [
+        "Behcet disease",
+        "داء بهجت"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with recurrent oral and genital ulcers.",
+        "On further assessment: Uveitis may occur.",
+        "Additional clue: Pathergy phenomenon.",
+        "Further details: Can cause thrombosis and neurologic disease.",
+        "Most suggestive clue: Vasculitic multisystem disorder."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Ankylosing spondylitis",
+      "accepted_answers": [
+        "Ankylosing spondylitis",
+        "التهاب الفقار اللاصق",
+        "AS"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with inflammatory back pain improving with exercise.",
+        "Additional clue: Reduced chest expansion.",
+        "Further details: Sacroiliitis on imaging.",
+        "On further assessment: Associated with HLA-B27.",
+        "Key finding in the case: May have uveitis."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Adult polycystic kidney disease",
+      "accepted_answers": [
+        "Adult polycystic kidney disease",
+        "ADPKD",
+        "Autosomal dominant polycystic kidney disease",
+        "تكيس كلى وراثي سائد"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of family history of renal failure.",
+        "Further details: Bilateral enlarged cystic kidneys.",
+        "On further assessment: Hypertension common.",
+        "Additional clue: Associated with berry aneurysms.",
+        "This final clue strongly points to: May have liver cysts."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Renal tubular acidosis type 1",
+      "accepted_answers": [
+        "Renal tubular acidosis type 1",
+        "Distal renal tubular acidosis",
+        "Type 1 RTA",
+        "الحماض الأنبوبي الكلوي البعيد",
+        "RTA type 1",
+        "distal RTA"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with normal anion gap metabolic acidosis.",
+        "On further assessment: Urine cannot be acidified properly.",
+        "Additional clue: Hypokalemia often present.",
+        "Further details: Nephrolithiasis may occur.",
+        "Most suggestive clue: Urine pH remains high."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Tumor lysis syndrome",
+      "accepted_answers": [
+        "Tumor lysis syndrome",
+        "متلازمة تحلل الورم",
+        "TLS"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with occurs after treating high-grade malignancy.",
+        "Additional clue: Hyperkalemia and hyperphosphatemia.",
+        "Further details: Hyperuricemia with acute kidney injury.",
+        "On further assessment: Hypocalcemia may cause tetany.",
+        "Key finding in the case: Prevent with hydration and urate-lowering therapy."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Superior vena cava syndrome",
+      "accepted_answers": [
+        "Superior vena cava syndrome",
+        "SVC syndrome",
+        "متلازمة الوريد الأجوف العلوي"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of facial swelling and venous distention.",
+        "Further details: Worse when bending forward.",
+        "On further assessment: Often caused by thoracic malignancy.",
+        "Additional clue: Dyspnea and cough common.",
+        "This final clue strongly points to: Chest imaging shows mediastinal mass or obstruction."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Carcinoid syndrome",
+      "accepted_answers": [
+        "Carcinoid syndrome",
+        "متلازمة السرطاوي"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with flushing and secretory diarrhea.",
+        "On further assessment: Bronchospasm may occur.",
+        "Additional clue: Associated with serotonin-secreting neuroendocrine tumor.",
+        "Further details: Urinary 5-HIAA elevated.",
+        "Most suggestive clue: Usually after liver metastasis."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Multiple endocrine neoplasia type 1",
+      "accepted_answers": [
+        "Multiple endocrine neoplasia type 1",
+        "MEN1",
+        "متلازمة الأورام الصماء المتعددة النوع الأول"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with combination of parathyroid, pituitary and pancreatic tumors.",
+        "Additional clue: Hypercalcemia often first clue.",
+        "Further details: May have prolactinoma or gastrinoma.",
+        "On further assessment: Inherited syndrome.",
+        "Key finding in the case: Remember the 3 Ps."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Multiple endocrine neoplasia type 2",
+      "accepted_answers": [
+        "Multiple endocrine neoplasia type 2",
+        "MEN2",
+        "متلازمة الأورام الصماء المتعددة النوع الثاني"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of medullary thyroid cancer with pheochromocytoma.",
+        "Further details: RET mutation.",
+        "On further assessment: Hyperparathyroidism in MEN2A.",
+        "Additional clue: Mucosal neuromas in MEN2B.",
+        "This final clue strongly points to: Calcitonin may be elevated."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Achalasia",
+      "accepted_answers": [
+        "Achalasia",
+        "تعذر الارتخاء المريئي"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with progressive dysphagia to solids and liquids.",
+        "On further assessment: Regurgitation of undigested food.",
+        "Additional clue: Bird-beak appearance on barium study.",
+        "Further details: Failure of LES relaxation.",
+        "Most suggestive clue: Loss of myenteric plexus."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Esophageal rupture",
+      "accepted_answers": [
+        "Esophageal rupture",
+        "Boerhaave syndrome",
+        "تمزق المريء التلقائي",
+        "متلازمة بورهاف"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with severe chest pain after forceful vomiting.",
+        "Additional clue: Subcutaneous emphysema may occur.",
+        "Further details: Mediastinitis risk.",
+        "On further assessment: Full-thickness esophageal tear.",
+        "Key finding in the case: Surgical emergency."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Mesenteric ischemia",
+      "accepted_answers": [
+        "Mesenteric ischemia",
+        "Acute mesenteric ischemia",
+        "نقص تروية المساريقا الحاد"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of severe abdominal pain out of proportion to exam.",
+        "Further details: Atrial fibrillation may be a risk factor.",
+        "On further assessment: Lactate can rise.",
+        "Additional clue: CTA is diagnostic.",
+        "This final clue strongly points to: Bowel infarction if delayed."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Toxic megacolon",
+      "accepted_answers": [
+        "Toxic megacolon",
+        "توسع قولون سمي"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with severe colitis with systemic toxicity.",
+        "On further assessment: Marked colonic dilatation on imaging.",
+        "Additional clue: Can complicate ulcerative colitis or C. difficile.",
+        "Further details: High perforation risk.",
+        "Most suggestive clue: Needs urgent medical/surgical management."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Vasovagal syncope",
+      "accepted_answers": [
+        "Vasovagal syncope",
+        "إغماء وعائي مبهمي"
+      ],
+      "clues": [
+        "Difficult case: You are asked to assess a patient with triggered by pain, emotion or prolonged standing.",
+        "Additional clue: Prodrome with nausea and sweating.",
+        "Further details: Transient loss of consciousness with quick recovery.",
+        "On further assessment: Benign reflex mechanism.",
+        "Key finding in the case: Often occurs in young people."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Brugada syndrome",
+      "accepted_answers": [
+        "Brugada syndrome",
+        "متلازمة بروغادا"
+      ],
+      "clues": [
+        "Advanced case: A patient is admitted because of syncope or sudden cardiac death in structurally normal heart.",
+        "Further details: Characteristic ECG in V1-V3.",
+        "On further assessment: Can be unmasked by fever.",
+        "Additional clue: Inherited sodium channelopathy.",
+        "This final clue strongly points to: ICD may be required."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    },
+    {
+      "type": "diagnosis_clues",
+      "points": 600,
+      "q": "What is the most likely diagnosis in this case?",
+      "a": "Sarcoidosis",
+      "accepted_answers": [
+        "Sarcoidosis",
+        "الساركويد"
+      ],
+      "clues": [
+        "Challenging case: A patient presents with noncaseating granulomas.",
+        "On further assessment: Bilateral hilar lymphadenopathy.",
+        "Additional clue: Erythema nodosum or uveitis may occur.",
+        "Further details: Can raise serum ACE.",
+        "Most suggestive clue: Multisystem inflammatory disease."
+      ],
+      "clue_values": [
+        600,
+        450,
+        300,
+        180,
+        100
+      ],
+      "time_per_clue": 30,
+      "desc": "Guess the diagnosis from the clinical case clues",
+      "case_style": true
+    }
+  ]
+}
