@@ -2378,8 +2378,26 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
           </div>
         </div>
         <div class="diagnosis-clues" id="diagnosis-clues"></div>
+
+        <!-- تايمر مرئي -->
+        <div id="diagnosis-timer-row" style="display:none; align-items:center; gap:14px; background:var(--surface2); border-radius:14px; padding:10px 16px; margin-bottom:10px; border:1px solid var(--border);">
+          <div style="position:relative; width:60px; height:60px; flex-shrink:0;">
+            <svg viewBox="0 0 60 60" style="width:60px;height:60px;transform:rotate(-90deg);">
+              <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/>
+              <circle id="diagnosis-timer-ring" cx="30" cy="30" r="26" fill="none" stroke="#6c63ff" stroke-width="5"
+                stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="0"
+                style="transition:stroke-dashoffset 1s linear, stroke .4s;"/>
+            </svg>
+            <div id="diagnosis-timer-num" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--text);transition:color .3s;">30</div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:11px;color:var(--text-dim);margin-bottom:3px;">⏳ الوقت المتبقي</div>
+            <div id="diagnosis-timer-label" style="font-size:14px;font-weight:700;color:var(--text);">اضغط بدأ الوقت</div>
+          </div>
+        </div>
+
         <div class="diagnosis-answer-row">
-          <input type="text" id="diagnosis-guess-input" class="input-field" placeholder="اكتب التشخيص هنا...">
+          <input type="text" id="diagnosis-guess-input" class="input-field" placeholder="اكتب التشخيص هنا..." autocomplete="off">
           <button class="btn-primary" id="diagnosis-guess-btn" style="max-width:170px;margin:0;" onclick="submitDiagnosisGuess()">تأكيد</button>
         </div>
         <div class="diagnosis-actions">
@@ -6565,7 +6583,17 @@ function openDiagnosisRound(isDouble, q, cat) {
   diagnosisUi.style.display = '';
   diagnosisUi.classList.add('shown');
   document.getElementById('q-modal').classList.add('open');
-  setTimeout(() => document.getElementById('diagnosis-guess-input')?.focus(), 50);
+  // Enter key يعمل submit
+  const inputEl2 = document.getElementById('diagnosis-guess-input');
+  if (inputEl2) {
+    inputEl2.disabled = false;
+    inputEl2.style.opacity = '1';
+    // إزالة أي listener قديم وإضافة واحد جديد
+    inputEl2.onkeydown = (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); submitDiagnosisGuess(); }
+    };
+    setTimeout(() => inputEl2.focus(), 50);
+  }
 }
 function renderDiagnosisState() {
   const q = diagnosisState.q; if (!q) return;
@@ -6585,21 +6613,55 @@ function renderDiagnosisState() {
     div.innerHTML = `<strong style="color:var(--gold)">Clue ${idx + 1}:</strong> ${clue}`;
     cluesWrap.appendChild(div);
   });
-  document.getElementById('diagnosis-guess-input').value = '';
+  // تـ enable الـ input دايماً عند رسم الـ state
+  const inputEl = document.getElementById('diagnosis-guess-input');
+  const guessBtn = document.getElementById('diagnosis-guess-btn');
+  if (inputEl) { inputEl.disabled = false; inputEl.style.opacity = '1'; inputEl.value = ''; }
+  if (guessBtn) { guessBtn.disabled = false; guessBtn.style.opacity = '1'; guessBtn.textContent = 'تأكيد'; }
   document.getElementById('diagnosis-start-btn').style.display = 'inline-flex';
   const res = document.getElementById('diagnosis-result');
   res.className = 'diagnosis-result';
   res.textContent = '';
   document.getElementById('diagnosis-hint').textContent = `لديك ${(q.time_per_clue || 30)} ثانية قبل الانتقال للـ clue التالية.`;
+  // إخفاء التايمر الرينج لحد ما يبدأ الوقت
+  const timerRow = document.getElementById('diagnosis-timer-row');
+  if (timerRow) timerRow.style.display = 'none';
+  setDiagnosisTimerRing(q.time_per_clue || 30, q.time_per_clue || 30);
+}
+function setDiagnosisTimerRing(timeLeft, total) {
+  const ring = document.getElementById('diagnosis-timer-ring');
+  const num  = document.getElementById('diagnosis-timer-num');
+  const lbl  = document.getElementById('diagnosis-timer-label');
+  if (!ring) return;
+  const circumference = 163;
+  ring.style.strokeDashoffset = circumference - (timeLeft / total) * circumference;
+  const color = timeLeft <= 5 ? '#ef4444' : timeLeft <= 10 ? '#f59e0b' : '#6c63ff';
+  ring.style.stroke = color;
+  if (num) { num.textContent = timeLeft; num.style.color = timeLeft <= 5 ? '#ef4444' : timeLeft <= 10 ? '#f59e0b' : 'var(--text)'; }
+  if (lbl) lbl.textContent = timeLeft > 0 ? `الوقت المتبقي — ${timeLeft} ثانية` : 'انتهى الوقت!';
 }
 function startDiagnosisClueTimer() {
   clearInterval(diagnosisState.interval);
-  diagnosisState.timeLeft = diagnosisState.q.time_per_clue || 30;
+  const total = diagnosisState.q.time_per_clue || 30;
+  diagnosisState.timeLeft = total;
   document.getElementById('diagnosis-start-btn').style.display = 'none';
-  document.getElementById('diagnosis-hint').textContent = `⏳ الوقت المتبقي: ${diagnosisState.timeLeft} ثانية`;
+  // إظهار التايمر الرينج
+  const timerRow = document.getElementById('diagnosis-timer-row');
+  if (timerRow) timerRow.style.display = 'flex';
+  setDiagnosisTimerRing(total, total);
+  document.getElementById('diagnosis-hint').textContent = '';
+  // التأكد إن الـ input مفعّل
+  const inputEl = document.getElementById('diagnosis-guess-input');
+  if (inputEl) { inputEl.disabled = false; inputEl.style.opacity = '1'; inputEl.focus(); }
   diagnosisState.interval = setInterval(() => {
     diagnosisState.timeLeft--;
-    document.getElementById('diagnosis-hint').textContent = `⏳ الوقت المتبقي: ${diagnosisState.timeLeft} ثانية`;
+    setDiagnosisTimerRing(diagnosisState.timeLeft, total);
+    // اهتزاز خفيف في آخر 5 ثواني
+    if (diagnosisState.timeLeft <= 5 && diagnosisState.timeLeft > 0) {
+      SFX.play('tick');
+      const row = document.getElementById('diagnosis-timer-row');
+      if (row) { row.classList.remove('timer-warning-anim'); void row.offsetWidth; row.classList.add('timer-warning-anim'); }
+    }
     if (diagnosisState.timeLeft <= 0) { clearInterval(diagnosisState.interval); advanceDiagnosisClue(true); }
   }, 1000);
 }
@@ -6632,8 +6694,15 @@ async function submitDiagnosisGuess() {
   } catch (e) {
     showToast('حصل خطأ في التحكيم', 'var(--accent2)');
     document.getElementById('diagnosis-start-btn').style.display = 'inline-flex';
+    // إعادة تشغيل التايمر لو كان شغّال قبل
+    const total = diagnosisState.q?.time_per_clue || 30;
+    if (diagnosisState.timeLeft > 0) startDiagnosisClueTimer();
   } finally {
-    diagnosisState.isJudging = false; inputEl.disabled = false; btn.disabled = false; btn.textContent = 'تأكيد';
+    diagnosisState.isJudging = false;
+    const inputEl3 = document.getElementById('diagnosis-guess-input');
+    const btn3 = document.getElementById('diagnosis-guess-btn');
+    if (inputEl3) { inputEl3.disabled = false; inputEl3.style.opacity = '1'; }
+    if (btn3) { btn3.disabled = false; btn3.style.opacity = '1'; btn3.textContent = 'تأكيد'; }
   }
 }
 
@@ -6800,6 +6869,8 @@ function finishDiagnosisRound(correct, forcedNoPoints = false, matchedAnswer = '
       res.className = 'diagnosis-result shown bad';
       res.innerHTML = '\u274C \u0627\u0646\u062A\u0647\u062A \u0627\u0644\u062D\u0627\u0644\u0629 \u2014 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629: <strong style="color:var(--accent3);font-size:17px;">' + (q.a||'') + '</strong>';
     }
+    const timerRowF = document.getElementById('diagnosis-timer-row');
+    if (timerRowF) timerRowF.style.display = 'none';
     const diagStartBtn = document.getElementById('diagnosis-start-btn');
     const diagGuessInput = document.getElementById('diagnosis-guess-input');
     const diagGuessBtn2 = document.getElementById('diagnosis-guess-btn');
