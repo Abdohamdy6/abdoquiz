@@ -3667,13 +3667,14 @@ function _openQuestionModal(isDouble, q, cat) {
   // ── GOAL SORT ──────────────────────────────────────────────────────
   if (q.type === 'goal_sort') {
     if (state.activePower && state.activePower.type === 'bomb') {
-      showToast('💣 القنبلة لا تعمل مع رتب الأحداث!', '#f59e0b');
+      showToast('💣 القنبلة لا تعمل مع رتب الأحداث! هترجع للفريق', '#f59e0b');
+      state.powers[state.activePower.team].bomb = true;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     }
     if (state.activePower && state.activePower.type === 'extraTurn') {
-      showToast('⚡ الدور الإضافي لا يعمل مع رتب الأحداث!', '#fbbf24');
+      showToast('⚡ الدور الإضافي لا يعمل مع رتب الأحداث! هيرجع للفريق', '#fbbf24');
       state.powers[state.activePower.team].extraTurn = true;
       state.activePower = null;
       updatePowerBanners();
@@ -3732,14 +3733,7 @@ function _openQuestionModal(isDouble, q, cat) {
   if (q.type === 'jersey_number') {
     ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','diagnosis-ui']
       .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
-    // extraTurn لا يعمل مع jersey_number
-    if (state.activePower && state.activePower.type === 'extraTurn') {
-      showToast('⚡ الدور الإضافي لا يعمل مع هذا النوع!', '#fbbf24');
-      state.powers[state.activePower.team].extraTurn = true;
-      state.activePower = null;
-      updatePowerBanners();
-      refreshBoardPowers();
-    }
+    // القنبلة والدور الإضافي يعملان مع jersey_number عادي
     const jnUi = document.getElementById('jersey-number-ui');
     if (jnUi) jnUi.style.display = 'flex';
 
@@ -4391,7 +4385,7 @@ function confirmScore() {
     if (ap && ap.type==='deadly') showToast(`⏳ العد القاتل — ${basePts} نقطة فقط`, '#dc2626');
 
     // EXTRA TURN logic — winner gets another turn (not for special question types)
-    const _noExtraTurnTypes = ['lineup', 'globe', 'goal_sort', 'jersey_number', 'diagnosis_clues'];
+    const _noExtraTurnTypes = ['lineup', 'globe', 'goal_sort', 'diagnosis_clues'];
     if (ap && ap.type==='extraTurn' && winner.team === ap.team && !_noExtraTurnTypes.includes(currentQ.q?.type)) {
       skipTurnSwitch = true;
       showToast(`⚡ دور إضافي لـ ${state.teams[winner.team].name}!`, '#fbbf24');
@@ -4561,13 +4555,14 @@ function openQuestion(catIndex, qIndex) {
   // ─── GLOBE ROUND ───
   if (q.type === 'globe') {
     if (state.activePower && state.activePower.type === 'bomb') {
-      showToast('💣 القنبلة لا تعمل مع الجلوب!', '#f59e0b');
+      showToast('💣 القنبلة لا تعمل مع الجلوب! هترجع للفريق', '#f59e0b');
+      state.powers[state.activePower.team].bomb = true;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     }
     if (state.activePower && state.activePower.type === 'extraTurn') {
-      showToast('⚡ الدور الإضافي لا يعمل مع الجلوب!', '#fbbf24');
+      showToast('⚡ الدور الإضافي لا يعمل مع الجلوب! هيرجع للفريق', '#fbbf24');
       state.powers[state.activePower.team].extraTurn = true;
       state.activePower = null;
       updatePowerBanners();
@@ -4583,13 +4578,14 @@ function openQuestion(catIndex, qIndex) {
   if (isDiagnosis) {
     if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
     if (state.activePower && state.activePower.type === 'bomb') {
-      showToast('💣 القنبلة لا تعمل مع الدياجنوز!', '#f59e0b');
+      showToast('💣 القنبلة لا تعمل مع الدياجنوز! هترجع للفريق', '#f59e0b');
+      state.powers[state.activePower.team].bomb = true;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     }
     if (state.activePower && state.activePower.type === 'extraTurn') {
-      showToast('⚡ الدور الإضافي لا يعمل مع الدياجنوز!', '#fbbf24');
+      showToast('⚡ الدور الإضافي لا يعمل مع الدياجنوز! هيرجع للفريق', '#fbbf24');
       state.powers[state.activePower.team].extraTurn = true;
       state.activePower = null;
       updatePowerBanners();
@@ -4606,11 +4602,22 @@ function openQuestion(catIndex, qIndex) {
   if (isLineup) {
     if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
     if (state.activePower && state.activePower.type === 'bomb') {
-      showToast('💣 القنبلة لا تعمل مع التشكيلات!', '#f59e0b');
+      showToast('💣 القنبلة لا تعمل مع التشكيلات! هترجع للفريق', '#f59e0b');
+      state.powers[state.activePower.team].bomb = true;
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
+    } else if (state.activePower && state.activePower.type === 'extraTurn') {
+      showToast('⚡ الدور الإضافي لا يعمل مع التشكيلات! هيرجع للفريق', '#fbbf24');
+      state.powers[state.activePower.team].extraTurn = true;
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
+    } else if (state.activePower) {
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
     }
-    state.activePower = null;
-    updatePowerBanners();
-    refreshBoardPowers();
     state.currentQ = {catIndex, qIndex, q, cat, isDouble: false, btnEl: btn, bombPenaltyApplied: false};
     state.selectedWinner = null;
     SFX.play('open');
@@ -6772,6 +6779,7 @@ function confirmDiagnosisScore() {
 
   // حساب النقاط مع تأثير الخواص
   let pts = diagnosisState.currentValue;
+
   if (ap && ap.type === 'red') {
     pts = 0;
     showToast('🟥 الكارت الأحمر — تم إلغاء النقاط!', 'var(--card-red)');
@@ -8041,7 +8049,8 @@ function gConfirmScore(){
 
   // BOMB — disabled for globe (globe always gives points, bomb needs a wrong answer)
   if (ap && ap.type === 'bomb') {
-    showToast('💣 القنبلة لا تعمل مع الجلوب!', '#f59e0b');
+    showToast('💣 القنبلة لا تعمل مع الجلوب! هترجع للفريق', '#f59e0b');
+    state.powers[ap.team].bomb = true;
     state.activePower = null;
     updatePowerBanners();
     refreshBoardPowers();
