@@ -3668,14 +3668,14 @@ function _openQuestionModal(isDouble, q, cat) {
   if (q.type === 'goal_sort') {
     if (state.activePower && state.activePower.type === 'bomb') {
       showToast('💣 القنبلة لا تعمل مع رتب الأحداث! هترجع للفريق', '#f59e0b');
-      state.powers[state.activePower.team].bomb = true;
+      state.powers[state.activePower.team].bomb = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     }
     if (state.activePower && state.activePower.type === 'extraTurn') {
       showToast('⚡ الدور الإضافي لا يعمل مع رتب الأحداث! هيرجع للفريق', '#fbbf24');
-      state.powers[state.activePower.team].extraTurn = true;
+      state.powers[state.activePower.team].extraTurn = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
@@ -4556,14 +4556,14 @@ function openQuestion(catIndex, qIndex) {
   if (q.type === 'globe') {
     if (state.activePower && state.activePower.type === 'bomb') {
       showToast('💣 القنبلة لا تعمل مع الجلوب! هترجع للفريق', '#f59e0b');
-      state.powers[state.activePower.team].bomb = true;
+      state.powers[state.activePower.team].bomb = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     }
     if (state.activePower && state.activePower.type === 'extraTurn') {
       showToast('⚡ الدور الإضافي لا يعمل مع الجلوب! هيرجع للفريق', '#fbbf24');
-      state.powers[state.activePower.team].extraTurn = true;
+      state.powers[state.activePower.team].extraTurn = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
@@ -4579,14 +4579,14 @@ function openQuestion(catIndex, qIndex) {
     if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
     if (state.activePower && state.activePower.type === 'bomb') {
       showToast('💣 القنبلة لا تعمل مع الدياجنوز! هترجع للفريق', '#f59e0b');
-      state.powers[state.activePower.team].bomb = true;
+      state.powers[state.activePower.team].bomb = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     }
     if (state.activePower && state.activePower.type === 'extraTurn') {
       showToast('⚡ الدور الإضافي لا يعمل مع الدياجنوز! هيرجع للفريق', '#fbbf24');
-      state.powers[state.activePower.team].extraTurn = true;
+      state.powers[state.activePower.team].extraTurn = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
@@ -4603,13 +4603,13 @@ function openQuestion(catIndex, qIndex) {
     if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
     if (state.activePower && state.activePower.type === 'bomb') {
       showToast('💣 القنبلة لا تعمل مع التشكيلات! هترجع للفريق', '#f59e0b');
-      state.powers[state.activePower.team].bomb = true;
+      state.powers[state.activePower.team].bomb = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
     } else if (state.activePower && state.activePower.type === 'extraTurn') {
       showToast('⚡ الدور الإضافي لا يعمل مع التشكيلات! هيرجع للفريق', '#fbbf24');
-      state.powers[state.activePower.team].extraTurn = true;
+      state.powers[state.activePower.team].extraTurn = false;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
@@ -8050,7 +8050,7 @@ function gConfirmScore(){
   // BOMB — disabled for globe (globe always gives points, bomb needs a wrong answer)
   if (ap && ap.type === 'bomb') {
     showToast('💣 القنبلة لا تعمل مع الجلوب! هترجع للفريق', '#f59e0b');
-    state.powers[ap.team].bomb = true;
+    state.powers[ap.team].bomb = false;
     state.activePower = null;
     updatePowerBanners();
     refreshBoardPowers();
