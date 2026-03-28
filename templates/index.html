@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
 <title>Hamdy Quiz</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -3654,6 +3654,13 @@ function _openQuestionModal(isDouble, q, cat) {
       updatePowerBanners();
       refreshBoardPowers();
     }
+    if (state.activePower && state.activePower.type === 'extraTurn') {
+      showToast('⚡ الدور الإضافي لا يعمل مع رتب الأحداث!', '#fbbf24');
+      state.powers[state.activePower.team].extraTurn = true;
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
+    }
     ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','jersey-number-ui','diagnosis-ui']
       .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
     const gsUi = document.getElementById('goal-sort-ui');
@@ -3707,6 +3714,14 @@ function _openQuestionModal(isDouble, q, cat) {
   if (q.type === 'jersey_number') {
     ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','diagnosis-ui']
       .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+    // extraTurn لا يعمل مع jersey_number
+    if (state.activePower && state.activePower.type === 'extraTurn') {
+      showToast('⚡ الدور الإضافي لا يعمل مع هذا النوع!', '#fbbf24');
+      state.powers[state.activePower.team].extraTurn = true;
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
+    }
     const jnUi = document.getElementById('jersey-number-ui');
     if (jnUi) jnUi.style.display = 'flex';
 
@@ -4357,8 +4372,9 @@ function confirmScore() {
     if (ap && ap.type==='yellow') showToast(`🟨 كارت أصفر — ${basePts} نقطة فقط`,'var(--card-yellow)');
     if (ap && ap.type==='deadly') showToast(`⏳ العد القاتل — ${basePts} نقطة فقط`, '#dc2626');
 
-    // EXTRA TURN logic — winner gets another turn
-    if (ap && ap.type==='extraTurn' && winner.team === ap.team) {
+    // EXTRA TURN logic — winner gets another turn (not for special question types)
+    const _noExtraTurnTypes = ['lineup', 'globe', 'goal_sort', 'jersey_number', 'diagnosis_clues'];
+    if (ap && ap.type==='extraTurn' && winner.team === ap.team && !_noExtraTurnTypes.includes(currentQ.q?.type)) {
       skipTurnSwitch = true;
       showToast(`⚡ دور إضافي لـ ${state.teams[winner.team].name}!`, '#fbbf24');
       flashScreen('#fbbf24');
@@ -4532,6 +4548,13 @@ function openQuestion(catIndex, qIndex) {
       updatePowerBanners();
       refreshBoardPowers();
     }
+    if (state.activePower && state.activePower.type === 'extraTurn') {
+      showToast('⚡ الدور الإضافي لا يعمل مع الجلوب!', '#fbbf24');
+      state.powers[state.activePower.team].extraTurn = true;
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
+    }
     state.currentQ = {catIndex, qIndex, q, cat, isDouble: false, btnEl: btn, bombPenaltyApplied: false};
     openGlobeRound(q, catIndex, qIndex, btn);
     return;
@@ -4543,6 +4566,13 @@ function openQuestion(catIndex, qIndex) {
     if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
     if (state.activePower && state.activePower.type === 'bomb') {
       showToast('💣 القنبلة لا تعمل مع الدياجنوز!', '#f59e0b');
+      state.activePower = null;
+      updatePowerBanners();
+      refreshBoardPowers();
+    }
+    if (state.activePower && state.activePower.type === 'extraTurn') {
+      showToast('⚡ الدور الإضافي لا يعمل مع الدياجنوز!', '#fbbf24');
+      state.powers[state.activePower.team].extraTurn = true;
       state.activePower = null;
       updatePowerBanners();
       refreshBoardPowers();
@@ -6617,8 +6647,9 @@ function openDiagnosisWinnerSelection(matchedAnswer = '') {
   buildScoringPlayers();
   state.selectedWinner = null;
 
+  // إظهار قسم الكارت الأحمر (الفريق الآخر ممكن يستخدمه)
   const redPowers = document.getElementById('powers-red');
-  if (redPowers) redPowers.style.display = 'none';
+  if (redPowers) { redPowers.style.display = ''; refreshModalPowers(); }
 
   const nobodyBtn = document.querySelector('.btn-nobody');
   if (nobodyBtn) nobodyBtn.style.display = 'none';
@@ -6646,7 +6677,13 @@ function openDiagnosisWinnerSelection(matchedAnswer = '') {
   const diagnosisUi2 = document.getElementById('diagnosis-ui');
   diagnosisUi2.classList.remove('shown');
   diagnosisUi2.style.display = 'none';
-  document.getElementById('answer-section').classList.remove('visible');
+
+  // إظهار الإجابة الصحيحة
+  const ansEl = document.getElementById('answer-section');
+  const ansTextEl = document.getElementById('answer-text');
+  if (ansTextEl) ansTextEl.textContent = diagnosisState.pendingMatchedAnswer || diagnosisState.q.a || '';
+  if (ansEl) { ansEl.style.display = ''; ansEl.classList.add('visible'); }
+
   const scoringSection = document.getElementById('scoring-section');
   scoringSection.style.display = '';
   scoringSection.classList.add('visible');
@@ -6661,20 +6698,38 @@ function confirmDiagnosisScore() {
   if (!winner || winner.team !== team || !winner.playerName) return;
 
   const btn = cq.btnEl;
-  const pts = diagnosisState.currentValue;
+  const ap = state.activePower;
   const matchedAnswer = diagnosisState.pendingMatchedAnswer || diagnosisState.q.a || '';
 
-  state.scores[team] += pts;
-  state.playerScores = state.playerScores || {};
-  state.playerAnswers = state.playerAnswers || {};
-  state.playerScores[winner.playerName] = (state.playerScores[winner.playerName] || 0) + pts;
-  state.playerAnswers[winner.playerName] = (state.playerAnswers[winner.playerName] || 0) + 1;
+  // حساب النقاط مع تأثير الخواص
+  let pts = diagnosisState.currentValue;
+  if (ap && ap.type === 'red') {
+    pts = 0;
+    showToast('🟥 الكارت الأحمر — تم إلغاء النقاط!', 'var(--card-red)');
+    flashScreen('var(--card-red)');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, 'var(--card-red)', 25);
+  } else if (ap && ap.type === 'yellow') {
+    pts = Math.floor(pts / 2);
+    showToast(`🟨 كارت أصفر — ${pts} نقطة فقط`, 'var(--card-yellow)');
+  }
+
+  if (pts > 0) {
+    state.scores[team] += pts;
+    state.playerScores = state.playerScores || {};
+    state.playerAnswers = state.playerAnswers || {};
+    state.playerScores[winner.playerName] = (state.playerScores[winner.playerName] || 0) + pts;
+    state.playerAnswers[winner.playerName] = (state.playerAnswers[winner.playerName] || 0) + 1;
+    SFX.play('score');
+    flashScreen(team===1?'var(--team1)':'var(--team2)');
+    showToast(`✅ ${matchedAnswer} — ${winner.playerName} +${pts} نقطة`, team===1?'var(--team1)':'var(--team2)');
+  } else if (!(ap && ap.type === 'red')) {
+    state.playerAnswers = state.playerAnswers || {};
+    state.playerAnswers[winner.playerName] = (state.playerAnswers[winner.playerName] || 0) + 1;
+  }
 
   document.getElementById(`score-team${team}`).textContent = state.scores[team];
   animateScoreEl(team);
   updateMiniScore(team);
-  SFX.play('score');
-  flashScreen(team===1?'var(--team1)':'var(--team2)');
 
   if (btn) markBtnAnswered(btn, team, winner.playerName);
 
@@ -6682,10 +6737,10 @@ function confirmDiagnosisScore() {
   const key = `${cq.catIndex}-${cq.qIndex}`;
   state.questionAnswers[key] = { team, playerName: winner.playerName, pts };
 
-  showToast(`✅ ${matchedAnswer} — ${winner.playerName} +${pts} نقطة`, team===1?'var(--team1)':'var(--team2)');
-
   state.currentTurn = team === 1 ? 2 : 1;
-  if (state.activePower && state.activePower.type === 'hole' && team === state.activePower.team) {
+
+  // الحفرة: تخصم من الخصم لو أجاب الفريق الصح
+  if (ap && ap.type === 'hole' && team === ap.team && pts > 0) {
     const otherTeam = team === 1 ? 2 : 1;
     const deduct = diagnosisState.isDouble ? diagnosisState.q.points * 2 : diagnosisState.q.points;
     state.scores[otherTeam] = (state.scores[otherTeam] || 0) - deduct;
@@ -6697,6 +6752,9 @@ function confirmDiagnosisScore() {
     showToast(`🕳️ الحفرة — خُصم ${deduct} من ${state.teams[otherTeam].name}`, 'var(--hole)');
   }
 
+  document.getElementById('score-team1').textContent = state.scores[1];
+  document.getElementById('score-team2').textContent = state.scores[2];
+
   state.activePower = null;
   state.mutedPlayer = null;
   state.dictatorPending = null;
@@ -6704,6 +6762,7 @@ function confirmDiagnosisScore() {
   diagnosisState.awaitingPlayerSelection = false;
   diagnosisState.pendingMatchedAnswer = '';
 
+  document.getElementById('answer-section').classList.remove('visible');
   document.getElementById('scoring-section').classList.remove('visible');
   document.getElementById('q-modal').classList.remove('open');
   const redPowers = document.getElementById('powers-red');
@@ -6736,7 +6795,17 @@ function finishDiagnosisRound(correct, forcedNoPoints = false, matchedAnswer = '
     openDiagnosisWinnerSelection(matchedAnswer || q.a || '');
     return;
   } else {
-    showToast(`❌ انتهت الحالة — الإجابة: ${q.a}`, 'var(--accent2)');
+    const res = document.getElementById('diagnosis-result');
+    if (res) {
+      res.className = 'diagnosis-result shown bad';
+      res.innerHTML = '\u274C \u0627\u0646\u062A\u0647\u062A \u0627\u0644\u062D\u0627\u0644\u0629 \u2014 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629: <strong style="color:var(--accent3);font-size:17px;">' + (q.a||'') + '</strong>';
+    }
+    const diagStartBtn = document.getElementById('diagnosis-start-btn');
+    const diagGuessInput = document.getElementById('diagnosis-guess-input');
+    const diagGuessBtn2 = document.getElementById('diagnosis-guess-btn');
+    if (diagStartBtn) diagStartBtn.style.display = 'none';
+    if (diagGuessInput) diagGuessInput.disabled = true;
+    if (diagGuessBtn2) diagGuessBtn2.disabled = true;
     if (btn) markBtnNobody(btn);
   }
   state.gameData[cq.catIndex].questions[cq.qIndex].isDone = true;
@@ -6746,11 +6815,12 @@ function finishDiagnosisRound(correct, forcedNoPoints = false, matchedAnswer = '
   state.activePower = null; state.mutedPlayer = null; state.dictatorPending = null; diagnosisState.active = false;
   diagnosisState.awaitingPlayerSelection = false;
   diagnosisState.pendingMatchedAnswer = '';
-  const diagnosisUi3 = document.getElementById('diagnosis-ui');
-  diagnosisUi3.classList.remove('shown');
-  diagnosisUi3.style.display = 'none';
-  document.getElementById('q-modal').classList.remove('open');
-  saveGameState(); updateTurnIndicator(); updatePowerBanners(); checkGameOver();
+  setTimeout(() => {
+    const diagnosisUi3 = document.getElementById('diagnosis-ui');
+    if (diagnosisUi3) { diagnosisUi3.classList.remove('shown'); diagnosisUi3.style.display = 'none'; }
+    document.getElementById('q-modal').classList.remove('open');
+    saveGameState(); updateTurnIndicator(); updatePowerBanners(); checkGameOver();
+  }, 2500);
 }
 
 // دالة التحكيم الذكية عبر Gemini AI
