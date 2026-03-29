@@ -1,0 +1,698 @@
+{
+  "category": "شخصيات أيقونية - الجزء الثاني",
+  "questions": [
+    {
+      "points": 200,
+      "desc": "سعد زغلول",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/ModernEgypt%2C_Saad_Zaghloul%2C_BAP_14785.jpg",
+      "q": "من هو؟",
+      "a": "سعد زغلول"
+    },
+    {
+      "points": 200,
+      "desc": "طه حسين",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Taha_Hussein.jpg",
+      "q": "من هو؟",
+      "a": "طه حسين"
+    },
+    {
+      "points": 200,
+      "desc": "جمال عبد الناصر",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Nasser_in_1969.jpg",
+      "q": "من هو؟",
+      "a": "جمال عبد الناصر"
+    },
+    {
+      "points": 200,
+      "desc": "أنور السادات",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sadat_1.jpg",
+      "q": "من هو؟",
+      "a": "أنور السادات"
+    },
+    {
+      "points": 200,
+      "desc": "أحمد زويل",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Ahmed_Zewail_HD2009_Othmer_Gold_Medal_portrait.JPG",
+      "q": "من هو؟",
+      "a": "أحمد زويل"
+    },
+    {
+      "points": 200,
+      "desc": "مجدي يعقوب",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/M_Yacoub.JPG",
+      "q": "من هو؟",
+      "a": "مجدي يعقوب"
+    },
+    {
+      "points": 200,
+      "desc": "مارتن لوثر كينغ",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Martin_Luther_King%2C_Jr..jpg",
+      "q": "من هو؟",
+      "a": "مارتن لوثر كينغ"
+    },
+    {
+      "points": 200,
+      "desc": "ويليام شكسبير",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Shakespeare.jpg",
+      "q": "من هو؟",
+      "a": "ويليام شكسبير"
+    },
+    {
+      "points": 200,
+      "desc": "تشارلي تشابلن",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/Charlie_Chaplin_portrait_Getty_1739411952.jpg",
+      "q": "من هو؟",
+      "a": "تشارلي تشابلن"
+    },
+    {
+      "points": 200,
+      "desc": "بيليه",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Pele_con_brasil.jpg",
+      "q": "من هو؟",
+      "a": "بيليه"
+    },
+    {
+      "points": 200,
+      "desc": "دييغو مارادونا",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Maradona-Mundial_86_con_la_copa.JPG",
+      "q": "من هو؟",
+      "a": "دييغو مارادونا"
+    },
+    {
+      "points": 200,
+      "desc": "برايان كرانستون",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Bryan_Cranston_by_Gage_Skidmore.jpg",
+      "q": "من هو؟",
+      "a": "برايان كرانستون"
+    },
+    {
+      "points": 200,
+      "desc": "رامي مالك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Rami_Malek_in_2015_%282%29_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "رامي مالك"
+    },
+    {
+      "points": 200,
+      "desc": "أنتوني هوبكنز",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Anthony_Hopkins_Red_Sea_Festival_2025_Portrait.jpg",
+      "q": "من هو؟",
+      "a": "أنتوني هوبكنز"
+    },
+    {
+      "points": 200,
+      "desc": "بوب أودينكيرك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Bob_Odenkirk_at_53rd_Saturn_Awards_2026.jpg",
+      "q": "من هو؟",
+      "a": "بوب أودينكيرك"
+    },
+    {
+      "points": 200,
+      "desc": "توم هانكس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/39/TomHanksPrincEdw031223_%2811_of_41%29_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "توم هانكس"
+    },
+    {
+      "points": 200,
+      "desc": "أودري هيبورن",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Audrey_Hepburn_in_1966.jpg",
+      "q": "من هي؟",
+      "a": "أودري هيبورن"
+    },
+    {
+      "points": 200,
+      "desc": "إليزابيث الثانية",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Queen_Elizabeth_II_official_portrait_for_1959_tour_%28retouched%29_%28cropped%29_%283-to-4_aspect_ratio%29.jpg",
+      "q": "من هي؟",
+      "a": "الملكة إليزابيث الثانية"
+    },
+    {
+      "points": 200,
+      "desc": "محمود درويش",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/MahmoudDarwish.jpg",
+      "q": "من هو؟",
+      "a": "محمود درويش"
+    },
+    {
+      "points": 200,
+      "desc": "نزار قباني",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Nizar_qabbani_01.jpg",
+      "q": "من هو؟",
+      "a": "نزار قباني"
+    },
+    {
+      "points": 200,
+      "desc": "فيروز (مغنية)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/14/Fairuz_1971.jpg",
+      "q": "من هي؟",
+      "a": "فيروز"
+    },
+    {
+      "points": 200,
+      "desc": "عبد الحليم حافظ",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Abdel_Halim_Hafez.jpg",
+      "q": "من هو؟",
+      "a": "عبد الحليم حافظ"
+    },
+    {
+      "points": 200,
+      "desc": "محمد عبد الوهاب",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Abdel_wahab.jpg",
+      "q": "من هو؟",
+      "a": "محمد عبد الوهاب"
+    },
+    {
+      "points": 200,
+      "desc": "بوب مارلي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Bob_Marley_1976_press_photo.jpg",
+      "q": "من هو؟",
+      "a": "بوب مارلي"
+    },
+    {
+      "points": 200,
+      "desc": "إلفيس بريسلي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Elvis_Presley_promoting_Jailhouse_Rock.jpg",
+      "q": "من هو؟",
+      "a": "إلفيس بريسلي"
+    },
+    {
+      "points": 200,
+      "desc": "مورغان فريمان",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Morgan_Freeman_at_The_Pentagon_on_2_August_2023_-_230802-D-PM193-3363_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "مورغان فريمان"
+    },
+    {
+      "points": 200,
+      "desc": "روبرت دي نيرو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Robert_de_Niro-9568.jpg",
+      "q": "من هو؟",
+      "a": "روبرت دي نيرو"
+    },
+    {
+      "points": 200,
+      "desc": "آل باتشينو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Al_Pacino.jpg",
+      "q": "من هو؟",
+      "a": "آل باتشينو"
+    },
+    {
+      "points": 200,
+      "desc": "سيلفستر ستالون",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Sylvester_Stallone_Cannes_2019.jpg",
+      "q": "من هو؟",
+      "a": "سيلفستر ستالون"
+    },
+    {
+      "points": 200,
+      "desc": "مايك تايسون",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Mike_Tyson_Photo_Op_GalaxyCon_Austin_2023.jpg",
+      "q": "من هو؟",
+      "a": "مايك تايسون"
+    },
+    {
+      "points": 200,
+      "desc": "بروس ويليس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Bruce_Willis_by_Gage_Skidmore_3.jpg",
+      "q": "من هو؟",
+      "a": "بروس ويليس"
+    },
+    {
+      "points": 200,
+      "desc": "كيانو ريفز",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Keanu_Reeves_LanaDRPrimavera_310524_%2822_of_147%29_%2853765066346%29_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "كيانو ريفز"
+    },
+    {
+      "points": 200,
+      "desc": "جاك نيكلسون",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Jack_Nicholson_-_1976_%28new%29.jpg",
+      "q": "من هو؟",
+      "a": "جاك نيكلسون"
+    },
+    {
+      "points": 400,
+      "desc": "أبو بكر الرازي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Portrait_of_Rhazes_%28al-Razi%29_%28AD_865_-_925%29_Wellcome_L0005053_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "أبو بكر الرازي"
+    },
+    {
+      "points": 400,
+      "desc": "ابن النفيس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Ibn_Al_Nafis_statue.jpg",
+      "q": "من هو؟",
+      "a": "ابن النفيس"
+    },
+    {
+      "points": 400,
+      "desc": "ألكسندر فلمنج",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Synthetic_Production_of_Penicillin_TR1468.jpg",
+      "q": "من هو؟",
+      "a": "ألكسندر فلمنج"
+    },
+    {
+      "points": 400,
+      "desc": "روبرت كوخ",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/Robert_Koch.jpg",
+      "q": "من هو؟",
+      "a": "روبرت كوخ"
+    },
+    {
+      "points": 400,
+      "desc": "ساتوشي ناكاموتو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Bust_of_Satoshi_Nakamoto_in_Budapest.jpg",
+      "q": "من هو؟",
+      "a": "ساتوشي ناكاموتو"
+    },
+    {
+      "points": 400,
+      "desc": "ألبير كامو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/08/Albert_Camus%2C_gagnant_de_prix_Nobel%2C_portrait_en_buste%2C_pos%C3%A9_au_bureau%2C_faisant_face_%C3%A0_gauche%2C_cigarette_de_tabagisme.jpg",
+      "q": "من هو؟",
+      "a": "ألبير كامو"
+    },
+    {
+      "points": 400,
+      "desc": "هارون الرشيد",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/H%C4%81r%C5%ABn_al-Rash%C4%ABd.png",
+      "q": "من هو؟",
+      "a": "هارون الرشيد"
+    },
+    {
+      "points": 400,
+      "desc": "ليوناردو دا فينشي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Leonardo_self.jpg",
+      "q": "من هو؟",
+      "a": "ليوناردو دا فينشي"
+    },
+    {
+      "points": 400,
+      "desc": "ليو تولستوي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/be/Leo_Tolstoy_1908_Portrait_%283x4_cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "ليو تولستوي"
+    },
+    {
+      "points": 400,
+      "desc": "سيمون بوليفار",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Sim%C3%B3n_Bol%C3%ADvar_by_Acevedo_Bernal%2C_1922.jpg",
+      "q": "من هو؟",
+      "a": "سيمون بوليفار"
+    },
+    {
+      "points": 400,
+      "desc": "روزا باركس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Rosa_Parks_1997.jpg",
+      "q": "من هي؟",
+      "a": "روزا باركس"
+    },
+    {
+      "points": 400,
+      "desc": "سقراط",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg",
+      "q": "من هو؟",
+      "a": "سقراط"
+    },
+    {
+      "points": 400,
+      "desc": "يوليوس قيصر",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "يوليوس قيصر"
+    },
+    {
+      "points": 400,
+      "desc": "الإدريسي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/TabulaRogeriana.jpg",
+      "q": "من هو؟",
+      "a": "الإدريسي"
+    },
+    {
+      "points": 400,
+      "desc": "أفلاطون",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Platon-_Samir_Terkih.jpg",
+      "q": "من هو؟",
+      "a": "أفلاطون"
+    },
+    {
+      "points": 400,
+      "desc": "أرسطو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg",
+      "q": "من هو؟",
+      "a": "أرسطو"
+    },
+    {
+      "points": 400,
+      "desc": "ألكسندر غراهام بيل",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Alexander_Graham_Bell.jpg",
+      "q": "من هو؟",
+      "a": "ألكسندر غراهام بيل"
+    },
+    {
+      "points": 400,
+      "desc": "أورفيل رايت",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Orville_Wright.jpg",
+      "q": "من هو؟",
+      "a": "أورفيل رايت (الأخوان رايت)"
+    },
+    {
+      "points": 400,
+      "desc": "فيثاغورس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg",
+      "q": "من هو؟",
+      "a": "فيثاغورس"
+    },
+    {
+      "points": 400,
+      "desc": "أرخميدس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Retrato_de_un_erudito_%28%C2%BFArqu%C3%ADmedes%3F%29%2C_por_Domenico_Fetti.jpg",
+      "q": "من هو؟",
+      "a": "أرخميدس"
+    },
+    {
+      "points": 400,
+      "desc": "أبراهام لينكون",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+      "q": "من هو؟",
+      "a": "أبراهام لينكون"
+    },
+    {
+      "points": 400,
+      "desc": "جون كينيدي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/John_F._Kennedy%2C_White_House_color_photo_portrait.jpg",
+      "q": "من هو؟",
+      "a": "جون كينيدي"
+    },
+    {
+      "points": 400,
+      "desc": "كارل ماركس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored_%26_Adjusted_%283x4_cropped_b%29.png",
+      "q": "من هو؟",
+      "a": "كارل ماركس"
+    },
+    {
+      "points": 400,
+      "desc": "فيكتور هوغو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg",
+      "q": "من هو؟",
+      "a": "فيكتور هوغو"
+    },
+    {
+      "points": 400,
+      "desc": "تشارلز ديكنز",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Dickens_Gurney_head.jpg",
+      "q": "من هو؟",
+      "a": "تشارلز ديكنز"
+    },
+    {
+      "points": 400,
+      "desc": "دانتي أليغييري",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Portrait_de_Dante.jpg",
+      "q": "من هو؟",
+      "a": "دانتي أليغييري"
+    },
+    {
+      "points": 400,
+      "desc": "غابرييل غارثيا ماركيز",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Gabriel_Garcia_Marquez.jpg",
+      "q": "من هو؟",
+      "a": "غابرييل غارثيا ماركيز"
+    },
+    {
+      "points": 400,
+      "desc": "أنطوان دو سانت إكزوبيري",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/11exupery-inline1-500_%28cropped%29.jpg",
+      "q": "من هو؟",
+      "a": "أنطوان دو سانت إكزوبيري"
+    },
+    {
+      "points": 400,
+      "desc": "جان دارك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Joan_of_Arc_miniature_graded.jpg",
+      "q": "من هي؟",
+      "a": "جان دارك"
+    },
+    {
+      "points": 400,
+      "desc": "جيمس كوك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Captainjamescookportrait.jpg",
+      "q": "من هو؟",
+      "a": "جيمس كوك"
+    },
+    {
+      "points": 400,
+      "desc": "كريستوفر كولومبوس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ridolfo_del_Ghirlandaio_-_Ritratto_di_Cristoforo_Colombo_%281520%29.jpg",
+      "q": "من هو؟",
+      "a": "كريستوفر كولومبوس"
+    },
+    {
+      "points": 400,
+      "desc": "ماركو بولو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Marco_Polo_portrait.jpg",
+      "q": "من هو؟",
+      "a": "ماركو بولو"
+    },
+    {
+      "points": 400,
+      "desc": "ألكسندر بوشكين",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Orest_Kiprensky_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%BF%D0%BE%D1%8D%D1%82%D0%B0_%D0%90.%D0%A1.%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0_-_Google_Art_Project.jpg",
+      "q": "من هو؟",
+      "a": "ألكسندر بوشكين"
+    },
+    {
+      "points": 600,
+      "desc": "محمد علي باشا",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/ModernEgypt%2C_Muhammad_Ali_by_Auguste_Couder%2C_BAP_17996.jpg",
+      "q": "من هو؟ (هينت: مؤسس مصر الحديثة)",
+      "a": "محمد علي باشا"
+    },
+    {
+      "points": 600,
+      "desc": "سيف الدين قطز",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/%D8%B5%D9%88%D8%B1%D8%A9_%D8%AA%D9%85%D8%AB%D8%A7%D9%84_%D8%B3%D9%8A%D9%81_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D9%82%D8%B7%D8%B2_crop.jpg",
+      "q": "من هو؟ (هينت: قائد معركة عين جالوت)",
+      "a": "سيف الدين قطز"
+    },
+    {
+      "points": 600,
+      "desc": "الظاهر بيبرس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/%D8%B1%D8%B3%D9%85_%D8%A7%D9%84%D8%B8%D8%A7%D9%87%D8%B1_%D8%A8%D9%8A%D8%A8%D8%B1%D8%B3.png",
+      "q": "من هو؟ (هينت: من أبرز سلاطين المماليك)",
+      "a": "الظاهر بيبرس"
+    },
+    {
+      "points": 600,
+      "desc": "عز الدين أيبك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Silver_dirham_of_Aybak.jpg",
+      "q": "من هو؟ (هينت: أول سلاطين المماليك المعزية)",
+      "a": "عز الدين أيبك"
+    },
+    {
+      "points": 600,
+      "desc": "شجرة الدر",
+      "image": "https://i.ibb.co/KjV1wn5W/Screenshot-2026-03-29-132206.jpg",
+      "q": "من هي؟ (هينت: سلطانة مصرية من أصل خوارزمي)",
+      "a": "شجرة الدر"
+    },
+    {
+      "points": 600,
+      "desc": "رينيه ديكارت",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+      "q": "من هو؟ (هينت: صاحب مقولة أنا أفكر إذن أنا موجود)",
+      "a": "رينيه ديكارت"
+    },
+    {
+      "points": 600,
+      "desc": "إيمانويل كانط",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Immanuel_Kant_-_Gemaelde_2.jpg",
+      "q": "من هو؟ (هينت: فيلسوف ألماني، صاحب نقد العقل الخالص)",
+      "a": "إيمانويل كانط"
+    },
+    {
+      "points": 600,
+      "desc": "آرثر شوبنهاور",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Arthur_Schopenhauer_by_J_Sch%C3%A4fer%2C_1859b.jpg",
+      "q": "من هو؟ (هينت: فيلسوف التشاؤم)",
+      "a": "آرثر شوبنهاور"
+    },
+    {
+      "points": 600,
+      "desc": "ديفيد هيوم",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/David_Hume_Ramsay.jpg",
+      "q": "من هو؟ (هينت: فيلسوف تجريبي اسكتلندي)",
+      "a": "ديفيد هيوم"
+    },
+    {
+      "points": 600,
+      "desc": "كارل يونغ",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/CGJung.jpg",
+      "q": "من هو؟ (هينت: مؤسس علم النفس التحليلي)",
+      "a": "كارل يونغ"
+    },
+    {
+      "points": 600,
+      "desc": "ماكس بلانك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Max_Planck.png",
+      "q": "من هو؟ (هينت: مؤسس نظرية الكم)",
+      "a": "ماكس بلانك"
+    },
+    {
+      "points": 600,
+      "desc": "إرفين شرودنغر",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Erwin_Schr%C3%B6dinger_-_Narodowe_Archiwum_Cyfrowe_%281-E-939%29.jpg",
+      "q": "من هو؟ (هينت: عالم فيزياء اشتهر بتجربة القطة الذهنية)",
+      "a": "إرفين شرودنغر"
+    },
+    {
+      "points": 600,
+      "desc": "فيرنر هايزنبيرغ",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Bundesarchiv_Bild183-R57262%2C_Werner_Heisenberg.jpg",
+      "q": "من هو؟ (هينت: صاحب مبدأ عدم اليقين في ميكانيكا الكم)",
+      "a": "فيرنر هايزنبيرغ"
+    },
+    {
+      "points": 600,
+      "desc": "جون لوك",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/John_Locke_by_Herman_Verelst.png",
+      "q": "من هو؟ (هينت: فيلسوف إنجليزي ومن رواد التنوير)",
+      "a": "جون لوك"
+    },
+    {
+      "points": 600,
+      "desc": "جان جاك روسو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jean-Jacques_Rousseau_%28painted_portrait%29.jpg",
+      "q": "من هو؟ (هينت: صاحب كتاب العقد الاجتماعي)",
+      "a": "جان جاك روسو"
+    },
+    {
+      "points": 600,
+      "desc": "عباس محمود العقاد",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Abbas_Mahmud_al-Aqqad.jpg",
+      "q": "من هو؟ (هينت: أديب مصري وصاحب العبقريات)",
+      "a": "عباس محمود العقاد"
+    },
+    {
+      "points": 600,
+      "desc": "مصطفى صادق الرافعي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Moustafa_El_Rafey.jpg",
+      "q": "من هو؟ (هينت: كاتب وحي القلم)",
+      "a": "مصطفى صادق الرافعي"
+    },
+    {
+      "points": 600,
+      "desc": "إميل دوركايم",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/%C3%89mile_Durkheim.jpg",
+      "q": "من هو؟ (هينت: أحد مؤسسي علم الاجتماع الحديث)",
+      "a": "إميل دوركايم"
+    },
+    {
+      "points": 600,
+      "desc": "ماكس فيبر",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Max_Weber_in_1918.png",
+      "q": "من هو؟ (هينت: عالم اجتماع ألماني وصاحب الأخلاق البروتستانتية)",
+      "a": "ماكس فيبر"
+    },
+    {
+      "points": 600,
+      "desc": "الفارابي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/%D8%B5%D9%88%D8%B1%D8%A9_%D9%82%D8%AF%D9%8A%D9%85%D8%A9_%D9%84%D9%84%D9%81%D8%A7%D8%B1%D8%A7%D8%A8%D9%8A.jpg",
+      "q": "من هو؟ (هينت: لُقب بالمعلم الثاني)",
+      "a": "الفارابي"
+    },
+    {
+      "points": 600,
+      "desc": "يعقوب بن إسحاق الكندي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/39/Al-Kindi_Portrait.jpg",
+      "q": "من هو؟ (هينت: فيلسوف العرب)",
+      "a": "الكندي"
+    },
+    {
+      "points": 600,
+      "desc": "البيروني",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Biruni-russian.jpg",
+      "q": "من هو؟ (هينت: عالم موسوعي، كتب تحقيق ما للهند من مقولة)",
+      "a": "البيروني"
+    },
+    {
+      "points": 600,
+      "desc": "الحلاج",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Hallaj.jpg",
+      "q": "من هو؟ (هينت: شاعر ومتصوف قُتل في بغداد)",
+      "a": "الحلاج"
+    },
+    {
+      "points": 600,
+      "desc": "جلال الدين الرومي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_%28cropped%29.jpg",
+      "q": "من هو؟ (هينت: شاعر وصوفي صاحب المثنوي)",
+      "a": "جلال الدين الرومي"
+    },
+    {
+      "points": 600,
+      "desc": "عمر الخيام",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Omar_Khayyam2.JPG",
+      "q": "من هو؟ (هينت: شاعر ورياضياتي صاحب الرباعيات)",
+      "a": "عمر الخيام"
+    },
+    {
+      "points": 600,
+      "desc": "المتنبي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Al-Mutanabbi_by_Kahlil_Gibran.png",
+      "q": "من هو؟ (هينت: مالئ الدنيا وشاغل الناس)",
+      "a": "المتنبي"
+    },
+    {
+      "points": 600,
+      "desc": "أبو نواس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Abu_Nuwas.jpg",
+      "q": "من هو؟ (هينت: شاعر عباسي اشتهر بالخمريات)",
+      "a": "أبو نواس"
+    },
+    {
+      "points": 600,
+      "desc": "امرؤ القيس",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Imru_al-Qays.png",
+      "q": "من هو؟ (هينت: الملك الضليل وصاحب إحدى المعلقات)",
+      "a": "امرؤ القيس"
+    },
+    {
+      "points": 600,
+      "desc": "موسى بن نصير",
+      "image": "https://i.ibb.co/RTQpPK8c/Screenshot-2026-03-29-131947.jpg",
+      "q": "من هو؟ (هينت: قائد عسكري أموي فتح الأندلس مع طارق بن زياد)",
+      "a": "موسى بن نصير"
+    },
+    {
+      "points": 600,
+      "desc": "نور الدين زنكي",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Nur_ad-Din_Zangi2.jpg",
+      "q": "من هو؟ (هينت: قائد مسلم مهد الطريق لصلاح الدين)",
+      "a": "نور الدين زنكي"
+    },
+    {
+      "points": 600,
+      "desc": "يوهانس كبلر",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/JKepler.jpg",
+      "q": "من هو؟ (هينت: واضع قوانين حركة الكواكب)",
+      "a": "يوهانس كبلر"
+    },
+    {
+      "points": 600,
+      "desc": "توما الأكويني",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e3/St-thomas-aquinas.jpg",
+      "q": "من هو؟ (هينت: قسيس وفيلسوف لاهوتي شهير)",
+      "a": "توماس الأكويني"
+    },
+    {
+      "points": 600,
+      "desc": "ميشيل فوكو",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Photo_of_Michel_Foucault_on_1970_dustjacket_of_The_Order_of_Things.jpg",
+      "q": "من هو؟ (هينت: فيلسوف فرنسي درس علاقة السلطة بالمعرفة)",
+      "a": "ميشيل فوكو"
+    }
+  ]
+}
