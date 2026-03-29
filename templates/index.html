@@ -2011,24 +2011,167 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 
 <!-- GUIDE PAGE -->
 <div id="guide-page" class="page">
-  <div style="max-width:900px;margin:0 auto;padding:20px;">
+  <div style="max-width:900px;margin:0 auto;padding:20px 16px 40px;">
     <button class="btn-back" onclick="closeGuide()">← رجوع</button>
+
     <div class="guide-header">
-      <h2>📖 دليل الخواص</h2>
-      <p style="color:var(--text-dim);margin-top:8px;">كل فريق بياخد ٣ خواص عشوائية في بداية كل جيم</p>
+      <h2>📖 دليل اللاعب</h2>
+      <p style="color:var(--text-dim);margin-top:8px;font-size:14px;">كل اللي محتاج تعرفه عشان تلعب وتكسب</p>
     </div>
-    <div class="guide-grid" id="guide-cards-container"></div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;">
-      <h3 style="color:var(--gold);margin-bottom:12px;font-size:16px;">💡 قواعد عامة</h3>
-      <p style="color:var(--text-dim);font-size:13px;line-height:1.8;">
-        • كل فريق يلعب بـ ٣ خواص فقط طول الجيم<br>
-        • الخواصة بتنحرق بعد ما تستخدمها مرة واحدة<br>
-        • مينفعش تشغّل خاصيتين في نفس الوقت<br>
-        • الدرع بيحمي فريقك من أي خاصية خارجية في السؤال الجاي<br>
-        • الديكتاتور بيخلّيك تختار السؤال للخصم في دوره الجاي<br>
-        • الكاتم بيمنع لاعب معين من إضافة نقاطه لفريقه في السؤال ده
-      </p>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 1 — طريقة اللعب
+    ══════════════════════════════════════════ -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:4px;height:24px;background:linear-gradient(180deg,var(--accent),var(--accent2));border-radius:4px;"></div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--text);">🎮 طريقة اللعب من الأول للآخر</h3>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <!-- Step 1 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">1</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">إنشاء الفريقين وتسجيل اللاعبين</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">كل فريق بيسجل اسمه وأسماء لاعبيه. لازم فريق واحد على الأقل يكون فيه لاعب. أسماء اللاعبين بتظهر وقت تسجيل الإجابات عشان تعرف مين أجاب صح.</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">2</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">اختيار الكاتيجوريز</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">بتختار <strong style="color:var(--accent);">٦ كاتيجوريز بالظبط</strong> من القائمة المتاحة. كل كاتيجوري فيها ٣ أسئلة: <span style="color:#4f8ef7;">٢٠٠</span> | <span style="color:#00d4aa;">٤٠٠</span> | <span style="color:#ffd700;">٦٠٠</span> نقطة. الكاتيجوريز اللي مكتوب جنبها <span style="color:#ef4444;">لا يوجد أسئلة</span> مش متاحة.</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">3</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">توزيع الخواص</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">بعد اختيار الكاتيجوريز، كل فريق بياخد <strong style="color:var(--accent);">٤ خواص عشوائية</strong> — مضمون خاصية هجوم واحدة على الأقل وخاصية دفاع/هجوم ذاتي واحدة. في احتمال ٥٠٪ يجي فيها خاصية نهاية جيم (رهان أو عجلة). الخواص بتتكشف للفريقين مع بعض في البداية.</div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">4</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">سير اللعبة — البورد</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">الفريقان بيتبادلان الأدوار. صاحب الدور بيختار كاتيجوري ونقطة، بعدين <strong style="color:var(--text);">بيضغط ابدأ الوقت</strong> وعنده <strong style="color:#ef4444;">٦٠ ثانية</strong> يجاوب. بعد الإجابة، المدير بيضغط صح أو غلط ويختار اللاعب اللي أجاب — أو ما حدش أجاب. الدور بيعدّي للفريق التاني.</div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">5</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">السؤال المضاعف ⚡</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">سؤال واحد عشوائي في البورد بيكون <strong style="color:#ffd700;">مضاعف النقاط</strong> — مش هتعرف أيه السؤال ده غير لما تفتحه. نقاطه بتتضاعف تلقائياً سواء فزت أو الخاصية أثّرت عليه.</div>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">6</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">فرصة الفريق التاني</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">لو صاحب الدور ما أجابش أو أجاب غلط، بيظهر زرار <strong style="color:var(--text);">فرصة الفريق الثاني</strong> — الفريق التاني عنده <strong style="color:#ef4444;">١٠ ثواني فقط</strong> يجاوب. لو صح، ياخد النقاط. لو غلط أو الوقت خلص، ما حدش ياخد.</div>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+          <div style="background:linear-gradient(135deg,var(--accent),#8b83ff);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;">7</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">نهاية البورد — الخواص الأخيرة</div>
+            <div style="color:var(--text-dim);font-size:13px;line-height:1.7;">لما كل الأسئلة تتجاوب أو الوقت يخلص، اللعبة بتنتهي ويظهر الفائز. لو أي فريق عنده <strong style="color:#ec4899;">رهان أخير 💸</strong> أو <strong style="color:#f59e0b;">عجلة المصير 🎡</strong>، بتتفعّل في آخر اللعبة قبل النتيجة النهائية.</div>
+          </div>
+        </div>
+
+      </div>
     </div>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 2 — أنواع الأسئلة
+    ══════════════════════════════════════════ -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:4px;height:24px;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:4px;"></div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--text);">❓ أنواع الأسئلة</h3>
+      </div>
+      <div class="guide-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+
+        <div class="guide-card" style="border-top-color:#6c63ff;">
+          <div class="guide-card-header"><span class="guide-card-icon">📝</span><span class="guide-card-name" style="color:#6c63ff;">سؤال عادي</span></div>
+          <div class="guide-card-desc">سؤال نصي أو بصوري — بتقرأه وتجاوب شفهياً. المدير بيضغط صح أو غلط بعد الإجابة.</div>
+        </div>
+
+        <div class="guide-card" style="border-top-color:#00d4aa;">
+          <div class="guide-card-header"><span class="guide-card-icon">🌍</span><span class="guide-card-name" style="color:#00d4aa;">خريطة الجلوب</span></div>
+          <div class="guide-card-desc">بتحط بينك على خريطة العالم المكان الصح — كل ما كنت أقرب، كل ما أخدت نقاط أكتر. النقاط بتتحسب حسب المسافة.</div>
+        </div>
+
+        <div class="guide-card" style="border-top-color:#f97316;">
+          <div class="guide-card-header"><span class="guide-card-icon">⚽</span><span class="guide-card-name" style="color:#f97316;">خريطة الأهداف</span></div>
+          <div class="guide-card-desc">بتحدد مكان الهدف على الملعب — في أي زاوية أو موضع من المرمى دخل الهدف.</div>
+        </div>
+
+        <div class="guide-card" style="border-top-color:#ffd700;">
+          <div class="guide-card-header"><span class="guide-card-icon">🏆</span><span class="guide-card-name" style="color:#ffd700;">التشكيلات</span></div>
+          <div class="guide-card-desc">الفريقان بيتبادلان تخمين لاعبي تشكيلة مباراة تاريخية. كل إجابة صح = ١٠٠ نقطة. الغلط بيخصم سترايك (❤️). ٥ سترايكات = خروج. لا تعمل معها خواص.</div>
+        </div>
+
+        <div class="guide-card" style="border-top-color:#a855f7;">
+          <div class="guide-card-header"><span class="guide-card-icon">🔢</span><span class="guide-card-name" style="color:#a855f7;">رقم القميص</span></div>
+          <div class="guide-card-desc">بتتخمن رقم القميص بتاع لاعب معين في فريق ومرحلة محددة — هتختار الرقم من ١ لـ ٩٩.</div>
+        </div>
+
+        <div class="guide-card" style="border-top-color:#22d3ee;">
+          <div class="guide-card-header"><span class="guide-card-icon">📊</span><span class="guide-card-name" style="color:#22d3ee;">ترتيب الأحداث</span></div>
+          <div class="guide-card-desc">بترتب أحداث أو لاعبين أو مباريات من الأقدم للأحدث أو حسب معيار معين. لا تعمل معها القنبلة والدور الإضافي.</div>
+        </div>
+
+        <div class="guide-card" style="border-top-color:#dc2626;">
+          <div class="guide-card-header"><span class="guide-card-icon">🩺</span><span class="guide-card-name" style="color:#dc2626;">الكلو</span></div>
+          <div class="guide-card-desc">سؤال بيتكشف فيه clue بعد clue — كل ما تأخرت في الإجابة، كل ما قلّت النقاط. اجب بسرعة للحصول على الحد الأقصى.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 3 — الخواص
+    ══════════════════════════════════════════ -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <div style="width:4px;height:24px;background:linear-gradient(180deg,#ffd700,#f97316);border-radius:4px;"></div>
+        <h3 style="font-size:18px;font-weight:900;color:var(--text);">⚡ الخواص</h3>
+      </div>
+      <p style="color:var(--text-dim);font-size:13px;margin-bottom:16px;padding-right:14px;">كل فريق بياخد ٤ خواص عشوائية. كل خاصية بتستخدم مرة واحدة بس طول الجيم. مينفعش تشغّل خاصيتين في نفس الوقت.</p>
+      <div class="guide-grid" id="guide-cards-container"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 4 — نصايح
+    ══════════════════════════════════════════ -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px;">
+      <h3 style="color:var(--gold);margin-bottom:14px;font-size:16px;font-weight:900;">💡 نصايح للعب أحسن</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--text-dim);line-height:1.7;">
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>اختار أسئلة النقاط العالية (٦٠٠) في الكاتيجوريز اللي فريقك قوي فيها.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>الكارت الأحمر 🟥 بيتستخدم <strong style="color:var(--text);">بعد</strong> ما الخصم يجاوب صح — امسك نفسك لحد ما يقول الإجابة الصح.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>الكارت الأصفر 🟨 بيتستخدم <strong style="color:var(--text);">قبل</strong> ما الخصم يبدأ وقته — استخدمه في الأسئلة اللي متأكد إنهم عارفينها.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>الدرع 🛡️ بيتفعّل تلقائياً لما الخصم يهاجمك — هتجيلك رسالة، ردّ بسرعة في الـ١٠ ثواني.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>القنبلة 💣 ريسك عالي — استخدمها بس لما تكون متأكد ١٠٠٪ من الإجابة.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>عجلة المصير 🎡 للفريق الخاسر — حتى لو متأخر في النقاط، ممكن تقلب اللعبة آخر لحظة.</span></div>
+        <div style="display:flex;gap:10px;"><span style="color:var(--accent3);font-size:16px;flex-shrink:0;">→</span><span>في التشكيلات، الغلط بيخصم سترايك — إجابة ناقصة ولا غلطانة. خلي بالك.</span></div>
+      </div>
+    </div>
+
     <button class="btn-primary" onclick="closeGuide()">فهمت! 👍</button>
   </div>
 </div>
@@ -6012,19 +6155,84 @@ function clearFogFromBoard() {
 // GUIDE PAGE
 // ============================================================
 const GUIDE_DATA = [
-  { icon:'🕳️', name:'الحفرة',              color:'#8b5cf6', timing:'في دورك', desc:'لو أجبت صح → تاخد نقاطك وتُخصم من الخصم أيضاً. لو أجبت غلط → لا شيء.', risk:'عالي — يضاعف تأثير كل إجابة صح', riskColor:'rgba(139,92,246,.2)' },
-  { icon:'💬', name:'إجابة مرتين',          color:'#00d4aa', timing:'في دورك', desc:'لو أجبت غلط في المرة الأولى تاخد فرصة تانية. لو الثانية صح → تاخد النقاط.', risk:'منخفض — فرصة إضافية بدون عقوبة', riskColor:'rgba(0,212,170,.2)' },
-  { icon:'🟨', name:'كارت أصفر',           color:'#f59e0b', timing:'في دور الخصم (قبل ما يجاوب)', desc:'لو أجاب صح → ياخد نص النقاط بس. لو أجاب غلط → تتخصم منه نص نقاط السؤال. يُستخدم قبل ما الخصم يبدأ وقته.', risk:'متوسط — يقلل مكسب ويزيد خسارة الخصم', riskColor:'rgba(245,158,11,.2)' },
-  { icon:'🟥', name:'كارت أحمر',           color:'#ef4444', timing:'في دور الخصم (بعد ما يجاوب صح)', desc:'يلغي نقاط السؤال كلها — الخصم لا يأخذ أي شيء رغم الإجابة الصحيحة!', risk:'عالي جداً — السلاح الأقوى', riskColor:'rgba(239,68,68,.2)' },
-  { icon:'🤐', name:'الكاتم',              color:'#a855f7', timing:'في دور الخصم', desc:'تختار لاعب معين من الخصم. اسمه يُشطب من قائمة الإجابة في هذا السؤال فقط.', risk:'متوسط — يضرب نقطة قوة الخصم', riskColor:'rgba(168,85,247,.2)' },
-  { icon:'👉', name:'الديكتاتور',          color:'#f97316', timing:'في دور الخصم (قبل ما يختار)', desc:'أنت اللي تختار السؤال للخصم من البورد — ادفعهم لأصعب سؤال في أضعف كاتيجوري!', risk:'إستراتيجي — يحتاج معرفة بنقاط ضعف الخصم', riskColor:'rgba(249,115,22,.2)' },
-  { icon:'🛡️', name:'الدرع',              color:'#22d3ee', timing:'رد فعل (عند تعرضك لهجوم)', desc:'لا يُفعل يدوياً. عندما يهاجمك الخصم بأي خاصية، يظهر تنبيه لمدة ١٠ ثواني. لو وافقت، الدرع يُحرق وخاصية الخصم تنحرق معه في الهواء — لا أحد يستفيد!', risk:'دفاعي قاتل — يحبط خطة الخصم ويصيبه بالصدمة', riskColor:'rgba(34,211,238,.2)' },
-  { icon:'💣', name:'القنبلة',             color:'#ef4444', timing:'في دورك', desc:'صح ✅ → ضعف النقاط. غلط ❌ → تُخصم منك ضعف النقاط! ريسك قاتل.', risk:'خطر جداً — تضاعف في الاتجاهين', riskColor:'rgba(239,68,68,.2)' },
-  { icon:'⚡', name:'الدور الإضافي',      color:'#fbbf24', timing:'في دورك', desc:'صح ✅ → نقاطك + دور مجاني إضافي. غلط ❌ → الدور يروح للخصم عادي.', risk:'متوسط — مكافأة للثقة بالنفس', riskColor:'rgba(251,191,36,.2)' },
-  { icon:'💸', name:'الرهان الأخير',      color:'#ec4899', timing:'بعد انتهاء البورد', desc:'جولة خاصة بسؤال ٦٠٠. كل فريق يراهن (حد أقصى ١٠٠٠) بشكل سري. قد يقلب النتيجة!', risk:'درامي جداً — ممكن يقلب اللعبة', riskColor:'rgba(236,72,153,.2)' },
-  { icon:'⏳', name:'العد التنازلي القاتل',color:'#dc2626', timing:'في دور الخصم (قبل ما يبدأ وقته)', desc:'كل ثانية تعدّي تقلل ١.٦٦٪ من النقاط. في الثانية الأخيرة = صفر نقطة تماماً!', risk:'قاتل — يعاقب التأخير في الإجابة', riskColor:'rgba(220,38,38,.2)' },
-  { icon:'🌫️', name:'ضبابية السؤال',     color:'#64748b', timing:'في دور الخصم', desc:'تخفي قيم النقاط وتخلط ترتيب الأسئلة — الخصم يختار الكاتيجوري بس مش هيعرف بيجيب ٢٠٠ ولا ٦٠٠!', risk:'نفسي — يزيد التوتر والأخطاء', riskColor:'rgba(100,116,139,.2)' },
-  { icon:'🎡', name:'عجلة المصير',        color:'#f59e0b', timing:'بعد انتهاء البورد (للفريق الخاسر فقط)', desc:'٨ جوائز: 🕵️ سرقة لاعب | 📈 زيادة ٣٠٪ | 📉 خصم ٣٠٪ من الفائز | 🥷 هات ٦٠٠ | 🎁 بونص +١٠٠٠ | 💣 قنبلة -١٠٠٠ | 🔥 الأرض المحروقة | 🔀 تبديل الكباتن. لتنفيذ الجائزة لازم تجيب سؤال ٦٠٠ صح!', risk:'مقلب — قد يقلب النتيجة كلياً', riskColor:'rgba(245,158,11,.2)' },
+  {
+    icon:'🕳️', name:'الحفرة', color:'#8b5cf6', timing:'في دورك — قبل ما تبدأ وقتك',
+    desc:'لو أجبت صح → تاخد نقاطك <strong>وتُخصم نفس النقاط من الخصم</strong> كمان. لو أجبت غلط → ما فيش خسارة ولا عقوبة عليك.',
+    risk:'لا تعمل مع التشكيلات والجلوب وترتيب الأحداث والكلو',
+    riskColor:'rgba(139,92,246,.2)'
+  },
+  {
+    icon:'💬', name:'إجابة مرتين', color:'#00d4aa', timing:'في دورك — قبل ما تبدأ وقتك',
+    desc:'لو أجبت غلط في المرة الأولى، الوقت بيكمل وتاخد فرصة تانية. لو الثانية صح → تاخد النقاط عادي. لو الثانية غلط → ما حدش أجاب.',
+    risk:'لا تعمل مع التشكيلات والجلوب وترتيب الأحداث والكلو',
+    riskColor:'rgba(0,212,170,.2)'
+  },
+  {
+    icon:'🟨', name:'كارت أصفر', color:'#f59e0b', timing:'في دور الخصم — قبل ما يبدأ وقته',
+    desc:'لو أجاب صح → ياخد <strong>نص النقاط بس</strong>. لو أجاب غلط → تُخصم منه <strong>نص نقاط السؤال</strong> إضافي. بيتفعّل قبل ما الخصم يضغط ابدأ الوقت.',
+    risk:'مش بيشتغل لو عنده درع 🛡️ — وبينحرق منك حتى لو صدّه',
+    riskColor:'rgba(245,158,11,.2)'
+  },
+  {
+    icon:'🟥', name:'كارت أحمر', color:'#ef4444', timing:'في دور الخصم — بعد ما يجاوب صح',
+    desc:'يلغي نقاط السؤال كلها — الخصم <strong>لا يأخذ أي شيء</strong> رغم الإجابة الصحيحة. بيتفعّل بعد ما تتأكد إن إجابته صح وقبل ما المدير يضغط تأكيد.',
+    risk:'مش بيشتغل لو عنده درع 🛡️ — وبينحرق منك حتى لو صدّه',
+    riskColor:'rgba(239,68,68,.2)'
+  },
+  {
+    icon:'🤐', name:'الكاتم', color:'#a855f7', timing:'في دور الخصم — قبل ما يبدأ وقته',
+    desc:'بتختار لاعب معين من الفريق الخصم. لو اللاعب ده أجاب صح، <strong>اسمه مش هيظهر في قائمة الإجابة</strong> وفريقه مش هياخد النقاط بسببه.',
+    risk:'مش بيشتغل لو عنده درع 🛡️ — ضرب نجم الخصم قبل ما يلعب',
+    riskColor:'rgba(168,85,247,.2)'
+  },
+  {
+    icon:'👉', name:'الديكتاتور', color:'#f97316', timing:'في دور الخصم — قبل ما يختار السؤال',
+    desc:'<strong>أنت اللي تختار السؤال</strong> للخصم من البورد بدل منهم. بيظهرلك البورد وتختار أي سؤال تحب. استخدمه عشان تدفعهم لكاتيجوري ضعفهم أو سؤال صعب.',
+    risk:'مش بيشتغل لو عنده درع 🛡️ — ولا يشتغل مع التشكيلات',
+    riskColor:'rgba(249,115,22,.2)'
+  },
+  {
+    icon:'🛡️', name:'الدرع', color:'#22d3ee', timing:'رد فعل تلقائي — لما الخصم يهاجمك',
+    desc:'<strong>مش بيتفعّل يدوياً.</strong> لما الخصم يستخدم عليك أي خاصية هجومية، هتجيلك رسالة تنبيه فيها عداد ١٠ ثواني. لو ضغطت "تفعيل الدرع"، الدرع بيصدّ الخاصية والخاصيتين بتنحرقوا معاً بدون فايدة لأي حد.',
+    risk:'لازم ترد في الـ١٠ ثواني — لو فاتك التنبيه، الهجوم بينفذ',
+    riskColor:'rgba(34,211,238,.2)'
+  },
+  {
+    icon:'💣', name:'القنبلة', color:'#ef4444', timing:'في دورك — قبل ما تبدأ وقتك',
+    desc:'لو أجبت صح → <strong>ضعف النقاط</strong>. لو أجبت غلط → <strong>تُخصم منك ضعف نقاط السؤال</strong>! ريسك مرتفع جداً — بس لو واثق من إجابتك، المكسب كبير.',
+    risk:'لا تعمل مع التشكيلات والجلوب وترتيب الأحداث والكلو',
+    riskColor:'rgba(239,68,68,.2)'
+  },
+  {
+    icon:'⚡', name:'الدور الإضافي', color:'#fbbf24', timing:'في دورك — قبل ما تبدأ وقتك',
+    desc:'لو أجبت صح → تاخد النقاط + <strong>دور إضافي مجاني</strong> فوراً. لو أجبت غلط → الدور يعدّي للخصم عادي بدون عقوبة.',
+    risk:'لا تعمل مع التشكيلات والجلوب وترتيب الأحداث والكلو',
+    riskColor:'rgba(251,191,36,.2)'
+  },
+  {
+    icon:'⏳', name:'العد التنازلي القاتل', color:'#dc2626', timing:'في دور الخصم — قبل ما يبدأ وقته',
+    desc:'بيضاف عداد على سؤال الخصم — <strong>كل ثانية تعدّي بتقلّل النقاط</strong> بنسبة ١.٦٦٪. لو أجاب في الثانية الأولى = نقاط كاملة. في الثانية الأخيرة = صفر نقطة.',
+    risk:'مش بيشتغل لو عنده درع 🛡️ — يضرّ المتأخرين في الإجابة أكتر',
+    riskColor:'rgba(220,38,38,.2)'
+  },
+  {
+    icon:'🌫️', name:'ضبابية السؤال', color:'#64748b', timing:'في دور الخصم — قبل ما يختار',
+    desc:'<strong>بتخفي قيم النقاط</strong> من على البورد للخصم — مش هيعرف بيختار ٢٠٠ ولا ٦٠٠. كمان بتخلط ترتيب الأسئلة. الخصم بيختار الكاتيجوري بس من غير ما يعرف النقاط.',
+    risk:'مش بيشتغل لو عنده درع 🛡️ — تأثير نفسي يزيد الأخطاء',
+    riskColor:'rgba(100,116,139,.2)'
+  },
+  {
+    icon:'💸', name:'الرهان الأخير', color:'#ec4899', timing:'بعد انتهاء البورد — قبل النتيجة النهائية',
+    desc:'جولة خاصة بسؤال ٦٠٠. <strong>كل فريق يراهن سراً</strong> من ١ لـ ١٠٠٠ نقطة. الفريقان بيجاوبوا على نفس السؤال. من أجاب صح ياخد رهانه، من غلط يخسره. ممكن يقلب النتيجة كلياً.',
+    risk:'بتتفعّل حتى لو ما فيش رهان عند الخصم — درامية عالية',
+    riskColor:'rgba(236,72,153,.2)'
+  },
+  {
+    icon:'🎡', name:'عجلة المصير', color:'#f59e0b', timing:'بعد انتهاء البورد — للفريق الخاسر فقط',
+    desc:'الفريق الخاسر بيلف العجلة وفيها ٨ جوائز: 🕵️ سرقة لاعب | 📈 زيادة ٣٠٪ | 📉 خصم ٣٠٪ من الفائز | 🥷 سؤال ٦٠٠ مخفي | 🎁 بونص +١٠٠٠ | 💣 خصم -١٠٠٠ من الفائز | 🔥 الأرض المحروقة | 🔀 تبديل الكباتن. <strong>لازم تجيب سؤال ٦٠٠ صح</strong> عشان الجائزة تتنفّذ.',
+    risk:'الخاسر بس اللي يلعبها — فرصة أخيرة لقلب اللعبة',
+    riskColor:'rgba(245,158,11,.2)'
+  },
 ];
 
 let _guidePrevPage = 'categories';
