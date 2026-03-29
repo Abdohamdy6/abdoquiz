@@ -3219,7 +3219,6 @@ function openFogQuestion(catIndex) {
   state.selectedWinner = null;
 
   if (q.type === 'globe') {
-    // Fog picked a globe question — open globe round instead
     const realBtn = { classList: { contains: ()=>false, add: ()=>{}, remove: ()=>{} }, innerHTML: '' };
     if (isDouble) {
       showDoubleDrama(() => openGlobeRound(q, catIndex, qi, realBtn));
@@ -3227,6 +3226,9 @@ function openFogQuestion(catIndex) {
       SFX.play('open');
       openGlobeRound(q, catIndex, qi, realBtn);
     }
+  } else if (q.type === 'diagnosis_clues') {
+    if (isDouble) showDoubleDrama(() => openDiagnosisRound(isDouble, q, cat));
+    else { SFX.play('open'); openDiagnosisRound(isDouble, q, cat); }
   } else if (isDouble) {
     showDoubleDrama(() => _openQuestionModal(isDouble, q, cat));
   } else {
@@ -6481,8 +6483,11 @@ function startLineupTimer() {
     }
     if (lineupState.timer <= 0) {
       SFX.play('red');
-      showToast(`⏱ وقت ${state.teams[lineupState.currentTeam]?.name || "الفريق"} خلص!`, '#f59e0b');
-      lineupAddStrike(lineupState.currentTeam);
+      clearInterval(lineupState.interval);
+      lineupState.interval = null;
+      const ct = lineupState.currentTeam;
+      showToast(`⏱ وقت ${state.teams[ct]?.name || "الفريق"} خلص!`, '#f59e0b');
+      switchLineupTurn();
     }
   }, 1000);
 }
