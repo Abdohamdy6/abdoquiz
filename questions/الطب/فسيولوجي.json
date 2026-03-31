@@ -1,5 +1,5 @@
 {
-  "category": "خمن الفسيولوجي (Physiology)",
+  "category": "(Physiology)",
   "questions": [
     { "points": 200, "q": "Which ion is primarily responsible for the depolarization phase of a neuronal action potential?", "a": "Sodium (Na+) influx" },
     { "points": 200, "q": "Which ion is primarily responsible for the repolarization phase of a neuronal action potential?", "a": "Potassium (K+) efflux" },
