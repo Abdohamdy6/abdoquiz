@@ -849,12 +849,22 @@ def tiki_example_player():
     col_desc = TYPE_AR.get(col_type, col_type)
     row_desc = TYPE_AR.get(row_type, row_type)
 
-    system_prompt = "You are an elite football historian. Reply ONLY with the player's full English name. No explanations, no punctuation, nothing else."
+    system_prompt = (
+        "You are an elite football historian with complete knowledge up to the 2025/2026 season. "
+        "Reply ONLY with the player's full English name. No explanations, no punctuation, nothing else."
+    )
     prompt = f"""Name ONE real football player who satisfies BOTH conditions at any point in their career:
-Condition 1 ({col_type}): {col_desc} = {col_label}
-Condition 2 ({row_type}): {row_desc} = {row_label}
+Condition 1 ({col_type}): {col_label}
+Condition 2 ({row_type}): {row_label}
 
-Reply ONLY with the player's English name. Nothing else."""
+Rules:
+- Clubs: counts if the player ever played, was loaned, or registered at the club.
+- Managers/Coaches: counts if the manager ever worked with the player at ANY club OR national team — even briefly.
+- Leagues/Competitions: counts if the player ever competed in or won it.
+- National teams: counts if the player ever represented or was eligible for that country.
+- Individual awards: counts if the player ever won or was officially nominated.
+- Use data up to and including the 2025/2026 season.
+- Reply with ONLY the player's full English name. Nothing else."""
 
     payload = json.dumps({
         "model": "moonshotai/kimi-k2-instruct",
@@ -1171,26 +1181,31 @@ def ai_judge():
         col_desc = TYPE_AR.get(col_type, col_type)
         row_desc = TYPE_AR.get(row_type, row_type)
 
-        system_prompt = "You are an elite football historian and database expert, fully updated with all transfers, stats, and data up to the 2025/2026 season. Your task is to accurately identify players from Arabic/English guesses and strictly verify if they meet two conditions. Answer ONLY YES or NO. No explanations."
-        
+        system_prompt = (
+            "You are an elite football historian and database expert. "
+            "Your knowledge includes ALL transfers, coaching appointments, tournament results, "
+            "and individual awards up to and including the 2025/2026 season. "
+            "Answer ONLY YES or NO. No explanations, no extra words."
+        )
+
         prompt = f"""Target Player Guess: "{guess}"
 
-Step 1: Identify the real-world player. Be highly flexible with Arabic/English transliterations, nicknames (e.g., 'صلاح', 'الدون', 'KDB', 'ابو مكة', 'هالاند'), and common spelling mistakes.
+Step 1 — Identify the player.
+Be highly flexible with Arabic/English transliterations, nicknames (e.g. 'صلاح', 'KDB', 'هالاند', 'ابو مكة'), abbreviations, and common spelling mistakes.
 
-Step 2: Did this player satisfy BOTH of these conditions at ANY point in their career (past OR present)?
-Condition 1 ({col_type}): {col_desc} = {col_label}
-Condition 2 ({row_type}): {row_desc} = {row_label}
+Step 2 — Did this player satisfy BOTH conditions at ANY point in their career (past OR present)?
+Condition 1 ({col_type}): {col_label}
+Condition 2 ({row_type}): {row_label}
 
-Rules:
-- Include all historical data AND the latest transfers up to the 2025/2026 season.
-- Answer YES if BOTH conditions were EVER true for this player at any point in their career.
-- For clubs: counts if the player ever played, trained, or was officially registered at the club — including loans, short stints, youth academy, or reserve team spells.
-- For managers/coaches: counts if the manager ever coached, managed, or worked as staff with the player at any club or national team — even briefly.
-- For leagues/competitions: counts if the player ever competed in or won the league/tournament at any point.
-- For national teams: counts if the player ever represented or was eligible for that country.
-- For individual awards: counts if the player ever won or was officially nominated for the award.
-- If the player name is unclear, fictional, or fails ANY condition, answer NO.
-- Answer ONLY the single word: YES or NO"""
+Verification rules — apply ALL:
+• Clubs: counts if the player ever played, trained, or was officially registered — including loans, short stints, youth academy, or reserve-team spells.
+• Managers/Coaches: counts if the manager EVER worked with the player at ANY club OR national team — even briefly, even as assistant, even in a youth setup. A manager who coached a player for a national team counts just as much as one who coached them at a club.
+• Leagues/Competitions: counts if the player ever competed in or won the competition at any point.
+• National teams: counts if the player ever represented OR was eligible to represent that country (including dual-nationality eligibility).
+• Individual awards: counts if the player ever WON OR was officially nominated/shortlisted for the award.
+• Use the MOST RECENT data available — include the full 2024/25 and 2025/26 seasons.
+• If the player name is unclear, fictional, or fails ANY condition → answer NO.
+• Answer ONLY: YES or NO"""
 
     elif judge_mode == "diagnosis":
         guess_norm = _norm_diag(guess)
