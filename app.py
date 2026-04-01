@@ -16,34 +16,6 @@ app = Flask(__name__)
 BASE_DIR = Path(__file__).parent
 QUESTIONS_DIR = BASE_DIR / "questions"
 
-# ── تيكي تاكا تو: بيانات الكاتيجوريز ──
-TIKI_DATA_PATH = BASE_DIR / "tiki_data.json"
-try:
-    with open(TIKI_DATA_PATH, encoding="utf-8") as _f:
-        TIKI_DATA = json.load(_f)
-except Exception:
-    TIKI_DATA = {}
-
-TIKI_TYPE_EMOJI = {
-    "club":            "⚽",
-    "nation":          "🌍",
-    "manager":         "🧑\u200d💼",
-    "domestic_league": "🏆",
-    "continental":     "🌟",
-    "international":   "🌐",
-    "individual":      "🥇",
-}
-TIKI_TYPE_LABEL = {
-    "club":            "نادٍ",
-    "nation":          "منتخب",
-    "manager":         "مدرب",
-    "domestic_league": "دوري / كأس محلي",
-    "continental":     "بطولة قارية",
-    "international":   "بطولة دولية",
-    "individual":      "جائزة فردية",
-}
-TIKI_TYPE_KEYS = list(TIKI_TYPE_EMOJI.keys())
-
 # ==========================================
 # إعدادات قاعدة البيانات MongoDB
 # ==========================================
@@ -159,8 +131,16 @@ def get_categories_structure(user_id):
             group_name = folder.name
             structure[group_name] = []
             for json_file in sorted(folder.glob("*.json")):
+                # تجاهل ملفات البيانات المساعدة (مش ملفات أسئلة)
+                if not json_file.name.endswith("_data.json") and json_file.stem != "tiki_data":
+                    pass
+                else:
+                    continue
                 try:
                     data = smart_load_json(json_file)
+                    # تجاهل أي ملف JSON مش فيه questions array
+                    if "questions" not in data:
+                        continue
                     category_name = data.get("category", json_file.stem)
                     all_q = data.get("questions", [])
 
@@ -949,80 +929,6 @@ Now, process this:
 Guess: "{guess}"
 Answers: [{remaining_str}]"""
 
-    elif judge_mode == "tiki":
-        # ── تيكي تاكا تو: هل اللاعب يستحق خانة التقاطع بين كاتيجوريين؟ ──
-        player_name = body.get("player", guess).strip()
-        col_cat = body.get("col_cat", {})
-        row_cat = body.get("row_cat", {})
-        col_label = col_cat.get("label", "")
-        col_type  = col_cat.get("type", "club")
-        row_label = row_cat.get("label", "")
-        row_type  = row_cat.get("type", "nation")
-
-        def _tiki_condition(cat_type, label):
-            if cat_type == "club":
-                return (f'played for {label} at any point in their professional career '
-                        f'(including loan spells, short stints, and academy to first-team transitions)')
-            elif cat_type == "nation":
-                return (f'represented the {label} national football team in official international matches '
-                        f'(including World Cup, continental tournaments, and qualifiers)')
-            elif cat_type == "manager":
-                return (f'was coached/managed by {label} at any club or national team '
-                        f'for at least part of a season')
-            elif cat_type == "domestic_league":
-                return (f'won the {label} title (as a registered player who appeared in the competition '
-                        f'or was on the official winning squad list)')
-            elif cat_type == "continental":
-                return (f'won the {label} with any club '
-                        f'(appeared in the tournament or was on the winning squad list)')
-            elif cat_type == "international":
-                return (f'won the {label} with their national team '
-                        f'(as an active squad member during the tournament)')
-            elif cat_type == "individual":
-                return f'won/received the {label} individual award at least once'
-            return f'is associated with "{label}"'
-
-        cond1 = _tiki_condition(col_type, col_label)
-        cond2 = _tiki_condition(row_type, row_label)
-
-        system_prompt = (
-            "You are a strict and highly knowledgeable football fact-checker "
-            "with comprehensive knowledge of football history from 1950 to 2025. "
-            "Answer ONLY with YES or NO — no explanation, no punctuation."
-        )
-        prompt = f"""TIKI-TAKA-TOE ELIGIBILITY CHECK
-
-Player claimed: "{player_name}"
-Cell intersection: [{col_label}] × [{row_label}]
-
-For this player to be ELIGIBLE, BOTH conditions must be true:
-• Condition A: The player {cond1}
-• Condition B: The player {cond2}
-
-ARABIC NAME HANDLING (accept all these variants as the same player):
-- "ميسي" / "ليونيل ميسي" = Lionel Messi
-- "رونالدو" / "كريستيانو" = Cristiano Ronaldo  
-- "بنزيمة" / "كريم بنزيمة" = Karim Benzema
-- "مبابي" / "كيليان مبابي" = Kylian Mbappe
-- "نيمار" = Neymar Jr
-- "صلاح" / "محمد صلاح" = Mohamed Salah
-- "هالاند" / "إيرلينج هالاند" = Erling Haaland
-- "ديبروين" / "دي بروين" = Kevin De Bruyne
-- Accept last name, first name, nickname, or transliteration variants
-
-VERIFICATION RULES:
-1. Both conditions must be verified from factual football history
-2. If the player is ambiguous (e.g., "Ronaldo" could be R9 or CR7), check if ANY of them satisfies BOTH conditions
-3. Loan periods, short-term contracts, and emergency signings COUNT for club conditions
-4. A player who earned a winner's medal without playing counts as winning the trophy
-5. If you are unsure or lack knowledge about the player, answer NO
-
-Answer: YES (both conditions true) or NO (either condition false or uncertain)
-
-Player: "{player_name}"
-Condition A: {cond1}
-Condition B: {cond2}"""
-
     else:
         # ── محاولة مطابقة صوتية سريعة قبل الـ AI ──
         fuzzy_result = _fuzzy_football(guess, remaining)
@@ -1094,42 +1000,6 @@ Roster: [{remaining_str}]"""
             return jsonify({"error": str(e)}), 500
 
     return jsonify({"error": str(last_error)}), 500
-
-
-@app.route("/api/tiki-board", methods=["POST"])
-def tiki_board():
-    """يولّد بورد تيكي-تاكا-تو عشوائي من tiki_data.json — ٣ أعمدة + ٣ صفوف من نوعين مختلفين"""
-    user = get_user_by_token()
-    if not user:
-        return jsonify({"error": "Unauthorized"}), 401
-
-    if not TIKI_DATA:
-        return jsonify({"error": "tiki_data.json غير موجود"}), 500
-
-    # اختر نوعين مختلفين عشوائياً
-    all_types = [t for t in TIKI_TYPE_KEYS if t in TIKI_DATA and len(TIKI_DATA[t]) >= 3]
-    if len(all_types) < 2:
-        return jsonify({"error": "بيانات غير كافية"}), 500
-
-    shuffled = random.sample(all_types, len(all_types))
-    col_type = shuffled[0]
-    row_type = shuffled[1]
-
-    col_items = random.sample(TIKI_DATA[col_type], 3)
-    row_items = random.sample(TIKI_DATA[row_type], 3)
-
-    def make_cat(label, ctype):
-        return {
-            "label":  label,
-            "type":   ctype,
-            "emoji":  TIKI_TYPE_EMOJI.get(ctype, "⚽"),
-            "ar_type": TIKI_TYPE_LABEL.get(ctype, ctype)
-        }
-
-    return jsonify({
-        "cols": [make_cat(c, col_type) for c in col_items],
-        "rows": [make_cat(r, row_type) for r in row_items],
-    })
 
 
 @app.route("/api/lineup-count")
