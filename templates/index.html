@@ -9455,17 +9455,23 @@ async function tikiSubmitJudge() {
   const rowCat = tikiS.rowCats[r];
 
   tikiSetLoad(true);
+  // اجمع اللاعبين اللي اتأكدوا في البورد الحالي
+  const usedPlayers = tikiS.board
+    .filter(cell => cell !== null)
+    .map(cell => cell.player);
+
   try {
     const res = await fetch('/api/gemini-judge', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':authData.token},
       body: JSON.stringify({
-        judge_mode: 'tiki',
-        guess:      playerName,
-        player:     playerName,
-        remaining:  [],
-        col_cat:    {label:colCat.label, type:colCat.type},
-        row_cat:    {label:rowCat.label, type:rowCat.type}
+        judge_mode:   'tiki',
+        guess:        playerName,
+        player:       playerName,
+        remaining:    [],
+        col_cat:      {label:colCat.label, type:colCat.type},
+        row_cat:      {label:rowCat.label, type:rowCat.type},
+        used_players: usedPlayers
       })
     });
     const data = await res.json();
