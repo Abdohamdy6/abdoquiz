@@ -1,0 +1,15 @@
+{
+  "category": "⚽ تيكي تاكا تو",
+  "questions": [
+    {
+      "type": "tiki",
+      "points": 400,
+      "index": 0
+    },
+    {
+      "type": "tiki",
+      "points": 400,
+      "index": 1
+    }
+  ]
+}
