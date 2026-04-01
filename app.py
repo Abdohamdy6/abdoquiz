@@ -1224,4 +1224,19 @@ def get_match_history():
 def get_match_detail(match_id):
     user = get_user_by_token()
     if not user:
-        return jsonify({"error":
+        return jsonify({"error": "Unauthorized"}), 401
+    from bson import ObjectId
+    try:
+        match = match_history_col.find_one(
+            {"_id": ObjectId(match_id), "user_id": user["_id"]},
+            {"_id": 0, "user_id": 0}
+        )
+        if not match:
+            return jsonify({"error": "Not found"}), 404
+        return jsonify(match)
+    except Exception:
+        return jsonify({"error": "Invalid ID"}), 400
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
