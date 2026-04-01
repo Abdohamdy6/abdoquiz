@@ -9571,16 +9571,19 @@ async function tikiSurrender() {
     }
   });
 
-  // جيب لاعيبة — كل خانة على حدة وابعتها فور ما ترد (مش نستنى كلهم)
-  const fetchPlayer = async ({idx, col, row}) => {
+  // جيب لاعيبة — sequential عشان كل خانة تبعت الـ used_players اللي قبلها وتمنع التكرار
+  const usedExamplePlayers = [];
+
+  for (const {idx, col, row} of emptyCells) {
     try {
       const res = await fetch('/api/tiki-example-player', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Authorization': authData.token},
-        body: JSON.stringify({col_cat: col, row_cat: row})
+        body: JSON.stringify({col_cat: col, row_cat: row, used_players: [...usedExamplePlayers]})
       });
       const data = await res.json();
       const playerName = (data.player && data.player !== '—') ? data.player : '؟';
+      if (playerName !== '؟') usedExamplePlayers.push(playerName);
       const el = document.getElementById(`tiki-cell-${idx}`);
       if (el) {
         el.className = 'tiki-cell tiki-surrender-reveal';
@@ -9593,13 +9596,7 @@ async function tikiSurrender() {
         el.innerHTML = `<div class="tiki-cell-mark" style="color:#7a7a9a;font-size:14px;">💡</div><div class="tiki-cell-player" style="color:#7a7a9a;">—</div>`;
       }
     }
-  };
-
-  // ابدأ كل الطلبات بالتوازي — كل خانة تتحدث لحالها فور ما الـ AI يرد
-  const allFetches = emptyCells.map(cell => fetchPlayer(cell));
-
-  // لما كل اللاعيبة جم، أظهر زرار "إغلاق وحساب النقاط" في شريط سفلي
-  await Promise.all(allFetches);
+  }
 
   // أظهر شريط الإغلاق بدل ما يعرض الـ overlay تلقائي
   tikiShowSurrenderBar(pts1, pts2);
