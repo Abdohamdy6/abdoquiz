@@ -9471,8 +9471,20 @@ async function tikiSubmitJudge() {
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
     tikiSetLoad(false);
-    const verdict = (data.result || '').trim().toUpperCase().startsWith('YES');
-    tikiHandleVerdict(verdict, playerName, idx);
+    // الـ AI بيرجع "YES: Canonical Name" أو "NO"
+    const raw = (data.result || '').trim();
+    const upperRaw = raw.toUpperCase();
+    const isYes = upperRaw.startsWith('YES');
+    // استخرج الاسم الكانونيكال لو موجود بعد "YES:"، وإلا استخدم ما كتبه اللاعب
+    let canonicalName = playerName;
+    if (isYes) {
+      const colonIdx = raw.indexOf(':');
+      if (colonIdx !== -1) {
+        const extracted = raw.slice(colonIdx + 1).trim();
+        if (extracted.length > 0) canonicalName = extracted;
+      }
+    }
+    tikiHandleVerdict(isYes, canonicalName, idx);
   } catch(e) {
     tikiSetLoad(false);
     showToast('⚠️ خطأ في الـ AI — جرّب تاني', 'var(--accent2)');
