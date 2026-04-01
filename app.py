@@ -625,14 +625,10 @@ def tiki_board():
     }
 
     def build_smart_board():
-        # عشوائية ذكية لضمان عدم وجود تقاطعات مستحيلة مثل (منتخب x منتخب)
-        # الأعمدة: 2 أندية + 1 بطولة أو نادي تالت
-        col_types = ["clubs", "clubs", random.choice(["domestic_leagues", "continental", "clubs"])]
-        
-        # الصفوف: 1 منتخب + 1 مدرب أو جائزة فردية + 1 نادي أو بطولة دولية أو منتخب
-        row_types = ["nations", random.choice(["managers", "individual"]), random.choice(["clubs", "international", "nations"])]
-        
-        # لخبطة الأماكن عشان البورد ميبقاش محفوظ
+        # عشوائية ذكية ولكن أهدى شوية لتقليل احتمالات التراكيب المستحيلة
+        col_types = ["clubs", "clubs", random.choice(["domestic_leagues", "clubs"])]
+        row_types = ["nations", random.choice(["managers", "clubs"]), random.choice(["clubs", "nations"])]
+
         random.shuffle(col_types)
         random.shuffle(row_types)
 
@@ -641,14 +637,16 @@ def tiki_board():
         
         for t in col_types:
             pool = [x for x in data[t] if x not in used_labels]
-            if not pool: pool = data[t]
+            if not pool:
+                pool = data[t]
             label = random.choice(pool)
             used_labels.add(label)
             cols_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI.get(t, "⚽")})
 
         for t in row_types:
             pool = [x for x in data[t] if x not in used_labels]
-            if not pool: pool = data[t]
+            if not pool:
+                pool = data[t]
             label = random.choice(pool)
             used_labels.add(label)
             rows_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI.get(t, "⚽")})
@@ -656,14 +654,23 @@ def tiki_board():
         return cols_out, rows_out
 
     def validate_board_with_ai(cols, rows):
+        """
+        ترجع:
+        True  -> البورد صالح
+        False -> البورد غير صالح فعلاً
+        None  -> تعذر التحقق بسبب API / network / timeout / unexpected response
+        """
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
-            return False 
+            print("Missing GROQ_API_KEY in environment variables")
+            return None
 
         grid_text = "Columns:\n"
-        for i, c in enumerate(cols): grid_text += f"C{i+1}: {c['type']} = {c['label']}\n"
+        for i, c in enumerate(cols):
+            grid_text += f"C{i+1}: {c['type']} = {c['label']}\n"
         grid_text += "Rows:\n"
-        for i, r in enumerate(rows): grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
+        for i, r in enumerate(rows):
+            grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
 
         system_prompt = "You are a strict football database expert. Answer ONLY YES or NO. No explanations."
         prompt = f"""Grid:
@@ -683,36 +690,33 @@ If all 9 intersections have at least one valid player, reply with exactly: YES""
 
         url = "https://api.groq.com/openai/v1/chat/completions"
         try:
-            # تم زيادة الـ Timeout لـ 15 ثانية عشان الـ AI ياخد وقته وميرفضش بسبب التأخير
             req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}"
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "Mozilla/5.0"
             })
-            with urllib_req.urlopen(req, timeout=15) as resp:
+            with urllib_req.urlopen(req, timeout=25) as resp:
                 response_data = json.loads(resp.read().decode("utf-8"))
             
             ai_response = response_data["choices"][0]["message"]["content"].strip().upper()
+            print("AI tiki verdict:", ai_response)
             
-            if "NO" in ai_response:
+            if ai_response == "YES":
+                return True
+            if ai_response == "NO":
                 return False
-            return "YES" in ai_response
+
+            print("Unexpected AI response in tiki validation:", ai_response)
+            return None
             
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode("utf-8", errors="ignore")
+            print("AI HTTP Error in tiki validation:", e.code, error_body)
+            return None
         except Exception as e:
-            print("AI Validation Error:", e)
-            return False # لضمان عدم تمرير بورد خاطئ إذا حدث أي خطأ في الاتصال
+            print("AI Validation Error:", repr(e))
+            return None
 
-    # حلقة المحاولة لـ 4 مرات كحد أقصى (عشان البورد ذكي غالباً هيشتغل من أول أو تاني مرة)
-    MAX_RETRIES = 4
-    for attempt in range(MAX_RETRIES):
-        cols, rows = build_smart_board()
-        is_valid = validate_board_with_ai(cols, rows)
-        if is_valid:
-            return jsonify({"cols": cols, "rows": rows})
-            
-        # إراحة السيرفر قليلاً لتجنب الـ Rate Limit
-        time.sleep(0.5)
-
-    # البورد الاحتياطي كشبكة أمان
     safe_cols = [
         {"label": "Real Madrid", "type": "clubs", "emoji": "⚽"},
         {"label": "Spain", "type": "nations", "emoji": "🌍"},
@@ -723,6 +727,29 @@ If all 9 intersections have at least one valid player, reply with exactly: YES""
         {"label": "France", "type": "nations", "emoji": "🌍"},
         {"label": "UEFA Champions League", "type": "continental", "emoji": "🌐"}
     ]
+
+    MAX_RETRIES = 4
+    last_generated_board = None
+    ai_unavailable = False
+
+    for attempt in range(MAX_RETRIES):
+        cols, rows = build_smart_board()
+        last_generated_board = {"cols": cols, "rows": rows}
+        verdict = validate_board_with_ai(cols, rows)
+
+        if verdict is True:
+            return jsonify(last_generated_board)
+
+        if verdict is None:
+            ai_unavailable = True
+            print("AI unavailable during tiki validation; returning generated board without validation")
+            break
+            
+        time.sleep(0.5)
+
+    if ai_unavailable and last_generated_board:
+        return jsonify(last_generated_board)
+
     return jsonify({"cols": safe_cols, "rows": safe_rows})
 
 
