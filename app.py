@@ -730,9 +730,9 @@ def tiki_board():
     def validate_board_with_ai(cols, rows):
         """
         ترجع:
-        True  -> البورد صالح
-        False -> البورد غير صالح فعلاً
-        None  -> تعذر التحقق بسبب API / network / timeout / unexpected response
+        True  -> البورد صالح (9 لاعبين مختلفين، كل واحد في خانة مختلفة)
+        False -> البورد غير صالح
+        None  -> تعذر التحقق بسبب API / network / timeout
         """
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
@@ -746,12 +746,24 @@ def tiki_board():
         for i, r in enumerate(rows):
             grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
 
-        system_prompt = "You are a strict football database expert. Answer ONLY YES or NO. No explanations."
+        system_prompt = (
+            "You are a strict football database expert with full knowledge up to the 2025/2026 season. "
+            "Answer ONLY YES or NO. No explanations."
+        )
         prompt = f"""Grid:
 {grid_text}
-Can you think of ONE real football player for EVERY SINGLE ONE of the 9 intersections?
-If any intersection is impossible, reply with exactly: NO
-If all 9 intersections have at least one valid player, reply with exactly: YES"""
+
+Task: Can you fill ALL 9 intersections (R1C1, R1C2, R1C3, R2C1, R2C2, R2C3, R3C1, R3C2, R3C3) with 9 DIFFERENT real football players, where each player satisfies BOTH the row AND column condition of their cell — with the conditions being simultaneously true (overlap) at some point in their career?
+
+Rules:
+- Every cell must have a valid player.
+- All 9 players must be DIFFERENT people — the same player cannot fill two cells.
+- Both conditions for each cell must have overlapped in time (not just happened at different points in career).
+- Clubs/managers: the player and manager must have been at the same club or national team AT THE SAME TIME.
+- Use data through the 2025/2026 season.
+
+If you can find 9 distinct valid players (one per cell): reply exactly YES
+If any cell is impossible, or you cannot find 9 distinct players: reply exactly NO"""
 
         payload = json.dumps({
             "model": "moonshotai/kimi-k2-instruct",
@@ -839,7 +851,7 @@ def tiki_example_player():
 
     TYPE_AR = {
         "clubs":            "ناديه",
-        "nations":          "جنسيته",
+        "nations":          "منتخبه الذي يمثله",
         "managers":         "اشتغل معه كمدرب",
         "domestic_leagues": "فاز بدوري",
         "continental":      "فاز بـ",
@@ -1168,18 +1180,7 @@ def ai_judge():
         row_label = row_cat.get("label", "")
         col_type  = col_cat.get("type", "")
         row_type  = row_cat.get("type", "")
-
-        TYPE_AR = {
-            "clubs":            "ناديه",
-            "nations":          "جنسيته",
-            "managers":         "اشتغل معه كمدرب",
-            "domestic_leagues": "فاز بدوري",
-            "continental":      "فاز بـ",
-            "international":    "فاز بـ",
-            "individual":       "كسب جائزة",
-        }
-        col_desc = TYPE_AR.get(col_type, col_type)
-        row_desc = TYPE_AR.get(row_type, row_type)
+        used_players = body.get("used_players", [])  # لاعبين اتأكدوا في نفس البورد
 
         system_prompt = (
             "You are an elite football historian and database expert. "
@@ -1188,8 +1189,17 @@ def ai_judge():
             "You reply in a strict format: either 'YES: <Full English Name>' or 'NO'. Nothing else."
         )
 
-        prompt = f"""Target Player Guess: "{guess}"
+        used_block = ""
+        if used_players:
+            used_list = ", ".join(used_players)
+            used_block = f"""
+⛔ ALREADY USED in this board (do NOT accept these players even if they qualify):
+{used_list}
+If the guessed player matches any name above (same player, any spelling) → reply NO.
+"""
 
+        prompt = f"""Target Player Guess: "{guess}"
+{used_block}
 Step 1 — Identify the real-world player.
 Be highly flexible with Arabic/English transliterations, nicknames (e.g. 'صلاح', 'KDB', 'هالاند', 'ابو مكة'), abbreviations, and spelling mistakes.
 
