@@ -1183,29 +1183,44 @@ def ai_judge():
 
         system_prompt = (
             "You are an elite football historian and database expert. "
-            "Your knowledge includes ALL transfers, coaching appointments, tournament results, "
+            "Your knowledge covers ALL transfers, coaching appointments, tournament results, "
             "and individual awards up to and including the 2025/2026 season. "
-            "Answer ONLY YES or NO. No explanations, no extra words."
+            "You reply in a strict format: either 'YES: <Full English Name>' or 'NO'. Nothing else."
         )
 
         prompt = f"""Target Player Guess: "{guess}"
 
-Step 1 — Identify the player.
-Be highly flexible with Arabic/English transliterations, nicknames (e.g. 'صلاح', 'KDB', 'هالاند', 'ابو مكة'), abbreviations, and common spelling mistakes.
+Step 1 — Identify the real-world player.
+Be highly flexible with Arabic/English transliterations, nicknames (e.g. 'صلاح', 'KDB', 'هالاند', 'ابو مكة'), abbreviations, and spelling mistakes.
 
-Step 2 — Did this player satisfy BOTH conditions at ANY point in their career (past OR present)?
+Step 2 — Verify SIMULTANEOUS overlap of BOTH conditions.
 Condition 1 ({col_type}): {col_label}
 Condition 2 ({row_type}): {row_label}
 
-Verification rules — apply ALL:
-• Clubs: counts if the player ever played, trained, or was officially registered — including loans, short stints, youth academy, or reserve-team spells.
-• Managers/Coaches: counts if the manager EVER worked with the player at ANY club OR national team — even briefly, even as assistant, even in a youth setup. A manager who coached a player for a national team counts just as much as one who coached them at a club.
-• Leagues/Competitions: counts if the player ever competed in or won the competition at any point.
-• National teams: counts if the player ever represented OR was eligible to represent that country (including dual-nationality eligibility).
-• Individual awards: counts if the player ever WON OR was officially nominated/shortlisted for the award.
-• Use the MOST RECENT data available — include the full 2024/25 and 2025/26 seasons.
-• If the player name is unclear, fictional, or fails ANY condition → answer NO.
-• Answer ONLY: YES or NO"""
+⚠️ CRITICAL OVERLAP RULE — read carefully:
+Both conditions must have been TRUE AT THE SAME TIME during the player's career.
+It is NOT enough that they happened at different points in time.
+
+Examples of what does NOT count:
+• A player played for Club X in 2010, and Manager Y joined Club X in 2016 — they never overlapped → NO
+• A player won Award Z in 2015, and played for Club X in 2020 — if Award Z was not won while at Club X → check if condition is club-based; if so → NO unless the award was won during the club spell
+
+What DOES count (overlap examples):
+• Clubs: player was registered/playing at the club at the same time the manager was coaching there → YES
+• Managers: manager was the head coach (or assistant) of the club OR national team WHILE the player was there → YES
+• Leagues/Competitions: player competed in the league/competition DURING a season they were at a qualifying club → YES
+• National teams: player represented the country in a match → YES (nationality is permanent)
+• Individual awards (Ballon d'Or etc.): player won or was officially nominated in that specific award cycle → YES
+
+Additional rules:
+• Clubs: includes loans, short stints, youth academy, reserve team — but ONLY while the manager was also there.
+• Managers at national teams count equally to club managers — must overlap with player's time in that squad.
+• Use data through the full 2025/2026 season.
+• If the player is unclear, fictional, or the overlap cannot be confirmed → reply NO.
+
+Reply format — STRICTLY one of:
+YES: <player's full canonical English name>
+NO"""
 
     elif judge_mode == "diagnosis":
         guess_norm = _norm_diag(guess)
