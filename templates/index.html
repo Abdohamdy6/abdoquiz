@@ -1861,6 +1861,46 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
   animation:tiki-cffall linear forwards; pointer-events:none; z-index:25;
 }
 @keyframes tiki-cffall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+/* ── TIKI SURRENDER CELLS ── */
+.tiki-surrender-loading {
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(122,122,154,.06); border:1px dashed rgba(122,122,154,.3);
+}
+.tiki-surrender-reveal {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  background:rgba(122,122,154,.08); border:1px dashed rgba(122,122,154,.35);
+  animation:tiki-fade-in .4s ease;
+}
+/* ── TIKI TIMER BAR ── */
+.tiki-timer-bar-wrap {
+  display:flex; align-items:center; gap:10px; padding:8px 14px;
+  background:var(--surface2); border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.tiki-timer-bar-label { font-size:12px; color:var(--text-dim); font-weight:700; white-space:nowrap; }
+.tiki-timer-bar-track {
+  flex:1; height:8px; background:rgba(255,255,255,.07); border-radius:99px; overflow:hidden;
+}
+.tiki-timer-bar-fill {
+  height:100%; border-radius:99px; transition:width 1s linear, background .5s;
+  background:var(--accent3);
+}
+.tiki-timer-bar-fill.warn  { background:var(--gold); }
+.tiki-timer-bar-fill.danger { background:var(--accent2); }
+.tiki-timer-num {
+  font-family:'Tajawal',sans-serif; font-size:18px; font-weight:900; min-width:28px; text-align:center;
+  color:var(--accent3); transition:color .3s;
+}
+.tiki-timer-num.warn   { color:var(--gold); }
+.tiki-timer-num.danger { color:var(--accent2); }
+/* ── TIKI SURRENDER BUTTON ── */
+.tiki-btn-surrender {
+  background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.35);
+  color:var(--card-red); border-radius:10px; padding:8px 16px;
+  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700;
+  cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.tiki-btn-surrender:hover { background:rgba(239,68,68,.22); }
 /* board button for tiki category */
 .q-btn-tiki {
   height:52px; width:100%; font-size:15px; font-weight:900;
@@ -9186,6 +9226,16 @@ function revealJerseyNumber(q) {
     <div style="font-size:13px;">جاري توليد البورد…</div>
   </div>
 
+  <!-- Timer bar (shown once board is visible) -->
+  <div class="tiki-timer-bar-wrap" id="tiki-timer-bar-wrap" style="display:none;">
+    <div class="tiki-timer-bar-label" id="tiki-timer-bar-team">دور …</div>
+    <div class="tiki-timer-bar-track">
+      <div class="tiki-timer-bar-fill" id="tiki-timer-bar-fill" style="width:100%;"></div>
+    </div>
+    <div class="tiki-timer-num" id="tiki-timer-num">30</div>
+    <button class="tiki-btn-surrender" onclick="tikiSurrender()">🏳️ استسلام</button>
+  </div>
+
   <!-- Game area -->
   <div class="tiki-game-area" id="tiki-game-area">
     <div class="tiki-grid-wrap">
@@ -9253,6 +9303,10 @@ const tikiS = {
   gameOver:false, winLine:null,
   activeCell:null,              // {r,c,idx}
   pendingPts:{1:0,2:0},
+  // ── timer ──
+  timerInterval: null,
+  timeLeft: 30,
+  surrendered: false,         // did the game end via surrender?
 };
 
 const TIKI_WINS = [
@@ -9268,6 +9322,8 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
   tikiS.currentTeam = state.currentTurn || 1;
   tikiS.gameOver = false; tikiS.winLine = null;
   tikiS.activeCell = null; tikiS.pendingPts = {1:0,2:0};
+  tikiS.surrendered = false;
+  clearInterval(tikiS.timerInterval); tikiS.timerInterval = null;
 
   document.getElementById('tiki-t1-name').textContent  = state.teams[1].name;
   document.getElementById('tiki-t2-name').textContent  = state.teams[2].name;
@@ -9279,6 +9335,7 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
   ov.classList.add('tiki-open');
   document.getElementById('tiki-loading-div').style.display = 'flex';
   document.getElementById('tiki-game-area').style.display   = 'none';
+  document.getElementById('tiki-timer-bar-wrap').style.display = 'none';
   document.getElementById('tiki-result-ov').classList.remove('tiki-res-show');
   document.getElementById('tiki-input-sheet').classList.remove('tiki-sheet-open');
 
@@ -9309,7 +9366,9 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
 
   document.getElementById('tiki-loading-div').style.display = 'none';
   document.getElementById('tiki-game-area').style.display   = 'flex';
+  document.getElementById('tiki-timer-bar-wrap').style.display = 'flex';
   tikiRenderGrid();
+  tikiStartTurnTimer();
 }
 
 // ── GRID ────────────────────────────────────────────────
@@ -9456,9 +9515,142 @@ function tikiCheckWin() {
   return null;
 }
 
+// ── SURRENDER ───────────────────────────────────────────
+async function tikiSurrender() {
+  if (tikiS.gameOver) return;
+  clearInterval(tikiS.timerInterval);
+  tikiS.gameOver = true;
+  tikiS.surrendered = true;
+
+  // إخفاء ورقة الإدخال
+  document.getElementById('tiki-input-sheet').classList.remove('tiki-sheet-open');
+  document.getElementById('tiki-timer-bar-wrap').style.display = 'none';
+
+  // احسب نقاط الخانات الصحيحة (100 لكل خانة)
+  let pts1 = 0, pts2 = 0;
+  tikiS.board.forEach(cell => {
+    if (!cell) return;
+    if (cell.team === 1) pts1 += 100; else pts2 += 100;
+  });
+  tikiS.pendingPts = {1: pts1, 2: pts2};
+
+  // اجيب لاعيبة للخانات الفاضية من الباك-إند
+  const emptyCells = [];
+  tikiS.board.forEach((cell, idx) => {
+    if (!cell) {
+      const r = Math.floor(idx / 3);
+      const c = idx % 3;
+      emptyCells.push({idx, r, c,
+        col: tikiS.colCats[c], row: tikiS.rowCats[r]});
+    }
+  });
+
+  // أظهر رسالة تحميل في الخانات الفاضية
+  emptyCells.forEach(({idx}) => {
+    const el = document.getElementById(`tiki-cell-${idx}`);
+    if (el) {
+      el.className = 'tiki-cell tiki-surrender-loading';
+      el.innerHTML = '<div style="font-size:18px;animation:tiki-spin .7s linear infinite;">⏳</div>';
+    }
+  });
+
+  // جيب لاعيبة لكل الخانات الفاضية بالتوازي
+  const fetchPlayer = async ({idx, r, c, col, row}) => {
+    try {
+      const res = await fetch('/api/tiki-example-player', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Authorization': authData.token},
+        body: JSON.stringify({col_cat: col, row_cat: row})
+      });
+      const data = await res.json();
+      const playerName = data.player || '؟';
+      const el = document.getElementById(`tiki-cell-${idx}`);
+      if (el) {
+        el.className = 'tiki-cell tiki-surrender-reveal';
+        el.innerHTML = `<div class="tiki-cell-mark" style="color:#7a7a9a;font-size:14px;">💡</div><div class="tiki-cell-player" style="color:#7a7a9a;">${playerName}</div>`;
+      }
+    } catch(e) {
+      const el = document.getElementById(`tiki-cell-${idx}`);
+      if (el) {
+        el.className = 'tiki-cell tiki-surrender-reveal';
+        el.innerHTML = `<div class="tiki-cell-mark" style="color:#7a7a9a;font-size:14px;">💡</div><div class="tiki-cell-player" style="color:#7a7a9a;">—</div>`;
+      }
+    }
+  };
+
+  await Promise.all(emptyCells.map(fetchPlayer));
+
+  // عرض النتيجة
+  const t1n = state.teams[1].name;
+  const t2n = state.teams[2].name;
+  document.getElementById('tiki-t1-score').textContent = pts1;
+  document.getElementById('tiki-t2-score').textContent = pts2;
+  document.getElementById('tiki-rn1').textContent = t1n;
+  document.getElementById('tiki-rn2').textContent = t2n;
+  document.getElementById('tiki-rp1').textContent = pts1;
+  document.getElementById('tiki-rp2').textContent = pts2;
+  document.getElementById('tiki-res-trophy').textContent = '🏳️';
+  document.getElementById('tiki-res-title').textContent  = 'استسلام!';
+  document.getElementById('tiki-res-sub').textContent    = 'كل خانة صحيحة = 100 نقطة ✅';
+  document.getElementById('tiki-rbox1').classList.toggle('tiki-winner', pts1 > pts2);
+  document.getElementById('tiki-rbox2').classList.toggle('tiki-winner', pts2 > pts1);
+
+  setTimeout(() =>
+    document.getElementById('tiki-result-ov').classList.add('tiki-res-show'), 400
+  );
+}
+
+// ── TIMER ───────────────────────────────────────────────
+const TIKI_TURN_SECONDS = 30;
+
+function tikiStartTurnTimer() {
+  clearInterval(tikiS.timerInterval);
+  tikiS.timeLeft = TIKI_TURN_SECONDS;
+  tikiUpdateTimerUI(TIKI_TURN_SECONDS);
+
+  tikiS.timerInterval = setInterval(() => {
+    if (tikiS.gameOver) { clearInterval(tikiS.timerInterval); return; }
+    tikiS.timeLeft--;
+    tikiUpdateTimerUI(tikiS.timeLeft);
+    if (tikiS.timeLeft <= 0) {
+      clearInterval(tikiS.timerInterval);
+      // وقت الدور خلص — بدّل الدور
+      if (!tikiS.gameOver) {
+        tikiCloseSheet();
+        showToast(`⏰ انتهى وقت ${state.teams[tikiS.currentTeam]?.name}!`, 'var(--accent2)');
+        SFX.play('timeout');
+        tikiSwitchTurn();
+      }
+    }
+  }, 1000);
+}
+
+function tikiUpdateTimerUI(sec) {
+  const pct = (sec / TIKI_TURN_SECONDS) * 100;
+  const fill = document.getElementById('tiki-timer-bar-fill');
+  const num  = document.getElementById('tiki-timer-num');
+  const label = document.getElementById('tiki-timer-bar-team');
+
+  if (fill) {
+    fill.style.width = pct + '%';
+    fill.className = 'tiki-timer-bar-fill' + (sec <= 5 ? ' danger' : sec <= 10 ? ' warn' : '');
+  }
+  if (num) {
+    num.textContent = sec;
+    num.className = 'tiki-timer-num' + (sec <= 5 ? ' danger' : sec <= 10 ? ' warn' : '');
+    if (sec <= 5 && sec > 0) SFX.play('tick');
+  }
+  if (label) {
+    const name = state.teams[tikiS.currentTeam]?.name || `فريق ${tikiS.currentTeam}`;
+    label.textContent = `دور ${name}`;
+    label.style.color = tikiS.currentTeam === 1 ? 'var(--team1)' : 'var(--team2)';
+  }
+}
+
 function tikiSwitchTurn() {
   tikiS.currentTeam = tikiS.currentTeam===1 ? 2 : 1;
   tikiUpdatePill();
+  tikiStartTurnTimer();
 }
 
 function tikiUpdatePill() {
@@ -9471,6 +9663,8 @@ function tikiUpdatePill() {
 // ── END GAME ────────────────────────────────────────────
 function tikiEndGame(winner, reason) {
   tikiS.gameOver = true;
+  clearInterval(tikiS.timerInterval);
+  document.getElementById('tiki-timer-bar-wrap').style.display = 'none';
   if (tikiS.winLine) {
     tikiS.winLine.forEach(i =>
       document.getElementById(`tiki-cell-${i}`)?.classList.add('tiki-win-cell')
@@ -9524,6 +9718,8 @@ function tikiEndGame(winner, reason) {
 }
 
 function tikiCloseGame() {
+  clearInterval(tikiS.timerInterval);
+  tikiS.timerInterval = null;
   const {1:pts1, 2:pts2} = tikiS.pendingPts;
   // Award points through main game system
   if (pts1 > 0) adjustScore(1, pts1);
