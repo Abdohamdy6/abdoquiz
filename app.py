@@ -883,6 +883,9 @@ Reply ONLY with the player's English name. Nothing else."""
     except Exception as e:
         print(f"tiki-example-player error: {e}")
         return jsonify({"player": "—"}), 200
+
+
+@app.route("/api/gemini-judge", methods=["POST"])
 def ai_judge():
     user = get_user_by_token()
     if not user:
