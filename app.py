@@ -817,29 +817,23 @@ R3C3: Name"""
             return None
 
     MAX_RETRIES = 8
-    last_generated_board = None
 
-    for attempt in range(MAX_RETRIES):
-        cols, rows = build_smart_board()
-        last_generated_board = {"cols": cols, "rows": rows}
-        verdict = validate_board_with_ai(cols, rows)
+for attempt in range(MAX_RETRIES):
+    cols, rows = build_smart_board()
+    verdict = validate_board_with_ai(cols, rows)
 
-        if verdict is True:
-            return jsonify(last_generated_board)
+    if verdict is True:
+        return jsonify({"cols": cols, "rows": rows})
 
-        if verdict is None:
-            # لو الـ AI وقع، نرجع آخر بورد متوازن متولد بدل fallback ثابت
-            print("AI unavailable during tiki validation; returning balanced generated board")
-            return jsonify(last_generated_board)
+    if verdict is None:
+        # AI مش متاح - مينفعش نتحقق، نرجع error صريح
+        return jsonify({"error": "خدمة التحقق غير متاحة حالياً، حاول مرة أخرى"}), 503
 
-        time.sleep(0.35)
+    # verdict is False → جرب بورد جديد
+    time.sleep(0.35)
 
-    # لو فشل التحقق في كل المحاولات، نرجع آخر بورد متولد بدل safe fallback
-    if last_generated_board:
-        print("No AI-approved tiki board found after retries; returning last balanced generated board")
-        return jsonify(last_generated_board)
-
-    return jsonify({"error": "Failed to generate tiki board"}), 500
+# فشلت كل المحاولات ولقى كلهم invalid
+return jsonify({"error": "لم يتم العثور على بورد صالح بعد عدة محاولات، حاول مرة أخرى"}), 500
 
 
 @app.route("/api/tiki-example-player", methods=["POST"])
