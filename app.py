@@ -730,57 +730,36 @@ def tiki_board():
     def validate_board_with_ai(cols, rows):
         """
         ترجع:
-        True  -> البورد صالح (9 لاعبين مختلفين بالفعل، كل واحد في خانته)
+        True  -> البورد صالح (9 لاعبين مختلفين)
         False -> البورد غير صالح
         None  -> تعذر التحقق
         """
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
-            print("Missing GROQ_API_KEY in environment variables")
             return None
 
-        # ابني نص الـ 9 خانات بشكل صريح
-        cells_text = ""
         cell_keys = []
+        cells_text = ""
         for ri, r in enumerate(rows):
             for ci, c in enumerate(cols):
                 key = f"R{ri+1}C{ci+1}"
                 cell_keys.append(key)
-                cells_text += (
-                    f"{key}: "
-                    f"[{c['type']}={c['label']}] ∩ [{r['type']}={r['label']}]\n"
-                )
+                cells_text += f"{key}: {c['label']} x {r['label']}\n"
 
         system_prompt = (
-            "You are a strict football database expert with complete knowledge "
-            "up to the 2025/2026 season. "
-            "Follow the output format exactly. No explanations."
+            "You are a football database expert. Knowledge up to 2025/2026 season. "
+            "Output only the requested format, nothing else."
         )
 
-        prompt = f"""For each of the 9 grid cells below, name ONE real football player who satisfies BOTH conditions SIMULTANEOUSLY (the two conditions must have overlapped in time during their career).
+        prompt = f"""Fill each cell with ONE real player who satisfies BOTH conditions AT THE SAME TIME in their career.
+Rules: (1) Both conditions must overlap temporally. (2) All 9 players must be different people. (3) International tournaments (Copa America, AFCON, Euros, World Cup) require the player to have actually played in that tournament — not just be eligible. (4) If impossible, write NONE for that cell.
 
 {cells_text}
-⚠️ Hard constraints:
-1. Both conditions per cell must have been true AT THE SAME TIME (temporal overlap).
-   - Club × Manager: player and manager must have been at the SAME club or national team at the SAME time.
-   - Club × League: player must have played in that league WHILE at a club in that league.
-   - Club × International tournament (Copa America, AFCON, World Cup, Euros): player must have ACTUALLY WON OR PLAYED in that tournament — nationality/eligibility alone is not enough. A Portuguese player has NEVER played in Copa America → invalid.
-   - Club × Individual award (Ballon d'Or etc.): player must have won/been nominated for the award WHILE at that club.
-2. All 9 players must be DIFFERENT people.
-3. If ANY cell has no valid player, or you cannot find 9 distinct players, output only: INVALID
-
-Output format (if valid):
-R1C1: <Full English Name>
-R1C2: <Full English Name>
-R1C3: <Full English Name>
-R2C1: <Full English Name>
-R2C2: <Full English Name>
-R2C3: <Full English Name>
-R3C1: <Full English Name>
-R3C2: <Full English Name>
-R3C3: <Full English Name>
-
-If not possible: INVALID"""
+Output exactly 9 lines like:
+R1C1: Name
+R1C2: Name
+...
+R3C3: Name"""
 
         payload = json.dumps({
             "model": "moonshotai/kimi-k2-instruct",
@@ -789,59 +768,52 @@ If not possible: INVALID"""
                 {"role": "user",   "content": prompt}
             ],
             "temperature": 0.0,
-            "max_tokens": 300
+            "max_tokens": 250
         }).encode("utf-8")
 
-        url = "https://api.groq.com/openai/v1/chat/completions"
-
         try:
-            req = urllib_req.Request(url, data=payload, headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {api_key}",
-                "User-Agent":    "Mozilla/5.0"
-            })
+            req = urllib_req.Request(
+                "https://api.groq.com/openai/v1/chat/completions",
+                data=payload,
+                headers={"Content-Type":"application/json",
+                         "Authorization":f"Bearer {api_key}",
+                         "User-Agent":"Mozilla/5.0"}
+            )
             with urllib_req.urlopen(req, timeout=30) as resp:
-                response_data = json.loads(resp.read().decode("utf-8"))
+                data = json.loads(resp.read().decode("utf-8"))
 
-            ai_text = response_data["choices"][0]["message"]["content"].strip()
+            ai_text = data["choices"][0]["message"]["content"].strip()
             print("AI tiki board response:\n", ai_text)
 
-            # لو رجع INVALID
-            if "INVALID" in ai_text.upper():
-                return False
-
-            # استخرج الأسماء من الرد
+            # استخرج الأسماء
             found = {}
             for line in ai_text.splitlines():
                 line = line.strip()
                 for key in cell_keys:
                     if line.upper().startswith(key + ":"):
                         name = line[len(key)+1:].strip()
-                        if name:
+                        if name and name.upper() != "NONE":
                             found[key] = name
                         break
 
-            # لازم يكون عندنا 9 خانات
             if len(found) < 9:
-                print(f"AI only filled {len(found)}/9 cells → invalid")
+                print(f"Only {len(found)}/9 cells filled → invalid")
                 return False
 
-            # تحقق إن الأسماء كلها مختلفة (case-insensitive)
+            # تحقق من عدم التكرار
             names_lower = [v.lower() for v in found.values()]
             if len(set(names_lower)) < 9:
-                dupes = [n for n in names_lower if names_lower.count(n) > 1]
-                print(f"Duplicate players detected: {dupes} → invalid")
+                print(f"Duplicate players → invalid")
                 return False
 
-            print("Board validated — 9 distinct players confirmed")
+            print("Board OK — 9 distinct players")
             return True
 
         except urllib.error.HTTPError as e:
-            error_body = e.read().decode("utf-8", errors="ignore")
-            print("AI HTTP Error in tiki validation:", e.code, error_body)
+            print("HTTP Error:", e.code, e.read().decode("utf-8","ignore"))
             return None
         except Exception as e:
-            print("AI Validation Error:", repr(e))
+            print("Validation Error:", repr(e))
             return None
 
     MAX_RETRIES = 8
@@ -902,21 +874,14 @@ def tiki_example_player():
     row_desc = TYPE_AR.get(row_type, row_type)
 
     system_prompt = (
-        "You are an elite football historian with complete knowledge up to the 2025/2026 season. "
-        "Reply ONLY with the player's full English name. No explanations, no punctuation, nothing else."
+        "You are a football expert. Knowledge through 2025/2026 season. "
+        "Reply with ONLY the player's full English name. Nothing else."
     )
-    prompt = f"""Name ONE real football player who satisfies BOTH conditions at any point in their career:
-Condition 1 ({col_type}): {col_label}
-Condition 2 ({row_type}): {row_label}
+    prompt = f"""Name ONE real player who satisfies BOTH at the same time in their career:
+- {col_type}: {col_label}
+- {row_type}: {row_label}
 
-Rules:
-- Clubs: counts if the player ever played, was loaned, or registered at the club.
-- Managers/Coaches: counts if the manager ever worked with the player at ANY club OR national team — even briefly.
-- Leagues/Competitions: counts if the player ever competed in or won it.
-- National teams: counts if the player ever represented or was eligible for that country.
-- Individual awards: counts if the player ever won or was officially nominated.
-- Use data up to and including the 2025/2026 season.
-- Reply with ONLY the player's full English name. Nothing else."""
+Rules: Both must overlap temporally. International tournaments require the player to have actually played in them (not just nationality). Reply with only the player's name."""
 
     payload = json.dumps({
         "model": "moonshotai/kimi-k2-instruct",
@@ -1220,57 +1185,31 @@ def ai_judge():
         row_label = row_cat.get("label", "")
         col_type  = col_cat.get("type", "")
         row_type  = row_cat.get("type", "")
-        used_players = body.get("used_players", [])  # لاعبين اتأكدوا في نفس البورد
+        used_players = body.get("used_players", [])
 
         system_prompt = (
-            "You are an elite football historian and database expert. "
-            "Your knowledge covers ALL transfers, coaching appointments, tournament results, "
-            "and individual awards up to and including the 2025/2026 season. "
-            "You reply in a strict format: either 'YES: <Full English Name>' or 'NO'. Nothing else."
+            "You are a football expert. Knowledge through 2025/2026 season. "
+            "Reply ONLY in format: YES: <Full English Name>  OR  NO"
         )
 
         used_block = ""
         if used_players:
-            used_list = ", ".join(used_players)
-            used_block = f"""
-⛔ ALREADY USED in this board (do NOT accept these players even if they qualify):
-{used_list}
-If the guessed player matches any name above (same player, any spelling) → reply NO.
-"""
+            used_block = f"\nAlready used (reject even if valid): {', '.join(used_players)}\n"
 
-        prompt = f"""Target Player Guess: "{guess}"
+        prompt = f"""Player guess: "{guess}"
 {used_block}
-Step 1 — Identify the real-world player.
-Be highly flexible with Arabic/English transliterations, nicknames (e.g. 'صلاح', 'KDB', 'هالاند', 'ابو مكة'), abbreviations, and spelling mistakes.
+Cell conditions:
+- {col_type}: {col_label}
+- {row_type}: {row_label}
 
-Step 2 — Verify SIMULTANEOUS overlap of BOTH conditions.
-Condition 1 ({col_type}): {col_label}
-Condition 2 ({row_type}): {row_label}
+Rules:
+1. Identify the player (accept Arabic names, nicknames, typos).
+2. Both conditions must be true AT THE SAME TIME in their career (temporal overlap).
+3. Clubs/managers: player and manager must have been at the same club OR national team simultaneously.
+4. International tournaments (Copa America, World Cup, Euros, AFCON): player must have actually PLAYED in it — nationality alone is not enough.
+5. If used_players list is given, reject that player even if valid.
 
-⚠️ CRITICAL OVERLAP RULE — read carefully:
-Both conditions must have been TRUE AT THE SAME TIME during the player's career.
-It is NOT enough that they happened at different points in time.
-
-Examples of what does NOT count:
-• A player played for Club X in 2010, and Manager Y joined Club X in 2016 — they never overlapped → NO
-• A player won Award Z in 2015, and played for Club X in 2020 — if Award Z was not won while at Club X → check if condition is club-based; if so → NO unless the award was won during the club spell
-
-What DOES count (overlap examples):
-• Clubs: player was registered/playing at the club at the same time the manager was coaching there → YES
-• Managers: manager was the head coach (or assistant) of the club OR national team WHILE the player was there → YES
-• Leagues/Competitions: player competed in the league/competition DURING a season they were at a qualifying club → YES
-• National teams: player represented the country in a match → YES (nationality is permanent)
-• Individual awards (Ballon d'Or etc.): player won or was officially nominated in that specific award cycle → YES
-
-Additional rules:
-• Clubs: includes loans, short stints, youth academy, reserve team — but ONLY while the manager was also there.
-• Managers at national teams count equally to club managers — must overlap with player's time in that squad.
-• Use data through the full 2025/2026 season.
-• If the player is unclear, fictional, or the overlap cannot be confirmed → reply NO.
-
-Reply format — STRICTLY one of:
-YES: <player's full canonical English name>
-NO"""
+Reply: YES: <canonical English name>  OR  NO"""
 
     elif judge_mode == "diagnosis":
         guess_norm = _norm_diag(guess)
