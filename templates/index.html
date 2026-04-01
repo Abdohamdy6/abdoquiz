@@ -9522,7 +9522,7 @@ async function tikiSurrender() {
   tikiS.gameOver = true;
   tikiS.surrendered = true;
 
-  // إخفاء ورقة الإدخال
+  // إخفاء ورقة الإدخال والتايمر
   document.getElementById('tiki-input-sheet').classList.remove('tiki-sheet-open');
   document.getElementById('tiki-timer-bar-wrap').style.display = 'none';
 
@@ -9534,18 +9534,17 @@ async function tikiSurrender() {
   });
   tikiS.pendingPts = {1: pts1, 2: pts2};
 
-  // اجيب لاعيبة للخانات الفاضية من الباك-إند
+  // اجيب لاعيبة للخانات الفاضية
   const emptyCells = [];
   tikiS.board.forEach((cell, idx) => {
     if (!cell) {
       const r = Math.floor(idx / 3);
       const c = idx % 3;
-      emptyCells.push({idx, r, c,
-        col: tikiS.colCats[c], row: tikiS.rowCats[r]});
+      emptyCells.push({idx, r, c, col: tikiS.colCats[c], row: tikiS.rowCats[r]});
     }
   });
 
-  // أظهر رسالة تحميل في الخانات الفاضية
+  // أظهر loading في الخانات الفاضية
   emptyCells.forEach(({idx}) => {
     const el = document.getElementById(`tiki-cell-${idx}`);
     if (el) {
@@ -9554,8 +9553,8 @@ async function tikiSurrender() {
     }
   });
 
-  // جيب لاعيبة لكل الخانات الفاضية بالتوازي
-  const fetchPlayer = async ({idx, r, c, col, row}) => {
+  // جيب لاعيبة — كل خانة على حدة وابعتها فور ما ترد (مش نستنى كلهم)
+  const fetchPlayer = async ({idx, col, row}) => {
     try {
       const res = await fetch('/api/tiki-example-player', {
         method: 'POST',
@@ -9563,11 +9562,11 @@ async function tikiSurrender() {
         body: JSON.stringify({col_cat: col, row_cat: row})
       });
       const data = await res.json();
-      const playerName = data.player || '؟';
+      const playerName = (data.player && data.player !== '—') ? data.player : '؟';
       const el = document.getElementById(`tiki-cell-${idx}`);
       if (el) {
         el.className = 'tiki-cell tiki-surrender-reveal';
-        el.innerHTML = `<div class="tiki-cell-mark" style="color:#7a7a9a;font-size:14px;">💡</div><div class="tiki-cell-player" style="color:#7a7a9a;">${playerName}</div>`;
+        el.innerHTML = `<div class="tiki-cell-mark" style="color:#7a7a9a;font-size:14px;">💡</div><div class="tiki-cell-player" style="color:#b0b0c8;font-size:11px;">${playerName}</div>`;
       }
     } catch(e) {
       const el = document.getElementById(`tiki-cell-${idx}`);
@@ -9578,11 +9577,64 @@ async function tikiSurrender() {
     }
   };
 
-  await Promise.all(emptyCells.map(fetchPlayer));
+  // ابدأ كل الطلبات بالتوازي — كل خانة تتحدث لحالها فور ما الـ AI يرد
+  const allFetches = emptyCells.map(cell => fetchPlayer(cell));
 
-  // عرض النتيجة
+  // لما كل اللاعيبة جم، أظهر زرار "إغلاق وحساب النقاط" في شريط سفلي
+  await Promise.all(allFetches);
+
+  // أظهر شريط الإغلاق بدل ما يعرض الـ overlay تلقائي
+  tikiShowSurrenderBar(pts1, pts2);
+}
+
+function tikiShowSurrenderBar(pts1, pts2) {
+  // احذف الشريط لو موجود من قبل
+  document.getElementById('tiki-surrender-bar')?.remove();
+
   const t1n = state.teams[1].name;
   const t2n = state.teams[2].name;
+
+  const bar = document.createElement('div');
+  bar.id = 'tiki-surrender-bar';
+  bar.style.cssText = `
+    position:absolute; bottom:0; left:0; right:0; z-index:25;
+    background:rgba(10,10,20,.96); border-top:1px solid rgba(108,99,255,.3);
+    backdrop-filter:blur(10px); padding:14px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    animation:tiki-fade-in .35s ease;
+  `;
+  bar.innerHTML = `
+    <div style="display:flex;gap:16px;align-items:center;flex:1;">
+      <div style="text-align:center;">
+        <div style="font-size:10px;color:var(--team1);font-weight:700;">${t1n}</div>
+        <div style="font-size:22px;font-weight:900;color:var(--team1);font-family:'Tajawal';">${pts1}</div>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim);flex:1;text-align:center;line-height:1.5;">
+        🏳️ استسلام<br><span style="font-size:10px;">100 نقطة × كل خانة صح</span>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:10px;color:var(--team2);font-weight:700;">${t2n}</div>
+        <div style="font-size:22px;font-weight:900;color:var(--team2);font-family:'Tajawal';">${pts2}</div>
+      </div>
+    </div>
+    <button onclick="tikiFinalizeSurrender()" style="
+      background:linear-gradient(135deg,var(--accent3),#00b894);
+      border:none; color:#0a0a0f; border-radius:12px;
+      padding:12px 20px; font-family:'Cairo',sans-serif;
+      font-size:14px; font-weight:900; cursor:pointer;
+      box-shadow:0 4px 16px rgba(0,212,170,.4); white-space:nowrap;
+      flex-shrink:0;
+    ">✓ إغلاق وحساب النقاط</button>
+  `;
+  document.getElementById('tiki-game-area').appendChild(bar);
+}
+
+function tikiFinalizeSurrender() {
+  const {1:pts1, 2:pts2} = tikiS.pendingPts;
+  const t1n = state.teams[1].name;
+  const t2n = state.teams[2].name;
+
+  // أحدث الـ result overlay ثم أظهره
   document.getElementById('tiki-t1-score').textContent = pts1;
   document.getElementById('tiki-t2-score').textContent = pts2;
   document.getElementById('tiki-rn1').textContent = t1n;
@@ -9595,9 +9647,8 @@ async function tikiSurrender() {
   document.getElementById('tiki-rbox1').classList.toggle('tiki-winner', pts1 > pts2);
   document.getElementById('tiki-rbox2').classList.toggle('tiki-winner', pts2 > pts1);
 
-  setTimeout(() =>
-    document.getElementById('tiki-result-ov').classList.add('tiki-res-show'), 400
-  );
+  document.getElementById('tiki-surrender-bar')?.remove();
+  document.getElementById('tiki-result-ov').classList.add('tiki-res-show');
 }
 
 // ── TIMER ───────────────────────────────────────────────
