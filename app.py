@@ -730,48 +730,66 @@ def tiki_board():
     def validate_board_with_ai(cols, rows):
         """
         ترجع:
-        True  -> البورد صالح (9 لاعبين مختلفين، كل واحد في خانة مختلفة)
+        True  -> البورد صالح (9 لاعبين مختلفين بالفعل، كل واحد في خانته)
         False -> البورد غير صالح
-        None  -> تعذر التحقق بسبب API / network / timeout
+        None  -> تعذر التحقق
         """
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
             print("Missing GROQ_API_KEY in environment variables")
             return None
 
-        grid_text = "Columns:\n"
-        for i, c in enumerate(cols):
-            grid_text += f"C{i+1}: {c['type']} = {c['label']}\n"
-        grid_text += "Rows:\n"
-        for i, r in enumerate(rows):
-            grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
+        # ابني نص الـ 9 خانات بشكل صريح
+        cells_text = ""
+        cell_keys = []
+        for ri, r in enumerate(rows):
+            for ci, c in enumerate(cols):
+                key = f"R{ri+1}C{ci+1}"
+                cell_keys.append(key)
+                cells_text += (
+                    f"{key}: "
+                    f"[{c['type']}={c['label']}] ∩ [{r['type']}={r['label']}]\n"
+                )
 
         system_prompt = (
-            "You are a strict football database expert with full knowledge up to the 2025/2026 season. "
-            "Answer ONLY YES or NO. No explanations."
+            "You are a strict football database expert with complete knowledge "
+            "up to the 2025/2026 season. "
+            "Follow the output format exactly. No explanations."
         )
-        prompt = f"""Grid:
-{grid_text}
 
-Task: Can you fill ALL 9 intersections (R1C1, R1C2, R1C3, R2C1, R2C2, R2C3, R3C1, R3C2, R3C3) with 9 DIFFERENT real football players, where each player satisfies BOTH the row AND column condition of their cell — with the conditions being simultaneously true (overlap) at some point in their career?
+        prompt = f"""For each of the 9 grid cells below, name ONE real football player who satisfies BOTH conditions SIMULTANEOUSLY (the two conditions must have overlapped in time during their career).
 
-Rules:
-- Every cell must have a valid player.
-- All 9 players must be DIFFERENT people — the same player cannot fill two cells.
-- Both conditions for each cell must have overlapped in time (not just happened at different points in career).
-- Clubs/managers: the player and manager must have been at the same club or national team AT THE SAME TIME.
-- Use data through the 2025/2026 season.
+{cells_text}
+⚠️ Hard constraints:
+1. Both conditions per cell must have been true AT THE SAME TIME (temporal overlap).
+   - Club × Manager: player and manager must have been at the SAME club or national team at the SAME time.
+   - Club × League: player must have played in that league WHILE at a club in that league.
+   - Club × International tournament (Copa America, AFCON, World Cup, Euros): player must have ACTUALLY WON OR PLAYED in that tournament — nationality/eligibility alone is not enough. A Portuguese player has NEVER played in Copa America → invalid.
+   - Club × Individual award (Ballon d'Or etc.): player must have won/been nominated for the award WHILE at that club.
+2. All 9 players must be DIFFERENT people.
+3. If ANY cell has no valid player, or you cannot find 9 distinct players, output only: INVALID
 
-If you can find 9 distinct valid players (one per cell): reply exactly YES
-If any cell is impossible, or you cannot find 9 distinct players: reply exactly NO"""
+Output format (if valid):
+R1C1: <Full English Name>
+R1C2: <Full English Name>
+R1C3: <Full English Name>
+R2C1: <Full English Name>
+R2C2: <Full English Name>
+R2C3: <Full English Name>
+R3C1: <Full English Name>
+R3C2: <Full English Name>
+R3C3: <Full English Name>
+
+If not possible: INVALID"""
 
         payload = json.dumps({
             "model": "moonshotai/kimi-k2-instruct",
             "messages": [
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": prompt}
+                {"role": "user",   "content": prompt}
             ],
-            "temperature": 0.0
+            "temperature": 0.0,
+            "max_tokens": 300
         }).encode("utf-8")
 
         url = "https://api.groq.com/openai/v1/chat/completions"
@@ -780,21 +798,43 @@ If any cell is impossible, or you cannot find 9 distinct players: reply exactly 
             req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}",
-                "User-Agent": "Mozilla/5.0"
+                "User-Agent":    "Mozilla/5.0"
             })
-            with urllib_req.urlopen(req, timeout=25) as resp:
+            with urllib_req.urlopen(req, timeout=30) as resp:
                 response_data = json.loads(resp.read().decode("utf-8"))
 
-            ai_response = response_data["choices"][0]["message"]["content"].strip().upper()
-            print("AI tiki verdict:", ai_response)
+            ai_text = response_data["choices"][0]["message"]["content"].strip()
+            print("AI tiki board response:\n", ai_text)
 
-            if ai_response == "YES":
-                return True
-            if ai_response == "NO":
+            # لو رجع INVALID
+            if "INVALID" in ai_text.upper():
                 return False
 
-            print("Unexpected AI response in tiki validation:", ai_response)
-            return None
+            # استخرج الأسماء من الرد
+            found = {}
+            for line in ai_text.splitlines():
+                line = line.strip()
+                for key in cell_keys:
+                    if line.upper().startswith(key + ":"):
+                        name = line[len(key)+1:].strip()
+                        if name:
+                            found[key] = name
+                        break
+
+            # لازم يكون عندنا 9 خانات
+            if len(found) < 9:
+                print(f"AI only filled {len(found)}/9 cells → invalid")
+                return False
+
+            # تحقق إن الأسماء كلها مختلفة (case-insensitive)
+            names_lower = [v.lower() for v in found.values()]
+            if len(set(names_lower)) < 9:
+                dupes = [n for n in names_lower if names_lower.count(n) > 1]
+                print(f"Duplicate players detected: {dupes} → invalid")
+                return False
+
+            print("Board validated — 9 distinct players confirmed")
+            return True
 
         except urllib.error.HTTPError as e:
             error_body = e.read().decode("utf-8", errors="ignore")
@@ -851,7 +891,7 @@ def tiki_example_player():
 
     TYPE_AR = {
         "clubs":            "ناديه",
-        "nations":          "منتخبه الذي يمثله",
+        "nations":          "جنسيته",
         "managers":         "اشتغل معه كمدرب",
         "domestic_leagues": "فاز بدوري",
         "continental":      "فاز بـ",
