@@ -22,7 +22,6 @@ QUESTIONS_DIR = BASE_DIR / "questions"
 # بيتم استدعاء الرابط بأمان من إعدادات Vercel
 MONGO_URI = os.environ.get("MONGO_URI")
 
-# التعديل هنا: لو ملقاش الرابط، هيوقف الكود ويرمي إيرور واضح بدل ما يروح لـ localhost
 if not MONGO_URI:
     raise ValueError("CRITICAL ERROR: MONGO_URI is missing from Vercel Environment Variables!")
 
@@ -52,13 +51,13 @@ def smart_load_json(filepath):
     if content is None:
         raise ValueError(f"Could not read file: {filepath}")
 
-    # حل ذكي لمسح التعليقات (//) مع تجاهلها لو كانت داخل نص زي روابط الصور (https://)
+    # مسح التعليقات (//) مع تجاهلها لو كانت داخل نص زي روابط الصور
     content = re.sub(r'("(?:\\.|[^"\\])*")|//[^\n]*', lambda m: m.group(1) if m.group(1) else '', content)
-    # حل ذكي لمسح التعليقات المتعددة (/* */) مع تجاهلها داخل النصوص
+    # مسح التعليقات المتعددة (/* */)
     content = re.sub(r'("(?:\\.|[^"\\])*")|/\*.*?\*/', lambda m: m.group(1) if m.group(1) else '', content, flags=re.DOTALL)
-    # Remove trailing commas before } or ]
+    # Remove trailing commas
     content = re.sub(r',\s*([}\]])', r'\1', content)
-    # Remove BOM if still present
+    # Remove BOM
     content = content.lstrip('\ufeff')
 
     return json.loads(content)
@@ -106,7 +105,7 @@ def login():
     
     user = users_col.find_one({"username": username})
     if user and check_password_hash(user["password"], password):
-        token = str(uuid.uuid4()) # تجديد التوكن للأمان مع كل تسجيل دخول
+        token = str(uuid.uuid4()) # تجديد التوكن
         users_col.update_one({"_id": user["_id"]}, {"$set": {"token": token}})
         return jsonify({"token": token, "username": username})
         
@@ -117,12 +116,10 @@ def login():
 # Routes: Game Logic
 # ==========================================
 def get_categories_structure(user_id):
-    """Returns folders as groups with JSON files as categories and filters by user's used questions"""
     structure = {}
     if not QUESTIONS_DIR.exists():
         return structure
 
-    # استدعاء الأسئلة المستخدمة لليوزر ده من قاعدة البيانات
     used_doc = used_q_col.find_one({"user_id": user_id})
     used = used_doc.get("used", {}) if used_doc else {}
 
@@ -132,36 +129,30 @@ def get_categories_structure(user_id):
             structure[group_name] = []
             for json_file in sorted(folder.glob("*.json")):
 
-                # ── [إصلاح 1] معالجة خاصة لـ tiki_data.json ──
-                # مش ملف أسئلة عادي — ده مصدر بيانات البورد العشوائي
                 if json_file.stem == "tiki_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
                         "name": "تيكي تاكا تو ⚽",
                         "file": file_key,
-                        "possible_games": 999,  # بورد عشوائي — مش بيخلص
+                        "possible_games": 999,
                         "is_tiki": True,
-                        "questions": [{"type": "tiki"}]  # عشان الـ frontend يعرف إنه tiki
+                        "questions": [{"type": "tiki"}]
                     })
                     continue
 
-                # تجاهل باقي ملفات البيانات المساعدة
                 if json_file.name.endswith("_data.json"):
                     continue
 
                 try:
                     data = smart_load_json(json_file)
-                    # تجاهل أي ملف JSON مش فيه questions array
                     if "questions" not in data:
                         continue
                     category_name = data.get("category", json_file.stem)
                     all_q = data.get("questions", [])
 
-                    # توحيد مسارات الملفات عشان تشتغل صح على كل أنظمة التشغيل (Windows/Linux)
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/") 
                     used_indices = set(used.get(file_key, []))
 
-                    # --- معالجة خاصة لبعض أنماط الكاتيجوري ---
                     is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
                     is_diagnosis = any(q.get("type") == "diagnosis_clues" for q in all_q[:3])
                     if is_lineup:
@@ -173,7 +164,6 @@ def get_categories_structure(user_id):
                         available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
                         possible_games = min(len(available_200) // 2, len(available_400) // 2, len(available_600) // 2)
                     else:
-                        # Count available games (each game uses 6 questions: 2x200, 2x400, 2x600)
                         available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
                         available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
                         available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
@@ -191,10 +181,6 @@ def get_categories_structure(user_id):
 
 
 def pick_questions_for_category(file_rel_path, user_id):
-    """Pick 2x200, 2x400, 2x600 unused questions from a file for a specific user"""
-
-    # ── [إصلاح 2] tiki مش محتاج يختار أسئلة من ملف — البورد بيتولد on-the-fly ──
-    # بنرجع 3 أسئلة عشان الجيم يحتوي 3 جولات تيكي
     if Path(file_rel_path).stem == "tiki_data":
         return {
             "category": "تيكي تاكا تو",
@@ -208,7 +194,6 @@ def pick_questions_for_category(file_rel_path, user_id):
     full_path = BASE_DIR / file_rel_path
     data = smart_load_json(full_path)
 
-    # جلب سجل الأسئلة المستخدمة للمستخدم من الداتا بيز
     used_doc = used_q_col.find_one({"user_id": user_id})
     used = used_doc.get("used", {}) if used_doc else {}
     
@@ -217,20 +202,19 @@ def pick_questions_for_category(file_rel_path, user_id):
 
     all_q = data.get("questions", [])
 
-    # --- معالجة خاصة لبعض أنماط الكاتيجوري ---
     is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
     is_diagnosis = any(q.get("type") == "diagnosis_clues" for q in all_q[:3])
     if is_lineup:
         available = [i for i, q in enumerate(all_q) if i not in used_indices]
         if len(available) < 2:
-            return None  # Not enough matches
+            return None
         all_chosen = random.sample(available, 2)
     elif is_diagnosis:
         available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
         available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
         available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
         if len(available_200) < 2 or len(available_400) < 2 or len(available_600) < 2:
-            return None  # Not enough diagnosis cases
+            return None
         chosen_200 = random.sample(available_200, 2)
         chosen_400 = random.sample(available_400, 2)
         chosen_600 = random.sample(available_600, 2)
@@ -241,18 +225,16 @@ def pick_questions_for_category(file_rel_path, user_id):
         available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
 
         if len(available_200) < 2 or len(available_400) < 2 or len(available_600) < 2:
-            return None  # Not enough questions
+            return None
 
         chosen_200 = random.sample(available_200, 2)
         chosen_400 = random.sample(available_400, 2)
         chosen_600 = random.sample(available_600, 2)
         all_chosen = chosen_200 + chosen_400 + chosen_600
 
-    # Mark as used in the dictionary
     used.setdefault(file_key, [])
     used[file_key].extend(all_chosen)
     
-    # تحديث قاعدة البيانات بالأسئلة الجديدة اللي اتلعبت
     used_q_col.update_one(
         {"user_id": user_id},
         {"$set": {"used": used}},
@@ -309,7 +291,6 @@ def start_game():
             return jsonify({"error": f"لا توجد أسئلة كافية في: {file_path}"}), 400
         game_categories.append(result)
 
-    # Pick one random question for double points
     all_q_flat = []
     for ci, cat in enumerate(game_categories):
         for qi, q in enumerate(cat["questions"]):
@@ -325,7 +306,6 @@ def start_game():
 
 @app.route("/api/reset-category", methods=["POST"])
 def reset_category():
-    """Reset used questions for a specific file for the logged-in user"""
     user = get_user_by_token()
     if not user: 
         return jsonify({"error": "Unauthorized"}), 401
@@ -343,7 +323,6 @@ def reset_category():
 
 @app.route("/api/refund-questions", methods=["POST"])
 def refund_questions():
-    """Refund unused questions back to the pool for a user"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -369,7 +348,6 @@ wager_sessions_col = db["wager_sessions"]
 
 @app.route("/api/wager/create", methods=["POST"])
 def create_wager_session():
-    """ينشئ جلسة رهان جديدة ويرجع session_id"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -411,7 +389,6 @@ def _clean_team_value(team):
 
 @app.route("/api/wager/submit-wager", methods=["POST"])
 def submit_wager_only():
-    """الفريق يبعت قيمة الرهان فقط ثم يفتح له السؤال على لينكه"""
     data = request.json or {}
     session_id = (data.get("session_id") or "").upper()
     team = _clean_team_value(data.get("team"))
@@ -444,7 +421,6 @@ def submit_wager_only():
 
 @app.route("/api/wager/submit-answer", methods=["POST"])
 def submit_wager_answer():
-    """الفريق يبعت إجابته بعد ما يكون راهن بالفعل"""
     data = request.json or {}
     session_id = (data.get("session_id") or "").upper()
     team = _clean_team_value(data.get("team"))
@@ -468,7 +444,6 @@ def submit_wager_answer():
 
 @app.route("/api/wager/submit", methods=["POST"])
 def submit_wager():
-    """Backward-compatible endpoint: لو وصله wager+answer معاً يحفظ الاثنين"""
     data = request.json or {}
     session_id = (data.get("session_id") or "").upper()
     team = _clean_team_value(data.get("team"))
@@ -496,7 +471,6 @@ def submit_wager():
 
 @app.route("/api/wager/status/<session_id>")
 def wager_status(session_id):
-    """يرجع حالة جلسة الرهان ويكشف السؤال للينكات السرية بعد تأكيد الرهان"""
     session = wager_sessions_col.find_one({"session_id": session_id.upper()}, {"_id": 0, "user_id": 0})
     if not session:
         return jsonify({"error": "الجلسة غير موجودة"}), 404
@@ -525,20 +499,17 @@ def wager_status(session_id):
 
 @app.route("/api/wager/delete/<session_id>", methods=["DELETE"])
 def delete_wager_session(session_id):
-    """حذف الجلسة بعد الانتهاء"""
     wager_sessions_col.delete_one({"session_id": session_id.upper()})
     return jsonify({"success": True})
 
 
 @app.route("/wager")
 def wager_page():
-    """صفحة الرهان السري للفريق"""
     return render_template("wager.html")
 
 
 @app.route("/api/final-wager-question", methods=["POST"])
 def final_wager_question():
-    """Get a 600pt question from selected categories first, fallback to any category in DB"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -579,12 +550,10 @@ def final_wager_question():
             print(f"Error in final_wager_question for {file_key}: {e}")
         return None
 
-    # 1st pass: try selected categories
     cats_shuffled = list(played_categories)
     random.shuffle(cats_shuffled)
 
     def is_endgame_excluded(file_key):
-        # tiki مش مناسب للرهان النهائي
         if Path(file_key).stem == "tiki_data":
             return True
         try:
@@ -602,7 +571,6 @@ def final_wager_question():
         if result:
             return jsonify(result)
 
-    # Fallback: any 600pt question from selected categories not in THIS game (even if played before)
     for cat in cats_shuffled:
         file_key = cat.get("file", "").replace("\\", "/")
         if is_endgame_excluded(file_key):
@@ -627,23 +595,25 @@ def final_wager_question():
 
 
 # ==========================================
-# [إصلاح 3] Route جديد: /api/tiki-board
+# Route: /api/tiki-board (With AI Validation)
 # ==========================================
 @app.route("/api/tiki-board", methods=["POST"])
 def tiki_board():
-    """يولّد بورد 3×3 عشوائي من tiki_data.json — نوعين مختلفين للأعمدة والصفوف"""
+    """يولّد بورد 3×3 عشوائي ويتأكد عن طريق الذكاء الاصطناعي إن الـ 9 خانات ليهم إجابات"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
-    # البحث عن tiki_data.json في أي فولدر تحت questions/
-    tiki_path = None
-    for p in QUESTIONS_DIR.rglob("tiki_data.json"):
-        tiki_path = p
-        break
+    # تحديد مسار الملف بوضوح لمنع قراءة نسخ قديمة
+    tiki_path = QUESTIONS_DIR / "tiki_data.json" 
 
-    if not tiki_path:
-        return jsonify({"error": "tiki_data.json not found"}), 404
+    # لو الملف مش موجود في المسار المباشر، ابحث عنه بشكل آمن
+    if not tiki_path.exists():
+        found_files = list(QUESTIONS_DIR.rglob("tiki_data.json"))
+        if found_files:
+            tiki_path = found_files[0]
+        else:
+            return jsonify({"error": "tiki_data.json not found"}), 404
 
     try:
         data = smart_load_json(tiki_path)
@@ -651,75 +621,112 @@ def tiki_board():
         return jsonify({"error": f"Failed to load tiki_data: {e}"}), 500
 
     TYPE_EMOJI = {
-        "clubs":            "⚽",
-        "nations":          "🌍",
-        "managers":         "🧑‍💼",
-        "domestic_leagues": "🏆",
-        "continental":      "🌐",
-        "international":    "🥇",
-        "individual":       "🎖️",
+        "clubs": "⚽", "nations": "🌍", "managers": "🧑‍💼",
+        "domestic_leagues": "🏆", "continental": "🌐",
+        "international": "🥇", "individual": "🎖️",
     }
 
-    # كل نوع لازم يكون فيه على الأقل 3 عناصر
     available_types = [k for k in TYPE_EMOJI if k in data and len(data[k]) >= 3]
-
     if len(available_types) < 2:
-        return jsonify({"error": "Not enough category types in tiki_data.json"}), 500
-
-    # ── بناء البورد العشوائي: 3 أعمدة + 3 صفوف ──
-    # القاعدة الوحيدة: لازم يكون في البورد كله على الأقل ناديين (clubs) من أي مكان
-    # باقي التوزيع عشوائي تماماً — ممكن يكون العمود والصف من نفس النوع أو مختلفين
+        return jsonify({"error": "Not enough category types"}), 500
 
     def build_random_board():
-        """يبني 3 أعمدة + 3 صفوف بشكل عشوائي، ويضمن وجود ناديين على الأقل."""
-        # اختار نوع لكل عمود وصف بشكل مستقل عشوائي
         col_types = [random.choice(available_types) for _ in range(3)]
         row_types = [random.choice(available_types) for _ in range(3)]
 
-        # تحقق إن في ناديين على الأقل في البورد كله
         all_types = col_types + row_types
-        club_count = sum(1 for t in all_types if t == "clubs")
-
-        if club_count < 2:
-            # خليّ اتنين من الـ 6 مواقع يكونوا clubs على الأقل
-            # اختار موقعين عشوائيين من الـ 6 واحطّهم clubs
-            positions = list(range(6))  # 0-2 أعمدة، 3-5 صفوف
+        if sum(1 for t in all_types if t == "clubs") < 2:
+            positions = list(range(6))
             random.shuffle(positions)
             for pos in positions[:2]:
-                if pos < 3:
-                    col_types[pos] = "clubs"
-                else:
-                    row_types[pos - 3] = "clubs"
+                if pos < 3: col_types[pos] = "clubs"
+                else: row_types[pos - 3] = "clubs"
 
-        # بناء الأعمدة — لو في نفس النوع اختار عناصر مختلفة
-        cols_out = []
+        cols_out, rows_out = [], []
         used_labels = set()
+        
         for t in col_types:
             pool = [x for x in data[t] if x not in used_labels]
-            if not pool:
-                pool = data[t]
+            if not pool: pool = data[t]
             label = random.choice(pool)
             used_labels.add(label)
             cols_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI[t]})
 
-        rows_out = []
         for t in row_types:
             pool = [x for x in data[t] if x not in used_labels]
-            if not pool:
-                pool = data[t]
+            if not pool: pool = data[t]
             label = random.choice(pool)
             used_labels.add(label)
             rows_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI[t]})
 
         return cols_out, rows_out
 
-    cols, rows = build_random_board()
-    return jsonify({"cols": cols, "rows": rows})
+    def validate_board_with_ai(cols, rows):
+        api_key = os.environ.get("GROQ_API_KEY")
+        if not api_key:
+            return True 
+
+        grid_text = "Columns:\n"
+        for i, c in enumerate(cols): grid_text += f"C{i+1}: {c['type']} = {c['label']}\n"
+        grid_text += "Rows:\n"
+        for i, r in enumerate(rows): grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
+
+        system_prompt = "You are an elite football database expert, fully updated with all transfers, stats, and managerial changes up to the 2025/2026 season. I will give you a 3x3 grid of football categories."
+        prompt = f"""{grid_text}
+Look at all 9 intersections (C1-R1, C1-R2, C1-R3, C2-R1... etc).
+Can you think of at least ONE real football player (past or present, explicitly including current 2025/2026 transfers) for EVERY SINGLE intersection?
+If even ONE intersection is logically impossible (e.g., Argentina + UEFA Euro, or Al Ahly + Copa America), reply with exactly: NO
+If all 9 intersections have at least one valid player, reply with exactly: YES
+Do not explain. Just YES or NO."""
+
+        payload = json.dumps({
+            "model": "moonshotai/kimi-k2-instruct",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.1
+        }).encode("utf-8")
+
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        try:
+            req = urllib_req.Request(url, data=payload, headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}"
+            })
+            with urllib_req.urlopen(req, timeout=8) as resp:
+                response_data = json.loads(resp.read().decode("utf-8"))
+            
+            ai_response = response_data["choices"][0]["message"]["content"].strip().upper()
+            return "YES" in ai_response
+        except Exception as e:
+            print("AI Validation Error:", e)
+            return True 
+
+    # حلقة المحاولة لـ 10 مرات كحد أقصى لتجنب Timeout
+    MAX_RETRIES = 10
+    for attempt in range(MAX_RETRIES):
+        cols, rows = build_random_board()
+        is_valid = validate_board_with_ai(cols, rows)
+        if is_valid:
+            return jsonify({"cols": cols, "rows": rows})
+
+    # البورد الاحتياطي كشبكة أمان
+    safe_cols = [
+        {"label": "Real Madrid", "type": "clubs", "emoji": "⚽"},
+        {"label": "Spain", "type": "nations", "emoji": "🌍"},
+        {"label": "Premier League", "type": "domestic_leagues", "emoji": "🏆"}
+    ]
+    safe_rows = [
+        {"label": "Barcelona", "type": "clubs", "emoji": "⚽"},
+        {"label": "France", "type": "nations", "emoji": "🌍"},
+        {"label": "UEFA Champions League", "type": "continental", "emoji": "🌐"}
+    ]
+    return jsonify({"cols": safe_cols, "rows": safe_rows})
 
 
 @app.route("/api/gemini-judge", methods=["POST"])
 def ai_judge():
-    """Proxy endpoint: يستقبل التخمين وقائمة الإجابات/اللاعبين ويتصل بـ Groq سيرفر-سايد"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -735,7 +742,6 @@ def ai_judge():
     remaining_str = ", ".join(remaining)
 
     def _transliterate_ar_to_en(text):
-        """تحويل صوتي من العربي للإنجليزي مع توحيد الأصوات المتشابهة"""
         text = (text or "").strip().lower()
         ar_normalize = [
             ("أ","a"),("إ","a"),("آ","a"),("ة","h"),("ى","i"),("ئ","y"),("ؤ","w"),
@@ -755,7 +761,6 @@ def ai_judge():
         return re.sub(r'\s+', ' ', result).strip()
 
     def _phonetic_key(text):
-        """مفتاح صوتي: بيشيل الحركات ويوحّد الأصوات المتشابهة"""
         text = text.lower()
         subs = [
             (r'ou|oo', 'u'),(r'ei|ey', 'i'),(r'ai|ay', 'i'),(r'ph', 'f'),
@@ -766,14 +771,7 @@ def ai_judge():
             text = re.sub(p, r, text)
         return re.sub(r'[^a-z]', '', text)
 
-    # ══════════════════════════════════════════════════════
-    # قاموس الأسماء الأوروبية الصعبة:
-    # مفتاح = أشكال النطق العربي الشائعة (lowercase)
-    # قيمة = الاسم الإنجليزي الأصلي أو جزء منه (lowercase)
-    # الـ fuzzy بيبحث في القاموس ده أولاً قبل أي حسابات
-    # ══════════════════════════════════════════════════════
     HARD_NAMES = {
-        # بلجيكي / هولندي
         "الدرفيلد": "alderweireld", "الدرويلد": "alderweireld",
         "الدرفيرلد": "alderweireld", "الديرفيلد": "alderweireld",
         "فان بيرسي": "van persie", "فان بيرسى": "van persie",
@@ -786,7 +784,6 @@ def ai_judge():
         "دنبيلي": "dembele", "دمبيلي": "dembele", "دومبيلي": "dembele",
         "كيان": "tielemans", "تيليمانس": "tielemans",
         "كاستاني": "castagne", "كارسداورب": "carsdalorp",
-        # ألماني / نمساوي
         "كيميتش": "kimmich", "كيميش": "kimmich",
         "جوريتزكا": "goretzka", "جوريتسكا": "goretzka", "جوريتشكا": "goretzka",
         "نويير": "neuer", "نوير": "neuer",
@@ -810,7 +807,6 @@ def ai_judge():
         "كلوسه": "klose", "كلوزه": "klose",
         "بالاك": "ballack",
         "فريدريش": "friedrich",
-        # إسباني / كتالوني
         "رودريجو": "rodrygo", "رودريغو": "rodrygo",
         "رودري": "rodri",
         "فاييخو": "vallejo",
@@ -825,7 +821,6 @@ def ai_judge():
         "فيران": "ferran torres", "فيران توريس": "ferran torres",
         "اولمو": "olmo", "داني اولمو": "olmo",
         "ياماسا": "yamasaki",
-        # برتغالي / برازيلي
         "فيرمينو": "firmino", "فيرمينيو": "firmino",
         "ميليتاو": "militao", "ميليتاوف": "militao",
         "ديبالا": "dybala", "دي بالا": "dybala",
@@ -838,7 +833,6 @@ def ai_judge():
         "كاسيميرو": "casemiro",
         "ويليان": "willian",
         "كوتينيو": "coutinho", "كوتينهو": "coutinho",
-        # فرنسي / أفريقي الأصل
         "مبابي": "mbappe", "كيليان": "mbappe", "كيلي": "mbappe",
         "بنزيمة": "benzema", "بنزيما": "benzema",
         "جيرو": "giroud",
@@ -855,7 +849,6 @@ def ai_judge():
         "نزو": "enzo fernandez",
         "سيسوكو": "sissoko",
         "اوسمان": "dembele",
-        # إيطالي
         "فيراتي": "verratti", "فيراتى": "verratti",
         "إيمسي": "immobile", "ايموبيلي": "immobile",
         "بيلوتي": "belotti",
@@ -871,7 +864,6 @@ def ai_judge():
         "فيولا": "viola",
         "زانيولو": "zaniolo",
         "بيتاني": "veretout",
-        # إنجليزي / بريطاني
         "راشفورد": "rashford",
         "ساكا": "saka", "بوكايو": "saka",
         "ماونت": "mount", "مونت": "mount",
@@ -889,7 +881,6 @@ def ai_judge():
         "فيل فودين": "foden",
         "جيمس": "james",
         "ريس جيمس": "james",
-        # هولندي
         "فان ديك": "van dijk", "فيرجيل": "van dijk",
         "دي ليخت": "de ligt", "دي ليت": "de ligt",
         "دي يونج": "de jong", "دي يونغ": "de jong",
@@ -897,7 +888,6 @@ def ai_judge():
         "ستيجن": "ter stegen",
         "بيبي": "depay", "ديباي": "depay", "ميمفيس": "depay",
         "رابهيلوت": "raphael varane",
-        # سكندنافي / شمال أوروبا
         "هالاند": "haaland", "إيرلينج": "haaland",
         "اريكسن": "eriksen", "إريكسن": "eriksen", "إريكسون": "eriksen",
         "سبالتي": "spaletti",
@@ -905,7 +895,6 @@ def ai_judge():
         "فورسبرغ": "forsberg",
         "ايكسن": "eksen",
         "بيرج": "berg",
-        # أوروبا الشرقية
         "فلاهوفيتش": "vlahovic", "فلاهوفيش": "vlahovic",
         "زيليتسكي": "zinchenko", "زاليتسكي": "zinchenko",
         "جوانتيك": "jovic",
@@ -919,7 +908,6 @@ def ai_judge():
         "ماندزوكيتش": "mandzukic", "ماندزوكيش": "mandzukic",
         "سريتش": "srna",
         "جيوكريش": "djokovic", "جيوكريس": "djokovic",
-        # أفريقي
         "أوبامايانج": "aubameyang", "أوباميانج": "aubameyang", "أوبامياك": "aubameyang",
         "اونانا": "onana", "أندريه أونانا": "onana",
         "محرز": "mahrez",
@@ -958,7 +946,6 @@ def ai_judge():
         return None
 
     def _fuzzy_football(guess_raw, candidates):
-        """محاولة مطابقة ذكية قبل إرسال للـ AI — ثلاث طبقات"""
         is_arabic = any('؀' <= ch <= 'ۿ' for ch in guess_raw)
         if is_arabic:
             hard = _lookup_hard_name(guess_raw, candidates)
@@ -1004,7 +991,6 @@ def ai_judge():
         text = re.sub(r"\s+", " ", text).strip()
         return text
 
-    # ── [إصلاح 4] judge_mode == "tiki" ──
     if judge_mode == "tiki":
         col_cat  = body.get("col_cat", {})
         row_cat  = body.get("row_cat", {})
@@ -1025,21 +1011,25 @@ def ai_judge():
         col_desc = TYPE_AR.get(col_type, col_type)
         row_desc = TYPE_AR.get(row_type, row_type)
 
-        system_prompt = "You are a football expert judge with deep knowledge of football history. Answer ONLY YES or NO. No explanations."
-        prompt = f"""Did the football player "{guess}" satisfy BOTH of these conditions at ANY point in their career (past OR present)?
+        system_prompt = "You are an elite football historian and database expert, fully updated with all transfers, stats, and data up to the 2025/2026 season. Your task is to accurately identify players from Arabic/English guesses and strictly verify if they meet two conditions. Answer ONLY YES or NO. No explanations."
+        
+        prompt = f"""Target Player Guess: "{guess}"
 
+Step 1: Identify the real-world player. Be highly flexible with Arabic/English transliterations, nicknames (e.g., 'صلاح', 'الدون', 'KDB', 'ابو مكة', 'هالاند'), and common spelling mistakes.
+
+Step 2: Did this player satisfy BOTH of these conditions at ANY point in their career (past OR present)?
 Condition 1 ({col_type}): {col_desc} = {col_label}
 Condition 2 ({row_type}): {row_desc} = {row_label}
 
 Rules:
-- Answer YES if BOTH conditions were EVER true for this player at any point in their career — past or present.
+- Include all historical data AND the latest transfers up to the 2025/2026 season.
+- Answer YES if BOTH conditions were EVER true for this player at any point in their career.
 - For clubs: counts if the player ever played, trained, or was officially registered at the club — including loans, short stints, youth academy, or reserve team spells.
 - For managers/coaches: counts if the manager ever coached, managed, or worked as staff with the player at any club or national team — even briefly.
-- For leagues/competitions: counts if the player ever competed in or won the league/tournament at any point — even as a squad member or substitute.
+- For leagues/competitions: counts if the player ever competed in or won the league/tournament at any point.
 - For national teams: counts if the player ever represented or was eligible for that country.
 - For individual awards: counts if the player ever won or was officially nominated for the award.
-- Do NOT require current affiliation — historical connections fully count.
-- If the player name is unclear or doesn't exist, answer NO.
+- If the player name is unclear, fictional, or fails ANY condition, answer NO.
 - Answer ONLY the single word: YES or NO"""
 
     elif judge_mode == "diagnosis":
@@ -1074,7 +1064,6 @@ Guess: "{guess}"
 Answers: [{remaining_str}]"""
 
     else:
-        # ── محاولة مطابقة صوتية سريعة قبل الـ AI ──
         fuzzy_result = _fuzzy_football(guess, remaining)
         if fuzzy_result:
             return jsonify({"result": fuzzy_result})
@@ -1117,7 +1106,7 @@ Roster: [{remaining_str}]"""
             req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}",
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+                "User-Agent": "Mozilla/5.0"
             })
             with urllib_req.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -1147,7 +1136,6 @@ Roster: [{remaining_str}]"""
 
 @app.route("/api/lineup-count")
 def lineup_count():
-    """حساب عدد الألعاب المتبقية لكاتيجوري التشكيلات (كل ماتشين = لعبة واحدة)"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -1175,7 +1163,6 @@ def lineup_count():
 
 @app.route("/api/wager/set-question/<session_id>", methods=["POST"])
 def set_wager_question(session_id):
-    """يضيف السؤال للجلسة بعد جلبه"""
     data = request.json
     wager_sessions_col.update_one(
         {"session_id": session_id.upper()},
@@ -1191,7 +1178,6 @@ match_history_col = db["match_history"]
 
 @app.route("/api/match/save", methods=["POST"])
 def save_match():
-    """يحفظ نتيجة الماتش في تاريخ الأكونت"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -1217,7 +1203,6 @@ def save_match():
 
 @app.route("/api/match/history")
 def get_match_history():
-    """يرجع تاريخ الماتشات مرتبة بأعلى نقاط"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
@@ -1236,7 +1221,6 @@ def get_match_history():
 
 @app.route("/api/match/<match_id>")
 def get_match_detail(match_id):
-    """يرجع تفاصيل ماتش واحد كامل"""
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
