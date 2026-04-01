@@ -2,15 +2,15 @@
   "clubs": [
     "Real Madrid", "Barcelona", "Manchester City", "Liverpool", "Manchester United",
     "Chelsea", "Arsenal", "Tottenham Hotspur", "Bayern Munich", "Borussia Dortmund",
-    "Bayer Leverkusen", "Juventus", "AC Milan", "Inter Milan", "Napoli", "Roma",
-    "Atletico Madrid", "PSG", "Ajax", "Al Ahly", "Zamalek", "Al Nassr", "Al Hilal",
+    "Juventus", "AC Milan", "Inter Milan", "Napoli", "Roma",
+    "Atletico Madrid", "PSG",
     "Aston Villa", "Newcastle United"
   ],
   "nations": [
     "France", "Brazil", "Argentina", "Germany", "Spain",
     "England", "Portugal", "Italy", "Netherlands", "Belgium",
-    "Uruguay", "Croatia", "Senegal", "Morocco", "Egypt",
-    "Algeria", "Saudi Arabia", "Cameroon", "Nigeria", 
+    "Uruguay", "Croatia", "Senegal", "Morocco",
+    "Algeria","Cameroon", "Nigeria", 
     "Colombia", "Japan"
   ],
   "managers": [
@@ -38,6 +38,5 @@
     "Golden Boot (World Cup)", "Golden Ball (World Cup)",
     "Premier League Golden Boot",
     "Champions League Top Scorer",
-    "Yashin Trophy", "Kopa Trophy", "Puskas Award"
   ]
 }
