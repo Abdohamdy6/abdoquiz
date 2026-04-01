@@ -818,7 +818,71 @@ If all 9 intersections have at least one valid player, reply with exactly: YES""
     return jsonify({"error": "Failed to generate tiki board"}), 500
 
 
-@app.route("/api/gemini-judge", methods=["POST"])
+@app.route("/api/tiki-example-player", methods=["POST"])
+def tiki_example_player():
+    """يرجع لاعب كمثال لتقاطع معين في البورد (لاستخدامه في حالة الاستسلام)"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        return jsonify({"player": "—"}), 200
+
+    body = request.json or {}
+    col_cat = body.get("col_cat", {})
+    row_cat = body.get("row_cat", {})
+    col_label = col_cat.get("label", "")
+    row_label = row_cat.get("label", "")
+    col_type  = col_cat.get("type", "")
+    row_type  = row_cat.get("type", "")
+
+    TYPE_AR = {
+        "clubs":            "ناديه",
+        "nations":          "جنسيته",
+        "managers":         "اشتغل معه كمدرب",
+        "domestic_leagues": "فاز بدوري",
+        "continental":      "فاز بـ",
+        "international":    "فاز بـ",
+        "individual":       "كسب جائزة",
+    }
+    col_desc = TYPE_AR.get(col_type, col_type)
+    row_desc = TYPE_AR.get(row_type, row_type)
+
+    system_prompt = "You are an elite football historian. Reply ONLY with the player's full English name. No explanations, no punctuation, nothing else."
+    prompt = f"""Name ONE real football player who satisfies BOTH conditions at any point in their career:
+Condition 1 ({col_type}): {col_desc} = {col_label}
+Condition 2 ({row_type}): {row_desc} = {row_label}
+
+Reply ONLY with the player's English name. Nothing else."""
+
+    payload = json.dumps({
+        "model": "moonshotai/kimi-k2-instruct",
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.1,
+        "max_tokens": 30
+    }).encode("utf-8")
+
+    url = "https://api.groq.com/openai/v1/chat/completions"
+
+    try:
+        req = urllib_req.Request(url, data=payload, headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": "Mozilla/5.0"
+        })
+        with urllib_req.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        player = data["choices"][0]["message"]["content"].strip()
+        # Clean up any unexpected output
+        player = player.split("\n")[0].strip().rstrip(".")
+        return jsonify({"player": player or "—"})
+    except Exception as e:
+        print(f"tiki-example-player error: {e}")
+        return jsonify({"player": "—"}), 200
 def ai_judge():
     user = get_user_by_token()
     if not user:
