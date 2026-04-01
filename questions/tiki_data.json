@@ -1,42 +1,77 @@
 {
   "clubs": [
-    "Real Madrid", "Barcelona", "Manchester City", "Liverpool", "Manchester United",
-    "Chelsea", "Arsenal", "Tottenham Hotspur", "Bayern Munich", "Borussia Dortmund",
-    "Juventus", "AC Milan", "Inter Milan", "Napoli", "Roma",
-    "Atletico Madrid", "PSG",
-    "Aston Villa", "Newcastle United"
+    "Real Madrid",
+    "Barcelona",
+    "Manchester City",
+    "Liverpool",
+    "Manchester United",
+    "Chelsea",
+    "Arsenal",
+    "Tottenham Hotspur",
+    "Bayern Munich",
+    "Borussia Dortmund",
+    "Juventus",
+    "AC Milan",
+    "Inter Milan",
+    "Napoli",
+    "Roma",
+    "Atletico Madrid",
+    "Paris Saint-Germain"
   ],
   "nations": [
-    "France", "Brazil", "Argentina", "Germany", "Spain",
-    "England", "Portugal", "Italy", "Netherlands", "Belgium",
-    "Uruguay", "Croatia", "Senegal", "Morocco",
-    "Algeria","Cameroon", "Nigeria", 
-    "Colombia", "Japan"
+    "France",
+    "Brazil",
+    "Argentina",
+    "Germany",
+    "Spain",
+    "England",
+    "Portugal",
+    "Italy",
+    "Netherlands",
+    "Belgium",
+    "Croatia",
+    "Uruguay"
   ],
   "managers": [
-    "Pep Guardiola", "Jurgen Klopp", "Carlo Ancelotti",
-    "Jose Mourinho", "Arsene Wenger", "Alex Ferguson",
-    "Zinedine Zidane", "Diego Simeone", "Thomas Tuchel",
-    "Antonio Conte", "Xabi Alonso", "Erik ten Hag",
-    "Mikel Arteta", "Unai Emery", "Luis Enrique"
+    "Pep Guardiola",
+    "Jurgen Klopp",
+    "Carlo Ancelotti",
+    "Jose Mourinho",
+    "Arsene Wenger",
+    "Sir Alex Ferguson",
+    "Zinedine Zidane",
+    "Diego Simeone",
+    "Thomas Tuchel",
+    "Antonio Conte",
+    "Mikel Arteta",
+    "Unai Emery",
+    "Luis Enrique",
+    "Massimiliano Allegri"
   ],
   "domestic_leagues": [
-    "Premier League", "La Liga", "Bundesliga", "Serie A", "Ligue 1"
+    "Premier League",
+    "La Liga",
+    "Bundesliga",
+    "Serie A",
+    "Ligue 1"
   ],
   "continental": [
-    "UEFA Champions League", "UEFA Europa League",
-    "Copa Libertadores", "CAF Champions League", 
-    "FIFA Club World Cup"
+    "UEFA Champions League",
+    "UEFA Europa League",
+    "FIFA Club World Cup",
+    "UEFA Super Cup"
   ],
   "international": [
-    "FIFA World Cup", "UEFA European Championship",
-    "Copa America", "Africa Cup of Nations", "Olympic Games Football"
+    "FIFA World Cup",
+    "UEFA European Championship",
+    "Copa America",
+    "Africa Cup of Nations"
   ],
   "individual": [
-    "Ballon d'Or", "FIFA Best Men's Player",
+    "Ballon d'Or",
+    "The Best FIFA Men's Player",
     "UEFA Men's Player of the Year",
-    "Golden Boot (World Cup)", "Golden Ball (World Cup)",
     "Premier League Golden Boot",
-    "Champions League Top Scorer",
+    "Champions League Top Scorer"
   ]
 }
