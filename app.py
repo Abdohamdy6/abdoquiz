@@ -844,16 +844,22 @@ def tiki_example_player():
     row_label = row_cat.get("label", "")
     col_type  = col_cat.get("type", "")
     row_type  = row_cat.get("type", "")
+    used_players = body.get("used_players", [])
 
     system_prompt = (
         "You are a football expert. Knowledge through 2025/2026 season. "
         "Reply with ONLY the player's full English name. Nothing else."
     )
+
+    used_block = ""
+    if used_players:
+        used_block = f"\nAlready used — do NOT repeat any of these players: {', '.join(used_players)}\n"
+
     prompt = f"""Name ONE real player who satisfies BOTH at the same time in their career:
 - {col_type}: {col_label}
 - {row_type}: {row_label}
-
-Rules: Both must overlap temporally. International tournaments require the player to have actually played in them (not just nationality). Reply with only the player's name."""
+{used_block}
+Rules: Both must overlap temporally. International tournaments require the player to have actually played in them (not just nationality). The player must be different from anyone in the already-used list. Reply with only the player's name."""
 
     payload = json.dumps({
         "model": "moonshotai/kimi-k2-instruct",
