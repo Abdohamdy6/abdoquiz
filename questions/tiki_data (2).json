@@ -1,0 +1,43 @@
+{
+  "clubs": [
+    "Real Madrid", "Barcelona", "Manchester City", "Liverpool", "Manchester United",
+    "Chelsea", "Arsenal", "Tottenham Hotspur", "Bayern Munich", "Borussia Dortmund",
+    "Bayer Leverkusen", "Juventus", "AC Milan", "Inter Milan", "Napoli", "Roma",
+    "Atletico Madrid", "PSG", "Ajax", "Al Ahly", "Zamalek", "Al Nassr", "Al Hilal",
+    "Aston Villa", "Newcastle United"
+  ],
+  "nations": [
+    "France", "Brazil", "Argentina", "Germany", "Spain",
+    "England", "Portugal", "Italy", "Netherlands", "Belgium",
+    "Uruguay", "Croatia", "Senegal", "Morocco", "Egypt",
+    "Algeria", "Saudi Arabia", "Cameroon", "Nigeria", 
+    "Colombia", "Japan"
+  ],
+  "managers": [
+    "Pep Guardiola", "Jurgen Klopp", "Carlo Ancelotti",
+    "Jose Mourinho", "Arsene Wenger", "Alex Ferguson",
+    "Zinedine Zidane", "Diego Simeone", "Thomas Tuchel",
+    "Antonio Conte", "Xabi Alonso", "Erik ten Hag",
+    "Mikel Arteta", "Unai Emery", "Luis Enrique"
+  ],
+  "domestic_leagues": [
+    "Premier League", "La Liga", "Bundesliga", "Serie A", "Ligue 1"
+  ],
+  "continental": [
+    "UEFA Champions League", "UEFA Europa League",
+    "Copa Libertadores", "CAF Champions League", 
+    "FIFA Club World Cup"
+  ],
+  "international": [
+    "FIFA World Cup", "UEFA European Championship",
+    "Copa America", "Africa Cup of Nations", "Olympic Games Football"
+  ],
+  "individual": [
+    "Ballon d'Or", "FIFA Best Men's Player",
+    "UEFA Men's Player of the Year",
+    "Golden Boot (World Cup)", "Golden Ball (World Cup)",
+    "Premier League Golden Boot",
+    "Champions League Top Scorer",
+    "Yashin Trophy", "Kopa Trophy", "Puskas Award"
+  ]
+}
