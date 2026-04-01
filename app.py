@@ -664,28 +664,27 @@ def tiki_board():
     def validate_board_with_ai(cols, rows):
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
-            return True 
+            return False # لازم تكون False عشان ميعديش بورد بايظ
 
         grid_text = "Columns:\n"
         for i, c in enumerate(cols): grid_text += f"C{i+1}: {c['type']} = {c['label']}\n"
         grid_text += "Rows:\n"
         for i, r in enumerate(rows): grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
 
-        system_prompt = "You are an elite football database expert, fully updated with all transfers, stats, and managerial changes up to the 2025/2026 season. I will give you a 3x3 grid of football categories."
+        system_prompt = "You are a strict football database expert, fully updated with all transfers up to the 2025/2026 season. Answer ONLY YES or NO."
         prompt = f"""{grid_text}
-Look at all 9 intersections (C1-R1, C1-R2, C1-R3, C2-R1... etc).
-Can you think of at least ONE real football player (past or present, explicitly including current 2025/2026 transfers) for EVERY SINGLE intersection?
-If even ONE intersection is logically impossible (e.g., Argentina + UEFA Euro, or Al Ahly + Copa America), reply with exactly: NO
-If all 9 intersections have at least one valid player, reply with exactly: YES
-Do not explain. Just YES or NO."""
+Look at all 9 intersections.
+Is there AT LEAST ONE real football player for EVERY SINGLE intersection?
+If even ONE intersection is impossible (e.g., Al Ahly + UEFA European Championship), reply with exactly: NO
+If all 9 are possible, reply with exactly: YES"""
 
         payload = json.dumps({
-            "model": "moonshotai/kimi-k2-instruct",
+            "model": "moonshotai/kimi-k2-instruct", # الموديل الخاص بـ Groq
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
             ],
-            "temperature": 0.1
+            "temperature": 0.0 # صفر عشان يكون صارم جداً
         }).encode("utf-8")
 
         url = "https://api.groq.com/openai/v1/chat/completions"
@@ -694,22 +693,32 @@ Do not explain. Just YES or NO."""
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}"
             })
-            with urllib_req.urlopen(req, timeout=8) as resp:
+            with urllib_req.urlopen(req, timeout=5) as resp:
                 response_data = json.loads(resp.read().decode("utf-8"))
             
             ai_response = response_data["choices"][0]["message"]["content"].strip().upper()
+            
+            # لو الـ AI لمح إن في حاجة غلط وقال NO، نرفض البورد فوراً
+            if "NO" in ai_response:
+                return False
+                
             return "YES" in ai_response
+            
         except Exception as e:
             print("AI Validation Error:", e)
-            return True 
+            # لو حصل أي error من الـ API، ارفض البورد وجرب غيرها
+            return False 
 
-    # حلقة المحاولة لـ 10 مرات كحد أقصى لتجنب Timeout
-    MAX_RETRIES = 10
+    # حلقة المحاولة لـ 3 مرات كحد أقصى لتجنب Timeout
+    MAX_RETRIES = 3
     for attempt in range(MAX_RETRIES):
         cols, rows = build_random_board()
         is_valid = validate_board_with_ai(cols, rows)
         if is_valid:
             return jsonify({"cols": cols, "rows": rows})
+            
+        # نريّح السيرفر نص ثانية قبل المحاولة الجديدة عشان ميقفلش في وشنا
+        time.sleep(0.5)
 
     # البورد الاحتياطي كشبكة أمان
     safe_cols = [
