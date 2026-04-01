@@ -19,7 +19,6 @@ QUESTIONS_DIR = BASE_DIR / "questions"
 # ==========================================
 # إعدادات قاعدة البيانات MongoDB
 # ==========================================
-# بيتم استدعاء الرابط بأمان من إعدادات Vercel
 MONGO_URI = os.environ.get("MONGO_URI")
 
 if not MONGO_URI:
@@ -32,13 +31,6 @@ used_q_col = db["used_questions"]
 
 
 def smart_load_json(filepath):
-    """
-    ذكي في قراءة JSON - بيتعامل مع:
-    - Comments بـ // أو /* */
-    - Trailing commas
-    - BOM characters
-    - Different encodings
-    """
     encodings = ['utf-8-sig', 'utf-8', 'cp1256', 'iso-8859-6']
     content = None
     for enc in encodings:
@@ -51,22 +43,15 @@ def smart_load_json(filepath):
     if content is None:
         raise ValueError(f"Could not read file: {filepath}")
 
-    # مسح التعليقات (//) مع تجاهلها لو كانت داخل نص زي روابط الصور
     content = re.sub(r'("(?:\\.|[^"\\])*")|//[^\n]*', lambda m: m.group(1) if m.group(1) else '', content)
-    # مسح التعليقات المتعددة (/* */)
     content = re.sub(r'("(?:\\.|[^"\\])*")|/\*.*?\*/', lambda m: m.group(1) if m.group(1) else '', content, flags=re.DOTALL)
-    # Remove trailing commas
     content = re.sub(r',\s*([}\]])', r'\1', content)
-    # Remove BOM
     content = content.lstrip('\ufeff')
 
     return json.loads(content)
 
 
 def get_user_by_token():
-    """
-    دالة بتجيب بيانات المستخدم من قاعدة البيانات بناءً على التوكن المبعوت في الهيدر
-    """
     token = request.headers.get("Authorization")
     if not token:
         return None
@@ -74,7 +59,7 @@ def get_user_by_token():
 
 
 # ==========================================
-# Routes: Auth (تسجيل الدخول وحساب جديد)
+# Routes: Auth
 # ==========================================
 @app.route("/api/register", methods=["POST"])
 def register():
@@ -105,7 +90,7 @@ def login():
     
     user = users_col.find_one({"username": username})
     if user and check_password_hash(user["password"], password):
-        token = str(uuid.uuid4()) # تجديد التوكن
+        token = str(uuid.uuid4())
         users_col.update_one({"_id": user["_id"]}, {"$set": {"token": token}})
         return jsonify({"token": token, "username": username})
         
@@ -342,7 +327,7 @@ def refund_questions():
 
 
 # ==========================================
-# Routes: Wager Sessions (الرهان السري)
+# Routes: Wager Sessions
 # ==========================================
 wager_sessions_col = db["wager_sessions"]
 
@@ -596,7 +581,7 @@ def final_wager_question():
 
 
 # ==========================================
-# Route: /api/tiki-board (Balanced Templates + AI Validation)
+# Route: /api/tiki-board
 # ==========================================
 @app.route("/api/tiki-board", methods=["POST"])
 def tiki_board():
@@ -732,7 +717,7 @@ def tiki_board():
         ترجع:
         True  -> البورد صالح (9 لاعبين مختلفين)
         False -> البورد غير صالح
-        None  -> تعذر التحقق
+        None  -> تعذر التحقق (AI غير متاح)
         """
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
@@ -780,12 +765,11 @@ R3C3: Name"""
                          "User-Agent":"Mozilla/5.0"}
             )
             with urllib_req.urlopen(req, timeout=30) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                resp_data = json.loads(resp.read().decode("utf-8"))
 
-            ai_text = data["choices"][0]["message"]["content"].strip()
+            ai_text = resp_data["choices"][0]["message"]["content"].strip()
             print("AI tiki board response:\n", ai_text)
 
-            # استخرج الأسماء
             found = {}
             for line in ai_text.splitlines():
                 line = line.strip()
@@ -800,7 +784,6 @@ R3C3: Name"""
                 print(f"Only {len(found)}/9 cells filled → invalid")
                 return False
 
-            # تحقق من عدم التكرار
             names_lower = [v.lower() for v in found.values()]
             if len(set(names_lower)) < 9:
                 print(f"Duplicate players → invalid")
@@ -816,24 +799,31 @@ R3C3: Name"""
             print("Validation Error:", repr(e))
             return None
 
+    # =========================================================
+    # الـ loop الرئيسي — البورد لا يُرجع إلا لو AI وافق عليه
+    # =========================================================
     MAX_RETRIES = 8
 
-for attempt in range(MAX_RETRIES):
-    cols, rows = build_smart_board()
-    verdict = validate_board_with_ai(cols, rows)
+    for attempt in range(MAX_RETRIES):
+        cols, rows = build_smart_board()
+        verdict = validate_board_with_ai(cols, rows)
 
-    if verdict is True:
-        return jsonify({"cols": cols, "rows": rows})
+        if verdict is True:
+            # ✅ AI أكّد: 9 لاعبين مختلفين صح
+            return jsonify({"cols": cols, "rows": rows})
 
-    if verdict is None:
-        # AI مش متاح - مينفعش نتحقق، نرجع error صريح
-        return jsonify({"error": "خدمة التحقق غير متاحة حالياً، حاول مرة أخرى"}), 503
+        if verdict is None:
+            # ❌ AI مش متاح — مينفعش نتحقق، نرفض الطلب صراحةً
+            print("AI unavailable during tiki validation; rejecting request")
+            return jsonify({"error": "خدمة التحقق غير متاحة حالياً، حاول مرة أخرى"}), 503
 
-    # verdict is False → جرب بورد جديد
-    time.sleep(0.35)
+        # verdict is False → البورد مش صالح، جرّب واحد جديد
+        print(f"Attempt {attempt+1}/{MAX_RETRIES}: board invalid, retrying...")
+        time.sleep(0.35)
 
-# فشلت كل المحاولات ولقى كلهم invalid
-return jsonify({"error": "لم يتم العثور على بورد صالح بعد عدة محاولات، حاول مرة أخرى"}), 500
+    # ❌ فشلت كل المحاولات — كل البوردات المتولّدة مرفوضة من الـ AI
+    print("No valid tiki board found after all retries")
+    return jsonify({"error": "لم يتم العثور على بورد صالح، حاول مرة أخرى"}), 500
 
 
 @app.route("/api/tiki-example-player", methods=["POST"])
@@ -854,18 +844,6 @@ def tiki_example_player():
     row_label = row_cat.get("label", "")
     col_type  = col_cat.get("type", "")
     row_type  = row_cat.get("type", "")
-
-    TYPE_AR = {
-        "clubs":            "ناديه",
-        "nations":          "جنسيته",
-        "managers":         "اشتغل معه كمدرب",
-        "domestic_leagues": "فاز بدوري",
-        "continental":      "فاز بـ",
-        "international":    "فاز بـ",
-        "individual":       "كسب جائزة",
-    }
-    col_desc = TYPE_AR.get(col_type, col_type)
-    row_desc = TYPE_AR.get(row_type, row_type)
 
     system_prompt = (
         "You are a football expert. Knowledge through 2025/2026 season. "
@@ -896,9 +874,8 @@ Rules: Both must overlap temporally. International tournaments require the playe
             "User-Agent": "Mozilla/5.0"
         })
         with urllib_req.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        player = data["choices"][0]["message"]["content"].strip()
-        # Clean up any unexpected output
+            resp_data = json.loads(resp.read().decode("utf-8"))
+        player = resp_data["choices"][0]["message"]["content"].strip()
         player = player.split("\n")[0].strip().rstrip(".")
         return jsonify({"player": player or "—"})
     except Exception as e:
@@ -1282,9 +1259,9 @@ Roster: [{remaining_str}]"""
                 "User-Agent": "Mozilla/5.0"
             })
             with urllib_req.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                resp_data = json.loads(resp.read().decode("utf-8"))
             
-            ai_response = data["choices"][0]["message"]["content"].strip()
+            ai_response = resp_data["choices"][0]["message"]["content"].strip()
             return jsonify({"result": ai_response})
             
         except urllib.error.HTTPError as e:
@@ -1345,7 +1322,7 @@ def set_wager_question(session_id):
 
 
 # ==========================================
-# Routes: Match History (Leaderboard)
+# Routes: Match History
 # ==========================================
 match_history_col = db["match_history"]
 
