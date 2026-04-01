@@ -595,7 +595,7 @@ def final_wager_question():
 
 
 # ==========================================
-# Route: /api/tiki-board (With AI Validation)
+# Route: /api/tiki-board (With Smart AI Validation)
 # ==========================================
 @app.route("/api/tiki-board", methods=["POST"])
 def tiki_board():
@@ -604,10 +604,8 @@ def tiki_board():
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
-    # تحديد مسار الملف بوضوح لمنع قراءة نسخ قديمة
     tiki_path = QUESTIONS_DIR / "tiki_data.json" 
 
-    # لو الملف مش موجود في المسار المباشر، ابحث عنه بشكل آمن
     if not tiki_path.exists():
         found_files = list(QUESTIONS_DIR.rglob("tiki_data.json"))
         if found_files:
@@ -626,21 +624,17 @@ def tiki_board():
         "international": "🥇", "individual": "🎖️",
     }
 
-    available_types = [k for k in TYPE_EMOJI if k in data and len(data[k]) >= 3]
-    if len(available_types) < 2:
-        return jsonify({"error": "Not enough category types"}), 500
-
-    def build_random_board():
-        col_types = [random.choice(available_types) for _ in range(3)]
-        row_types = [random.choice(available_types) for _ in range(3)]
-
-        all_types = col_types + row_types
-        if sum(1 for t in all_types if t == "clubs") < 2:
-            positions = list(range(6))
-            random.shuffle(positions)
-            for pos in positions[:2]:
-                if pos < 3: col_types[pos] = "clubs"
-                else: row_types[pos - 3] = "clubs"
+    def build_smart_board():
+        # عشوائية ذكية لضمان عدم وجود تقاطعات مستحيلة مثل (منتخب x منتخب)
+        # الأعمدة: 2 أندية + 1 بطولة أو نادي تالت
+        col_types = ["clubs", "clubs", random.choice(["domestic_leagues", "continental", "clubs"])]
+        
+        # الصفوف: 1 منتخب + 1 مدرب أو جائزة فردية + 1 نادي أو بطولة دولية أو منتخب
+        row_types = ["nations", random.choice(["managers", "individual"]), random.choice(["clubs", "international", "nations"])]
+        
+        # لخبطة الأماكن عشان البورد ميبقاش محفوظ
+        random.shuffle(col_types)
+        random.shuffle(row_types)
 
         cols_out, rows_out = [], []
         used_labels = set()
@@ -650,74 +644,72 @@ def tiki_board():
             if not pool: pool = data[t]
             label = random.choice(pool)
             used_labels.add(label)
-            cols_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI[t]})
+            cols_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI.get(t, "⚽")})
 
         for t in row_types:
             pool = [x for x in data[t] if x not in used_labels]
             if not pool: pool = data[t]
             label = random.choice(pool)
             used_labels.add(label)
-            rows_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI[t]})
+            rows_out.append({"label": label, "type": t, "emoji": TYPE_EMOJI.get(t, "⚽")})
 
         return cols_out, rows_out
 
     def validate_board_with_ai(cols, rows):
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
-            return False # لازم تكون False عشان ميعديش بورد بايظ
+            return False 
 
         grid_text = "Columns:\n"
         for i, c in enumerate(cols): grid_text += f"C{i+1}: {c['type']} = {c['label']}\n"
         grid_text += "Rows:\n"
         for i, r in enumerate(rows): grid_text += f"R{i+1}: {r['type']} = {r['label']}\n"
 
-        system_prompt = "You are a strict football database expert, fully updated with all transfers up to the 2025/2026 season. Answer ONLY YES or NO."
-        prompt = f"""{grid_text}
-Look at all 9 intersections.
-Is there AT LEAST ONE real football player for EVERY SINGLE intersection?
-If even ONE intersection is impossible (e.g., Al Ahly + UEFA European Championship), reply with exactly: NO
-If all 9 are possible, reply with exactly: YES"""
+        system_prompt = "You are a strict football database expert. Answer ONLY YES or NO. No explanations."
+        prompt = f"""Grid:
+{grid_text}
+Can you think of ONE real football player for EVERY SINGLE ONE of the 9 intersections?
+If any intersection is impossible, reply with exactly: NO
+If all 9 intersections have at least one valid player, reply with exactly: YES"""
 
         payload = json.dumps({
-            "model": "moonshotai/kimi-k2-instruct", # الموديل الخاص بـ Groq
+            "model": "moonshotai/kimi-k2-instruct",
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
             ],
-            "temperature": 0.0 # صفر عشان يكون صارم جداً
+            "temperature": 0.0
         }).encode("utf-8")
 
         url = "https://api.groq.com/openai/v1/chat/completions"
         try:
+            # تم زيادة الـ Timeout لـ 15 ثانية عشان الـ AI ياخد وقته وميرفضش بسبب التأخير
             req = urllib_req.Request(url, data=payload, headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}"
             })
-            with urllib_req.urlopen(req, timeout=5) as resp:
+            with urllib_req.urlopen(req, timeout=15) as resp:
                 response_data = json.loads(resp.read().decode("utf-8"))
             
             ai_response = response_data["choices"][0]["message"]["content"].strip().upper()
             
-            # لو الـ AI لمح إن في حاجة غلط وقال NO، نرفض البورد فوراً
             if "NO" in ai_response:
                 return False
-                
             return "YES" in ai_response
             
         except Exception as e:
             print("AI Validation Error:", e)
-            # لو حصل أي error من الـ API، ارفض البورد وجرب غيرها
-            return False 
+            return False # لضمان عدم تمرير بورد خاطئ إذا حدث أي خطأ في الاتصال
 
-    # حلقة المحاولة لـ 3 مرات كحد أقصى لتجنب Timeout
-    MAX_RETRIES = 3
+    # حلقة المحاولة لـ 4 مرات كحد أقصى (عشان البورد ذكي غالباً هيشتغل من أول أو تاني مرة)
+    MAX_RETRIES = 4
     for attempt in range(MAX_RETRIES):
-        cols, rows = build_random_board()
+        cols, rows = build_smart_board()
         is_valid = validate_board_with_ai(cols, rows)
         if is_valid:
             return jsonify({"cols": cols, "rows": rows})
             
-        # نريّح السيرفر نص ثانية قبل المحاولة الجديدة عشان ميقفلش في وشنا
+        # إراحة السيرفر قليلاً لتجنب الـ Rate Limit
         time.sleep(0.5)
 
     # البورد الاحتياطي كشبكة أمان
@@ -925,7 +917,7 @@ def ai_judge():
         "سليماني": "slimani",
         "فيكير": "fekir",
         "زيلالي": "zelalem",
-        "توريه": "toure", "يايا توريه": "yaya toure",
+        "توريه": "toure", "يايا توريه": "yaya توريه",
         "دروجبا": "drogba",
         "إيسكو": "isco",
         "ايتو": "eto o", "إيتو": "eto o",
@@ -1232,19 +1224,4 @@ def get_match_history():
 def get_match_detail(match_id):
     user = get_user_by_token()
     if not user:
-        return jsonify({"error": "Unauthorized"}), 401
-    from bson import ObjectId
-    try:
-        match = match_history_col.find_one(
-            {"_id": ObjectId(match_id), "user_id": user["_id"]},
-            {"_id": 0, "user_id": 0}
-        )
-        if not match:
-            return jsonify({"error": "Not found"}), 404
-        return jsonify(match)
-    except Exception:
-        return jsonify({"error": "Invalid ID"}), 400
-
-
-if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+        return jsonify({"error":
