@@ -769,38 +769,55 @@ R1C2: Name
 ...
 R3C3: Name"""
 
-        payload = json.dumps({
-            "model": "groq/compound-mini",
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user",   "content": prompt}
-            ],
-            "temperature": 0.0,
-            "max_tokens": 800,
-            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]
-        }).encode("utf-8")
-
-        try:
+        def _call_groq(model, extra_params, timeout_sec):
+            """Helper يبعت request لـ Groq ويرجع ai_text أو None"""
+            p = {
+                "model": model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user",   "content": prompt}
+                ],
+                "temperature": 0.0,
+                "max_tokens": 800,
+            }
+            p.update(extra_params)
             req = urllib_req.Request(
                 "https://api.groq.com/openai/v1/chat/completions",
-                data=payload,
+                data=json.dumps(p).encode("utf-8"),
                 headers={"Content-Type": "application/json",
                          "Authorization": f"Bearer {api_key}",
                          "User-Agent": "Mozilla/5.0"}
             )
-            with urllib_req.urlopen(req, timeout=45) as resp:
+            with urllib_req.urlopen(req, timeout=timeout_sec) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
+            raw = resp_data["choices"][0]["message"].get("content", "")
+            if isinstance(raw, list):
+                return " ".join(b.get("text","") for b in raw if isinstance(b,dict) and b.get("type")=="text").strip()
+            return (raw or "").strip()
 
-            raw_content = resp_data["choices"][0]["message"].get("content", "")
-            if isinstance(raw_content, list):
-                ai_text = " ".join(
-                    block.get("text", "") for block in raw_content
-                    if isinstance(block, dict) and block.get("type") == "text"
-                ).strip()
-            else:
-                ai_text = (raw_content or "").strip()
-            print("AI tiki board response:\n", ai_text)
+        ai_text = None
 
+        # المحاولة الأولى: compound-mini مع web search
+        try:
+            ai_text = _call_groq(
+                "groq/compound-mini",
+                {"search_settings": {"include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]}},
+                timeout_sec=45
+            )
+            print("compound-mini board response:\n", ai_text)
+        except Exception as e:
+            print(f"compound-mini failed: {e} — falling back to kimi-k2")
+
+        # Fallback: kimi-k2 بدون search
+        if not ai_text:
+            try:
+                ai_text = _call_groq("moonshotai/kimi-k2-instruct", {}, timeout_sec=30)
+                print("kimi-k2 fallback board response:\n", ai_text)
+            except Exception as e:
+                print(f"kimi-k2 also failed: {e}")
+                return None, None
+
+        try:
             found = {}
             for line in ai_text.splitlines():
                 line = line.strip()
@@ -825,11 +842,8 @@ R3C3: Name"""
             print("Board OK — 9 distinct players:", list(found.values()))
             return True, found
 
-        except urllib.error.HTTPError as e:
-            print("HTTP Error:", e.code, e.read().decode("utf-8", "ignore"))
-            return None, None
         except Exception as e:
-            print("Validation Error:", repr(e))
+            print("Validation parse error:", repr(e))
             return None, None
 
     # =========================================================
@@ -848,14 +862,13 @@ R3C3: Name"""
         verdict, example_players = validate_board_with_ai(cols, rows)
 
         if verdict is True:
-            # ✅ AI أكّد: 9 لاعبين مختلفين — نبعتهم مع البورد مباشرةً
-            # الـ example_players هيتخزّن في الفرونت ويستخدم وقت الاستسلام بدل ما يروح للـ AI تاني
             return jsonify({"cols": cols, "rows": rows, "example_players": example_players})
 
         if verdict is None:
-            # ❌ AI مش متاح
-            print("AI unavailable during tiki validation; rejecting request")
-            return jsonify({"error": "خدمة التحقق غير متاحة حالياً، حاول مرة أخرى"}), 503
+            # AI فشل في الـ call — جرّب board جديد
+            print(f"Attempt {attempt+1}/{MAX_RETRIES}: AI unavailable, retrying with new board...")
+            time.sleep(0.5)
+            continue
 
         # verdict is False → البورد مش صالح، جرّب واحد جديد
         print(f"Attempt {attempt+1}/{MAX_RETRIES}: board invalid, retrying...")
