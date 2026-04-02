@@ -614,13 +614,25 @@ def tiki_board():
         "individual": "🎖️",
     }
 
+    # التمبليتات: (cols, rows)
+    # القاعدة: كل تمبليت لازم يكون ممكن الحل بلاعبين معروفين
+    # الأنواع الصعبة (international, individual) تيجي منفردة مش مع بعض
     BOARD_TEMPLATES = [
-        (["clubs", "nations", "domestic_leagues"], ["clubs", "managers", "individual"]),
-        (["clubs", "nations", "continental"], ["clubs", "managers", "international"]),
-        (["clubs", "nations", "individual"], ["clubs", "managers", "domestic_leagues"]),
-        (["clubs", "domestic_leagues", "nations"], ["managers", "clubs", "individual"]),
-        (["clubs", "nations", "domestic_leagues"], ["clubs", "international", "managers"]),
-        (["clubs", "nations", "continental"], ["clubs", "individual", "managers"]),
+        # أسهل: نوادي × نوادي + منتخبات + دوريات
+        (["clubs", "clubs", "nations"],          ["clubs", "domestic_leagues", "nations"]),
+        (["clubs", "clubs", "nations"],          ["clubs", "nations", "domestic_leagues"]),
+        (["clubs", "nations", "domestic_leagues"], ["clubs", "clubs", "nations"]),
+        # متوسط: مدرب مع نوادي ومنتخبات
+        (["clubs", "nations", "managers"],       ["clubs", "clubs", "nations"]),
+        (["clubs", "clubs", "managers"],         ["clubs", "nations", "domestic_leagues"]),
+        (["clubs", "nations", "domestic_leagues"], ["clubs", "managers", "nations"]),
+        # فيه بطولة قارية (Champions League) — واضحة وكتير اللاعبين فازوا بيها
+        (["clubs", "nations", "continental"],    ["clubs", "clubs", "nations"]),
+        (["clubs", "clubs", "continental"],      ["clubs", "nations", "domestic_leagues"]),
+        # فيه جائزة فردية (كرة ذهبية) — منفردة مع نوادي ومنتخبات بس
+        (["clubs", "nations", "individual"],     ["clubs", "clubs", "nations"]),
+        # فيه بطولة دولية (كأس عالم) — منفردة مع نوادي ومنتخبات بس
+        (["clubs", "nations", "international"],  ["clubs", "clubs", "nations"]),
     ]
 
     def build_safe_pools():
@@ -840,15 +852,19 @@ R3C3: Name"""
                             found[key] = name
                         break
 
-            # لازم يكون 9 خانات مكتملة
-            if len(found) < 9:
-                print(f"Only {len(found)}/9 cells filled → invalid")
-                return False, None
+            # إزالة اللاعبين المكررين (نفضل الأول)
+            seen_names = set()
+            deduped = {}
+            for k, v in found.items():
+                vl = v.lower()
+                if vl not in seen_names:
+                    seen_names.add(vl)
+                    deduped[k] = v
+            found = deduped
 
-            # لازم كل اللاعبين مختلفين
-            names_lower = [v.lower() for v in found.values()]
-            if len(set(names_lower)) < 9:
-                print(f"Duplicate players → invalid")
+            filled = len(found)
+            if filled < 9:
+                print(f"Only {filled}/9 cells filled → invalid")
                 return False, None
 
             print("Board OK — 9 distinct players:", list(found.values()))
@@ -861,7 +877,7 @@ R3C3: Name"""
     # =========================================================
     # الـ loop الرئيسي — البورد لا يُرجع إلا لو AI وافق عليه
     # =========================================================
-    MAX_RETRIES = 8
+    MAX_RETRIES = 15
 
     for attempt in range(MAX_RETRIES):
         try:
@@ -877,14 +893,12 @@ R3C3: Name"""
             return jsonify({"cols": cols, "rows": rows, "example_players": example_players})
 
         if verdict is None:
-            # AI فشل في الـ call — جرّب board جديد
             print(f"Attempt {attempt+1}/{MAX_RETRIES}: AI unavailable, retrying with new board...")
             time.sleep(0.5)
             continue
 
-        # verdict is False → البورد مش صالح، جرّب واحد جديد
         print(f"Attempt {attempt+1}/{MAX_RETRIES}: board invalid, retrying...")
-        time.sleep(0.35)
+        time.sleep(0.2)
 
     print("No valid tiki board found after all retries")
     return jsonify({"error": "لم يتم العثور على بورد صالح، حاول مرة أخرى"}), 500
