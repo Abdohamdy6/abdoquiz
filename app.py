@@ -770,14 +770,16 @@ R1C2: Name
 R3C3: Name"""
 
         payload = json.dumps({
-            "model": "moonshotai/kimi-k2-instruct",
+            "model": "groq/compound-mini",
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user",   "content": prompt}
             ],
             "temperature": 0.0,
             "max_tokens": 800,
-            "tools": [{"type": "web_search_preview"}]
+            "search_settings": {
+                "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "footballreference.com", "fbref.com"]
+            }
         }).encode("utf-8")
 
         try:
@@ -791,7 +793,6 @@ R3C3: Name"""
             with urllib_req.urlopen(req, timeout=45) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
 
-            # استخرج النص من كل الـ content blocks (text فقط، تجاهل tool_use)
             raw_content = resp_data["choices"][0]["message"].get("content", "")
             if isinstance(raw_content, list):
                 ai_text = " ".join(
@@ -908,14 +909,16 @@ Rules:
 Reply with only the player's full English name."""
 
     payload = json.dumps({
-        "model": "moonshotai/kimi-k2-instruct",
+        "model": "groq/compound-mini",
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.1,
         "max_tokens": 100,
-        "tools": [{"type": "web_search_preview"}]
+        "search_settings": {
+            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
+        }
     }).encode("utf-8")
 
     url = "https://api.groq.com/openai/v1/chat/completions"
@@ -1320,21 +1323,33 @@ Now, process this:
 Guess: "{guess}"
 Roster: [{remaining_str}]"""
 
-    # tiki mode يستخدم web search للتحقق من transfermarkt وغيره
-    # باقي الـ modes (diagnosis, football) بدون search عشان أسرع
-    use_web_search = (judge_mode == "tiki")
+    # tiki mode يستخدم groq/compound-mini عشان عنده built-in web search
+    # باقي الـ modes (diagnosis, football) بيستخدموا kimi-k2 العادي عشان أسرع
+    use_compound = (judge_mode == "tiki")
 
-    payload_dict = {
-        "model": "moonshotai/kimi-k2-instruct",
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": prompt}
-        ],
-        "temperature": 0.1,
-        "max_tokens": 300,
-    }
-    if use_web_search:
-        payload_dict["tools"] = [{"type": "web_search_preview"}]
+    if use_compound:
+        payload_dict = {
+            "model": "groq/compound-mini",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.1,
+            "max_tokens": 300,
+            "search_settings": {
+                "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
+            }
+        }
+    else:
+        payload_dict = {
+            "model": "moonshotai/kimi-k2-instruct",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.1,
+            "max_tokens": 300,
+        }
 
     payload = json.dumps(payload_dict).encode("utf-8")
 
@@ -1342,7 +1357,7 @@ Roster: [{remaining_str}]"""
 
     MAX_RETRIES = 3
     last_error = None
-    timeout = 30 if use_web_search else 15
+    timeout = 30 if use_compound else 15
 
     for attempt in range(MAX_RETRIES):
         try:
