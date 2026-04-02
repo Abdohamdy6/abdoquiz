@@ -763,16 +763,16 @@ def tiki_board():
         prompt = f"""Fill each cell with ONE real player who satisfies BOTH conditions AT THE SAME TIME in their career.
 
 Rules:
-(1) TEMPORAL OVERLAP IS MANDATORY for all cell types. Mentally verify the years of each condition before answering.
+(1) TEMPORAL OVERLAP IS MANDATORY. Verify years for each condition independently before answering.
 (2) All 9 players must be different people.
-(3) Condition-specific overlap rules:
-    - Club + Club: player must have played for both clubs (at different times is fine).
-    - Club + Manager: player must have been at the SAME CLUB as that manager DURING THE SAME SEASON(S). Example: Ronaldo at Juventus 2018-2021, Conte at Juventus 2011-2014 → NO OVERLAP → NONE.
-    - Nation + Manager: player must have been coached by that manager ANYWHERE (club or national team) — not necessarily at the national team. The key is the player and manager were at the same club OR same national team at the same time.
-    - Club + Nation: player must have played for that club AND be a full international for that nation.
-    - Any + Individual Award: the award year must overlap with the other condition being true.
-(4) International tournaments (Copa America, AFCON, Euros, World Cup): player must have actually PLAYED in that tournament — nationality alone is not enough.
-(5) If a cell is genuinely impossible, write NONE.
+(3) Condition-specific rules:
+    [Club] + [Club]: player must have played for both clubs (different career periods OK).
+    [Club] + [Manager (coached by)]: player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S). If the manager never managed that player's club → NONE.
+    [Nation] + [Manager (coached by)]: The Nation = player's national team. The Manager = someone who DIRECTLY COACHED that player, either at a club OR as the national team coach. It is NOT enough that they existed at the same time — the manager must have actually managed that player somewhere.
+    [Club] + [Nation]: player must have played for that club AND been capped for that nation.
+    Any + [Individual Award (must have WON it)]: player must have won the award AND satisfied the other condition in the same period.
+(4) [International Tournament (must have PLAYED in it)]: player must have appeared in a match in that tournament. Nationality alone is not enough.
+(5) If a cell is genuinely impossible or uncertain, write NONE.
 
 {cells_text}
 Output exactly 9 lines like:
@@ -936,10 +936,10 @@ def tiki_example_player():
 - {row_display}
 {used_block}
 Rules:
-- TEMPORAL OVERLAP IS MANDATORY. Verify the years of each condition overlap.
-- [Manager]: player must have been COACHED by that manager at any club OR national team at the same time they were active as a player.
+- TEMPORAL OVERLAP IS MANDATORY.
+- [Manager (coached by)]: the player must have been DIRECTLY COACHED by that manager — either at the same club in the same season, OR the manager coached that player's national team. It is NOT enough that they existed at the same time or in the same era.
 - [International Tournament]: player must have actually PLAYED in it, not just have the nationality.
-- [Individual Award]: player must have actually WON the award, not just been nominated.
+- [Individual Award]: player must have actually WON it, not just been nominated.
 - The player must be different from anyone in the already-used list.
 Reply with only the player's full English name."""
 
@@ -1293,17 +1293,39 @@ Cell conditions:
 
 Rules:
 1. Identify the player (accept Arabic names, nicknames, typos).
-2. TEMPORAL OVERLAP IS MANDATORY. Both conditions must be true AT THE SAME TIME during the player's career. Mentally check the exact years for each condition before answering.
-3. Condition-specific overlap rules:
-   - [Club] + [Club]: player must have played for both clubs (different career periods is fine).
-   - [Club] + [Manager]: the player must have been AT THE SAME CLUB as that manager DURING THE SAME SEASON(S). Example: Ronaldo (Juventus 2018-2021) vs Conte (Juventus 2011-2014) → NO OVERLAP → NO.
-   - [Nation] + [Manager]: the player must have been coached by that manager ANYWHERE (any club or any national team) at the same time they were representing that nation. The manager does NOT need to have coached that national team.
-   - [Club] + [Nation]: player must have played for that club AND be a capped international for that nation.
-   - Any + [Individual Award]: the award year must fall within the period when the other condition was also true.
-4. [International Tournament]: player must have actually PLAYED in that tournament — having the nationality is NOT enough. Winning is NOT required unless stated.
-5. [Individual Award]: player must have ACTUALLY WON the award — being nominated or runner-up does NOT count.
+2. TEMPORAL OVERLAP IS MANDATORY. Both conditions must be verified independently and simultaneously.
+3. Condition-specific rules — read carefully:
+
+   [Club] + [Club]:
+   → Player must have played for BOTH clubs (at different times in career is fine).
+
+   [Club] + [Manager (coached by)]:
+   → Player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S).
+   → Example: Thomas Müller (Bayern all career) + Mourinho (never at Bayern) → NO.
+   → Example: Ronaldo (Juventus 2018-2021) + Conte (Juventus 2011-2014) → NO OVERLAP → NO.
+
+   [Nation] + [Manager (coached by)]:
+   → The Nation tells you the player's nationality/international team.
+   → The Manager condition means the player was DIRECTLY COACHED by that manager — either:
+     (a) The manager coached that player at a CLUB, OR
+     (b) The manager coached that player's NATIONAL TEAM.
+   → It is NOT enough that the manager and player existed at the same time.
+   → Example: Germany + Mourinho → NO, because Mourinho never managed Germany or any German player's club simultaneously.
+   → Example: France + Wenger → YES for players like Vieira/Henry who played under Wenger at Arsenal while being French internationals.
+
+   [Club] + [Nation]:
+   → Player must have played for that club AND been capped for that nation.
+
+   Any + [Individual Award (must have WON it)]:
+   → Player must have WON the award in a year when the other condition was also true.
+
+4. [International Tournament (must have PLAYED in it)]:
+   → Player must have actually appeared in a match in that tournament. Nationality alone is NOT enough.
+   → "FIFA World Cup" means the player's NATION won the World Cup AND the player played in it. Wait — re-read: this means the player PLAYED in the FIFA World Cup, not necessarily won it.
+
+5. If the player was NOT directly coached by the named manager at any point in their career → NO.
 6. If used_players list is given, reject that player even if valid.
-7. If temporal overlap cannot be confirmed with certainty, reply NO.
+7. If you cannot confirm the overlap with certainty → NO.
 
 Reply: YES: <canonical English name>  OR  NO"""
 
