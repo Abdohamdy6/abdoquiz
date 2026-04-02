@@ -735,13 +735,25 @@ def tiki_board():
         if not api_key:
             return None, None
 
+        TYPE_LABELS = {
+            "clubs": "Club",
+            "nations": "Nation",
+            "managers": "Manager (coached by)",
+            "domestic_leagues": "Domestic League",
+            "continental": "Continental Trophy",
+            "international": "International Tournament (must have PLAYED in it)",
+            "individual": "Individual Award (must have WON it)",
+        }
+
         cell_keys = []
         cells_text = ""
         for ri, r in enumerate(rows):
             for ci, c in enumerate(cols):
                 key = f"R{ri+1}C{ci+1}"
                 cell_keys.append(key)
-                cells_text += f"{key}: {c['label']} x {r['label']}\n"
+                col_label = f"[{TYPE_LABELS.get(c['type'], c['type'])}] {c['label']}"
+                row_label = f"[{TYPE_LABELS.get(r['type'], r['type'])}] {r['label']}"
+                cells_text += f"{key}: {col_label}  x  {row_label}\n"
 
         system_prompt = (
             "You are a football database expert. Knowledge up to 2025/2026 season. "
@@ -907,15 +919,27 @@ def tiki_example_player():
     if used_players:
         used_block = f"\nAlready used — do NOT repeat any of these players: {', '.join(used_players)}\n"
 
+    TYPE_LABELS_EX = {
+        "clubs": "Club",
+        "nations": "Nation",
+        "managers": "Manager (coached by)",
+        "domestic_leagues": "Domestic League",
+        "continental": "Continental Trophy",
+        "international": "International Tournament (must have PLAYED in it)",
+        "individual": "Individual Award (must have WON it)",
+    }
+    col_display = f"[{TYPE_LABELS_EX.get(col_type, col_type)}] {col_label}"
+    row_display = f"[{TYPE_LABELS_EX.get(row_type, row_type)}] {row_label}"
+
     prompt = f"""Name ONE real player who satisfies BOTH conditions in their career:
-- {col_type}: {col_label}
-- {row_type}: {row_label}
+- {col_display}
+- {row_display}
 {used_block}
 Rules:
 - TEMPORAL OVERLAP IS MANDATORY. Verify the years of each condition overlap.
-- Club + Manager: player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S).
-- Nation + Manager: player must have been coached by that manager ANYWHERE (any club or national team) — not necessarily at the national team itself.
-- International tournaments: player must have actually PLAYED in them, not just have the nationality.
+- [Manager]: player must have been COACHED by that manager at any club OR national team at the same time they were active as a player.
+- [International Tournament]: player must have actually PLAYED in it, not just have the nationality.
+- [Individual Award]: player must have actually WON the award, not just been nominated.
 - The player must be different from anyone in the already-used list.
 Reply with only the player's full English name."""
 
@@ -1249,30 +1273,36 @@ def ai_judge():
         if used_players:
             used_block = f"\nAlready used (reject even if valid): {', '.join(used_players)}\n"
 
+        TYPE_LABELS_J = {
+            "clubs": "Club",
+            "nations": "Nation",
+            "managers": "Manager (coached by)",
+            "domestic_leagues": "Domestic League",
+            "continental": "Continental Trophy",
+            "international": "International Tournament (must have PLAYED in it)",
+            "individual": "Individual Award (must have WON it)",
+        }
+        col_display = f"[{TYPE_LABELS_J.get(col_type, col_type)}] {col_label}"
+        row_display = f"[{TYPE_LABELS_J.get(row_type, row_type)}] {row_label}"
+
         prompt = f"""Player guess: "{guess}"
 {used_block}
 Cell conditions:
-- {col_type}: {col_label}
-- {row_type}: {row_label}
+- {col_display}
+- {row_display}
 
 Rules:
 1. Identify the player (accept Arabic names, nicknames, typos).
 2. TEMPORAL OVERLAP IS MANDATORY. Both conditions must be true AT THE SAME TIME during the player's career. Mentally check the exact years for each condition before answering.
 3. Condition-specific overlap rules:
-   - Club + Club: player must have played for both clubs (different times is fine).
-   - Club + Manager: the player must have been at the SAME CLUB as that manager DURING THE SAME SEASON(S). Example: Ronaldo (Juventus 2018-2021) vs Conte (Juventus 2011-2014) → NO OVERLAP → NO.
-   - Nation + Manager: the player must have been coached by that manager ANYWHERE — at any club OR the national team. It is NOT required that the manager coached that specific national team. Example: France + Conte → valid if ANY French player was coached by Conte at a club or national team at the same time they were a French international.
-   - Club + Nation: player must have played for that club AND be a capped international for that nation.
-   - Any + Individual Award: the award year must fall within the period when the other condition was also true.
-4. International tournaments (Copa America, World Cup, Euros, AFCON): player must have actually PLAYED in that tournament — nationality alone is not enough.
-5. If used_players list is given, reject that player even if valid.
-6. INDIVIDUAL AWARDS — apply these strict rules:
-   - "Ballon d'Or": the player must have ACTUALLY WON the Ballon d'Or. Being nominated or runner-up does NOT count.
-   - "FIFA Best Men's Player": the player must have ACTUALLY WON this award (started 2016, not the old FIFA World Player of the Year).
-   - "UEFA Men's Player of the Year": the player must have ACTUALLY WON this specific UEFA award.
-   - "Premier League Golden Boot": the player must have ACTUALLY WON the PL top scorer award. Sharing counts.
-   - "Champions League Top Scorer": the player must have been the official top scorer in a single UCL season — not just scored in UCL.
-   - If you are not 100% certain the player won that specific individual award, reply NO.
+   - [Club] + [Club]: player must have played for both clubs (different career periods is fine).
+   - [Club] + [Manager]: the player must have been AT THE SAME CLUB as that manager DURING THE SAME SEASON(S). Example: Ronaldo (Juventus 2018-2021) vs Conte (Juventus 2011-2014) → NO OVERLAP → NO.
+   - [Nation] + [Manager]: the player must have been coached by that manager ANYWHERE (any club or any national team) at the same time they were representing that nation. The manager does NOT need to have coached that national team.
+   - [Club] + [Nation]: player must have played for that club AND be a capped international for that nation.
+   - Any + [Individual Award]: the award year must fall within the period when the other condition was also true.
+4. [International Tournament]: player must have actually PLAYED in that tournament — having the nationality is NOT enough. Winning is NOT required unless stated.
+5. [Individual Award]: player must have ACTUALLY WON the award — being nominated or runner-up does NOT count.
+6. If used_players list is given, reject that player even if valid.
 7. If temporal overlap cannot be confirmed with certainty, reply NO.
 
 Reply: YES: <canonical English name>  OR  NO"""
