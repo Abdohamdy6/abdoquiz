@@ -614,25 +614,13 @@ def tiki_board():
         "individual": "🎖️",
     }
 
-    # التمبليتات: (cols, rows)
-    # القاعدة: كل تمبليت لازم يكون ممكن الحل بلاعبين معروفين
-    # الأنواع الصعبة (international, individual) تيجي منفردة مش مع بعض
     BOARD_TEMPLATES = [
-        # أسهل: نوادي × نوادي + منتخبات + دوريات
-        (["clubs", "clubs", "nations"],          ["clubs", "domestic_leagues", "nations"]),
-        (["clubs", "clubs", "nations"],          ["clubs", "nations", "domestic_leagues"]),
-        (["clubs", "nations", "domestic_leagues"], ["clubs", "clubs", "nations"]),
-        # متوسط: مدرب مع نوادي ومنتخبات
-        (["clubs", "nations", "managers"],       ["clubs", "clubs", "nations"]),
-        (["clubs", "clubs", "managers"],         ["clubs", "nations", "domestic_leagues"]),
-        (["clubs", "nations", "domestic_leagues"], ["clubs", "managers", "nations"]),
-        # فيه بطولة قارية (Champions League) — واضحة وكتير اللاعبين فازوا بيها
-        (["clubs", "nations", "continental"],    ["clubs", "clubs", "nations"]),
-        (["clubs", "clubs", "continental"],      ["clubs", "nations", "domestic_leagues"]),
-        # فيه جائزة فردية (كرة ذهبية) — منفردة مع نوادي ومنتخبات بس
-        (["clubs", "nations", "individual"],     ["clubs", "clubs", "nations"]),
-        # فيه بطولة دولية (كأس عالم) — منفردة مع نوادي ومنتخبات بس
-        (["clubs", "nations", "international"],  ["clubs", "clubs", "nations"]),
+        (["clubs", "nations", "domestic_leagues"], ["clubs", "managers", "individual"]),
+        (["clubs", "nations", "continental"], ["clubs", "managers", "international"]),
+        (["clubs", "nations", "individual"], ["clubs", "managers", "domestic_leagues"]),
+        (["clubs", "domestic_leagues", "nations"], ["managers", "clubs", "individual"]),
+        (["clubs", "nations", "domestic_leagues"], ["clubs", "international", "managers"]),
+        (["clubs", "nations", "continental"], ["clubs", "individual", "managers"]),
     ]
 
     def build_safe_pools():
@@ -753,7 +741,7 @@ def tiki_board():
             "managers": "Manager (coached by)",
             "domestic_leagues": "Domestic League",
             "continental": "Continental Trophy",
-            "international": "International Tournament (must have WON it as a champion)",
+            "international": "International Tournament (must have PLAYED in it)",
             "individual": "Individual Award (must have WON it)",
         }
 
@@ -783,7 +771,7 @@ Rules:
     [Nation] + [Manager (coached by)]: The Nation = player's national team. The Manager = someone who DIRECTLY COACHED that player, either at a club OR as the national team coach. It is NOT enough that they existed at the same time — the manager must have actually managed that player somewhere.
     [Club] + [Nation]: player must have played for that club AND been capped for that nation.
     Any + [Individual Award (must have WON it)]: player must have won the award AND satisfied the other condition in the same period.
-(4) [International Tournament (must have WON it as a champion)]: player must have been part of the WINNING squad and received a winner's medal in that tournament. Nationality alone is not enough. Participating without winning is NOT enough.
+(4) [International Tournament (must have PLAYED in it)]: player must have appeared in a match in that tournament. Nationality alone is not enough.
 (5) If a cell is genuinely impossible or uncertain, write NONE.
 
 {cells_text}
@@ -852,19 +840,15 @@ R3C3: Name"""
                             found[key] = name
                         break
 
-            # إزالة اللاعبين المكررين (نفضل الأول)
-            seen_names = set()
-            deduped = {}
-            for k, v in found.items():
-                vl = v.lower()
-                if vl not in seen_names:
-                    seen_names.add(vl)
-                    deduped[k] = v
-            found = deduped
+            # لازم يكون 9 خانات مكتملة
+            if len(found) < 9:
+                print(f"Only {len(found)}/9 cells filled → invalid")
+                return False, None
 
-            filled = len(found)
-            if filled < 9:
-                print(f"Only {filled}/9 cells filled → invalid")
+            # لازم كل اللاعبين مختلفين
+            names_lower = [v.lower() for v in found.values()]
+            if len(set(names_lower)) < 9:
+                print(f"Duplicate players → invalid")
                 return False, None
 
             print("Board OK — 9 distinct players:", list(found.values()))
@@ -877,7 +861,7 @@ R3C3: Name"""
     # =========================================================
     # الـ loop الرئيسي — البورد لا يُرجع إلا لو AI وافق عليه
     # =========================================================
-    MAX_RETRIES = 15
+    MAX_RETRIES = 8
 
     for attempt in range(MAX_RETRIES):
         try:
@@ -893,12 +877,14 @@ R3C3: Name"""
             return jsonify({"cols": cols, "rows": rows, "example_players": example_players})
 
         if verdict is None:
+            # AI فشل في الـ call — جرّب board جديد
             print(f"Attempt {attempt+1}/{MAX_RETRIES}: AI unavailable, retrying with new board...")
             time.sleep(0.5)
             continue
 
+        # verdict is False → البورد مش صالح، جرّب واحد جديد
         print(f"Attempt {attempt+1}/{MAX_RETRIES}: board invalid, retrying...")
-        time.sleep(0.2)
+        time.sleep(0.35)
 
     print("No valid tiki board found after all retries")
     return jsonify({"error": "لم يتم العثور على بورد صالح، حاول مرة أخرى"}), 500
@@ -939,7 +925,7 @@ def tiki_example_player():
         "managers": "Manager (coached by)",
         "domestic_leagues": "Domestic League",
         "continental": "Continental Trophy",
-        "international": "International Tournament (must have WON it as a champion)",
+        "international": "International Tournament (must have PLAYED in it)",
         "individual": "Individual Award (must have WON it)",
     }
     col_display = f"[{TYPE_LABELS_EX.get(col_type, col_type)}] {col_label}"
@@ -952,7 +938,7 @@ def tiki_example_player():
 Rules:
 - TEMPORAL OVERLAP IS MANDATORY.
 - [Manager (coached by)]: the player must have been DIRECTLY COACHED by that manager — either at the same club in the same season, OR the manager coached that player's national team. It is NOT enough that they existed at the same time or in the same era.
-- [International Tournament]: player must have WON the tournament as part of the champion squad, not just played in it.
+- [International Tournament]: player must have actually PLAYED in it, not just have the nationality.
 - [Individual Award]: player must have actually WON it, not just been nominated.
 - The player must be different from anyone in the already-used list.
 Reply with only the player's full English name."""
@@ -1293,7 +1279,7 @@ def ai_judge():
             "managers": "Manager (coached by)",
             "domestic_leagues": "Domestic League",
             "continental": "Continental Trophy",
-            "international": "International Tournament (must have WON it as a champion)",
+            "international": "International Tournament (must have PLAYED in it)",
             "individual": "Individual Award (must have WON it)",
         }
         col_display = f"[{TYPE_LABELS_J.get(col_type, col_type)}] {col_label}"
@@ -1333,8 +1319,9 @@ Rules:
    Any + [Individual Award (must have WON it)]:
    → Player must have WON the award in a year when the other condition was also true.
 
-4. [International Tournament (must have WON it as a champion)]:
-   → Player must have been part of the WINNING squad and personally won the tournament (received a winner's medal). Playing or participating without winning is NOT enough. Nationality alone is NOT enough.
+4. [International Tournament (must have PLAYED in it)]:
+   → Player must have actually appeared in a match in that tournament. Nationality alone is NOT enough.
+   → "FIFA World Cup" means the player's NATION won the World Cup AND the player played in it. Wait — re-read: this means the player PLAYED in the FIFA World Cup, not necessarily won it.
 
 5. If the player was NOT directly coached by the named manager at any point in their career → NO.
 6. If used_players list is given, reject that player even if valid.
