@@ -6211,6 +6211,14 @@ function renderQuestionContent(q, catName, ids) {
     if (imgEl && qImgUrl) {
       imgEl.src = qImgUrl.startsWith('http') ? qImgUrl : '/' + qImgUrl;
       imgEl.style.display = 'block';
+
+      // لو القسم اسمه "الخرائط"، استخدم الكلاس اللي إنت ضفته في الـ CSS
+      if (cat.category === "خرائط بلا جيران") {
+        imgEl.className = "map-image";
+      } else {
+        // لو أي قسم تاني (أعلام مثلاً)، شيل الكلاس عشان يرجع لشكله الطبيعي
+        imgEl.className = ""; 
+      }
     }
   }
 
