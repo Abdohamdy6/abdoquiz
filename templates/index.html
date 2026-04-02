@@ -1917,6 +1917,25 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
 .q-btn-tiki:hover:not(.done)::after { transform:translateX(100%); }
 .q-btn-tiki:hover:not(.done) { transform:scale(1.04) translateY(-1px); border-color:rgba(108,99,255,.8); filter:brightness(1.2); }
 .q-btn-tiki.done { opacity:.45; cursor:not-allowed; }
+
+/* ده الكلاس الجديد الخاص بالخرائط فقط */
+.map-image {
+    max-height: 250px;
+    width: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 15px;
+    background-color: #a3d9ff; /* لون البحر */
+    /* فلتر لتلوين الخريطة */
+    filter: invert(47%) sepia(87%) saturate(360%) hue-rotate(86deg) brightness(95%) contrast(88%);
+    transition: transform 0.3s ease;
+}
+
+.map-image:hover {
+    transform: scale(1.05);
+}
 </style>
 </head>
 <body>
