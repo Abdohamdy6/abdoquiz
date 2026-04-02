@@ -777,9 +777,7 @@ R3C3: Name"""
             ],
             "temperature": 0.0,
             "max_tokens": 800,
-            "search_settings": {
-                "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "footballreference.com", "fbref.com"]
-            }
+            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]
         }).encode("utf-8")
 
         try:
@@ -916,9 +914,7 @@ Reply with only the player's full English name."""
         ],
         "temperature": 0.1,
         "max_tokens": 100,
-        "search_settings": {
-            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
-        }
+        "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]
     }).encode("utf-8")
 
     url = "https://api.groq.com/openai/v1/chat/completions"
@@ -1336,9 +1332,7 @@ Roster: [{remaining_str}]"""
             ],
             "temperature": 0.1,
             "max_tokens": 300,
-            "search_settings": {
-                "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
-            }
+            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
         }
     else:
         payload_dict = {
