@@ -741,7 +741,7 @@ def tiki_board():
             "managers": "Manager (coached by)",
             "domestic_leagues": "Domestic League",
             "continental": "Continental Trophy",
-            "international": "International Tournament (must have PLAYED in it)",
+            "international": "International Tournament (must have WON it as a champion)",
             "individual": "Individual Award (must have WON it)",
         }
 
@@ -771,7 +771,7 @@ Rules:
     [Nation] + [Manager (coached by)]: The Nation = player's national team. The Manager = someone who DIRECTLY COACHED that player, either at a club OR as the national team coach. It is NOT enough that they existed at the same time — the manager must have actually managed that player somewhere.
     [Club] + [Nation]: player must have played for that club AND been capped for that nation.
     Any + [Individual Award (must have WON it)]: player must have won the award AND satisfied the other condition in the same period.
-(4) [International Tournament (must have PLAYED in it)]: player must have appeared in a match in that tournament. Nationality alone is not enough.
+(4) [International Tournament (must have WON it as a champion)]: player must have been part of the WINNING squad and received a winner's medal in that tournament. Nationality alone is not enough. Participating without winning is NOT enough.
 (5) If a cell is genuinely impossible or uncertain, write NONE.
 
 {cells_text}
@@ -925,7 +925,7 @@ def tiki_example_player():
         "managers": "Manager (coached by)",
         "domestic_leagues": "Domestic League",
         "continental": "Continental Trophy",
-        "international": "International Tournament (must have PLAYED in it)",
+        "international": "International Tournament (must have WON it as a champion)",
         "individual": "Individual Award (must have WON it)",
     }
     col_display = f"[{TYPE_LABELS_EX.get(col_type, col_type)}] {col_label}"
@@ -938,7 +938,7 @@ def tiki_example_player():
 Rules:
 - TEMPORAL OVERLAP IS MANDATORY.
 - [Manager (coached by)]: the player must have been DIRECTLY COACHED by that manager — either at the same club in the same season, OR the manager coached that player's national team. It is NOT enough that they existed at the same time or in the same era.
-- [International Tournament]: player must have actually PLAYED in it, not just have the nationality.
+- [International Tournament]: player must have WON the tournament as part of the champion squad, not just played in it.
 - [Individual Award]: player must have actually WON it, not just been nominated.
 - The player must be different from anyone in the already-used list.
 Reply with only the player's full English name."""
@@ -1279,7 +1279,7 @@ def ai_judge():
             "managers": "Manager (coached by)",
             "domestic_leagues": "Domestic League",
             "continental": "Continental Trophy",
-            "international": "International Tournament (must have PLAYED in it)",
+            "international": "International Tournament (must have WON it as a champion)",
             "individual": "Individual Award (must have WON it)",
         }
         col_display = f"[{TYPE_LABELS_J.get(col_type, col_type)}] {col_label}"
@@ -1319,9 +1319,8 @@ Rules:
    Any + [Individual Award (must have WON it)]:
    → Player must have WON the award in a year when the other condition was also true.
 
-4. [International Tournament (must have PLAYED in it)]:
-   → Player must have actually appeared in a match in that tournament. Nationality alone is NOT enough.
-   → "FIFA World Cup" means the player's NATION won the World Cup AND the player played in it. Wait — re-read: this means the player PLAYED in the FIFA World Cup, not necessarily won it.
+4. [International Tournament (must have WON it as a champion)]:
+   → Player must have been part of the WINNING squad and personally won the tournament (received a winner's medal). Playing or participating without winning is NOT enough. Nationality alone is NOT enough.
 
 5. If the player was NOT directly coached by the named manager at any point in their career → NO.
 6. If used_players list is given, reject that player even if valid.
