@@ -776,7 +776,8 @@ R3C3: Name"""
                 {"role": "user",   "content": prompt}
             ],
             "temperature": 0.0,
-            "max_tokens": 250
+            "max_tokens": 800,
+            "tools": [{"type": "web_search_preview"}]
         }).encode("utf-8")
 
         try:
@@ -787,10 +788,18 @@ R3C3: Name"""
                          "Authorization": f"Bearer {api_key}",
                          "User-Agent": "Mozilla/5.0"}
             )
-            with urllib_req.urlopen(req, timeout=30) as resp:
+            with urllib_req.urlopen(req, timeout=45) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
 
-            ai_text = resp_data["choices"][0]["message"]["content"].strip()
+            # استخرج النص من كل الـ content blocks (text فقط، تجاهل tool_use)
+            raw_content = resp_data["choices"][0]["message"].get("content", "")
+            if isinstance(raw_content, list):
+                ai_text = " ".join(
+                    block.get("text", "") for block in raw_content
+                    if isinstance(block, dict) and block.get("type") == "text"
+                ).strip()
+            else:
+                ai_text = (raw_content or "").strip()
             print("AI tiki board response:\n", ai_text)
 
             found = {}
@@ -905,7 +914,8 @@ Reply with only the player's full English name."""
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.1,
-        "max_tokens": 30
+        "max_tokens": 100,
+        "tools": [{"type": "web_search_preview"}]
     }).encode("utf-8")
 
     url = "https://api.groq.com/openai/v1/chat/completions"
@@ -916,9 +926,18 @@ Reply with only the player's full English name."""
             "Authorization": f"Bearer {api_key}",
             "User-Agent": "Mozilla/5.0"
         })
-        with urllib_req.urlopen(req, timeout=15) as resp:
+        with urllib_req.urlopen(req, timeout=25) as resp:
             resp_data = json.loads(resp.read().decode("utf-8"))
-        player = resp_data["choices"][0]["message"]["content"].strip()
+
+        raw_content = resp_data["choices"][0]["message"].get("content", "")
+        if isinstance(raw_content, list):
+            player = " ".join(
+                block.get("text", "") for block in raw_content
+                if isinstance(block, dict) and block.get("type") == "text"
+            ).strip()
+        else:
+            player = (raw_content or "").strip()
+
         player = player.split("\n")[0].strip().rstrip(".")
         # فلترة ردود الـ AI اللي مش أسماء لاعبين
         NO_PLAYER_PHRASES = [
@@ -1301,19 +1320,29 @@ Now, process this:
 Guess: "{guess}"
 Roster: [{remaining_str}]"""
 
-    payload = json.dumps({
+    # tiki mode يستخدم web search للتحقق من transfermarkt وغيره
+    # باقي الـ modes (diagnosis, football) بدون search عشان أسرع
+    use_web_search = (judge_mode == "tiki")
+
+    payload_dict = {
         "model": "moonshotai/kimi-k2-instruct",
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.1
-    }).encode("utf-8")
+        "temperature": 0.1,
+        "max_tokens": 300,
+    }
+    if use_web_search:
+        payload_dict["tools"] = [{"type": "web_search_preview"}]
+
+    payload = json.dumps(payload_dict).encode("utf-8")
 
     url = "https://api.groq.com/openai/v1/chat/completions"
 
     MAX_RETRIES = 3
     last_error = None
+    timeout = 30 if use_web_search else 15
 
     for attempt in range(MAX_RETRIES):
         try:
@@ -1322,10 +1351,18 @@ Roster: [{remaining_str}]"""
                 "Authorization": f"Bearer {api_key}",
                 "User-Agent": "Mozilla/5.0"
             })
-            with urllib_req.urlopen(req, timeout=15) as resp:
+            with urllib_req.urlopen(req, timeout=timeout) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
-            
-            ai_response = resp_data["choices"][0]["message"]["content"].strip()
+
+            raw_content = resp_data["choices"][0]["message"].get("content", "")
+            if isinstance(raw_content, list):
+                ai_response = " ".join(
+                    block.get("text", "") for block in raw_content
+                    if isinstance(block, dict) and block.get("type") == "text"
+                ).strip()
+            else:
+                ai_response = (raw_content or "").strip()
+
             return jsonify({"result": ai_response})
             
         except urllib.error.HTTPError as e:
