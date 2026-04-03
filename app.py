@@ -735,25 +735,13 @@ def tiki_board():
         if not api_key:
             return None, None
 
-        TYPE_LABELS = {
-            "clubs": "Club",
-            "nations": "Nation",
-            "managers": "Manager (coached by)",
-            "domestic_leagues": "Domestic League",
-            "continental": "Continental Trophy",
-            "international": "International Tournament (must have PLAYED in it)",
-            "individual": "Individual Award (must have WON it)",
-        }
-
         cell_keys = []
         cells_text = ""
         for ri, r in enumerate(rows):
             for ci, c in enumerate(cols):
                 key = f"R{ri+1}C{ci+1}"
                 cell_keys.append(key)
-                col_label = f"[{TYPE_LABELS.get(c['type'], c['type'])}] {c['label']}"
-                row_label = f"[{TYPE_LABELS.get(r['type'], r['type'])}] {r['label']}"
-                cells_text += f"{key}: {col_label}  x  {row_label}\n"
+                cells_text += f"{key}: {c['label']} x {r['label']}\n"
 
         system_prompt = (
             "You are a football database expert. Knowledge up to 2025/2026 season. "
@@ -763,16 +751,16 @@ def tiki_board():
         prompt = f"""Fill each cell with ONE real player who satisfies BOTH conditions AT THE SAME TIME in their career.
 
 Rules:
-(1) TEMPORAL OVERLAP IS MANDATORY. Verify years for each condition independently before answering.
+(1) TEMPORAL OVERLAP IS MANDATORY for all cell types. Mentally verify the years of each condition before answering.
 (2) All 9 players must be different people.
-(3) Condition-specific rules:
-    [Club] + [Club]: player must have played for both clubs (different career periods OK).
-    [Club] + [Manager (coached by)]: player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S). If the manager never managed that player's club → NONE.
-    [Nation] + [Manager (coached by)]: The Nation = player's national team. The Manager = someone who DIRECTLY COACHED that player, either at a club OR as the national team coach. It is NOT enough that they existed at the same time — the manager must have actually managed that player somewhere.
-    [Club] + [Nation]: player must have played for that club AND been capped for that nation.
-    Any + [Individual Award (must have WON it)]: player must have won the award AND satisfied the other condition in the same period.
-(4) [International Tournament (must have PLAYED in it)]: player must have appeared in a match in that tournament. Nationality alone is not enough.
-(5) If a cell is genuinely impossible or uncertain, write NONE.
+(3) Condition-specific overlap rules:
+    - Club + Club: player must have played for both clubs (at different times is fine).
+    - Club + Manager: player must have been at the SAME CLUB as that manager DURING THE SAME SEASON(S). Example: Ronaldo at Juventus 2018-2021, Conte at Juventus 2011-2014 → NO OVERLAP → NONE.
+    - Nation + Manager: player must have been coached by that manager ANYWHERE (club or national team) — not necessarily at the national team. The key is the player and manager were at the same club OR same national team at the same time.
+    - Club + Nation: player must have played for that club AND be a full international for that nation.
+    - Any + Individual Award: the award year must overlap with the other condition being true.
+(4) International tournaments (Copa America, AFCON, Euros, World Cup): player must have actually PLAYED in that tournament — nationality alone is not enough.
+(5) If a cell is genuinely impossible, write NONE.
 
 {cells_text}
 Output exactly 9 lines like:
@@ -781,55 +769,40 @@ R1C2: Name
 ...
 R3C3: Name"""
 
-        def _call_groq(model, extra_params, timeout_sec):
-            """Helper يبعت request لـ Groq ويرجع ai_text أو None"""
-            p = {
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user",   "content": prompt}
-                ],
-                "temperature": 0.0,
-                "max_tokens": 800,
+        payload = json.dumps({
+            "model": "groq/compound-mini",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user",   "content": prompt}
+            ],
+            "temperature": 0.0,
+            "max_tokens": 800,
+            "search_settings": {
+                "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "footballreference.com", "fbref.com"]
             }
-            p.update(extra_params)
+        }).encode("utf-8")
+
+        try:
             req = urllib_req.Request(
                 "https://api.groq.com/openai/v1/chat/completions",
-                data=json.dumps(p).encode("utf-8"),
+                data=payload,
                 headers={"Content-Type": "application/json",
                          "Authorization": f"Bearer {api_key}",
                          "User-Agent": "Mozilla/5.0"}
             )
-            with urllib_req.urlopen(req, timeout=timeout_sec) as resp:
+            with urllib_req.urlopen(req, timeout=45) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
-            raw = resp_data["choices"][0]["message"].get("content", "")
-            if isinstance(raw, list):
-                return " ".join(b.get("text","") for b in raw if isinstance(b,dict) and b.get("type")=="text").strip()
-            return (raw or "").strip()
 
-        ai_text = None
+            raw_content = resp_data["choices"][0]["message"].get("content", "")
+            if isinstance(raw_content, list):
+                ai_text = " ".join(
+                    block.get("text", "") for block in raw_content
+                    if isinstance(block, dict) and block.get("type") == "text"
+                ).strip()
+            else:
+                ai_text = (raw_content or "").strip()
+            print("AI tiki board response:\n", ai_text)
 
-        # المحاولة الأولى: compound-mini مع web search
-        try:
-            ai_text = _call_groq(
-                "groq/compound-mini",
-                {"search_settings": {"include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]}},
-                timeout_sec=45
-            )
-            print("compound-mini board response:\n", ai_text)
-        except Exception as e:
-            print(f"compound-mini failed: {e} — falling back to kimi-k2")
-
-        # Fallback: kimi-k2 بدون search
-        if not ai_text:
-            try:
-                ai_text = _call_groq("moonshotai/kimi-k2-instruct", {}, timeout_sec=30)
-                print("kimi-k2 fallback board response:\n", ai_text)
-            except Exception as e:
-                print(f"kimi-k2 also failed: {e}")
-                return None, None
-
-        try:
             found = {}
             for line in ai_text.splitlines():
                 line = line.strip()
@@ -854,8 +827,11 @@ R3C3: Name"""
             print("Board OK — 9 distinct players:", list(found.values()))
             return True, found
 
+        except urllib.error.HTTPError as e:
+            print("HTTP Error:", e.code, e.read().decode("utf-8", "ignore"))
+            return None, None
         except Exception as e:
-            print("Validation parse error:", repr(e))
+            print("Validation Error:", repr(e))
             return None, None
 
     # =========================================================
@@ -874,13 +850,14 @@ R3C3: Name"""
         verdict, example_players = validate_board_with_ai(cols, rows)
 
         if verdict is True:
+            # ✅ AI أكّد: 9 لاعبين مختلفين — نبعتهم مع البورد مباشرةً
+            # الـ example_players هيتخزّن في الفرونت ويستخدم وقت الاستسلام بدل ما يروح للـ AI تاني
             return jsonify({"cols": cols, "rows": rows, "example_players": example_players})
 
         if verdict is None:
-            # AI فشل في الـ call — جرّب board جديد
-            print(f"Attempt {attempt+1}/{MAX_RETRIES}: AI unavailable, retrying with new board...")
-            time.sleep(0.5)
-            continue
+            # ❌ AI مش متاح
+            print("AI unavailable during tiki validation; rejecting request")
+            return jsonify({"error": "خدمة التحقق غير متاحة حالياً، حاول مرة أخرى"}), 503
 
         # verdict is False → البورد مش صالح، جرّب واحد جديد
         print(f"Attempt {attempt+1}/{MAX_RETRIES}: board invalid, retrying...")
@@ -919,27 +896,15 @@ def tiki_example_player():
     if used_players:
         used_block = f"\nAlready used — do NOT repeat any of these players: {', '.join(used_players)}\n"
 
-    TYPE_LABELS_EX = {
-        "clubs": "Club",
-        "nations": "Nation",
-        "managers": "Manager (coached by)",
-        "domestic_leagues": "Domestic League",
-        "continental": "Continental Trophy",
-        "international": "International Tournament (must have PLAYED in it)",
-        "individual": "Individual Award (must have WON it)",
-    }
-    col_display = f"[{TYPE_LABELS_EX.get(col_type, col_type)}] {col_label}"
-    row_display = f"[{TYPE_LABELS_EX.get(row_type, row_type)}] {row_label}"
-
     prompt = f"""Name ONE real player who satisfies BOTH conditions in their career:
-- {col_display}
-- {row_display}
+- {col_type}: {col_label}
+- {row_type}: {row_label}
 {used_block}
 Rules:
-- TEMPORAL OVERLAP IS MANDATORY.
-- [Manager (coached by)]: the player must have been DIRECTLY COACHED by that manager — either at the same club in the same season, OR the manager coached that player's national team. It is NOT enough that they existed at the same time or in the same era.
-- [International Tournament]: player must have actually PLAYED in it, not just have the nationality.
-- [Individual Award]: player must have actually WON it, not just been nominated.
+- TEMPORAL OVERLAP IS MANDATORY. Verify the years of each condition overlap.
+- Club + Manager: player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S).
+- Nation + Manager: player must have been coached by that manager ANYWHERE (any club or national team) — not necessarily at the national team itself.
+- International tournaments: player must have actually PLAYED in them, not just have the nationality.
 - The player must be different from anyone in the already-used list.
 Reply with only the player's full English name."""
 
@@ -951,7 +916,9 @@ Reply with only the player's full English name."""
         ],
         "temperature": 0.1,
         "max_tokens": 100,
-        "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]
+        "search_settings": {
+            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
+        }
     }).encode("utf-8")
 
     url = "https://api.groq.com/openai/v1/chat/completions"
@@ -1273,59 +1240,31 @@ def ai_judge():
         if used_players:
             used_block = f"\nAlready used (reject even if valid): {', '.join(used_players)}\n"
 
-        TYPE_LABELS_J = {
-            "clubs": "Club",
-            "nations": "Nation",
-            "managers": "Manager (coached by)",
-            "domestic_leagues": "Domestic League",
-            "continental": "Continental Trophy",
-            "international": "International Tournament (must have PLAYED in it)",
-            "individual": "Individual Award (must have WON it)",
-        }
-        col_display = f"[{TYPE_LABELS_J.get(col_type, col_type)}] {col_label}"
-        row_display = f"[{TYPE_LABELS_J.get(row_type, row_type)}] {row_label}"
-
         prompt = f"""Player guess: "{guess}"
 {used_block}
 Cell conditions:
-- {col_display}
-- {row_display}
+- {col_type}: {col_label}
+- {row_type}: {row_label}
 
 Rules:
 1. Identify the player (accept Arabic names, nicknames, typos).
-2. TEMPORAL OVERLAP IS MANDATORY. Both conditions must be verified independently and simultaneously.
-3. Condition-specific rules — read carefully:
-
-   [Club] + [Club]:
-   → Player must have played for BOTH clubs (at different times in career is fine).
-
-   [Club] + [Manager (coached by)]:
-   → Player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S).
-   → Example: Thomas Müller (Bayern all career) + Mourinho (never at Bayern) → NO.
-   → Example: Ronaldo (Juventus 2018-2021) + Conte (Juventus 2011-2014) → NO OVERLAP → NO.
-
-   [Nation] + [Manager (coached by)]:
-   → The Nation tells you the player's nationality/international team.
-   → The Manager condition means the player was DIRECTLY COACHED by that manager — either:
-     (a) The manager coached that player at a CLUB, OR
-     (b) The manager coached that player's NATIONAL TEAM.
-   → It is NOT enough that the manager and player existed at the same time.
-   → Example: Germany + Mourinho → NO, because Mourinho never managed Germany or any German player's club simultaneously.
-   → Example: France + Wenger → YES for players like Vieira/Henry who played under Wenger at Arsenal while being French internationals.
-
-   [Club] + [Nation]:
-   → Player must have played for that club AND been capped for that nation.
-
-   Any + [Individual Award (must have WON it)]:
-   → Player must have WON the award in a year when the other condition was also true.
-
-4. [International Tournament (must have PLAYED in it)]:
-   → Player must have actually appeared in a match in that tournament. Nationality alone is NOT enough.
-   → "FIFA World Cup" means the player's NATION won the World Cup AND the player played in it. Wait — re-read: this means the player PLAYED in the FIFA World Cup, not necessarily won it.
-
-5. If the player was NOT directly coached by the named manager at any point in their career → NO.
-6. If used_players list is given, reject that player even if valid.
-7. If you cannot confirm the overlap with certainty → NO.
+2. TEMPORAL OVERLAP IS MANDATORY. Both conditions must be true AT THE SAME TIME during the player's career. Mentally check the exact years for each condition before answering.
+3. Condition-specific overlap rules:
+   - Club + Club: player must have played for both clubs (different times is fine).
+   - Club + Manager: the player must have been at the SAME CLUB as that manager DURING THE SAME SEASON(S). Example: Ronaldo (Juventus 2018-2021) vs Conte (Juventus 2011-2014) → NO OVERLAP → NO.
+   - Nation + Manager: the player must have been coached by that manager ANYWHERE — at any club OR the national team. It is NOT required that the manager coached that specific national team. Example: France + Conte → valid if ANY French player was coached by Conte at a club or national team at the same time they were a French international.
+   - Club + Nation: player must have played for that club AND be a capped international for that nation.
+   - Any + Individual Award: the award year must fall within the period when the other condition was also true.
+4. International tournaments (Copa America, World Cup, Euros, AFCON): player must have actually PLAYED in that tournament — nationality alone is not enough.
+5. If used_players list is given, reject that player even if valid.
+6. INDIVIDUAL AWARDS — apply these strict rules:
+   - "Ballon d'Or": the player must have ACTUALLY WON the Ballon d'Or. Being nominated or runner-up does NOT count.
+   - "FIFA Best Men's Player": the player must have ACTUALLY WON this award (started 2016, not the old FIFA World Player of the Year).
+   - "UEFA Men's Player of the Year": the player must have ACTUALLY WON this specific UEFA award.
+   - "Premier League Golden Boot": the player must have ACTUALLY WON the PL top scorer award. Sharing counts.
+   - "Champions League Top Scorer": the player must have been the official top scorer in a single UCL season — not just scored in UCL.
+   - If you are not 100% certain the player won that specific individual award, reply NO.
+7. If temporal overlap cannot be confirmed with certainty, reply NO.
 
 Reply: YES: <canonical English name>  OR  NO"""
 
@@ -1397,7 +1336,9 @@ Roster: [{remaining_str}]"""
             ],
             "temperature": 0.1,
             "max_tokens": 300,
-            "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
+            "search_settings": {
+                "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "soccerway.com", "fbref.com"]
+            }
         }
     else:
         payload_dict = {
