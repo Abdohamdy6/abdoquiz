@@ -737,12 +737,12 @@ def tiki_board():
 
         TYPE_LABELS = {
             "clubs": "Club",
-            "nations": "Nation",
-            "managers": "Manager (coached by)",
-            "domestic_leagues": "Domestic League",
-            "continental": "Continental Trophy",
-            "international": "International Tournament (must have PLAYED in it)",
-            "individual": "Individual Award (must have WON it)",
+            "nations": "Nation (player must be a capped international AND have actually played for this national team)",
+            "managers": "Manager (player must have been DIRECTLY coached by this manager — same club same season, OR manager coached this player's national team)",
+            "domestic_leagues": "Domestic League (player must have WON this league title)",
+            "continental": "Continental Trophy (player must have WON this trophy — e.g. UCL winner, not just participant)",
+            "international": "International Tournament (player must have WON this tournament with their national team — e.g. World Cup winner)",
+            "individual": "Individual Award (player must have personally WON this award)",
         }
 
         cell_keys = []
@@ -760,22 +760,22 @@ def tiki_board():
             "Output only the requested format, nothing else."
         )
 
-        prompt = f"""Fill each cell with ONE real player who satisfies BOTH conditions AT THE SAME TIME in their career.
+        prompt = f"""Fill each cell with ONE real player who satisfies BOTH conditions. Read each condition type carefully.
 
-Rules:
-(1) TEMPORAL OVERLAP IS MANDATORY. Verify years for each condition independently before answering.
-(2) All 9 players must be different people.
-(3) Condition-specific rules:
-    [Club] + [Club]: player must have played for both clubs (different career periods OK).
-    [Club] + [Manager (coached by)]: player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S). If the manager never managed that player's club → NONE.
-    [Nation] + [Manager (coached by)]: The Nation = player's national team. The Manager = someone who DIRECTLY COACHED that player, either at a club OR as the national team coach. It is NOT enough that they existed at the same time — the manager must have actually managed that player somewhere.
-    [Club] + [Nation]: player must have played for that club AND been capped for that nation.
-    Any + [Individual Award (must have WON it)]: player must have won the award AND satisfied the other condition in the same period.
-(4) [International Tournament (must have PLAYED in it)]: player must have appeared in a match in that tournament. Nationality alone is not enough.
-(5) If a cell is genuinely impossible or uncertain, write NONE.
+CRITICAL RULES:
+(1) All 9 players must be DIFFERENT people.
+(2) For each condition type, the requirement is:
+    - [Club]: player played for this club at some point in career.
+    - [Nation]: player is a capped international for this nation AND actually played international matches.
+    - [Manager]: player was DIRECTLY coached by this manager — they must have been at the SAME CLUB in the SAME SEASON, OR the manager coached this player's national team. Being contemporaries is NOT enough.
+    - [Domestic League (WON)]: player WON this league title. Just playing in it is NOT enough.
+    - [Continental Trophy (WON)]: player WON this trophy (e.g. Champions League winner medal). Reaching the final or playing in it is NOT enough.
+    - [International Tournament (WON)]: player WON this tournament with their national team. Luka Modrić has NOT won the FIFA World Cup — Croatia was runner-up 2018. Dries Mertens has NOT won the UEFA Champions League. Only winners count.
+    - [Individual Award (WON)]: player personally WON this award. Nominations do not count.
+(3) If you are not 100% certain a player satisfies BOTH conditions → write NONE.
 
 {cells_text}
-Output exactly 9 lines like:
+Output exactly 9 lines:
 R1C1: Name
 R1C2: Name
 ...
@@ -851,6 +851,61 @@ R3C3: Name"""
                 print(f"Duplicate players → invalid")
                 return False, None
 
+            # =====================================================
+            # Second pass: تحقق من صحة كل لاعب على حدة
+            # =====================================================
+            verify_lines = ""
+            cell_info = {}
+            for ri, r in enumerate(rows):
+                for ci, c in enumerate(cols):
+                    key = f"R{ri+1}C{ci+1}"
+                    if key in found:
+                        col_label_v = f"[{TYPE_LABELS.get(c['type'], c['type'])}] {c['label']}"
+                        row_label_v = f"[{TYPE_LABELS.get(r['type'], r['type'])}] {r['label']}"
+                        cell_info[key] = (col_label_v, row_label_v)
+                        verify_lines += f"{key}: Player={found[key]} | Cond1={col_label_v} | Cond2={row_label_v}\n"
+
+            verify_prompt = f"""Verify each player against BOTH conditions. Answer YES or NO for each line.
+
+STRICT RULES:
+- [WON]: means the player/nation actually WON the trophy/tournament/award. Runner-up, finalist, participant = NO.
+- FIFA World Cup WON: England won in 1966 only. Any England player born after ~1950 who didn't play in 1966 = NO.
+- UCL WON: player must have a Champions League winner's medal.
+- [Manager]: player was coached directly by that manager — same club same season OR manager coached their national team.
+- If uncertain → NO.
+
+{verify_lines}
+Output exactly {len(found)} lines, format:
+R1C1: YES
+R1C2: NO
+...only use YES or NO"""
+
+            verify_text = None
+            try:
+                verify_text = _call_groq(
+                    "groq/compound-mini",
+                    {"search_settings": {"include_domains": ["transfermarkt.com", "fbref.com", "soccerway.com"]}},
+                    timeout_sec=40
+                )
+                print("Verification pass response:\n", verify_text)
+            except Exception as e:
+                print(f"Verification pass failed: {e} — skipping second check")
+
+            if verify_text:
+                rejected = []
+                for line in verify_text.splitlines():
+                    line = line.strip()
+                    for key in cell_keys:
+                        if line.upper().startswith(key + ":"):
+                            verdict_str = line[len(key)+1:].strip().upper()
+                            if verdict_str.startswith("NO"):
+                                rejected.append(key)
+                                print(f"  ✗ {key} ({found.get(key)}) rejected by verifier")
+                            break
+                if rejected:
+                    print(f"Board failed verification — {len(rejected)} cells wrong → retrying")
+                    return False, None
+
             print("Board OK — 9 distinct players:", list(found.values()))
             return True, found
 
@@ -921,25 +976,25 @@ def tiki_example_player():
 
     TYPE_LABELS_EX = {
         "clubs": "Club",
-        "nations": "Nation",
-        "managers": "Manager (coached by)",
-        "domestic_leagues": "Domestic League",
-        "continental": "Continental Trophy",
-        "international": "International Tournament (must have PLAYED in it)",
-        "individual": "Individual Award (must have WON it)",
+        "nations": "Nation (capped international)",
+        "managers": "Manager (DIRECTLY coached by — same club same season OR coached national team)",
+        "domestic_leagues": "Domestic League (WON the title)",
+        "continental": "Continental Trophy (WON — e.g. UCL winner medal)",
+        "international": "International Tournament (WON with national team)",
+        "individual": "Individual Award (personally WON)",
     }
     col_display = f"[{TYPE_LABELS_EX.get(col_type, col_type)}] {col_label}"
     row_display = f"[{TYPE_LABELS_EX.get(row_type, row_type)}] {row_label}"
 
-    prompt = f"""Name ONE real player who satisfies BOTH conditions in their career:
+    prompt = f"""Name ONE real player who satisfies BOTH conditions:
 - {col_display}
 - {row_display}
 {used_block}
 Rules:
-- TEMPORAL OVERLAP IS MANDATORY.
-- [Manager (coached by)]: the player must have been DIRECTLY COACHED by that manager — either at the same club in the same season, OR the manager coached that player's national team. It is NOT enough that they existed at the same time or in the same era.
-- [International Tournament]: player must have actually PLAYED in it, not just have the nationality.
-- [Individual Award]: player must have actually WON it, not just been nominated.
+- [Manager]: player must have been DIRECTLY coached — same club same season OR manager coached their national team. Being contemporaries is NOT enough.
+- [Continental Trophy / International Tournament / Domestic League]: player must have WON it. Finalist or participant does NOT count.
+- [Individual Award]: player must have WON it personally.
+- Do NOT suggest a player unless you are certain they satisfy both conditions.
 - The player must be different from anyone in the already-used list.
 Reply with only the player's full English name."""
 
@@ -1275,12 +1330,12 @@ def ai_judge():
 
         TYPE_LABELS_J = {
             "clubs": "Club",
-            "nations": "Nation",
-            "managers": "Manager (coached by)",
-            "domestic_leagues": "Domestic League",
-            "continental": "Continental Trophy",
-            "international": "International Tournament (must have PLAYED in it)",
-            "individual": "Individual Award (must have WON it)",
+            "nations": "Nation (player is a capped international for this nation)",
+            "managers": "Manager (player was DIRECTLY coached by this manager — same club same season, OR manager coached this national team)",
+            "domestic_leagues": "Domestic League (player WON this league title)",
+            "continental": "Continental Trophy (player WON this trophy — e.g. UCL winner medal)",
+            "international": "International Tournament (player WON this tournament with their national team)",
+            "individual": "Individual Award (player personally WON this award)",
         }
         col_display = f"[{TYPE_LABELS_J.get(col_type, col_type)}] {col_label}"
         row_display = f"[{TYPE_LABELS_J.get(row_type, row_type)}] {row_label}"
@@ -1291,41 +1346,27 @@ Cell conditions:
 - {col_display}
 - {row_display}
 
-Rules:
-1. Identify the player (accept Arabic names, nicknames, typos).
-2. TEMPORAL OVERLAP IS MANDATORY. Both conditions must be verified independently and simultaneously.
-3. Condition-specific rules — read carefully:
+RULES — apply strictly:
+1. Identify the player from the guess (accept Arabic, nicknames, typos).
+2. Check BOTH conditions independently:
 
-   [Club] + [Club]:
-   → Player must have played for BOTH clubs (at different times in career is fine).
+   [Club]: Did this player play for this club? ✓/✗
+   [Nation]: Is this player a capped international for this nation? ✓/✗
+   [Manager]: Was this player DIRECTLY coached by this manager?
+      → Same club, same season(s) — OR — manager coached their national team.
+      → Being contemporaries in the same era is NOT enough.
+      → Example: Müller + Mourinho → NO (Mourinho never managed Bayern or Germany).
+   [Domestic League (WON)]: Did this player WIN this league title (not just play in it)? ✓/✗
+   [Continental Trophy (WON)]: Did this player WIN this trophy?
+      → UCL: player must have a winner's medal. Reaching the final is NOT enough.
+      → Mertens has NOT won the UCL. Only actual winners count.
+   [International Tournament (WON)]: Did this player WIN this tournament with their nation?
+      → FIFA World Cup: player's nation must have won AND player played. Croatia 2018 = runner-up = NO for Modrić.
+      → AFCON, Euros, Copa America: same rule — winner only.
+   [Individual Award (WON)]: Did this player personally WIN this award? Nominations = NO.
 
-   [Club] + [Manager (coached by)]:
-   → Player must have been at the SAME CLUB as that manager IN THE SAME SEASON(S).
-   → Example: Thomas Müller (Bayern all career) + Mourinho (never at Bayern) → NO.
-   → Example: Ronaldo (Juventus 2018-2021) + Conte (Juventus 2011-2014) → NO OVERLAP → NO.
-
-   [Nation] + [Manager (coached by)]:
-   → The Nation tells you the player's nationality/international team.
-   → The Manager condition means the player was DIRECTLY COACHED by that manager — either:
-     (a) The manager coached that player at a CLUB, OR
-     (b) The manager coached that player's NATIONAL TEAM.
-   → It is NOT enough that the manager and player existed at the same time.
-   → Example: Germany + Mourinho → NO, because Mourinho never managed Germany or any German player's club simultaneously.
-   → Example: France + Wenger → YES for players like Vieira/Henry who played under Wenger at Arsenal while being French internationals.
-
-   [Club] + [Nation]:
-   → Player must have played for that club AND been capped for that nation.
-
-   Any + [Individual Award (must have WON it)]:
-   → Player must have WON the award in a year when the other condition was also true.
-
-4. [International Tournament (must have PLAYED in it)]:
-   → Player must have actually appeared in a match in that tournament. Nationality alone is NOT enough.
-   → "FIFA World Cup" means the player's NATION won the World Cup AND the player played in it. Wait — re-read: this means the player PLAYED in the FIFA World Cup, not necessarily won it.
-
-5. If the player was NOT directly coached by the named manager at any point in their career → NO.
-6. If used_players list is given, reject that player even if valid.
-7. If you cannot confirm the overlap with certainty → NO.
+3. Only reply YES if BOTH conditions are clearly satisfied. When in doubt → NO.
+4. If used_players list given, reject that player even if valid.
 
 Reply: YES: <canonical English name>  OR  NO"""
 
