@@ -9398,13 +9398,14 @@ const TIKI_TYPE_EMOJI = {
 const tikiS = {
   catIndex:null, qIndex:null, btnEl:null,
   board: Array(9).fill(null),
-  colCats:[], rowCats:[],          // [{id, label, type, emoji, prefix, suffix, ...}]
-  cellValidIds: [],                // 9 Sets — valid player names per cell (for surrender)
+  colCats:[], rowCats:[],
+  cellValidIds: [],
   currentTeam:1,
   gameOver:false, winLine:null,
   activeCell:null,
   pendingPts:{1:0, 2:0},
   strikes:{1:0, 2:0},
+  locked:{1:false, 2:false},
   selectedPlayer:null,
   selectedPlayerKey:null,
   timerInterval:null,
@@ -9614,6 +9615,7 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
   tikiS.gameOver = false; tikiS.winLine = null;
   tikiS.activeCell = null; tikiS.pendingPts = {1:0, 2:0};
   tikiS.strikes = {1:0, 2:0};
+  tikiS.locked  = {1:false, 2:false};
   tikiS.selectedPlayer = null;
   tikiS.selectedPlayerKey = null;
   tikiS.surrendered = false;
@@ -10049,11 +10051,27 @@ function tikiHandleVerdict(correct, playerName, playerKey, idx) {
     // ── STRIKE ──
     tikiS.strikes[team]++;
     tikiRenderStrikes();
-    showToast(`❌ غلط! — ${TIKI_MAX_STRIKES - tikiS.strikes[team]} محاولات متبقية`, 'var(--accent2)');
 
     if (tikiS.strikes[team] >= TIKI_MAX_STRIKES) {
-      tikiEndGame(team === 1 ? 2 : 1, 'strikes');
+      // lock هذا الفريق
+      tikiS.locked = tikiS.locked || {};
+      tikiS.locked[team] = true;
+
+      const otherTeam = team === 1 ? 2 : 1;
+
+      if (tikiS.locked[otherTeam]) {
+        // الاتنين خلصوا strikes → انتهت اللعبة بدون فايز
+        showToast(`🚫 كلا الفريقين خلصت سترايكاتهم!`, 'var(--accent2)');
+        tikiEndGame(null, 'both-strikes');
+      } else {
+        // الفريق التاني لسه فيه فرص → الدور دايماً عنده
+        showToast(`🚫 ${state.teams[team]?.name} خلص سترايكاته — الدور لـ ${state.teams[otherTeam]?.name} بشكل دائم`, 'var(--accent2)');
+        tikiS.currentTeam = otherTeam;
+        tikiUpdatePill();
+        tikiStartTurnTimer();
+      }
     } else {
+      showToast(`❌ غلط! — ${TIKI_MAX_STRIKES - tikiS.strikes[team]} محاولات متبقية`, 'var(--accent2)');
       tikiSwitchTurn();
     }
   }
@@ -10179,10 +10197,23 @@ function tikiStartTurnTimer() {
         const team = tikiS.currentTeam;
         tikiS.strikes[team]++;
         tikiRenderStrikes();
-        showToast(`⏰ انتهى وقت ${state.teams[team]?.name}! — ${TIKI_MAX_STRIKES - tikiS.strikes[team]} محاولات متبقية`, 'var(--accent2)');
+
         if (tikiS.strikes[team] >= TIKI_MAX_STRIKES) {
-          tikiEndGame(team===1?2:1, 'strikes');
+          tikiS.locked = tikiS.locked || {};
+          tikiS.locked[team] = true;
+          const otherTeam = team === 1 ? 2 : 1;
+
+          if (tikiS.locked[otherTeam]) {
+            showToast(`🚫 كلا الفريقين خلصت سترايكاتهم!`, 'var(--accent2)');
+            tikiEndGame(null, 'both-strikes');
+          } else {
+            showToast(`⏰ ${state.teams[team]?.name} خلص سترايكاته — الدور لـ ${state.teams[otherTeam]?.name} بشكل دائم`, 'var(--accent2)');
+            tikiS.currentTeam = otherTeam;
+            tikiUpdatePill();
+            tikiStartTurnTimer();
+          }
         } else {
+          showToast(`⏰ انتهى وقت ${state.teams[team]?.name}! — ${TIKI_MAX_STRIKES - tikiS.strikes[team]} محاولات متبقية`, 'var(--accent2)');
           tikiSwitchTurn();
         }
       }
@@ -10211,9 +10242,16 @@ function tikiUpdateTimerUI(sec) {
 }
 
 function tikiSwitchTurn() {
-  tikiS.currentTeam = tikiS.currentTeam===1 ? 2 : 1;
-  tikiUpdatePill();
-  tikiStartTurnTimer();
+  const next = tikiS.currentTeam === 1 ? 2 : 1;
+  // لو الفريق التاني محجوب، افضل عند الفريق الحالي
+  if (tikiS.locked && tikiS.locked[next]) {
+    tikiUpdatePill();
+    tikiStartTurnTimer();
+  } else {
+    tikiS.currentTeam = next;
+    tikiUpdatePill();
+    tikiStartTurnTimer();
+  }
 }
 
 function tikiUpdatePill() {
@@ -10237,12 +10275,17 @@ function tikiEndGame(winner, reason) {
   }
 
   let pts1=0, pts2=0;
-  tikiS.board.forEach(cell => {
-    if (!cell) return;
-    if (cell.team===1) pts1+=100; else pts2+=100;
-  });
-  if (winner===1) pts1=400;
-  else if (winner===2) pts2=400;
+  if (winner && reason === 'xo') {
+    // فاز بالـ XO فعلاً: الفايز 400 كاملين، الخاسر صفر
+    if (winner===1) pts1=400;
+    else            pts2=400;
+  } else {
+    // تعادل، استسلام، أو انتهاء strikes: 100 لكل خانة صحيحة
+    tikiS.board.forEach(cell => {
+      if (!cell) return;
+      if (cell.team===1) pts1+=100; else pts2+=100;
+    });
+  }
   tikiS.pendingPts = {1:pts1, 2:pts2};
 
   const t1n = state.teams[1].name;
@@ -10254,21 +10297,27 @@ function tikiEndGame(winner, reason) {
   document.getElementById('tiki-rp1').textContent = pts1;
   document.getElementById('tiki-rp2').textContent = pts2;
 
-  if (!winner) {
+  if (winner && reason === 'xo') {
+    const winName = winner===1 ? t1n : t2n;
+    document.getElementById('tiki-res-trophy').textContent = '🥇';
+    document.getElementById('tiki-res-title').textContent  = `${winName} فاز! 🎉`;
+    document.getElementById('tiki-res-sub').textContent    = 'XO مكتملة — 400 نقطة 🏆';
+    tikiFireConfetti();
+  } else if (reason === 'both-strikes') {
+    document.getElementById('tiki-res-trophy').textContent = '🚫';
+    document.getElementById('tiki-res-title').textContent  = 'خلصت الفرص!';
+    document.getElementById('tiki-res-sub').textContent    = 'كلا الفريقين خلصت سترايكاتهم — كل خانة صحيحة = 100 نقطة';
+  } else if (reason === 'draw') {
     document.getElementById('tiki-res-trophy').textContent = '🤝';
     document.getElementById('tiki-res-title').textContent  = 'تعادل!';
     document.getElementById('tiki-res-sub').textContent    = 'كل خانة صحيحة = 100 نقطة';
   } else {
-    const winName = winner===1 ? t1n : t2n;
-    document.getElementById('tiki-res-trophy').textContent = '🥇';
-    document.getElementById('tiki-res-title').textContent  = `${winName} فاز! 🎉`;
-    document.getElementById('tiki-res-sub').textContent    = reason==='strikes'
-      ? 'الفريق التاني خلص سترايكاته 🚫'
-      : 'XO مكتملة — 400 نقطة 🏆';
-    tikiFireConfetti();
+    document.getElementById('tiki-res-trophy').textContent = '🤝';
+    document.getElementById('tiki-res-title').textContent  = 'انتهت اللعبة!';
+    document.getElementById('tiki-res-sub').textContent    = 'كل خانة صحيحة = 100 نقطة';
   }
-  document.getElementById('tiki-rbox1').classList.toggle('tiki-winner', winner===1 || (!winner && pts1>pts2));
-  document.getElementById('tiki-rbox2').classList.toggle('tiki-winner', winner===2 || (!winner && pts2>pts1));
+  document.getElementById('tiki-rbox1').classList.toggle('tiki-winner', (winner===1 && reason==='xo') || (reason!=='xo' && pts1>pts2));
+  document.getElementById('tiki-rbox2').classList.toggle('tiki-winner', (winner===2 && reason==='xo') || (reason!=='xo' && pts2>pts1));
   setTimeout(() => document.getElementById('tiki-result-ov').classList.add('tiki-res-show'), 600);
 }
 
