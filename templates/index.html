@@ -9838,7 +9838,13 @@ function tikiPlayerKey(p) {
   return p.n;
 }
 
-// ── AUTOCOMPLETE — searches ALL players ─────────────────
+// ── AUTOCOMPLETE ─────────────────────────────────────────
+// Arabic detection: if input has Arabic chars → call AI for translation
+// English input: search TIKI_PLAYERS locally
+
+const TIKI_AR_REGEX = /[\u0600-\u06FF]/;
+let _tikiAcAbortKey = 0;   // increments on each Arabic search to cancel stale responses
+
 function tikiAcSearch(q) {
   const list = document.getElementById('tiki-ac-list');
   tikiS.selectedPlayer    = null;
@@ -9848,29 +9854,82 @@ function tikiAcSearch(q) {
 
   if (!TIKI_PLAYERS) return;
 
-  const trimmed = q.trim().toLowerCase();
+  const trimmed = q.trim();
   if (!trimmed) { list.innerHTML = ''; list.classList.remove('open'); return; }
 
-  // Keys already used on the board (to prevent reuse)
-  const usedKeys = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
+  if (TIKI_AR_REGEX.test(trimmed)) {
+    // ── Arabic input: show loader, call AI ──
+    _tikiAcAbortKey++;
+    const myKey = _tikiAcAbortKey;
+    list.innerHTML = '<div class="tiki-ac-empty"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;display:inline-block;animation:tiki-spin .7s linear infinite;"></span>جاري البحث…</span></div>';
+    list.classList.add('open');
+    _tikiAcSearchArabic(trimmed, myKey, list);
+  } else {
+    // ── English/Latin input: fast local search ──
+    _tikiAcAbortKey++;   // cancel any pending Arabic fetch
+    const trimmedLower = trimmed.toLowerCase();
+    const usedKeys = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
+    const nameCount = {};
+    for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
 
-  // Names that appear more than once in the full dataset
-  const nameCount = {};
-  for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
-
-  // Collect ALL matching player instances (not deduplicated by name)
-  const results = [];
-  for (const p of TIKI_PLAYERS) {
-    if (!p.n.toLowerCase().includes(trimmed)) continue;
-    const key = tikiPlayerKey(p);
-    if (usedKeys.has(key)) continue;   // skip already-used instances
-    const isDup = nameCount[p.n] > 1;
-    const { year, age, display } = tikiParseDob(p.a);
-    results.push({ name: p.n, key, dob: p.a || null, dobDisplay: display, year, age, pos: p.p || null, isDup });
-    if (results.length >= 40) break;
+    const results = [];
+    for (const p of TIKI_PLAYERS) {
+      if (!p.n.toLowerCase().includes(trimmedLower)) continue;
+      const key = tikiPlayerKey(p);
+      if (usedKeys.has(key)) continue;
+      const isDup = nameCount[p.n] > 1;
+      const { year, age, display } = tikiParseDob(p.a);
+      results.push({ name: p.n, key, dob: p.a || null, dobDisplay: display, year, age, pos: p.p || null, isDup });
+      if (results.length >= 40) break;
+    }
+    tikiRenderAcList(list, results, trimmedLower);
   }
+}
 
-  tikiRenderAcList(list, results, trimmed);
+async function _tikiAcSearchArabic(query, requestKey, list) {
+  try {
+    const res = await fetch('/api/tiki-translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': authData.token },
+      body: JSON.stringify({ query })
+    });
+    // If user kept typing, discard stale result
+    if (_tikiAcAbortKey !== requestKey) return;
+
+    const data = await res.json();
+    const aiNames = (data.names || []).map(n => n.toLowerCase());
+
+    if (!aiNames.length) {
+      list.innerHTML = '<div class="tiki-ac-empty">لم يتم التعرف على اللاعب — جرّب كتابة الاسم بالإنجليزي</div>';
+      return;
+    }
+
+    // Filter AI names against TIKI_PLAYERS (must exist in our dataset)
+    const usedKeys = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
+    const nameCount = {};
+    for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
+
+    const results = [];
+    for (const p of TIKI_PLAYERS) {
+      if (!aiNames.includes(p.n.toLowerCase())) continue;
+      const key = tikiPlayerKey(p);
+      if (usedKeys.has(key)) continue;
+      const isDup = nameCount[p.n] > 1;
+      const { year, age, display } = tikiParseDob(p.a);
+      results.push({ name: p.n, key, dob: p.a || null, dobDisplay: display, year, age, pos: p.p || null, isDup });
+    }
+
+    if (!results.length) {
+      list.innerHTML = '<div class="tiki-ac-empty">اللاعب مش موجود في قاعدة البيانات</div>';
+      return;
+    }
+
+    tikiRenderAcList(list, results, '');
+  } catch(e) {
+    if (_tikiAcAbortKey !== requestKey) return;
+    list.innerHTML = '<div class="tiki-ac-empty">⚠️ خطأ في البحث — جرّب مرة تانية</div>';
+    console.error('tiki-translate error:', e);
+  }
 }
 
 function tikiRenderAcList(list, candidates, trimmed) {
