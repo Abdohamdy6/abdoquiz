@@ -581,468 +581,6 @@ def final_wager_question():
 
 
 # ==========================================
-# Route: /api/tiki-board
-# ==========================================
-@app.route("/api/tiki-board", methods=["POST"])
-def tiki_board():
-    """يولّد بورد 3×3 متوازن ويستخدم الذكاء الاصطناعي للتحقق من صلاحية التقاطعات"""
-    user = get_user_by_token()
-    if not user:
-        return jsonify({"error": "Unauthorized"}), 401
-
-    tiki_path = QUESTIONS_DIR / "tiki_data.json"
-
-    if not tiki_path.exists():
-        found_files = list(QUESTIONS_DIR.rglob("tiki_data.json"))
-        if found_files:
-            tiki_path = found_files[0]
-        else:
-            return jsonify({"error": "tiki_data.json not found"}), 404
-
-    try:
-        data = smart_load_json(tiki_path)
-    except Exception as e:
-        return jsonify({"error": f"Failed to load tiki_data: {e}"}), 500
-
-    TYPE_EMOJI = {
-        "clubs": "⚽",
-        "nations": "🌍",
-        "managers": "🧑‍💼",
-        "domestic_leagues": "🏆",
-        "continental": "🌐",
-        "international": "🥇",
-        "individual": "🎖️",
-    }
-
-    BOARD_TEMPLATES = [
-        (["clubs", "nations", "domestic_leagues"], ["clubs", "managers", "individual"]),
-        (["clubs", "nations", "continental"], ["clubs", "managers", "international"]),
-        (["clubs", "nations", "individual"], ["clubs", "managers", "domestic_leagues"]),
-        (["clubs", "domestic_leagues", "nations"], ["managers", "clubs", "individual"]),
-        (["clubs", "nations", "domestic_leagues"], ["clubs", "international", "managers"]),
-        (["clubs", "nations", "continental"], ["clubs", "individual", "managers"]),
-    ]
-
-    def build_safe_pools():
-        return {
-            "clubs": [
-                x for x in data.get("clubs", [])
-                if x in [
-                    "Real Madrid", "Barcelona", "Manchester City", "Liverpool",
-                    "Manchester United", "Chelsea", "Arsenal", "Bayern Munich",
-                    "Juventus", "Inter Milan", "AC Milan", "Atletico Madrid",
-                    "PSG", "Paris Saint-Germain", "Borussia Dortmund", "Ajax",
-                    "Porto", "Sevilla", "Valencia", "Napoli", "Roma",
-                    "Tottenham", "Lazio", "Bayer Leverkusen", "Lyon", "Monaco"
-                ]
-            ] or data.get("clubs", []),
-
-            "nations": [
-                x for x in data.get("nations", [])
-                if x in [
-                    "France", "Brazil", "Argentina", "Germany", "Spain",
-                    "England", "Portugal", "Italy", "Netherlands", "Belgium",
-                    "Morocco", "Senegal", "Croatia", "Uruguay", "Colombia",
-                    "Egypt", "Algeria", "Nigeria", "Ivory Coast", "Mexico"
-                ]
-            ] or data.get("nations", []),
-
-            "managers": [
-                x for x in data.get("managers", [])
-                if x in [
-                    "Pep Guardiola", "Jurgen Klopp", "Carlo Ancelotti",
-                    "Jose Mourinho", "Zinedine Zidane", "Thomas Tuchel",
-                    "Diego Simeone", "Luis Enrique", "Antonio Conte",
-                    "Alex Ferguson", "Mikel Arteta"
-                ]
-            ] or data.get("managers", []),
-
-            "domestic_leagues": [
-                x for x in data.get("domestic_leagues", [])
-                if x in ["Premier League", "La Liga", "Bundesliga", "Serie A", "Ligue 1"]
-            ] or data.get("domestic_leagues", []),
-
-            "continental": [
-                x for x in data.get("continental", [])
-                if x in ["UEFA Champions League", "UEFA Europa League", "FIFA Club World Cup"]
-            ] or data.get("continental", []),
-
-            "international": [
-                x for x in data.get("international", [])
-                if x in ["FIFA World Cup", "UEFA European Championship", "Copa America", "Africa Cup of Nations"]
-            ] or data.get("international", []),
-
-            "individual": [
-                x for x in data.get("individual", [])
-                if x in [
-                    "Ballon d'Or",
-                    "FIFA Best Men's Player",
-                    "UEFA Men's Player of the Year",
-                    "Premier League Golden Boot",
-                    "Champions League Top Scorer"
-                ]
-            ] or data.get("individual", []),
-        }
-
-    def build_smart_board():
-        safe_pools = build_safe_pools()
-        col_types_template, row_types_template = random.choice(BOARD_TEMPLATES)
-        col_types = col_types_template[:]
-        row_types = row_types_template[:]
-        random.shuffle(col_types)
-        random.shuffle(row_types)
-
-        cols_out, rows_out = [], []
-        used_labels = set()
-
-        def pick_label(category_type):
-            source_pool = safe_pools.get(category_type, []) or data.get(category_type, [])
-            pool = [x for x in source_pool if x not in used_labels]
-            if not pool:
-                pool = source_pool or data.get(category_type, [])
-            if not pool:
-                raise ValueError(f"Empty pool for category: {category_type}")
-            label = random.choice(pool)
-            used_labels.add(label)
-            return {
-                "label": label,
-                "type": category_type,
-                "emoji": TYPE_EMOJI.get(category_type, "⚽")
-            }
-
-        for t in col_types:
-            cols_out.append(pick_label(t))
-
-        for t in row_types:
-            rows_out.append(pick_label(t))
-
-        # تحقق إن الـ types مش بتتكرر جوه الـ cols أو الـ rows (template integrity check)
-        col_types_actual = [c["type"] for c in cols_out]
-        row_types_actual = [r["type"] for r in rows_out]
-        if len(set(col_types_actual)) < 3 or len(set(row_types_actual)) < 3:
-            raise ValueError(f"Template violated: cols={col_types_actual}, rows={row_types_actual}")
-
-        return cols_out, rows_out
-
-    def validate_board_with_ai(cols, rows):
-        """
-        ترجع:
-        (True,  {cell_key: player_name})  -> البورد صالح + 9 لاعبين جاهزين للاستسلام
-        (False, None)                     -> البورد غير صالح
-        (None,  None)                     -> تعذر التحقق (AI غير متاح)
-        """
-        api_key = os.environ.get("GROQ_API_KEY")
-        if not api_key:
-            return None, None
-
-        TYPE_LABELS = {
-            "clubs": "Club",
-            "nations": "Nation (player must be a capped international AND have actually played for this national team)",
-            "managers": "Manager (player must have been DIRECTLY coached by this manager — same club same season, OR manager coached this player's national team)",
-            "domestic_leagues": "Domestic League (player must have WON this league title)",
-            "continental": "Continental Trophy (player must have WON this trophy — e.g. UCL winner, not just participant)",
-            "international": "International Tournament (player must have WON this tournament with their national team — e.g. World Cup winner)",
-            "individual": "Individual Award (player must have personally WON this award)",
-        }
-
-        cell_keys = []
-        cells_text = ""
-        for ri, r in enumerate(rows):
-            for ci, c in enumerate(cols):
-                key = f"R{ri+1}C{ci+1}"
-                cell_keys.append(key)
-                col_label = f"[{TYPE_LABELS.get(c['type'], c['type'])}] {c['label']}"
-                row_label = f"[{TYPE_LABELS.get(r['type'], r['type'])}] {r['label']}"
-                cells_text += f"{key}: {col_label}  x  {row_label}\n"
-
-        system_prompt = (
-            "You are a football database expert. Knowledge up to 2025/2026 season. "
-            "Output only the requested format, nothing else."
-        )
-
-        prompt = f"""Fill each cell with ONE real player who satisfies BOTH conditions. Read each condition type carefully.
-
-CRITICAL RULES:
-(1) All 9 players must be DIFFERENT people.
-(2) For each condition type, the requirement is:
-    - [Club]: player played for this club at some point in career.
-    - [Nation]: player is a capped international for this nation AND actually played international matches.
-    - [Manager]: player was DIRECTLY coached by this manager — they must have been at the SAME CLUB in the SAME SEASON, OR the manager coached this player's national team. Being contemporaries is NOT enough.
-    - [Domestic League (WON)]: player WON this league title. Just playing in it is NOT enough.
-    - [Continental Trophy (WON)]: player WON this trophy (e.g. Champions League winner medal). Reaching the final or playing in it is NOT enough.
-    - [International Tournament (WON)]: player WON this tournament with their national team. Luka Modrić has NOT won the FIFA World Cup — Croatia was runner-up 2018. Dries Mertens has NOT won the UEFA Champions League. Only winners count.
-    - [Individual Award (WON)]: player personally WON this award. Nominations do not count.
-(3) If you are not 100% certain a player satisfies BOTH conditions → write NONE.
-
-{cells_text}
-Output exactly 9 lines:
-R1C1: Name
-R1C2: Name
-...
-R3C3: Name"""
-
-        def _call_groq(model, extra_params, timeout_sec):
-            """Helper يبعت request لـ Groq ويرجع ai_text أو None"""
-            p = {
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user",   "content": prompt}
-                ],
-                "temperature": 0.0,
-                "max_tokens": 800,
-            }
-            p.update(extra_params)
-            req = urllib_req.Request(
-                "https://api.groq.com/openai/v1/chat/completions",
-                data=json.dumps(p).encode("utf-8"),
-                headers={"Content-Type": "application/json",
-                         "Authorization": f"Bearer {api_key}",
-                         "User-Agent": "Mozilla/5.0"}
-            )
-            with urllib_req.urlopen(req, timeout=timeout_sec) as resp:
-                resp_data = json.loads(resp.read().decode("utf-8"))
-            raw = resp_data["choices"][0]["message"].get("content", "")
-            if isinstance(raw, list):
-                return " ".join(b.get("text","") for b in raw if isinstance(b,dict) and b.get("type")=="text").strip()
-            return (raw or "").strip()
-
-        ai_text = None
-
-        # المحاولة الأولى: compound-mini مع web search
-        try:
-            ai_text = _call_groq(
-                "groq/compound-mini",
-                {"search_settings": {"include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]}},
-                timeout_sec=45
-            )
-            print("compound-mini board response:\n", ai_text)
-        except Exception as e:
-            print(f"compound-mini failed: {e} — falling back to kimi-k2")
-
-        # Fallback: kimi-k2 بدون search
-        if not ai_text:
-            try:
-                ai_text = _call_groq("moonshotai/kimi-k2-instruct", {}, timeout_sec=30)
-                print("kimi-k2 fallback board response:\n", ai_text)
-            except Exception as e:
-                print(f"kimi-k2 also failed: {e}")
-                return None, None
-
-        try:
-            found = {}
-            for line in ai_text.splitlines():
-                line = line.strip()
-                for key in cell_keys:
-                    if line.upper().startswith(key + ":"):
-                        name = line[len(key)+1:].strip()
-                        if name and name.upper() != "NONE":
-                            found[key] = name
-                        break
-
-            # لازم يكون 9 خانات مكتملة
-            if len(found) < 9:
-                print(f"Only {len(found)}/9 cells filled → invalid")
-                return False, None
-
-            # لازم كل اللاعبين مختلفين
-            names_lower = [v.lower() for v in found.values()]
-            if len(set(names_lower)) < 9:
-                print(f"Duplicate players → invalid")
-                return False, None
-
-            # =====================================================
-            # Second pass: تحقق من صحة كل لاعب على حدة
-            # =====================================================
-            verify_lines = ""
-            cell_info = {}
-            for ri, r in enumerate(rows):
-                for ci, c in enumerate(cols):
-                    key = f"R{ri+1}C{ci+1}"
-                    if key in found:
-                        col_label_v = f"[{TYPE_LABELS.get(c['type'], c['type'])}] {c['label']}"
-                        row_label_v = f"[{TYPE_LABELS.get(r['type'], r['type'])}] {r['label']}"
-                        cell_info[key] = (col_label_v, row_label_v)
-                        verify_lines += f"{key}: Player={found[key]} | Cond1={col_label_v} | Cond2={row_label_v}\n"
-
-            verify_prompt = f"""Verify each player against BOTH conditions. Answer YES or NO for each line.
-
-STRICT RULES:
-- [WON]: means the player/nation actually WON the trophy/tournament/award. Runner-up, finalist, participant = NO.
-- FIFA World Cup WON: England won in 1966 only. Any England player born after ~1950 who didn't play in 1966 = NO.
-- UCL WON: player must have a Champions League winner's medal.
-- [Manager]: player was coached directly by that manager — same club same season OR manager coached their national team.
-- If uncertain → NO.
-
-{verify_lines}
-Output exactly {len(found)} lines, format:
-R1C1: YES
-R1C2: NO
-...only use YES or NO"""
-
-            verify_text = None
-            try:
-                verify_text = _call_groq(
-                    "groq/compound-mini",
-                    {"search_settings": {"include_domains": ["transfermarkt.com", "fbref.com", "soccerway.com"]}},
-                    timeout_sec=40
-                )
-                print("Verification pass response:\n", verify_text)
-            except Exception as e:
-                print(f"Verification pass failed: {e} — skipping second check")
-
-            if verify_text:
-                rejected = []
-                for line in verify_text.splitlines():
-                    line = line.strip()
-                    for key in cell_keys:
-                        if line.upper().startswith(key + ":"):
-                            verdict_str = line[len(key)+1:].strip().upper()
-                            if verdict_str.startswith("NO"):
-                                rejected.append(key)
-                                print(f"  ✗ {key} ({found.get(key)}) rejected by verifier")
-                            break
-                if rejected:
-                    print(f"Board failed verification — {len(rejected)} cells wrong → retrying")
-                    return False, None
-
-            print("Board OK — 9 distinct players:", list(found.values()))
-            return True, found
-
-        except Exception as e:
-            print("Validation parse error:", repr(e))
-            return None, None
-
-    # =========================================================
-    # الـ loop الرئيسي — البورد لا يُرجع إلا لو AI وافق عليه
-    # =========================================================
-    MAX_RETRIES = 8
-
-    for attempt in range(MAX_RETRIES):
-        try:
-            cols, rows = build_smart_board()
-        except ValueError as e:
-            print(f"Attempt {attempt+1}/{MAX_RETRIES}: board generation failed — {e}, retrying...")
-            time.sleep(0.1)
-            continue
-
-        verdict, example_players = validate_board_with_ai(cols, rows)
-
-        if verdict is True:
-            return jsonify({"cols": cols, "rows": rows, "example_players": example_players})
-
-        if verdict is None:
-            # AI فشل في الـ call — جرّب board جديد
-            print(f"Attempt {attempt+1}/{MAX_RETRIES}: AI unavailable, retrying with new board...")
-            time.sleep(0.5)
-            continue
-
-        # verdict is False → البورد مش صالح، جرّب واحد جديد
-        print(f"Attempt {attempt+1}/{MAX_RETRIES}: board invalid, retrying...")
-        time.sleep(0.35)
-
-    print("No valid tiki board found after all retries")
-    return jsonify({"error": "لم يتم العثور على بورد صالح، حاول مرة أخرى"}), 500
-
-
-@app.route("/api/tiki-example-player", methods=["POST"])
-def tiki_example_player():
-    """يرجع لاعب كمثال لتقاطع معين في البورد (لاستخدامه في حالة الاستسلام)"""
-    user = get_user_by_token()
-    if not user:
-        return jsonify({"error": "Unauthorized"}), 401
-
-    api_key = os.environ.get("GROQ_API_KEY")
-    if not api_key:
-        return jsonify({"player": "—"}), 200
-
-    body = request.json or {}
-    col_cat = body.get("col_cat", {})
-    row_cat = body.get("row_cat", {})
-    col_label = col_cat.get("label", "")
-    row_label = row_cat.get("label", "")
-    col_type  = col_cat.get("type", "")
-    row_type  = row_cat.get("type", "")
-    used_players = body.get("used_players", [])
-
-    system_prompt = (
-        "You are a football expert. Knowledge through 2025/2026 season. "
-        "Reply with ONLY the player's full English name. Nothing else."
-    )
-
-    used_block = ""
-    if used_players:
-        used_block = f"\nAlready used — do NOT repeat any of these players: {', '.join(used_players)}\n"
-
-    TYPE_LABELS_EX = {
-        "clubs": "Club",
-        "nations": "Nation (capped international)",
-        "managers": "Manager (DIRECTLY coached by — same club same season OR coached national team)",
-        "domestic_leagues": "Domestic League (WON the title)",
-        "continental": "Continental Trophy (WON — e.g. UCL winner medal)",
-        "international": "International Tournament (WON with national team)",
-        "individual": "Individual Award (personally WON)",
-    }
-    col_display = f"[{TYPE_LABELS_EX.get(col_type, col_type)}] {col_label}"
-    row_display = f"[{TYPE_LABELS_EX.get(row_type, row_type)}] {row_label}"
-
-    prompt = f"""Name ONE real player who satisfies BOTH conditions:
-- {col_display}
-- {row_display}
-{used_block}
-Rules:
-- [Manager]: player must have been DIRECTLY coached — same club same season OR manager coached their national team. Being contemporaries is NOT enough.
-- [Continental Trophy / International Tournament / Domestic League]: player must have WON it. Finalist or participant does NOT count.
-- [Individual Award]: player must have WON it personally.
-- Do NOT suggest a player unless you are certain they satisfy both conditions.
-- The player must be different from anyone in the already-used list.
-Reply with only the player's full English name."""
-
-    payload = json.dumps({
-        "model": "groq/compound-mini",
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": prompt}
-        ],
-        "temperature": 0.1,
-        "max_tokens": 100,
-        "include_domains": ["transfermarkt.com", "transfermarkt.co.uk", "fbref.com", "soccerway.com"]
-    }).encode("utf-8")
-
-    url = "https://api.groq.com/openai/v1/chat/completions"
-
-    try:
-        req = urllib_req.Request(url, data=payload, headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-            "User-Agent": "Mozilla/5.0"
-        })
-        with urllib_req.urlopen(req, timeout=25) as resp:
-            resp_data = json.loads(resp.read().decode("utf-8"))
-
-        raw_content = resp_data["choices"][0]["message"].get("content", "")
-        if isinstance(raw_content, list):
-            player = " ".join(
-                block.get("text", "") for block in raw_content
-                if isinstance(block, dict) and block.get("type") == "text"
-            ).strip()
-        else:
-            player = (raw_content or "").strip()
-
-        player = player.split("\n")[0].strip().rstrip(".")
-        # فلترة ردود الـ AI اللي مش أسماء لاعبين
-        NO_PLAYER_PHRASES = [
-            "no such player", "no player", "does not exist", "cannot find",
-            "impossible", "none", "n/a", "not possible", "no one", "no valid",
-            "there is no", "i cannot", "i don't know", "unknown"
-        ]
-        if any(phrase in player.lower() for phrase in NO_PLAYER_PHRASES):
-            player = "—"
-        return jsonify({"player": player or "—"})
-    except Exception as e:
-        print(f"tiki-example-player error: {e}")
-        return jsonify({"player": "—"}), 200
-
 
 @app.route("/api/gemini-judge", methods=["POST"])
 def ai_judge():
@@ -1310,67 +848,7 @@ def ai_judge():
         text = re.sub(r"\s+", " ", text).strip()
         return text
 
-    if judge_mode == "tiki":
-        col_cat  = body.get("col_cat", {})
-        row_cat  = body.get("row_cat", {})
-        col_label = col_cat.get("label", "")
-        row_label = row_cat.get("label", "")
-        col_type  = col_cat.get("type", "")
-        row_type  = row_cat.get("type", "")
-        used_players = body.get("used_players", [])
-
-        system_prompt = (
-            "You are a football expert. Knowledge through 2025/2026 season. "
-            "Reply ONLY in format: YES: <Full English Name>  OR  NO"
-        )
-
-        used_block = ""
-        if used_players:
-            used_block = f"\nAlready used (reject even if valid): {', '.join(used_players)}\n"
-
-        TYPE_LABELS_J = {
-            "clubs": "Club",
-            "nations": "Nation (player is a capped international for this nation)",
-            "managers": "Manager (player was DIRECTLY coached by this manager — same club same season, OR manager coached this national team)",
-            "domestic_leagues": "Domestic League (player WON this league title)",
-            "continental": "Continental Trophy (player WON this trophy — e.g. UCL winner medal)",
-            "international": "International Tournament (player WON this tournament with their national team)",
-            "individual": "Individual Award (player personally WON this award)",
-        }
-        col_display = f"[{TYPE_LABELS_J.get(col_type, col_type)}] {col_label}"
-        row_display = f"[{TYPE_LABELS_J.get(row_type, row_type)}] {row_label}"
-
-        prompt = f"""Player guess: "{guess}"
-{used_block}
-Cell conditions:
-- {col_display}
-- {row_display}
-
-RULES — apply strictly:
-1. Identify the player from the guess (accept Arabic, nicknames, typos).
-2. Check BOTH conditions independently:
-
-   [Club]: Did this player play for this club? ✓/✗
-   [Nation]: Is this player a capped international for this nation? ✓/✗
-   [Manager]: Was this player DIRECTLY coached by this manager?
-      → Same club, same season(s) — OR — manager coached their national team.
-      → Being contemporaries in the same era is NOT enough.
-      → Example: Müller + Mourinho → NO (Mourinho never managed Bayern or Germany).
-   [Domestic League (WON)]: Did this player WIN this league title (not just play in it)? ✓/✗
-   [Continental Trophy (WON)]: Did this player WIN this trophy?
-      → UCL: player must have a winner's medal. Reaching the final is NOT enough.
-      → Mertens has NOT won the UCL. Only actual winners count.
-   [International Tournament (WON)]: Did this player WIN this tournament with their nation?
-      → FIFA World Cup: player's nation must have won AND player played. Croatia 2018 = runner-up = NO for Modrić.
-      → AFCON, Euros, Copa America: same rule — winner only.
-   [Individual Award (WON)]: Did this player personally WIN this award? Nominations = NO.
-
-3. Only reply YES if BOTH conditions are clearly satisfied. When in doubt → NO.
-4. If used_players list given, reject that player even if valid.
-
-Reply: YES: <canonical English name>  OR  NO"""
-
-    elif judge_mode == "diagnosis":
+    if judge_mode == "diagnosis":
         guess_norm = _norm_diag(guess)
         remaining_norm_map = {_norm_diag(ans): ans for ans in remaining if ans}
 
@@ -1425,9 +903,8 @@ Now, process this:
 Guess: "{guess}"
 Roster: [{remaining_str}]"""
 
-    # tiki mode يستخدم groq/compound-mini عشان عنده built-in web search
-    # باقي الـ modes (diagnosis, football) بيستخدموا kimi-k2 العادي عشان أسرع
-    use_compound = (judge_mode == "tiki")
+    # كل modes بيستخدموا kimi-k2
+    use_compound = False
 
     if use_compound:
         payload_dict = {
@@ -1498,6 +975,84 @@ Roster: [{remaining_str}]"""
             return jsonify({"error": str(e)}), 500
 
     return jsonify({"error": str(last_error)}), 500
+
+
+# ══════════════════════════════════════════════════════
+# Route: /api/tiki-translate
+# يحول نص عربي → أسماء لاعبين انجليزي محتملة
+# ══════════════════════════════════════════════════════
+@app.route("/api/tiki-translate", methods=["POST"])
+def tiki_translate():
+    """يرجع أسماء لاعبين إنجليزية ممكنة من إدخال عربي"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        return jsonify({"names": []}), 200
+
+    body  = request.json or {}
+    query = (body.get("query") or "").strip()
+    if not query:
+        return jsonify({"names": []}), 200
+
+    prompt = (
+        f'The user typed this Arabic text when searching for a football player: "{query}"\n'
+        "This is likely a phonetic/transliteration attempt or an Arabic nickname of a real player.\n"
+        "Return ONLY a JSON array of up to 15 English football player names that match "
+        "what the user probably means. Include players whose names sound phonetically similar "
+        "to the Arabic input when read aloud.\n"
+        "Common examples:\n"
+        '- "ميسي" → ["Lionel Messi"]\n'
+        '- "رونالدو" → ["Cristiano Ronaldo", "Ronaldo Nazario"]\n'
+        '- "هالاند" → ["Erling Haaland"]\n'
+        '- "نيمار" → ["Neymar"]\n'
+        '- "بالدى" → ["Alejandro Balde"]\n'
+        '- "بالوتيلي" → ["Mario Balotelli"]\n'
+        "Output format: [\"Name1\", \"Name2\", ...]\n"
+        "Output ONLY the JSON array. No explanation."
+    )
+
+    payload = json.dumps({
+        "model": "openai/gpt-oss-120b",
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.1,
+        "max_tokens": 300,
+    }).encode("utf-8")
+
+    try:
+        req = urllib_req.Request(
+            "https://api.groq.com/openai/v1/chat/completions",
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "Mozilla/5.0"
+            }
+        )
+        with urllib_req.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+
+        raw = data["choices"][0]["message"].get("content", "")
+        if isinstance(raw, list):
+            raw = " ".join(b.get("text","") for b in raw if isinstance(b,dict) and b.get("type")=="text")
+        raw = (raw or "").strip()
+
+        # Extract JSON array from response
+        start = raw.find("[")
+        end   = raw.rfind("]") + 1
+        if start >= 0 and end > start:
+            names = json.loads(raw[start:end])
+            if isinstance(names, list):
+                names = [n.strip() for n in names if isinstance(n, str) and n.strip()]
+                return jsonify({"names": names[:15]})
+
+        return jsonify({"names": []})
+
+    except Exception as e:
+        print(f"tiki-translate error: {e}")
+        return jsonify({"names": []}), 200
 
 
 @app.route("/api/lineup-count")
