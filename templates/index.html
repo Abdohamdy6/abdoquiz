@@ -9476,19 +9476,38 @@ function tikiGenerateBoard() {
 
   // For manager categories (type 4), expand pool using relatedCategories
   // so that manager × club combos work with playableCombos
-  const toCat = c => ({
-    id:    c.id,
-    label: c.displayName || c.name,
-    type:  TIKI_TYPE_CSS[c.type] || 'individual',
-    emoji: TIKI_TYPE_EMOJI[c.type] || '🏅',
-    rawType: c.type,
-    description: c.description || c.name,
-    displayName: c.displayName || c.name,
-    prefix: c.prefix || null,
-    suffix: c.suffix || null,
-    helperText: c.helperText || null,
-    relatedCategories: c.relatedCategories || []
-  });
+  // Resolve {{age:YYYY-MM-DD}} templates → actual age in years
+  function resolveAgeTemplates(str) {
+    if (!str) return str;
+    return str.replace(/\{\{age:(\d{4}-\d{2}-\d{2})\}\}/g, (_, dateStr) => {
+      const birth = new Date(dateStr);
+      const now   = new Date();
+      let age = now.getFullYear() - birth.getFullYear();
+      const m = now.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) age--;
+      return age;
+    });
+  }
+
+  const toCat = c => {
+    const resolvedSuffix      = resolveAgeTemplates(c.suffix || null);
+    const resolvedHelperText  = resolveAgeTemplates(c.helperText || null);
+    // Build a clean display label: if suffix has age range, append it
+    const label = c.displayName || c.name;
+    return {
+      id:    c.id,
+      label,
+      type:  TIKI_TYPE_CSS[c.type] || 'individual',
+      emoji: TIKI_TYPE_EMOJI[c.type] || '🏅',
+      rawType: c.type,
+      description: c.description || c.name,
+      displayName: label,
+      prefix: c.prefix || null,
+      suffix: resolvedSuffix,
+      helperText: resolvedHelperText,
+      relatedCategories: c.relatedCategories || []
+    };
+  };
 
   // Weighted random pick ensuring diversity: at most 2 clubs, at most 2 nations,
   // at least 1 from "special" categories (awards/stats/achievements types 6,8,4,5,3)
@@ -9660,10 +9679,7 @@ function tikiShowTooltip(el, cat) {
 
   let mainDesc = cat.description || cat.label;
   // Build human-readable label using prefix/suffix
-  let fullLabel = '';
-  if (cat.prefix) fullLabel = cat.prefix + ' ' + (cat.displayName || cat.label);
-  else if (cat.suffix) fullLabel = (cat.displayName || cat.label) + ' ' + cat.suffix;
-  else fullLabel = cat.displayName || cat.label;
+  const fullLabel = _tikiCatFullLabel(cat);
 
   const helperText = cat.helperText ? `<br><span style="color:var(--text-dim);font-size:10px;">${cat.helperText}</span>` : '';
 
@@ -9774,17 +9790,57 @@ function tikiMakeCell(idx, r, c) {
 
 function _tikiCatFullLabel(cat) {
   if (!cat) return '';
-  if (cat.prefix) return cat.prefix + ' ' + cat.label;
-  if (cat.suffix) return cat.label + ' ' + cat.suffix;
-  return cat.label;
+  const base = cat.label || cat.displayName || '';
+  if (cat.prefix) return cat.prefix + ' ' + base;
+  // suffix like "(26-17)" for age ranges — show in parentheses naturally
+  if (cat.suffix) {
+    // If suffix already has parens, just append; otherwise wrap it
+    const s = cat.suffix.trim();
+    return base + (s.startsWith('(') ? ' ' + s : ' (' + s + ')');
+  }
+  return base;
+}
+
+// ── HELPERS: parse dob "dd/mm/yyyy" or "yyyy" → birth year & age ──
+function tikiParseDob(dobStr) {
+  if (!dobStr) return { year: null, age: null, display: null };
+  const parts = dobStr.trim().split('/');
+  let year, month, day;
+  if (parts.length === 3) {
+    // dd/mm/yyyy
+    day = parseInt(parts[0], 10);
+    month = parseInt(parts[1], 10) - 1;
+    year = parseInt(parts[2], 10);
+  } else {
+    year = parseInt(parts[0], 10);
+    month = null; day = null;
+  }
+  if (!year || isNaN(year)) return { year: null, age: null, display: dobStr };
+  const now = new Date();
+  let age = now.getFullYear() - year;
+  if (month !== null) {
+    if (month > now.getMonth() || (month === now.getMonth() && day > now.getDate())) age--;
+  }
+  const display = month !== null
+    ? `${String(day).padStart(2,'0')}/${String(month+1).padStart(2,'0')}/${year}`
+    : String(year);
+  return { year, age, display };
+}
+
+// Build a unique key per player instance (for board dedup & submit lookup)
+function tikiPlayerKey(p) {
+  // Use name + dob if available, else name + position, else just name
+  if (p.a) return `${p.n}||dob:${p.a}`;
+  if (p.p) return `${p.n}||pos:${p.p}`;
+  return p.n;
 }
 
 // ── AUTOCOMPLETE — searches ALL players ─────────────────
 function tikiAcSearch(q) {
   const list = document.getElementById('tiki-ac-list');
-  tikiS.selectedPlayer = null;
+  tikiS.selectedPlayer    = null;
   tikiS.selectedPlayerKey = null;
-  tikiS.acHighlight    = -1;
+  tikiS.acHighlight       = -1;
   document.getElementById('tiki-judge-btn').disabled = true;
 
   if (!TIKI_PLAYERS) return;
@@ -9792,40 +9848,23 @@ function tikiAcSearch(q) {
   const trimmed = q.trim().toLowerCase();
   if (!trimmed) { list.innerHTML = ''; list.classList.remove('open'); return; }
 
-  const usedNames = new Set(tikiS.board.filter(Boolean).map(c => c.player));
+  // Keys already used on the board (to prevent reuse)
+  const usedKeys = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
 
-  // Find all matching players, keep track of which names appear multiple times
-  const matches = [];
-  for (const p of TIKI_PLAYERS) {
-    if (p.n.toLowerCase().includes(trimmed)) {
-      matches.push(p);
-    }
-  }
-
-  // Count how many times each name appears across ALL players (not just matches)
+  // Names that appear more than once in the full dataset
   const nameCount = {};
-  for (const p of TIKI_PLAYERS) {
-    nameCount[p.n] = (nameCount[p.n] || 0) + 1;
-  }
+  for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
 
-  // Build display entries - for duplicate names show birth year
+  // Collect ALL matching player instances (not deduplicated by name)
   const results = [];
-  const seen = new Set();
-  for (const p of matches) {
-    // Build a unique key: if duplicate name, include birth date
-    const isDuplicate = nameCount[p.n] > 1;
-    const displayKey = isDuplicate && p.a ? `${p.n}||${p.a}` : p.n;
-    if (seen.has(displayKey)) continue;
-    if (usedNames.has(p.n) && !isDuplicate) continue;
-    seen.add(displayKey);
-    results.push({
-      name: p.n,
-      dob: p.a || null,
-      pos: p.p || null,
-      isDuplicate,
-      displayKey
-    });
-    if (results.length >= 30) break;
+  for (const p of TIKI_PLAYERS) {
+    if (!p.n.toLowerCase().includes(trimmed)) continue;
+    const key = tikiPlayerKey(p);
+    if (usedKeys.has(key)) continue;   // skip already-used instances
+    const isDup = nameCount[p.n] > 1;
+    const { year, age, display } = tikiParseDob(p.a);
+    results.push({ name: p.n, key, dob: p.a || null, dobDisplay: display, year, age, pos: p.p || null, isDup });
+    if (results.length >= 40) break;
   }
 
   tikiRenderAcList(list, results, trimmed);
@@ -9839,17 +9878,21 @@ function tikiRenderAcList(list, candidates, trimmed) {
   }
 
   list.innerHTML = candidates.map(entry => {
-    const safeKey = entry.displayKey.replace(/"/g,'&quot;');
+    const safeKey  = entry.key.replace(/"/g,'&quot;');
     const safeName = entry.name.replace(/"/g,'&quot;');
     let badge = '';
-    if (entry.isDuplicate && entry.dob) {
-      // Extract birth year from dd/mm/yyyy or yyyy format
-      const parts = entry.dob.split('/');
-      const year = parts.length === 3 ? parts[2] : (parts[0] || entry.dob);
-      const age = year ? new Date().getFullYear() - parseInt(year) : null;
-      badge = age ? `<span class="tiki-ac-badge">${age} سنة</span>` : `<span class="tiki-ac-badge">${year}</span>`;
-    }
-    if (entry.pos && !badge) {
+    if (entry.isDup) {
+      // Always show distinguishing info for duplicates
+      if (entry.age !== null) {
+        badge = `<span class="tiki-ac-badge">${entry.age} سنة</span>`;
+      } else if (entry.year) {
+        badge = `<span class="tiki-ac-badge">${entry.year}</span>`;
+      } else if (entry.pos) {
+        badge = `<span class="tiki-ac-badge tiki-ac-pos">${entry.pos}</span>`;
+      } else {
+        badge = `<span class="tiki-ac-badge" style="background:rgba(255,107,157,.15);color:var(--accent2);">غير محدد</span>`;
+      }
+    } else if (entry.pos) {
       badge = `<span class="tiki-ac-badge tiki-ac-pos">${entry.pos}</span>`;
     }
     return `<div class="tiki-ac-item" data-name="${safeName}" data-key="${safeKey}">${entry.name}${badge}</div>`;
@@ -9960,36 +10003,37 @@ function tikiSubmitAnswer() {
   const colId = tikiS.colCats[c].id;
   const rowId = tikiS.rowCats[r].id;
 
-  // Must not be already used on the board
-  const usedNames = new Set(tikiS.board.filter(Boolean).map(x => x.player));
-  if (usedNames.has(playerName)) {
+  // Must not be already used on the board (by key, to allow same-name different players)
+  const selectedKey = tikiS.selectedPlayerKey || playerName;
+  const usedKeys = new Set(tikiS.board.filter(Boolean).map(x => x.playerKey || x.player));
+  if (usedKeys.has(selectedKey)) {
     showToast(`❌ اللاعب ده اتستخدم قبل كده!`, 'var(--accent2)');
     return;
   }
 
-  // For duplicate player names, use the selected key to find the right player
-  const selectedKey = tikiS.selectedPlayerKey || playerName;
-  let playerData;
-  if (selectedKey.includes('||')) {
-    // key is "name||dob"
-    const [name, dob] = selectedKey.split('||');
-    playerData = TIKI_PLAYERS.find(p => p.n === name && p.a === dob);
+  // Find the exact player instance using the key
+  let playerData = null;
+  if (selectedKey.includes('||dob:')) {
+    const dob = selectedKey.split('||dob:')[1];
+    playerData = TIKI_PLAYERS.find(p => p.n === playerName && p.a === dob);
+  } else if (selectedKey.includes('||pos:')) {
+    const pos = selectedKey.split('||pos:')[1];
+    playerData = TIKI_PLAYERS.find(p => p.n === playerName && p.p === pos);
   }
-  if (!playerData) {
-    playerData = TIKI_PLAYERS.find(p => p.n === playerName);
-  }
-  const isCorrect = playerData && playerData.v.includes(colId) && playerData.v.includes(rowId);
+  // Fallback: first match by name
+  if (!playerData) playerData = TIKI_PLAYERS.find(p => p.n === playerName);
 
-  tikiHandleVerdict(!!isCorrect, playerName, idx);
+  const isCorrect = playerData && playerData.v.includes(colId) && playerData.v.includes(rowId);
+  tikiHandleVerdict(!!isCorrect, playerName, selectedKey, idx);
 }
 
-function tikiHandleVerdict(correct, playerName, idx) {
+function tikiHandleVerdict(correct, playerName, playerKey, idx) {
   tikiCloseSheet();
   const team = tikiS.currentTeam;
 
   if (correct) {
     SFX.play('score');
-    tikiS.board[idx] = {team, player: playerName};
+    tikiS.board[idx] = {team, player: playerName, playerKey: playerKey || playerName};
     // Re-render cell via tikiMakeCell to include tooltip listeners
     const r = Math.floor(idx/3), c = idx%3;
     const oldEl = document.getElementById(`tiki-cell-${idx}`);
@@ -10045,6 +10089,7 @@ function tikiSurrender() {
 
   // Reveal example valid player for empty cells (from pre-computed cellValidIds)
   const usedNames = new Set(tikiS.board.filter(Boolean).map(x => x.player));
+  const usedKeys  = new Set(tikiS.board.filter(Boolean).map(x => x.playerKey || x.player));
   tikiS.board.forEach((cell, idx) => {
     if (cell) return;
     const validList = tikiS.cellValidIds[idx] || [];
