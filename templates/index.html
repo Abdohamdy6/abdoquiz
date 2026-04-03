@@ -9917,17 +9917,9 @@ function tikiAcSearch(q) {
     _tikiAcAbort++;
     const myAbort = _tikiAcAbort;
 
-    // 1) Instant local phonetic search
+    // Local phonetic search only
     const localResults = _tikiLocalArabicSearch(trimmed);
-    if (localResults.length) {
-      tikiRenderAcList(list, localResults, '');
-    } else {
-      list.innerHTML = '<div class="tiki-ac-empty"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;display:inline-block;animation:tiki-spin .7s linear infinite;"></span>جاري البحث بالذكاء الاصطناعي…</span></div>';
-      list.classList.add('open');
-    }
-
-    // 2) AI search in background — merges/replaces if still relevant
-    _tikiAiArabicSearch(trimmed, myAbort, list, localResults);
+    tikiRenderAcList(list, localResults, '');
 
   } else {
     // ── English / Latin input — fast local search ─────────
@@ -9973,48 +9965,7 @@ function _tikiLocalArabicSearch(arabicQuery) {
   return scored.slice(0, 30);
 }
 
-async function _tikiAiArabicSearch(query, abortKey, list, localResults) {
-  try {
-    const res = await fetch('/api/tiki-translate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': authData.token },
-      body: JSON.stringify({ query })
-    });
-    if (_tikiAcAbort !== abortKey) return;   // user typed something new
 
-    const data = await res.json();
-    const aiNames = (data.names || []).map(n => n.toLowerCase());
-
-    if (!aiNames.length) return;   // AI returned nothing — keep local results
-
-    // Build results from AI names, matched against TIKI_PLAYERS
-    const usedKeys  = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
-    const nameCount = {};
-    for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
-
-    const aiResults = [];
-    for (const p of TIKI_PLAYERS) {
-      if (!aiNames.includes(p.n.toLowerCase())) continue;
-      const key = tikiPlayerKey(p);
-      if (usedKeys.has(key)) continue;
-      const isDup = nameCount[p.n] > 1;
-      const { year, age } = tikiParseDob(p.a);
-      aiResults.push({ name: p.n, key, dob: p.a || null, year, age, pos: p.p || null, isDup });
-    }
-
-    if (!aiResults.length) return;   // AI names not in dataset — keep local results
-
-    // Merge: AI results first, then any local ones not already in AI list
-    const aiNameSet = new Set(aiResults.map(r => r.key));
-    const merged = [...aiResults, ...localResults.filter(r => !aiNameSet.has(r.key))].slice(0, 30);
-    tikiRenderAcList(list, merged, '');
-
-  } catch(e) {
-    if (_tikiAcAbort !== abortKey) return;
-    // AI failed — local results already shown, nothing to do
-    console.warn('tiki-translate failed:', e);
-  }
-}
 
 function tikiRenderAcList(list, candidates, trimmed) {
   if (!candidates.length) {
