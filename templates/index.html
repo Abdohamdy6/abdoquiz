@@ -9306,7 +9306,6 @@ function revealJerseyNumber(q) {
       <div class="tiki-ac-wrap">
         <input class="tiki-player-inp" id="tiki-player-inp"
           placeholder="ابدأ الكتابة للبحث…" autocomplete="off"
-          oninput="tikiAcSearch(this.value)"
           onkeydown="tikiAcKeyNav(event)">
         <div class="tiki-ac-list" id="tiki-ac-list"></div>
       </div>
@@ -9343,13 +9342,14 @@ function revealJerseyNumber(q) {
 
 <script>
 /* ════════════════════════════════════════════════════════
-   XO-FOOTBALL GAME ENGINE  — no AI, 100% local data
+   XO-FOOTBALL GAME ENGINE  — 100% local data, no AI
    ════════════════════════════════════════════════════════ */
 
 // ── DATA CACHE ──────────────────────────────────────────
-let TIKI_PLAYERS  = null;   // array of {n, v}
-let TIKI_CATS_MAP = null;   // Map<id, category object>
-let TIKI_CATS_ARR = null;   // flat array of categories
+let TIKI_PLAYERS   = null;   // [{n, v}]  — full 10 543 players
+let TIKI_CATS_MAP  = null;   // Map<id:number, category>
+let TIKI_CATS_ARR  = null;   // flat array of categories
+let TIKI_VALID_PAIRS = null; // Set of "minId:maxId" strings — from playableCombos
 
 // Category type → CSS class & emoji
 const TIKI_TYPE_CSS = {
@@ -9365,17 +9365,17 @@ const tikiS = {
   catIndex:null, qIndex:null, btnEl:null,
   board: Array(9).fill(null),
   colCats:[], rowCats:[],          // [{id, label, type, emoji}]
-  playerGrid: [],                  // 9 arrays of valid player names
+  cellValidIds: [],                // 9 Sets — valid player names per cell (for surrender)
   currentTeam:1,
   gameOver:false, winLine:null,
   activeCell:null,
   pendingPts:{1:0, 2:0},
   strikes:{1:0, 2:0},
-  selectedPlayer:null,             // player chosen from autocomplete
+  selectedPlayer:null,
   timerInterval:null,
   timeLeft:30,
   surrendered:false,
-  acHighlight:-1,                  // keyboard nav index in dropdown
+  acHighlight:-1,
 };
 
 const TIKI_WINS = [
@@ -9384,66 +9384,93 @@ const TIKI_WINS = [
   [0,4,8],[2,4,6]
 ];
 const TIKI_MAX_STRIKES = 4;
-const TIKI_MIN_VALID   = 3;   // minimum players needed per cell
 
 // ── LOAD DATA ───────────────────────────────────────────
 async function tikiLoadData() {
-  if (TIKI_PLAYERS && TIKI_CATS_MAP) return;
+  if (TIKI_PLAYERS && TIKI_VALID_PAIRS) return;
+
   const [pRes, aRes] = await Promise.all([
     fetch('/static/box2box_players.json'),
     fetch('/static/attributes.json')
   ]);
-  TIKI_PLAYERS = await pRes.json();
+  TIKI_PLAYERS  = await pRes.json();
   const attrs   = await aRes.json();
-  TIKI_CATS_ARR = attrs.gameData.categories;
+  const gameData = attrs.gameData;
+
+  TIKI_CATS_ARR = gameData.categories;
   TIKI_CATS_MAP = new Map(TIKI_CATS_ARR.map(c => [c.id, c]));
+
+  // Build valid-pair Set from playableCombos
+  // playableCombos = { "catId": [otherCatId, ...], ... }
+  // We treat it as symmetric: if A lists B, pair (A,B) is valid
+  TIKI_VALID_PAIRS = new Set();
+  const pc = gameData.playableCombos || {};
+  for (const [catIdStr, others] of Object.entries(pc)) {
+    const catId = Number(catIdStr);
+    for (const otherId of others) {
+      const key = catId < otherId ? `${catId}:${otherId}` : `${otherId}:${catId}`;
+      TIKI_VALID_PAIRS.add(key);
+    }
+  }
+  console.log(`[XO-Football] Loaded: ${TIKI_PLAYERS.length} players, ${TIKI_CATS_ARR.length} categories, ${TIKI_VALID_PAIRS.size} valid pairs`);
 }
 
 // ── BOARD GENERATION ────────────────────────────────────
-function tikiValidPlayers(colId, rowId) {
-  return TIKI_PLAYERS.filter(p => p.v.includes(colId) && p.v.includes(rowId));
+function tikiCanPair(id1, id2) {
+  const key = id1 < id2 ? `${id1}:${id2}` : `${id2}:${id1}`;
+  return TIKI_VALID_PAIRS.has(key);
+}
+
+// Valid player names for a cell (used for surrender reveal only)
+function tikiCellValidNames(colId, rowId) {
+  return TIKI_PLAYERS
+    .filter(p => p.v.includes(colId) && p.v.includes(rowId))
+    .map(p => p.n);
 }
 
 function tikiGenerateBoard() {
-  // Allowed types: 1=nation, 2=club, 3=league, 6=int.trophy, 8=attribute
+  // Only use types in playableCombos that make sense for a grid
   const ALLOWED_TYPES = new Set([1, 2, 3, 6, 8]);
   const pool = TIKI_CATS_ARR.filter(c => ALLOWED_TYPES.has(c.type));
 
-  let attempts = 0;
-  while (attempts < 200) {
-    attempts++;
-    // Shuffle a copy
-    const shuffled = [...pool].sort(() => Math.random() - .5);
+  for (let attempt = 0; attempt < 400; attempt++) {
+    // Fisher-Yates shuffle a slice
+    const shuffled = pool.slice().sort(() => Math.random() - 0.5);
     const cols = shuffled.slice(0, 3);
     const rows = shuffled.slice(3, 6);
 
-    // Ensure no repeated ID between cols and rows
-    const colIds = new Set(cols.map(c=>c.id));
+    // No overlap
+    const colIds = new Set(cols.map(c => c.id));
     if (rows.some(r => colIds.has(r.id))) continue;
 
-    // Validate all 9 intersections
-    let valid = true;
-    const grid = [];
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        const vp = tikiValidPlayers(cols[c].id, rows[r].id);
-        if (vp.length < TIKI_MIN_VALID) { valid = false; break; }
-        grid.push(vp.map(p => p.n));
+    // All 9 pairs must be valid according to playableCombos
+    let ok = true;
+    for (const r of rows) {
+      for (const c of cols) {
+        if (!tikiCanPair(c.id, r.id)) { ok = false; break; }
       }
-      if (!valid) break;
+      if (!ok) break;
     }
-    if (!valid) continue;
+    if (!ok) continue;
 
-    // Build cat objects
+    // Build cat objects + pre-compute surrender names
     const toCat = c => ({
       id:    c.id,
       label: c.displayName || c.name,
       type:  TIKI_TYPE_CSS[c.type] || 'individual',
       emoji: TIKI_TYPE_EMOJI[c.type] || '🏅'
     });
-    return { cols: cols.map(toCat), rows: rows.map(toCat), grid };
+
+    const cellValidIds = [];
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        cellValidIds.push(tikiCellValidNames(cols[c].id, rows[r].id));
+      }
+    }
+
+    return { cols: cols.map(toCat), rows: rows.map(toCat), cellValidIds };
   }
-  return null; // fallback
+  return null;
 }
 
 // ── STRIKES UI ──────────────────────────────────────────
@@ -9469,6 +9496,7 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
   tikiS.selectedPlayer = null;
   tikiS.surrendered = false;
   tikiS.acHighlight = -1;
+  tikiS.cellValidIds = [];
   clearInterval(tikiS.timerInterval); tikiS.timerInterval = null;
 
   document.getElementById('tiki-t1-name').textContent  = state.teams[1].name;
@@ -9480,19 +9508,19 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
 
   const ov = document.getElementById('tiki-overlay');
   ov.classList.add('tiki-open');
-  document.getElementById('tiki-loading-div').style.display   = 'flex';
-  document.getElementById('tiki-game-area').style.display     = 'none';
-  document.getElementById('tiki-timer-bar-wrap').style.display= 'none';
+  document.getElementById('tiki-loading-div').style.display    = 'flex';
+  document.getElementById('tiki-game-area').style.display      = 'none';
+  document.getElementById('tiki-timer-bar-wrap').style.display = 'none';
   document.getElementById('tiki-result-ov').classList.remove('tiki-res-show');
   document.getElementById('tiki-input-sheet').classList.remove('tiki-sheet-open');
 
   try {
     await tikiLoadData();
     const board = tikiGenerateBoard();
-    if (!board) throw new Error('no board');
-    tikiS.colCats   = board.cols;
-    tikiS.rowCats   = board.rows;
-    tikiS.playerGrid = board.grid;
+    if (!board) throw new Error('no board generated');
+    tikiS.colCats     = board.cols;
+    tikiS.rowCats     = board.rows;
+    tikiS.cellValidIds = board.cellValidIds;
   } catch(e) {
     console.error('board gen failed', e);
     showToast('⚠️ خطأ في تحميل البيانات', 'var(--accent2)');
@@ -9500,9 +9528,9 @@ async function openTikiGame(q, catIndex, qIndex, btnEl) {
     return;
   }
 
-  document.getElementById('tiki-loading-div').style.display   = 'none';
-  document.getElementById('tiki-game-area').style.display     = 'flex';
-  document.getElementById('tiki-timer-bar-wrap').style.display= 'flex';
+  document.getElementById('tiki-loading-div').style.display    = 'none';
+  document.getElementById('tiki-game-area').style.display      = 'flex';
+  document.getElementById('tiki-timer-bar-wrap').style.display = 'flex';
   tikiRenderGrid();
   tikiStartTurnTimer();
 }
@@ -9550,53 +9578,66 @@ function tikiMakeCell(idx, r, c) {
   return el;
 }
 
-// ── AUTOCOMPLETE ─────────────────────────────────────────
-function tikiGetCellPlayers() {
-  if (!tikiS.activeCell) return [];
-  const {r, c} = tikiS.activeCell;
-  return tikiS.playerGrid[r*3 + c] || [];
-}
-
+// ── AUTOCOMPLETE — searches ALL players ─────────────────
 function tikiAcSearch(q) {
   const list = document.getElementById('tiki-ac-list');
   tikiS.selectedPlayer = null;
-  tikiS.acHighlight = -1;
+  tikiS.acHighlight    = -1;
   document.getElementById('tiki-judge-btn').disabled = true;
 
+  if (!TIKI_PLAYERS) return;
+
   const trimmed = q.trim().toLowerCase();
-  if (!trimmed) { list.innerHTML=''; list.classList.remove('open'); return; }
+  if (!trimmed) { list.innerHTML = ''; list.classList.remove('open'); return; }
 
   const usedNames = new Set(tikiS.board.filter(Boolean).map(c => c.player));
-  const candidates = tikiGetCellPlayers()
-    .filter(n => !usedNames.has(n) && n.toLowerCase().includes(trimmed))
-    .slice(0, 20);
 
+  // Search ALL players (not filtered by cell validity)
+  const results = [];
+  for (const p of TIKI_PLAYERS) {
+    if (usedNames.has(p.n)) continue;
+    if (p.n.toLowerCase().includes(trimmed)) {
+      results.push(p.n);
+      if (results.length >= 30) break;   // cap at 30 for perf
+    }
+  }
+
+  tikiRenderAcList(list, results, trimmed);
+}
+
+function tikiRenderAcList(list, candidates, trimmed) {
   if (!candidates.length) {
-    list.innerHTML = `<div class="tiki-ac-empty">لا يوجد لاعب مطابق للخانة دي</div>`;
+    list.innerHTML = '<div class="tiki-ac-empty">لا يوجد لاعب بالاسم ده</div>';
     list.classList.add('open');
     return;
   }
-
   list.innerHTML = candidates
-    .map((n,i) => `<div class="tiki-ac-item" data-name="${n}" data-idx="${i}"
-         onclick="tikiAcSelect('${n.replace(/'/g,"\'")}')">
-       ${n}
-     </div>`)
+    .map(n => `<div class="tiki-ac-item" data-name="${n.replace(/"/g,'&quot;')}">${n}</div>`)
     .join('');
   list.classList.add('open');
+  list.onclick = (e) => {
+    const item = e.target.closest('.tiki-ac-item');
+    if (item) tikiAcSelect(item.dataset.name);
+  };
 }
 
+function tikiAcInputHandler(e) { tikiAcSearch(e.target.value); }
+
 function tikiAcSelect(name) {
+  if (!name) return;
   tikiS.selectedPlayer = name;
-  tikiS.acHighlight = -1;
-  document.getElementById('tiki-player-inp').value = name;
+  tikiS.acHighlight    = -1;
+  const inp = document.getElementById('tiki-player-inp');
+  inp.removeEventListener('input', tikiAcInputHandler);
+  inp.value = name;
+  requestAnimationFrame(() => inp.addEventListener('input', tikiAcInputHandler));
   document.getElementById('tiki-ac-list').classList.remove('open');
   document.getElementById('tiki-judge-btn').disabled = false;
-  document.getElementById('tiki-player-inp').focus();
+  inp.focus();
 }
 
 function tikiAcKeyNav(e) {
-  const list = document.getElementById('tiki-ac-list');
+  const list  = document.getElementById('tiki-ac-list');
   const items = list.querySelectorAll('.tiki-ac-item');
   if (!items.length) return;
 
@@ -9629,7 +9670,7 @@ function tikiOpenSheet(r, c, idx) {
   if (tikiS.gameOver || tikiS.board[idx]) return;
   tikiS.activeCell = {r, c, idx};
   tikiS.selectedPlayer = null;
-  tikiS.acHighlight = -1;
+  tikiS.acHighlight    = -1;
 
   const col = tikiS.colCats[c];
   const row = tikiS.rowCats[r];
@@ -9646,6 +9687,9 @@ function tikiOpenSheet(r, c, idx) {
   document.getElementById('tiki-ac-list').classList.remove('open');
   document.getElementById('tiki-judge-btn').disabled = true;
 
+  inp.removeEventListener('input', tikiAcInputHandler);
+  inp.addEventListener('input', tikiAcInputHandler);
+
   document.getElementById('tiki-input-sheet').classList.add('tiki-sheet-open');
   setTimeout(() => inp.focus(), 160);
 }
@@ -9653,29 +9697,32 @@ function tikiOpenSheet(r, c, idx) {
 function tikiCloseSheet() {
   document.getElementById('tiki-input-sheet').classList.remove('tiki-sheet-open');
   document.getElementById('tiki-ac-list').classList.remove('open');
-  tikiS.activeCell = null;
+  tikiS.activeCell     = null;
   tikiS.selectedPlayer = null;
 }
 
-// ── SUBMIT (LOCAL VALIDATION) ────────────────────────────
+// ── SUBMIT — validate locally against player.v ──────────
 function tikiSubmitAnswer() {
   const playerName = tikiS.selectedPlayer;
   if (!playerName) { showToast('اختار لاعب من القايمة!', 'var(--accent2)'); return; }
   if (!tikiS.activeCell) return;
 
-  const {idx} = tikiS.activeCell;
-  // Double check: player already used?
-  const usedNames = new Set(tikiS.board.filter(Boolean).map(c => c.player));
+  const {r, c, idx} = tikiS.activeCell;
+  const colId = tikiS.colCats[c].id;
+  const rowId = tikiS.rowCats[r].id;
+
+  // Must not be already used on the board
+  const usedNames = new Set(tikiS.board.filter(Boolean).map(x => x.player));
   if (usedNames.has(playerName)) {
     showToast(`❌ اللاعب ده اتستخدم قبل كده!`, 'var(--accent2)');
     return;
   }
 
-  // Local validation — player must be in the cell's valid list
-  const validList = tikiGetCellPlayers();
-  const isCorrect = validList.includes(playerName);
+  // Find player in dataset and check their v array
+  const playerData = TIKI_PLAYERS.find(p => p.n === playerName);
+  const isCorrect  = playerData && playerData.v.includes(colId) && playerData.v.includes(rowId);
 
-  tikiHandleVerdict(isCorrect, playerName, idx);
+  tikiHandleVerdict(!!isCorrect, playerName, idx);
 }
 
 function tikiHandleVerdict(correct, playerName, idx) {
@@ -9690,7 +9737,7 @@ function tikiHandleVerdict(correct, playerName, idx) {
     const cls    = team===1 ? 'tiki-tk1' : 'tiki-tk2';
     cellEl.className = `tiki-cell tiki-taken ${cls}`;
     cellEl.innerHTML = `<div class="tiki-cell-mark">${mark}</div><div class="tiki-cell-player">${playerName}</div>`;
-    showToast(`✅ صح! ${playerName}`, team===1?'var(--team1)':'var(--team2)');
+    showToast(`✅ صح! ${playerName}`, team===1?'var(--team1)':`var(--team2)`);
 
     const win = tikiCheckWin();
     if (win !== null)                        tikiEndGame(win, 'xo');
@@ -9700,13 +9747,10 @@ function tikiHandleVerdict(correct, playerName, idx) {
     // ── STRIKE ──
     tikiS.strikes[team]++;
     tikiRenderStrikes();
-    SFX.play && SFX.play('wrong');
     showToast(`❌ غلط! — ${TIKI_MAX_STRIKES - tikiS.strikes[team]} محاولات متبقية`, 'var(--accent2)');
 
     if (tikiS.strikes[team] >= TIKI_MAX_STRIKES) {
-      // Other team wins
-      const winner = team === 1 ? 2 : 1;
-      tikiEndGame(winner, 'strikes');
+      tikiEndGame(team === 1 ? 2 : 1, 'strikes');
     } else {
       tikiSwitchTurn();
     }
@@ -9727,7 +9771,7 @@ function tikiCheckWin() {
 function tikiSurrender() {
   if (tikiS.gameOver) return;
   clearInterval(tikiS.timerInterval);
-  tikiS.gameOver   = true;
+  tikiS.gameOver    = true;
   tikiS.surrendered = true;
 
   document.getElementById('tiki-input-sheet').classList.remove('tiki-sheet-open');
@@ -9741,12 +9785,11 @@ function tikiSurrender() {
   });
   tikiS.pendingPts = {1:pts1, 2:pts2};
 
-  // Reveal example players for empty cells from local data
+  // Reveal example valid player for empty cells (from pre-computed cellValidIds)
+  const usedNames = new Set(tikiS.board.filter(Boolean).map(x => x.player));
   tikiS.board.forEach((cell, idx) => {
     if (cell) return;
-    const r = Math.floor(idx/3), c = idx%3;
-    const validList = tikiS.playerGrid[r*3+c] || [];
-    const usedNames = new Set(tikiS.board.filter(Boolean).map(x=>x.player));
+    const validList = tikiS.cellValidIds[idx] || [];
     const example   = validList.find(n => !usedNames.has(n)) || '؟';
     const el = document.getElementById(`tiki-cell-${idx}`);
     if (el) {
@@ -9830,7 +9873,6 @@ function tikiStartTurnTimer() {
       clearInterval(tikiS.timerInterval);
       if (!tikiS.gameOver) {
         tikiCloseSheet();
-        // Timer out = strike + switch
         const team = tikiS.currentTeam;
         tikiS.strikes[team]++;
         tikiRenderStrikes();
@@ -9846,13 +9888,13 @@ function tikiStartTurnTimer() {
 }
 
 function tikiUpdateTimerUI(sec) {
-  const pct  = (sec / TIKI_TURN_SECONDS) * 100;
-  const fill = document.getElementById('tiki-timer-bar-fill');
-  const num  = document.getElementById('tiki-timer-num');
-  const label= document.getElementById('tiki-timer-bar-team');
+  const pct   = (sec / TIKI_TURN_SECONDS) * 100;
+  const fill  = document.getElementById('tiki-timer-bar-fill');
+  const num   = document.getElementById('tiki-timer-num');
+  const label = document.getElementById('tiki-timer-bar-team');
   if (fill) {
-    fill.style.width  = `${pct}%`;
-    fill.className    = 'tiki-timer-bar-fill' + (sec<=5?' danger':sec<=10?' warn':'');
+    fill.style.width = `${pct}%`;
+    fill.className   = 'tiki-timer-bar-fill' + (sec<=5?' danger':sec<=10?' warn':'');
   }
   if (num) {
     num.textContent = sec;
@@ -9916,17 +9958,14 @@ function tikiEndGame(winner, reason) {
   } else {
     const winName = winner===1 ? t1n : t2n;
     document.getElementById('tiki-res-trophy').textContent = '🥇';
-    if (reason==='strikes') {
-      document.getElementById('tiki-res-title').textContent = `${winName} فاز! 🎉`;
-      document.getElementById('tiki-res-sub').textContent   = 'الفريق التاني خلص سترايكاته 🚫';
-    } else {
-      document.getElementById('tiki-res-title').textContent = `${winName} فاز! 🎉`;
-      document.getElementById('tiki-res-sub').textContent   = 'XO مكتملة — 400 نقطة 🏆';
-    }
+    document.getElementById('tiki-res-title').textContent  = `${winName} فاز! 🎉`;
+    document.getElementById('tiki-res-sub').textContent    = reason==='strikes'
+      ? 'الفريق التاني خلص سترايكاته 🚫'
+      : 'XO مكتملة — 400 نقطة 🏆';
     tikiFireConfetti();
   }
-  document.getElementById('tiki-rbox1').classList.toggle('tiki-winner', winner===1 || pts1>pts2);
-  document.getElementById('tiki-rbox2').classList.toggle('tiki-winner', winner===2 || pts2>pts1);
+  document.getElementById('tiki-rbox1').classList.toggle('tiki-winner', winner===1 || (!winner && pts1>pts2));
+  document.getElementById('tiki-rbox2').classList.toggle('tiki-winner', winner===2 || (!winner && pts2>pts1));
   setTimeout(() => document.getElementById('tiki-result-ov').classList.add('tiki-res-show'), 600);
 }
 
@@ -9936,12 +9975,11 @@ function tikiCloseGame() {
   tikiS.timerInterval = null;
   const {1:pts1, 2:pts2} = tikiS.pendingPts;
 
-  if (pts1 > 0 || pts2 > 0) {
-    state.scores[1] = (state.scores[1]||0) + pts1;
-    state.scores[2] = (state.scores[2]||0) + pts2;
-    updateScores();
-    if (typeof saveGameState === 'function') saveGameState();
-  }
+  state.scores[1] = (state.scores[1]||0) + pts1;
+  state.scores[2] = (state.scores[2]||0) + pts2;
+  updateScores();
+  if (typeof saveGameState === 'function') saveGameState();
+
   if (tikiS.btnEl) {
     tikiS.btnEl.classList.add('done');
     const cat = state.gameData?.[tikiS.catIndex];
