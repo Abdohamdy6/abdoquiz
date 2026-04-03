@@ -9838,13 +9838,68 @@ function tikiPlayerKey(p) {
   return p.n;
 }
 
-// ── AUTOCOMPLETE ─────────────────────────────────────────
-// Arabic detection: if input has Arabic chars → call AI for translation
-// English input: search TIKI_PLAYERS locally
+// ── ARABIC PHONETIC TRANSLITERATION (local fallback) ────
+const _TIKI_AR_MAP = [
+  ['أ','a'],['إ','a'],['آ','a'],['ة','a'],['ى','i'],['ئ','y'],['ؤ','w'],
+  ['ث','s'],['ذ','z'],['ظ','z'],['ض','d'],['ص','s'],['ط','t'],
+  ['خ','kh'],['غ','gh'],['ح','h'],['ش','sh'],['ع','a'],['ق','k'],
+  ['ا','a'],['ب','b'],['ت','t'],['ج','j'],['د','d'],['ر','r'],['ز','z'],
+  ['س','s'],['ف','f'],['ك','k'],['ل','l'],['م','m'],['ن','n'],
+  ['ه','h'],['و','o'],['ي','i'],['ء',''],['ى','i'],['ة',''],['ـ',''],
+];
+const _TIKI_AR_RE  = /[\u0600-\u06FF]/;
+let   _tikiAcAbort = 0;
 
-const TIKI_AR_REGEX = /[\u0600-\u06FF]/;
-let _tikiAcAbortKey = 0;   // increments on each Arabic search to cancel stale responses
+function _tikiArToPhonetic(text) {
+  let out = (text || '').trim().toLowerCase();
+  for (const [ar, en] of _TIKI_AR_MAP) out = out.replaceAll(ar, en);
+  return out.replace(/([aeiou])\1+/g, '$1').replace(/\s+/g, ' ').trim();
+}
 
+function _tikiNormPhonetic(s) {
+  // dedup consecutive consonants, map f↔v and p↔b (common Arabic phonetic swaps)
+  return s.replace(/([^aeiou ])\1+/g, '$1').replace(/f/g,'v').replace(/p/g,'b');
+}
+
+function _tikiConsonants(s) { return s.split('').filter(c => !'aeiou '.includes(c)).join(''); }
+
+function _tikiSeqScore(q, t) {
+  if (!q || !t) return 0;
+  if (t.includes(q)) return 1;
+  let matched = 0, tPos = 0;
+  for (const ch of q) {
+    const idx = t.indexOf(ch, tPos);
+    if (idx !== -1) { matched++; tPos = idx + 1; }
+  }
+  return matched / Math.max(q.length, 1);
+}
+
+function _tikiPhoneticScore(queryAr, targetName) {
+  const q   = _tikiArToPhonetic(queryAr);
+  const qn  = _tikiNormPhonetic(q);
+  const full = targetName.toLowerCase().replace(/ /g,'');
+  const tokens = targetName.toLowerCase().split(' ');
+  const fullN  = _tikiNormPhonetic(full);
+
+  if (full.includes(q))  return 1.0;
+  for (const tok of tokens) {
+    const tokN = _tikiNormPhonetic(tok);
+    if (q.includes(tok) || tok.includes(q))   return 0.90;
+    if (qn.includes(tokN) || tokN.includes(qn)) return 0.88;
+  }
+  const qc  = _tikiConsonants(q);
+  const qcn = _tikiNormPhonetic(qc);
+  if (qcn.length >= 2) {
+    for (const tok of tokens) {
+      const tcn = _tikiNormPhonetic(_tikiConsonants(tok));
+      if (qcn === tcn || qcn.includes(tcn) || tcn.includes(qcn)) return 0.88;
+    }
+    if (_tikiSeqScore(qcn, _tikiNormPhonetic(_tikiConsonants(full))) >= 0.80) return 0.82;
+  }
+  return Math.max(...tokens.map(t => _tikiSeqScore(q, t)), _tikiSeqScore(q, full));
+}
+
+// ── AUTOCOMPLETE — searches ALL players ─────────────────
 function tikiAcSearch(q) {
   const list = document.getElementById('tiki-ac-list');
   tikiS.selectedPlayer    = null;
@@ -9857,78 +9912,107 @@ function tikiAcSearch(q) {
   const trimmed = q.trim();
   if (!trimmed) { list.innerHTML = ''; list.classList.remove('open'); return; }
 
-  if (TIKI_AR_REGEX.test(trimmed)) {
-    // ── Arabic input: show loader, call AI ──
-    _tikiAcAbortKey++;
-    const myKey = _tikiAcAbortKey;
-    list.innerHTML = '<div class="tiki-ac-empty"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;display:inline-block;animation:tiki-spin .7s linear infinite;"></span>جاري البحث…</span></div>';
-    list.classList.add('open');
-    _tikiAcSearchArabic(trimmed, myKey, list);
+  if (_TIKI_AR_RE.test(trimmed)) {
+    // ── Arabic input ──────────────────────────────────────
+    _tikiAcAbort++;
+    const myAbort = _tikiAcAbort;
+
+    // 1) Instant local phonetic search
+    const localResults = _tikiLocalArabicSearch(trimmed);
+    if (localResults.length) {
+      tikiRenderAcList(list, localResults, '');
+    } else {
+      list.innerHTML = '<div class="tiki-ac-empty"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:11px;height:11px;border:2px solid var(--accent);border-top-color:transparent;border-radius:50%;display:inline-block;animation:tiki-spin .7s linear infinite;"></span>جاري البحث بالذكاء الاصطناعي…</span></div>';
+      list.classList.add('open');
+    }
+
+    // 2) AI search in background — merges/replaces if still relevant
+    _tikiAiArabicSearch(trimmed, myAbort, list, localResults);
+
   } else {
-    // ── English/Latin input: fast local search ──
-    _tikiAcAbortKey++;   // cancel any pending Arabic fetch
-    const trimmedLower = trimmed.toLowerCase();
+    // ── English / Latin input — fast local search ─────────
+    _tikiAcAbort++;
+    const lower = trimmed.toLowerCase();
     const usedKeys = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
     const nameCount = {};
     for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
 
     const results = [];
     for (const p of TIKI_PLAYERS) {
-      if (!p.n.toLowerCase().includes(trimmedLower)) continue;
+      if (!p.n.toLowerCase().includes(lower)) continue;
       const key = tikiPlayerKey(p);
       if (usedKeys.has(key)) continue;
       const isDup = nameCount[p.n] > 1;
-      const { year, age, display } = tikiParseDob(p.a);
-      results.push({ name: p.n, key, dob: p.a || null, dobDisplay: display, year, age, pos: p.p || null, isDup });
+      const { year, age } = tikiParseDob(p.a);
+      results.push({ name: p.n, key, dob: p.a || null, year, age, pos: p.p || null, isDup });
       if (results.length >= 40) break;
     }
-    tikiRenderAcList(list, results, trimmedLower);
+    tikiRenderAcList(list, results, lower);
   }
 }
 
-async function _tikiAcSearchArabic(query, requestKey, list) {
+function _tikiLocalArabicSearch(arabicQuery) {
+  const phonetic = _tikiArToPhonetic(arabicQuery);
+  if (!phonetic || phonetic.length < 2) return [];
+
+  const usedKeys  = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
+  const nameCount = {};
+  for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
+
+  const scored = [];
+  for (const p of TIKI_PLAYERS) {
+    const sc = _tikiPhoneticScore(arabicQuery, p.n);
+    if (sc < 0.65) continue;
+    const key = tikiPlayerKey(p);
+    if (usedKeys.has(key)) continue;
+    const isDup = nameCount[p.n] > 1;
+    const { year, age } = tikiParseDob(p.a);
+    scored.push({ name: p.n, key, dob: p.a || null, year, age, pos: p.p || null, isDup, score: sc });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 30);
+}
+
+async function _tikiAiArabicSearch(query, abortKey, list, localResults) {
   try {
     const res = await fetch('/api/tiki-translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': authData.token },
       body: JSON.stringify({ query })
     });
-    // If user kept typing, discard stale result
-    if (_tikiAcAbortKey !== requestKey) return;
+    if (_tikiAcAbort !== abortKey) return;   // user typed something new
 
     const data = await res.json();
     const aiNames = (data.names || []).map(n => n.toLowerCase());
 
-    if (!aiNames.length) {
-      list.innerHTML = '<div class="tiki-ac-empty">لم يتم التعرف على اللاعب — جرّب كتابة الاسم بالإنجليزي</div>';
-      return;
-    }
+    if (!aiNames.length) return;   // AI returned nothing — keep local results
 
-    // Filter AI names against TIKI_PLAYERS (must exist in our dataset)
-    const usedKeys = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
+    // Build results from AI names, matched against TIKI_PLAYERS
+    const usedKeys  = new Set(tikiS.board.filter(Boolean).map(c => c.playerKey || c.player));
     const nameCount = {};
     for (const p of TIKI_PLAYERS) nameCount[p.n] = (nameCount[p.n] || 0) + 1;
 
-    const results = [];
+    const aiResults = [];
     for (const p of TIKI_PLAYERS) {
       if (!aiNames.includes(p.n.toLowerCase())) continue;
       const key = tikiPlayerKey(p);
       if (usedKeys.has(key)) continue;
       const isDup = nameCount[p.n] > 1;
-      const { year, age, display } = tikiParseDob(p.a);
-      results.push({ name: p.n, key, dob: p.a || null, dobDisplay: display, year, age, pos: p.p || null, isDup });
+      const { year, age } = tikiParseDob(p.a);
+      aiResults.push({ name: p.n, key, dob: p.a || null, year, age, pos: p.p || null, isDup });
     }
 
-    if (!results.length) {
-      list.innerHTML = '<div class="tiki-ac-empty">اللاعب مش موجود في قاعدة البيانات</div>';
-      return;
-    }
+    if (!aiResults.length) return;   // AI names not in dataset — keep local results
 
-    tikiRenderAcList(list, results, '');
+    // Merge: AI results first, then any local ones not already in AI list
+    const aiNameSet = new Set(aiResults.map(r => r.key));
+    const merged = [...aiResults, ...localResults.filter(r => !aiNameSet.has(r.key))].slice(0, 30);
+    tikiRenderAcList(list, merged, '');
+
   } catch(e) {
-    if (_tikiAcAbortKey !== requestKey) return;
-    list.innerHTML = '<div class="tiki-ac-empty">⚠️ خطأ في البحث — جرّب مرة تانية</div>';
-    console.error('tiki-translate error:', e);
+    if (_tikiAcAbort !== abortKey) return;
+    // AI failed — local results already shown, nothing to do
+    console.warn('tiki-translate failed:', e);
   }
 }
 
@@ -10166,12 +10250,13 @@ function tikiSurrender() {
   tikiS.pendingPts = {1:pts1, 2:pts2};
 
   // Reveal example valid player for empty cells (from pre-computed cellValidIds)
+  // usedNames grows as we pick — so no player ever appears twice across all revealed cells
   const usedNames = new Set(tikiS.board.filter(Boolean).map(x => x.player));
-  const usedKeys  = new Set(tikiS.board.filter(Boolean).map(x => x.playerKey || x.player));
   tikiS.board.forEach((cell, idx) => {
     if (cell) return;
     const validList = tikiS.cellValidIds[idx] || [];
     const example   = validList.find(n => !usedNames.has(n)) || '؟';
+    if (example !== '؟') usedNames.add(example);   // ← mark as used for next cells
     const el = document.getElementById(`tiki-cell-${idx}`);
     if (el) {
       el.className = 'tiki-cell tiki-surrender-reveal';
