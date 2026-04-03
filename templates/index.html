@@ -9977,9 +9977,8 @@ function tikiCloseGame() {
 
   state.scores[1] = (state.scores[1]||0) + pts1;
   state.scores[2] = (state.scores[2]||0) + pts2;
-  updateScores();
+updateGameHeader();
   if (typeof saveGameState === 'function') saveGameState();
-
   if (tikiS.btnEl) {
     tikiS.btnEl.classList.add('done');
     const cat = state.gameData?.[tikiS.catIndex];
