@@ -1442,7 +1442,7 @@ Roster: [{remaining_str}]"""
         }
     else:
         payload_dict = {
-            "model": "moonshotai/kimi-k2-instruct",
+            "model": "openai/gpt-oss-120b",
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
