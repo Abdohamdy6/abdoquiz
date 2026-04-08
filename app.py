@@ -117,7 +117,7 @@ def get_categories_structure(user_id):
                 if json_file.stem == "tiki_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
-                        "name": "تيكي تاكا تو ⚽",
+                        "name": "XO - Football ⚽",
                         "file": file_key,
                         "possible_games": 999,
                         "is_tiki": True,
@@ -168,7 +168,7 @@ def get_categories_structure(user_id):
 def pick_questions_for_category(file_rel_path, user_id):
     if Path(file_rel_path).stem == "tiki_data":
         return {
-            "category": "تيكي تاكا تو",
+            "category": "XO - Football ⚽",
             "questions": [
                 {"type": "tiki", "points": 0},
                 {"type": "tiki", "points": 0},
