@@ -1086,12 +1086,12 @@ def lammahli():
         return jsonify({"error": "السؤال أو الإجابة مفقودة"}), 400
 
     system_prompt = (
-        "You are an expert hint generator for a trivia game. Your task is to provide a very strong, factual hint that brings the player extremely close to the correct answer without explicitly revealing it. "
+        "You are an expert hint generator for a trivia game. Your task is to provide a highly detailed, multi-layered factual hint that brings the player extremely close to the correct answer without explicitly revealing it. "
         "\n\nStrict Rules:\n"
-        "1. FACTUAL & CLOSE: Give one specific, tangible fact about the answer (e.g., a former club for a footballer, a common daily use for a chemical element, a neighboring country for geography, etc.). No vague riddles or poetry.\n"
-        "2. NO SPOILERS: NEVER include the actual answer, any part of its text, or its translation in any language.\n"
+        "1. DENSE & FACTUAL: Provide 2 to 3 specific, tangible facts about the answer combined into a cohesive hint. (e.g., for a footballer: mention a former club, a major trophy won, and their position. For a country: mention a bordering nation, a famous landmark, and the continent. For science: mention a daily use and a physical property).\n"
+        "2. NO SPOILERS OR DEFINITIONS: NEVER include the actual answer, any part of its text, its direct dictionary definition, or its translation in any language.\n"
         "3. EXACT LANGUAGE MATCH: The hint MUST be generated in the exact same language as the Question. If the question is in Arabic, the hint must be in Arabic. If English, use English.\n"
-        "4. LENGTH: Keep it to exactly one short, concise sentence.\n"
+        "4. LENGTH & STYLE: Write 1 to 2 highly descriptive sentences maximum. Do not use vague riddles; rely purely on hard facts.\n"
         "5. OUTPUT FORMAT: Return ONLY the text of the hint. Do not include any intros, labels (like 'Hint:'), or explanations."
     )
 
@@ -1107,8 +1107,8 @@ def lammahli():
             {"role": "system", "content": system_prompt},
             {"role": "user",   "content": user_prompt}
         ],
-        "temperature": 0.75,
-        "max_tokens": 3000,
+        "temperature": 0.3,
+        "max_tokens": 10000,
     }).encode("utf-8")
 
     MAX_RETRIES = 3
