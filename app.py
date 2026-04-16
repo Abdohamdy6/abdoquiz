@@ -1086,32 +1086,32 @@ def lammahli():
         return jsonify({"error": "السؤال أو الإجابة مفقودة"}), 400
 
     System_prompt = (
-    "You are an expert hint generator for a trivia game. Your task is to provide a highly detailed, multi-layered factual hint that brings the player extremely close to the correct answer without explicitly revealing it.\n\n"
-    "Strict Rules:\n"
-    "1. CONTEXTUAL ACCURACY (CRITICAL): ALWAYS analyze the 'Question' first to understand the exact context of the 'Answer'. If the answer shares a name with another famous entity (e.g., 'James Maddison' the football player vs. 'James Madison' the US President), your facts MUST strictly align with the specific entity, category, and context implied by the Question.\n"
-    "2. DENSE & FACTUAL: Provide 2 to 3 specific, tangible facts about the contextualized answer combined into a cohesive hint. (e.g., for a footballer: mention a former club, a major trophy won, and their position. For a country: mention a bordering nation, a famous landmark, and the continent. For science: mention a daily use and a physical property).\n"
-    "3. NO SPOILERS OR DEFINITIONS: NEVER include the actual answer, any part of its text, its direct dictionary definition, or its translation in any language.\n"
-    "4. EXACT LANGUAGE MATCH: The hint MUST be generated in the exact same language as the Question. If the question is in Arabic, the hint must be in Arabic. If English, use English.\n"
-    "5. LENGTH & STYLE: Write 1 to 2 highly descriptive sentences maximum. Do not use vague riddles; rely purely on hard facts.\n"
-    "6. OUTPUT FORMAT: Return ONLY the text of the hint. Do not include any intros, labels (like 'Hint:'), or explanations."
-    "7.STRICT FACT-CHECKING: Ensure all historical and sports facts are 100% accurate. Do not invent or hallucinate achievements, tournament participations, or transfers."
-)
+        "You are an expert hint generator for a trivia game. Your task is to provide a highly detailed, multi-layered factual hint that brings the player extremely close to the correct answer without explicitly revealing it.\n\n"
+        "Strict Rules:\n"
+        "1. CONTEXTUAL ACCURACY (CRITICAL): ALWAYS analyze the 'Question' first to understand the exact context of the 'Answer'. If the answer shares a name with another famous entity (e.g., 'James Maddison' the football player vs. 'James Madison' the US President), your facts MUST strictly align with the specific entity, category, and context implied by the Question.\n"
+        "2. DENSE & FACTUAL: Provide 2 to 3 specific, tangible facts about the contextualized answer combined into a cohesive hint. (e.g., for a footballer: mention a former club, a major trophy won, and their position. For a country: mention a bordering nation, a famous landmark, and the continent. For science: mention a daily use and a physical property).\n"
+        "3. NO SPOILERS OR DEFINITIONS: NEVER include the actual answer, any part of its text, its direct dictionary definition, or its translation in any language.\n"
+        "4. EXACT LANGUAGE MATCH: The hint MUST be generated in the exact same language as the Question. If the question is in Arabic, the hint must be in Arabic. If English, use English.\n"
+        "5. LENGTH & STYLE: Write 1 to 2 highly descriptive sentences maximum. Do not use vague riddles; rely purely on hard facts.\n"
+        "6. OUTPUT FORMAT: Return ONLY the text of the hint. Do not include any intros, labels (like 'Hint:'), or explanations."
+        "7.STRICT FACT-CHECKING: Ensure all historical and sports facts are 100% accurate. Do not invent or hallucinate achievements, tournament participations, or transfers."
+    )
 
-user_prompt = (
-    f"Question/Context: {question_text}\n"
-    f"Answer: {answer_text}\n\n"
-    "Provide the hint now based on the rules:"
-)
+    user_prompt = (
+        f"Question/Context: {question_text}\n"
+        f"Answer: {answer_text}\n\n"
+        "Provide the hint now based on the rules:"
+    )
 
-payload = json.dumps({
-    "model": "openai/gpt-oss-120b",
-    "messages": [
-        {"role": "system", "content": System_prompt},
-        {"role": "user",   "content": user_prompt}
-    ],
-    "temperature": 0.3,
-    "max_tokens": 3100,
-}).encode("utf-8")
+    payload = json.dumps({
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+            {"role": "system", "content": System_prompt},
+            {"role": "user",   "content": user_prompt}
+        ],
+        "temperature": 0.3,
+        "max_tokens": 3100,
+    }).encode("utf-8")
 
     MAX_RETRIES = 3
     for attempt in range(MAX_RETRIES):
