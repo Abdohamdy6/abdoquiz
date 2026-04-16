@@ -1110,7 +1110,7 @@ payload = json.dumps({
         {"role": "user",   "content": user_prompt}
     ],
     "temperature": 0.3,
-    "max_tokens": 3000,
+    "max_tokens": 3100,
 }).encode("utf-8")
 
     MAX_RETRIES = 3
