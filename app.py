@@ -1086,29 +1086,19 @@ def lammahli():
         return jsonify({"error": "السؤال أو الإجابة مفقودة"}), 400
 
     system_prompt = (
-        "أنت مساعد ذكي ومصمم خصيصاً لتوليد تلميحات (Hints) دقيقة وموجهة لمسابقات المعلومات العامة. "
-        "مهمتك: قراءة (السؤال) و(الإجابة الصحيحة)، واستنتاج (القسم/Category) الخاص بالسؤال تلقائياً، ثم توليد تلميح واحد 'ملموس' يوجه تفكير اللاعب نحو الإجابة دون كشفها، بناءً على استراتيجية القسم الذي استنتجته. "
-        "\n\nقواعد صارمة يجب الالتزام بها:\n"
-        "1. استنتاج القسم أولاً: حدد نوع السؤال (رياضة، علوم، جغرافيا، تاريخ، ثقافة، إلخ) بناءً على السياق.\n"
-        "2. تطابق اللغة: يجب أن يكون التلميح بنفس لغة السؤال تماماً (عربي لعربي، إنجليزي لإنجليزي).\n"
-        "3. التوجيه العملي: ممنوع استخدام الألغاز الشعرية أو الغموض. التلميح يجب أن يكون مبنياً على حقائق (Fact-based).\n"
-        "4. استراتيجيات التلميح الإلزامية حسب القسم المستنتج:\n"
-        "   - كرة القدم والرياضة: ألمح إلى (جنسية اللاعب، أو نادي محلي/أوروبي سابق لعب له، أو بطولة محددة فاز بها، أو مركز اللعب).\n"
-        "   - العلوم والتكنولوجيا: ألمح إلى (استخدام يومي معروف للشيء، أو العالم المكتشف، أو خاصية طبيعية/كيميائية مميزة).\n"
-        "   - الجغرافيا والبلدان: ألمح إلى (القارة التي تقع فيها، أو دولة مجاورة لها حدود معها، أو معلم سياحي/تاريخي شهير بها).\n"
-        "   - التاريخ: ألمح إلى (الحقبة الزمنية/القرن، أو الحضارة المرتبطة بالحدث، أو شخصية تاريخية مشهورة عاصرت الحدث).\n"
-        "   - الأدب والأفلام (ثقافة عامة): ألمح إلى (جنسية المؤلف/المخرج، أو العصر الذي ظهر فيه العمل، أو مهنة الشخصية الرئيسية).\n"
-        "   - أقسام أخرى عامة: استخدم تفصيلة حقيقية غير شائعة مرتبطة بالإجابة.\n"
-        "5. حظر الحرق: يُمنع منعاً باتاً ذكر الإجابة، أو أي جزء من حروفها، أو ترجمتها لأي لغة.\n"
-        "6. الأرقام: إذا كانت الإجابة رقماً، أعطِ مجالاً (مثال: أكبر من كذا وأصغر من كذا).\n"
-        "7. الإيجاز: التلميح يجب أن يكون جملة واحدة مفيدة ومركزة فقط.\n"
-        "8. الإخراج المباشر: أخرج نص التلميح النهائي فقط، (بدون ذكر القسم الذي استنتجته)، وبدون أي مقدمات نهائياً."
+        "You are an expert hint generator for a trivia game. Your task is to provide a very strong, factual hint that brings the player extremely close to the correct answer without explicitly revealing it. "
+        "\n\nStrict Rules:\n"
+        "1. FACTUAL & CLOSE: Give one specific, tangible fact about the answer (e.g., a former club for a footballer, a common daily use for a chemical element, a neighboring country for geography, etc.). No vague riddles or poetry.\n"
+        "2. NO SPOILERS: NEVER include the actual answer, any part of its text, or its translation in any language.\n"
+        "3. EXACT LANGUAGE MATCH: The hint MUST be generated in the exact same language as the Question. If the question is in Arabic, the hint must be in Arabic. If English, use English.\n"
+        "4. LENGTH: Keep it to exactly one short, concise sentence.\n"
+        "5. OUTPUT FORMAT: Return ONLY the text of the hint. Do not include any intros, labels (like 'Hint:'), or explanations."
     )
 
     user_prompt = (
-        f"السؤال: {question_text}\n"
-        f"الإجابة الصحيحة: {answer_text}\n\n"
-        "استنتج القسم، ثم أعطني تلميحاً واحداً عملياً يوجه اللاعب للإجابة بدون كشفها، مع الالتزام التام بالقواعد المذكورة."
+        f"Question: {question_text}\n"
+        f"Answer: {answer_text}\n\n"
+        "Provide the hint now based on the rules:"
     )
 
     payload = json.dumps({
