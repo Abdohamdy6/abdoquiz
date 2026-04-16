@@ -1094,6 +1094,7 @@ def lammahli():
     "4. EXACT LANGUAGE MATCH: The hint MUST be generated in the exact same language as the Question. If the question is in Arabic, the hint must be in Arabic. If English, use English.\n"
     "5. LENGTH & STYLE: Write 1 to 2 highly descriptive sentences maximum. Do not use vague riddles; rely purely on hard facts.\n"
     "6. OUTPUT FORMAT: Return ONLY the text of the hint. Do not include any intros, labels (like 'Hint:'), or explanations."
+    "7.STRICT FACT-CHECKING: Ensure all historical and sports facts are 100% accurate. Do not invent or hallucinate achievements, tournament participations, or transfers."
 )
 
 user_prompt = (
