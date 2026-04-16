@@ -1,0 +1,1145 @@
+{
+  "category": "(Endocrinology & Diabetes)",
+  "questions": [
+    {
+      "points": 200,
+      "desc": "≥ 126 mg/dL",
+      "q": "What is the specific diagnostic threshold for fasting plasma glucose on two separate occasions to confirm a diagnosis of Diabetes Mellitus?",
+      "a": "≥ 126 mg/dL (7.0 mmol/L)"
+    },
+    {
+      "points": 200,
+      "desc": "Type 1 Diabetes Mellitus",
+      "q": "A 12-year-old girl is brought to the clinic for unintentional weight loss and extreme thirst. A random venous glucose check reveals 310 mg/dL. What is the most likely diagnosis?",
+      "a": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "points": 200,
+      "desc": "This clinical finding in a patient with chronic",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_Foot_Ulcer.jpg",
+      "q": "This clinical finding in a patient with chronic hyperglycemia and loss of protective sensation requires what specific daily preventative measure?",
+      "a": "Daily foot inspection to prevent infection and amputation"
+    },
+    {
+      "points": 200,
+      "desc": "Beta cells of the Islets of Langerhans",
+      "q": "Which specific pancreatic cells are the target of autoimmune destruction in the pathogenesis of Type 1 Diabetes Mellitus?",
+      "a": "Beta cells of the Islets of Langerhans"
+    },
+    {
+      "points": 200,
+      "desc": "Metformin",
+      "q": "An obese 45-year-old male with hypertension and a sedentary lifestyle has an HbA1c of 7.2%. What is the most appropriate first-line oral pharmacological therapy?",
+      "a": "Metformin"
+    },
+    {
+      "points": 200,
+      "desc": "Insulin Resistance",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Acanthosis_nigricans.jpg",
+      "q": "The presence of these dark, velvety plaques on the neck or axilla of a patient with a BMI of 34 is a clinical indicator of which metabolic state?",
+      "a": "Insulin Resistance (Hyperinsulinemia)"
+    },
+    {
+      "points": 200,
+      "desc": "C-peptide",
+      "q": "What is the name of the peptide that is cleaved from proinsulin and serves as a marker of endogenous insulin production?",
+      "a": "C-peptide"
+    },
+    {
+      "points": 200,
+      "desc": "Diabetic Ketoacidosis",
+      "q": "A 19-year-old with Type 1 Diabetes presents with abdominal pain and vomiting. Arterial blood gas shows a pH of 7.15 and bicarbonate of 10 mEq/L. Diagnosis?",
+      "a": "Diabetic Ketoacidosis (DKA)"
+    },
+    {
+      "points": 200,
+      "desc": "Orbital fibroblasts",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Proptosis_and_lid_retraction_from_Graves%27_Disease.jpg",
+      "q": "This ophthalmological sign, characterized by proptosis and lid retraction, is caused by autoantibody-mediated stimulation of which specific cells?",
+      "a": "Orbital fibroblasts"
+    },
+    {
+      "points": 200,
+      "desc": "Kussmaul respirations",
+      "q": "What deep and rapid respiratory pattern is classically exhibited by patients in severe metabolic acidosis, such as DKA?",
+      "a": "Kussmaul respirations"
+    },
+    {
+      "points": 200,
+      "desc": "Syndrome of Inappropriate Antidiuretic Hormone",
+      "q": "A 60-year-old male smoker with a persistent cough is found to have a serum sodium of 122 mEq/L and a urine osmolality of 550 mOsm/kg. He is clinically euvolemic. Diagnosis?",
+      "a": "Syndrome of Inappropriate Antidiuretic Hormone (SIADH)"
+    },
+    {
+      "points": 200,
+      "desc": "Iodine deficiency",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Goiter.JPG",
+      "q": "This enlargement of the thyroid gland, often associated with dysphagia or cosmetic concerns, is most commonly caused by what deficiency worldwide?",
+      "a": "Iodine deficiency"
+    },
+    {
+      "points": 200,
+      "desc": "Sulfonylureas",
+      "q": "Which class of anti-diabetic medications stimulates insulin secretion by binding to the sulfonylurea receptor and closing ATP-sensitive K+ channels?",
+      "a": "Sulfonylureas (e.g., Glyburide, Glipizide)"
+    },
+    {
+      "points": 200,
+      "desc": "Primary Hypothyroidism",
+      "q": "A patient presenting with fatigue and weight gain has a TSH of 25 mIU/L (High) and a Free T4 of 0.4 ng/dL (Low). What is the diagnosis?",
+      "a": "Primary Hypothyroidism"
+    },
+    {
+      "points": 200,
+      "desc": "Purple Striae",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cushing%27s_syndrome_striae.jpg",
+      "q": "Identify these purple, wide, and deep skin marks found on the abdomen of a patient with proximal muscle weakness and central obesity.",
+      "a": "Purple Striae (Cushing's Syndrome)"
+    },
+    {
+      "points": 200,
+      "desc": "Hashimoto's Thyroiditis",
+      "q": "What is the most common overall cause of primary hypothyroidism in countries with adequate iodine intake?",
+      "a": "Hashimoto's Thyroiditis (Chronic Lymphocytic Thyroiditis)"
+    },
+    {
+      "points": 200,
+      "desc": "Primary Hyperthyroidism",
+      "q": "Evaluation of a patient with palpitations and tremors reveals a TSH < 0.01 mIU/L and a Free T4 of 4.2 ng/dL. What is the diagnosis?",
+      "a": "Primary Hyperthyroidism (Thyrotoxicosis)"
+    },
+    {
+      "points": 200,
+      "desc": "Hypocalcemia",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trousseau_sign_of_latent_tetany.jpg",
+      "q": "This physical sign involves carpopedal spasm induced by occluding the brachial artery with a blood pressure cuff. What does it indicate?",
+      "a": "Hypocalcemia (Trousseau's sign)"
+    },
+    {
+      "points": 200,
+      "desc": "Calcitonin",
+      "q": "Which hormone, produced by the parafollicular C cells of the thyroid, acts to decrease serum calcium levels?",
+      "a": "Calcitonin"
+    },
+    {
+      "points": 200,
+      "desc": "Primary Adrenal Insufficiency",
+      "q": "A 35-year-old female presents with hyperpigmentation of the palmar creases and gums. Morning cortisol is 2 mcg/dL and ACTH is 500 pg/mL. Diagnosis?",
+      "a": "Primary Adrenal Insufficiency (Addison's Disease)"
+    },
+    {
+      "points": 200,
+      "desc": "Cushing's Syndrome",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Buffalo_hump.jpg",
+      "q": "This specific fat distribution on the upper back is a common clinical feature of which endocrine disorder?",
+      "a": "Cushing's Syndrome (Buffalo Hump)"
+    },
+    {
+      "points": 200,
+      "desc": "Prolactinoma",
+      "q": "What is the most common type of functional (hormone-secreting) pituitary adenoma?",
+      "a": "Prolactinoma"
+    },
+    {
+      "points": 200,
+      "desc": "Primary Hyperparathyroidism",
+      "q": "A serum panel reveals Calcium 11.5 mg/dL, PO4 2.1 mg/dL, and an inappropriately elevated Intact PTH of 95 pg/mL. What is the diagnosis?",
+      "a": "Primary Hyperparathyroidism"
+    },
+    {
+      "points": 200,
+      "desc": "Xanthelasma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Xanthelasma.jpg",
+      "q": "Identify these yellowish, slightly elevated plaques on the eyelids of a patient with severe hypercholesterolemia.",
+      "a": "Xanthelasma"
+    },
+    {
+      "points": 200,
+      "desc": "Acromegaly",
+      "q": "Excessive secretion of Growth Hormone occurring after the fusion of the epiphyseal plates results in which clinical condition?",
+      "a": "Acromegaly"
+    },
+    {
+      "points": 200,
+      "desc": "MRI of the Brain/Pituitary",
+      "q": "A 25-year-old female with amenorrhea and galactorrhea has a serum prolactin of 180 ng/mL. A pregnancy test is negative. What is the next diagnostic step?",
+      "a": "MRI of the Brain/Pituitary"
+    },
+    {
+      "points": 200,
+      "desc": "Graves' disease",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pretibial_myxedema.jpg",
+      "q": "This non-pitting, waxy edema found on the anterior shins is a dermatological manifestation exclusive to which disease?",
+      "a": "Graves' disease (Pretibial Myxedema)"
+    },
+    {
+      "points": 200,
+      "desc": "TSH Receptor Antibody",
+      "q": "Which autoantibody is highly specific for Graves' disease and directly stimulates the TSH receptor?",
+      "a": "TSH Receptor Antibody (TRAb) or Thyroid Stimulating Immunoglobulin (TSI)"
+    },
+    {
+      "points": 200,
+      "desc": "Central Diabetes Insipidus",
+      "q": "Urine studies in a patient with massive polyuria show an osmolality of 120 mOsm/kg. After administering Desmopressin (DDAVP), the osmolality rises to 650 mOsm/kg. Diagnosis?",
+      "a": "Central Diabetes Insipidus"
+    },
+    {
+      "points": 200,
+      "desc": "Gynecomastia",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gynecomastia.jpg",
+      "q": "Name this clinical finding in a male patient characterized by the enlargement of glandular breast tissue.",
+      "a": "Gynecomastia"
+    },
+    {
+      "points": 200,
+      "desc": "Tuberculosis",
+      "q": "What is the most common cause of primary adrenal insufficiency worldwide?",
+      "a": "Tuberculosis"
+    },
+    {
+      "points": 200,
+      "desc": "Osteoporosis",
+      "q": "A 65-year-old postmenopausal woman is found to have a T-score of -2.8 at the lumbar spine on a DEXA scan. What is the diagnosis?",
+      "a": "Osteoporosis"
+    },
+    {
+      "points": 200,
+      "desc": "Non-proliferative Diabetic Retinopathy",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Diabetic_retinopathy.jpg",
+      "q": "This funduscopic view of a diabetic patient showing microaneurysms and dot-blot hemorrhages describes which stage of retinopathy?",
+      "a": "Non-proliferative Diabetic Retinopathy"
+    },
+    {
+      "points": 200,
+      "desc": "SGLT2 Inhibitors",
+      "q": "Which class of anti-diabetic drugs works by inhibiting the SGLT2 transporter in the proximal convoluted tubule?",
+      "a": "SGLT2 Inhibitors (Gliflozins)"
+    },
+    {
+      "points": 200,
+      "desc": "Pheochromocytoma",
+      "q": "A 40-year-old male with episodic hypertension, diaphoresis, and tachycardia has highly elevated 24-hour urine metanephrines. Diagnosis?",
+      "a": "Pheochromocytoma"
+    },
+    {
+      "points": 200,
+      "desc": "Myxedema Facies",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hypothyroidism_puffy_face.jpg",
+      "q": "This facial appearance, characterized by generalized puffiness and periorbital edema, is classic for what severe state of hypothyroidism?",
+      "a": "Myxedema Facies"
+    },
+    {
+      "points": 200,
+      "desc": "Hypokalemia",
+      "q": "Which electrolyte abnormality is the most dangerous immediate complication of administering insulin to a patient in DKA?",
+      "a": "Hypokalemia (due to intracellular shift of potassium)"
+    },
+    {
+      "points": 200,
+      "desc": "Primary Adrenal Insufficiency",
+      "q": "A patient with suspected Addison's disease is given synthetic ACTH (Cosyntropin). Cortisol levels fail to rise after 60 minutes. What does this confirm?",
+      "a": "Primary Adrenal Insufficiency"
+    },
+    {
+      "points": 200,
+      "desc": "Chvostek's sign",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chvostek_Sign.jpg",
+      "q": "Identify this physical sign elicited by tapping the facial nerve anterior to the ear, indicating latent tetany.",
+      "a": "Chvostek's sign"
+    },
+    {
+      "points": 200,
+      "desc": "Dawn Phenomenon",
+      "q": "What is the medical term for the severe morning hyperglycemia occurring as a result of GH and cortisol surges around dawn?",
+      "a": "Dawn Phenomenon"
+    },
+    {
+      "points": 200,
+      "desc": "Hyperosmolar Hyperglycemic State",
+      "q": "Serum labs in a 55-year-old alcoholic with epigastric pain show a Glucose of 950 mg/dL, pH of 7.35, and negative ketones. Diagnosis?",
+      "a": "Hyperosmolar Hyperglycemic State (HHS)"
+    },
+    {
+      "points": 200,
+      "desc": "Toxic Adenoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thyroid_scintigraphy.jpg",
+      "q": "This thyroid scan shows a single area of intense tracer uptake while the rest of the gland is suppressed. What is the diagnosis?",
+      "a": "Toxic Adenoma (Plummer's disease)"
+    },
+    {
+      "points": 200,
+      "desc": "Thyrotropin-Releasing Hormone",
+      "q": "Which hormone secreted by the hypothalamus is the primary regulator of both TSH and Prolactin secretion?",
+      "a": "Thyrotropin-Releasing Hormone (TRH)"
+    },
+    {
+      "points": 200,
+      "desc": "Papillary Thyroid Carcinoma",
+      "q": "A 45-year-old obese male presents with a non-tender neck mass. Biopsy shows clusters of cells with empty nuclei ('Orphan Annie' eyes). Diagnosis?",
+      "a": "Papillary Thyroid Carcinoma"
+    },
+    {
+      "points": 200,
+      "desc": "Palmar creases",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Addison%27s_disease_hand.JPG",
+      "q": "This hand finding in a patient with Addison's disease demonstrates hyperpigmentation in which specific anatomical area?",
+      "a": "Palmar creases"
+    },
+    {
+      "points": 200,
+      "desc": "Cushing's Disease",
+      "q": "What is the most common endogenous cause of Cushing's Syndrome?",
+      "a": "Cushing's Disease (ACTH-secreting pituitary adenoma)"
+    },
+    {
+      "points": 200,
+      "desc": "A pregnant woman at 26 weeks fails her",
+      "q": "A pregnant woman at 26 weeks fails her 1-hour glucose screening. What is the definitive 3-hour test used to diagnose her condition?",
+      "a": "Oral Glucose Tolerance Test (OGTT)"
+    },
+    {
+      "points": 200,
+      "desc": "Macroglossia",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Macroglossia.jpg",
+      "q": "Identify this specific appearance of the tongue, often seen in children with congenital hypothyroidism.",
+      "a": "Macroglossia"
+    },
+    {
+      "points": 200,
+      "desc": "Which medication is the specific treatment for a",
+      "q": "Which medication is the specific treatment for a patient with hypocalcemia following a thyroidectomy?",
+      "a": "Calcium Gluconate (IV) or Calcium Carbonate (Oral)"
+    },
+    {
+      "points": 200,
+      "desc": "Nephrogenic Diabetes Insipidus",
+      "q": "A 30-year-old male with polyuria on Lithium has a urine osmolality that fails to increase after DDAVP. Diagnosis?",
+      "a": "Nephrogenic Diabetes Insipidus"
+    },
+    {
+      "points": 200,
+      "desc": "Bitemporal Hemianopsia",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pituitary_macroadenoma_mri.jpg",
+      "q": "This MRI finding shows a large tumor in the sella turcica compressing the optic chiasm. What visual defect does this cause?",
+      "a": "Bitemporal Hemianopsia"
+    },
+    {
+      "points": 200,
+      "desc": "What is the primary physiological peak time for",
+      "q": "What is the primary physiological peak time for serum cortisol secretion in a person with a normal sleep-wake cycle?",
+      "a": "Early morning (approximately 8 AM)"
+    },
+    {
+      "points": 200,
+      "desc": "A patient with a solitary thyroid nodule that",
+      "q": "A patient with a solitary thyroid nodule that is 'cold' on isotope scan and firm on palpation should undergo what next step?",
+      "a": "Fine Needle Aspiration (FNA) biopsy"
+    },
+    {
+      "points": 200,
+      "desc": "Hirsutism",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hirsutism.jpg",
+      "q": "This physical finding, often seen in Cushing's or PCOS, is characterized by male-pattern hair growth in a female.",
+      "a": "Hirsutism"
+    },
+    {
+      "points": 200,
+      "desc": "Somatostatin",
+      "q": "Which hormone is the primary inhibitor of Growth Hormone secretion from the anterior pituitary?",
+      "a": "Somatostatin"
+    },
+    {
+      "points": 200,
+      "desc": "Metabolic Acidosis",
+      "q": "Arterial blood gas in a diabetic patient shows pH 7.20, pCO2 25, and HCO3 12. What is the primary acid-base disturbance?",
+      "a": "Metabolic Acidosis (with respiratory compensation)"
+    },
+    {
+      "points": 200,
+      "desc": "Onycholysis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Onycholysis.jpg",
+      "q": "Name this finding on the nails of a patient with thyrotoxicosis, where the nail plate separates from the nail bed.",
+      "a": "Onycholysis (Plummer's nails)"
+    },
+    {
+      "points": 200,
+      "desc": "21-hydroxylase",
+      "q": "Which enzyme deficiency is responsible for over 90% of cases of Congenital Adrenal Hyperplasia?",
+      "a": "21-hydroxylase"
+    },
+    {
+      "points": 200,
+      "desc": "Jod-Basedow phenomenon",
+      "q": "A patient taking Amiodarone has a TSH of 0.05 mIU/L and a Free T4 of 3.0 ng/dL. What is this phenomenon called?",
+      "a": "Jod-Basedow phenomenon (Iodine-induced hyperthyroidism)"
+    },
+    {
+      "points": 200,
+      "desc": "Moon Facies",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moon_facies.png",
+      "q": "This classic facies includes a rounded 'Moon' appearance. What is the medical term for this feature of Cushing's?",
+      "a": "Moon Facies"
+    },
+    {
+      "points": 400,
+      "desc": "Thiazolidinediones",
+      "q": "Which class of anti-diabetic medications acts by activating the nuclear receptor PPAR-gamma to improve insulin sensitivity?",
+      "a": "Thiazolidinediones (TZDs / Glitazones)"
+    },
+    {
+      "points": 400,
+      "desc": "Primary Hyperaldosteronism",
+      "q": "Serum labs in a 35-year-old male with hypertension and weakness show Aldosterone 40 ng/dL and Plasma Renin Activity < 0.1 ng/mL/hr. Diagnosis?",
+      "a": "Primary Hyperaldosteronism (Conn's Syndrome)"
+    },
+    {
+      "points": 400,
+      "desc": "Psammoma Body",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Psammoma_body.jpg",
+      "q": "Identify this specific histological finding showing concentric calcifications in a Papillary Thyroid Carcinoma specimen.",
+      "a": "Psammoma Body"
+    },
+    {
+      "points": 400,
+      "desc": "Phenoxybenzamine",
+      "q": "What irreversible alpha-receptor antagonist is administered for 10-14 days prior to surgical resection of a pheochromocytoma?",
+      "a": "Phenoxybenzamine"
+    },
+    {
+      "points": 400,
+      "desc": "Familial Hypocalciuric Hypercalcemia",
+      "q": "Electrolyte analysis reveals asymptomatic hypercalcemia with a PTH of 65 pg/mL and a 24-hour urine calcium < 50 mg/day. Diagnosis?",
+      "a": "Familial Hypocalciuric Hypercalcemia (FHH)"
+    },
+    {
+      "points": 400,
+      "desc": "Medullary Thyroid Carcinoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Medullary_thyroid_carcinoma_histopathology.jpg",
+      "q": "This histological slide of a thyroid nodule shows amyloid stroma and sheets of polygonal cells. What is the diagnosis?",
+      "a": "Medullary Thyroid Carcinoma"
+    },
+    {
+      "points": 400,
+      "desc": "Cinacalcet",
+      "q": "Which medication acts as a 'calcimimetic' by increasing the sensitivity of the calcium-sensing receptor on the parathyroid gland?",
+      "a": "Cinacalcet"
+    },
+    {
+      "points": 400,
+      "desc": "Pituitary Adenoma",
+      "q": "A patient with suspected Cushing's fails to suppress cortisol after 1mg of dexamethasone but suppresses by 75% after 8mg. What is the ACTH source?",
+      "a": "Pituitary Adenoma (Cushing's Disease)"
+    },
+    {
+      "points": 400,
+      "desc": "Waterhouse-Friderichsen Syndrome",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Waterhouse-Friderichsen_syndrome.jpg",
+      "q": "This CT scan of the abdomen shows bilateral hemorrhage into the adrenal glands in a patient with Meningococcemia. Name the syndrome.",
+      "a": "Waterhouse-Friderichsen Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Kallmann Syndrome",
+      "q": "A 16-year-old male presents with delayed puberty and a complete lack of smell (anosmia). What is the likely diagnosis?",
+      "a": "Kallmann Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "< 8-10 mEq/L in 24 hours",
+      "q": "In a patient with SIADH, what is the fastest safe rate of sodium correction to avoid Osmotic Demyelination Syndrome?",
+      "a": "< 8-10 mEq/L in 24 hours"
+    },
+    {
+      "points": 400,
+      "desc": "Parathyroid Hormone",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salt_and_pepper_skull.jpg",
+      "q": "Identify this X-ray sign of 'salt and pepper' appearance of the skull. Which hormone is excessively high in this patient?",
+      "a": "Parathyroid Hormone (PTH)"
+    },
+    {
+      "points": 400,
+      "desc": "Metyrapone Stimulation Test",
+      "q": "What dynamic test involves blocking 11-beta-hydroxylase to evaluate the feedback mechanism and integrity of the HPA axis?",
+      "a": "Metyrapone Stimulation Test"
+    },
+    {
+      "points": 400,
+      "desc": "A 22-year-old female on Methimazole for Graves' disease",
+      "q": "A 22-year-old female on Methimazole for Graves' disease develops a fever and severe sore throat. What is the most important lab to check?",
+      "a": "Complete Blood Count (to check for Agranulocytosis)"
+    },
+    {
+      "points": 400,
+      "desc": "Type 3c Diabetes",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chronic_pancreatitis_CT.jpg",
+      "q": "This ultrasound image of the pancreas shows diffuse calcifications. This patient is at a high risk for developing which type of diabetes?",
+      "a": "Type 3c Diabetes (Pancreatogenic)"
+    },
+    {
+      "points": 400,
+      "desc": "Prolactin",
+      "q": "Which anterior pituitary hormone is unique because its primary hypothalamic regulation is inhibitory via dopamine?",
+      "a": "Prolactin"
+    },
+    {
+      "points": 400,
+      "desc": "21-hydroxylase",
+      "q": "A neonate born with ambiguous genitalia has a 17-hydroxyprogesterone level of 5000 ng/dL. Which CAH enzyme is deficient?",
+      "a": "21-hydroxylase"
+    },
+    {
+      "points": 400,
+      "desc": "Empty Sella Syndrome",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Empty_sella_syndrome_mri.jpg",
+      "q": "Identify this MRI finding of an absent pituitary gland with CSF filling the sella. What is the medical name?",
+      "a": "Empty Sella Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Growth Hormone",
+      "q": "What is the specific mechanism of action of Pegvisomant in the treatment of Acromegaly?",
+      "a": "Growth Hormone (GH) receptor antagonist"
+    },
+    {
+      "points": 400,
+      "desc": "Euthyroid Sick Syndrome",
+      "q": "Serum labs in a septic patient show normal TSH, normal Free T4, but very low Total T3. What is the diagnosis?",
+      "a": "Euthyroid Sick Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Hashimoto's Thyroiditis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hurthle_cell_adenoma.jpg",
+      "q": "This biopsy finding showing 'Hurthle cells' with granular eosinophilic cytoplasm is characteristic of which thyroid condition?",
+      "a": "Hashimoto's Thyroiditis"
+    },
+    {
+      "points": 400,
+      "desc": "Multiple Endocrine Neoplasia Type 1",
+      "q": "Which syndrome features the triad of: Primary Hyperparathyroidism, Pituitary Adenomas, and Pancreatic neuroendocrine tumors?",
+      "a": "Multiple Endocrine Neoplasia Type 1 (MEN 1)"
+    },
+    {
+      "points": 400,
+      "desc": "17-alpha-hydroxylase",
+      "q": "A 15-year-old female presents with primary amenorrhea, hypertension, and hypokalemia. Karyotype is 46,XX. Which enzyme is deficient?",
+      "a": "17-alpha-hydroxylase"
+    },
+    {
+      "points": 400,
+      "desc": "TP53",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anaplastic_thyroid_CT.jpg",
+      "q": "This CT scan of the neck shows a large, invasive mass in the thyroid. Which late-stage mutation is common in this aggressive cancer?",
+      "a": "TP53 (Anaplastic Thyroid Carcinoma)"
+    },
+    {
+      "points": 400,
+      "desc": "Kimmelstiel-Wilson nodules",
+      "q": "What is the pathognomonic histological finding on a renal biopsy of a patient with advanced Diabetic Nephropathy?",
+      "a": "Kimmelstiel-Wilson nodules (Nodular glomerulosclerosis)"
+    },
+    {
+      "points": 400,
+      "desc": "Subacute",
+      "q": "A 30-year-old female has TSH < 0.01, high Free T4, and a tender, painful thyroid. RAIU scan shows 0% uptake. Diagnosis?",
+      "a": "Subacute (De Quervain) Thyroiditis"
+    },
+    {
+      "points": 400,
+      "desc": "Nelson Syndrome",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pituitary_macroadenoma_mri.jpg",
+      "q": "Identify this physical sign: rapid enlargement of a pituitary mass following bilateral adrenalectomy for Cushing's.",
+      "a": "Nelson Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Teriparatide",
+      "q": "Which recombinant fragment of PTH is used in low pulsatile doses to stimulate osteoblasts and treat severe osteoporosis?",
+      "a": "Teriparatide"
+    },
+    {
+      "points": 400,
+      "desc": "Arterial blood gas in a comatose diabetic shows",
+      "q": "Arterial blood gas in a comatose diabetic shows Glucose 450, pH 7.10, and high anion gap. What is the first priority in fluid management?",
+      "a": "IV Normal Saline (Fluid resuscitation)"
+    },
+    {
+      "points": 400,
+      "desc": "Pheochromocytoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pheochromocytoma_zellballen.jpg",
+      "q": "This microscopic view shows 'Zellballen' nests of chromaffin cells. What adrenal tumor is this?",
+      "a": "Pheochromocytoma"
+    },
+    {
+      "points": 400,
+      "desc": "RET proto-oncogene",
+      "q": "Which specific genetic mutation is associated with almost all cases of Medullary Thyroid Carcinoma?",
+      "a": "RET proto-oncogene"
+    },
+    {
+      "points": 400,
+      "desc": "Insulinoma",
+      "q": "A patient with fasting hypoglycemia has high insulin, high C-peptide, and a negative sulfonylurea screen. Diagnosis?",
+      "a": "Insulinoma"
+    },
+    {
+      "points": 400,
+      "desc": "Beaten Copper Skull",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beaten_copper_skull.jpg",
+      "q": "Identify this specific 'beaten copper' appearance of the skull on X-ray, associated with some endocrine/genetic disorders.",
+      "a": "Beaten Copper Skull"
+    },
+    {
+      "points": 400,
+      "desc": "Inhibition of Thyroid Peroxidase",
+      "q": "What is the mechanism of action of Methimazole and Propylthiouracil (PTU)?",
+      "a": "Inhibition of Thyroid Peroxidase (TPO)"
+    },
+    {
+      "points": 400,
+      "desc": "X-linked Hypophosphatemic Rickets",
+      "q": "Serum analysis in a child with leg bowing shows low PO4, normal Calcium, and high FGF23. Diagnosis?",
+      "a": "X-linked Hypophosphatemic Rickets"
+    },
+    {
+      "points": 400,
+      "desc": "Estrogen",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Call-Exner_body.jpg",
+      "q": "This histology of an ovarian mass shows Call-Exner bodies. What hormone is this tumor likely producing in excess?",
+      "a": "Estrogen (Granulosa cell tumor)"
+    },
+    {
+      "points": 400,
+      "desc": "Denosumab",
+      "q": "Which osteoporosis medication is a monoclonal antibody that targets RANK-ligand (RANKL)?",
+      "a": "Denosumab"
+    },
+    {
+      "points": 400,
+      "desc": "5-alpha-reductase type 2",
+      "q": "A 46,XY newborn has female external genitalia. At puberty, severe virilization and phallic enlargement occur. Deficient enzyme?",
+      "a": "5-alpha-reductase type 2"
+    },
+    {
+      "points": 400,
+      "desc": "Beta-hCG",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hydatidiform_mole.jpg",
+      "q": "Identify this 'snowstorm' pattern on ultrasound. Which hormone level will be extremely elevated in this patient?",
+      "a": "Beta-hCG (Hydatidiform Mole)"
+    },
+    {
+      "points": 400,
+      "desc": "Nephrogenic Diabetes Insipidus",
+      "q": "What is the primary renal side effect of high-dose, long-term Lithium therapy?",
+      "a": "Nephrogenic Diabetes Insipidus"
+    },
+    {
+      "points": 400,
+      "desc": "Carcinoid Syndrome",
+      "q": "Labs in a patient with a small bowel tumor show highly elevated urinary 5-HIAA. Diagnosis?",
+      "a": "Carcinoid Syndrome"
+    },
+    {
+      "points": 400,
+      "desc": "Severe Osteoporosis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Codfish_vertebrae.jpg",
+      "q": "This X-ray finding shows 'codfish vertebrae' due to the biconcave shape of the vertebral bodies. What is the cause?",
+      "a": "Severe Osteoporosis"
+    },
+    {
+      "points": 400,
+      "desc": "Papillary Thyroid Carcinoma",
+      "q": "Which thyroid cancer is highly associated with exposure to ionizing radiation in childhood?",
+      "a": "Papillary Thyroid Carcinoma"
+    },
+    {
+      "points": 400,
+      "desc": "11-beta-hydroxylase",
+      "q": "A 12-year-old female with CAH has hypertension and hypokalemia. Which enzyme is deficient?",
+      "a": "11-beta-hydroxylase"
+    },
+    {
+      "points": 400,
+      "desc": "Reinke Crystal",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Reinke_crystal.jpg",
+      "q": "Identify this specific intracellular crystal in a Leydig cell tumor of the testis.",
+      "a": "Reinke Crystal"
+    },
+    {
+      "points": 400,
+      "desc": "What is the main advantage of choosing Letrozole",
+      "q": "What is the main advantage of choosing Letrozole over Clomiphene for ovulation induction in PCOS?",
+      "a": "Lower risk of multiple gestations and higher live birth rates"
+    },
+    {
+      "points": 400,
+      "desc": "Metformin-induced Lactic Acidosis",
+      "q": "Serum labs in a diabetic patient on Metformin show an anion gap of 22 and pH 7.25. Diagnosis?",
+      "a": "Metformin-induced Lactic Acidosis"
+    },
+    {
+      "points": 400,
+      "desc": "Hypochlorhemic metabolic alkalosis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hypertrophic_pyloric_stenosis_US.jpg",
+      "q": "This ultrasound shows an 'olive' mass in an infant. What is the associated acid-base disturbance?",
+      "a": "Hypochlorhemic metabolic alkalosis (Pyloric Stenosis)"
+    },
+    {
+      "points": 400,
+      "desc": "IGF-1",
+      "q": "Which hormone ismeasured to confirm Acromegaly because its levels do not fluctuate like GH?",
+      "a": "IGF-1 (Insulin-like Growth Factor 1)"
+    },
+    {
+      "points": 400,
+      "desc": "Anti-androgenic effect",
+      "q": "A patient on Spironolactone for Conn's syndrome complains of painful breasts. Mechanism?",
+      "a": "Anti-androgenic effect (Spironolactone is a non-selective MR antagonist)"
+    },
+    {
+      "points": 400,
+      "desc": "Tuberous Sclerosis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shagreen_patch.jpg",
+      "q": "Identify this 'shagreen patch' on the lower back. Which endocrine/genetic syndrome is this associated with?",
+      "a": "Tuberous Sclerosis"
+    },
+    {
+      "points": 400,
+      "desc": "Tolvaptan",
+      "q": "Which medication is used to treat SIADH by acting as a competitive V2-receptor antagonist?",
+      "a": "Tolvaptan (or Conivaptan)"
+    },
+    {
+      "points": 400,
+      "desc": "Metabolic Alkalosis",
+      "q": "Arterial blood gas shows pH 7.50, pCO2 48, and HCO3 35. Diagnosis?",
+      "a": "Metabolic Alkalosis (with respiratory compensation)"
+    },
+    {
+      "points": 400,
+      "desc": "CT Hounsfield units",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pheochromocytoma_CT.jpg",
+      "q": "This CT scan of the abdomen shows a large adrenal mass. What is the next step to differentiate benign from malignant?",
+      "a": "CT Hounsfield units (HU) and washout study"
+    },
+    {
+      "points": 400,
+      "desc": "What is the primary mechanism of action of",
+      "q": "What is the primary mechanism of action of GLP-1 receptor agonists?",
+      "a": "Stimulate glucose-dependent insulin release and delay gastric emptying"
+    },
+    {
+      "points": 400,
+      "desc": "Four-gland Parathyroid Hyperplasia",
+      "q": "A patient with primary hyperparathyroidism undergoes a sestamibi scan which is negative. What is the likely cause?",
+      "a": "Four-gland Parathyroid Hyperplasia"
+    },
+    {
+      "points": 400,
+      "desc": "Graves' disease",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thyroid_scintigraphy.jpg",
+      "q": "This thyroid scintigraphy shows diffuse, intense uptake throughout both lobes. Diagnosis?",
+      "a": "Graves' disease"
+    },
+    {
+      "points": 400,
+      "desc": "PROP1",
+      "q": "Which transcription factor is essential for the embryological development of the anterior pituitary and the expression of PIT1?",
+      "a": "PROP1"
+    },
+    {
+      "points": 400,
+      "desc": "WDHA Syndrome",
+      "q": "Labs in a patient with a known VIPoma show severe hypokalemia and achlorhydria. Name the syndrome.",
+      "a": "WDHA Syndrome (Watery Diarrhea, Hypokalemia, Achlorhydria)"
+    },
+    {
+      "points": 400,
+      "desc": "Seminoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Seminoma_high_mag.jpg",
+      "q": "This histology shows cells with a 'fried egg' appearance in a testicular mass. What is the diagnosis?",
+      "a": "Seminoma"
+    },
+    {
+      "points": 600,
+      "desc": "Glucokinase",
+      "q": "Maturity-Onset Diabetes of the Young (MODY) type 2 is caused by a heterozygous mutation in which specific enzyme gene?",
+      "a": "Glucokinase (GCK) gene"
+    },
+    {
+      "points": 600,
+      "desc": "MODY Type 3",
+      "q": "Evaluation of a patient with treatment-resistant symptomatic diabetes shows a mutation in HNF1A. Diagnosis?",
+      "a": "MODY Type 3"
+    },
+    {
+      "points": 600,
+      "desc": "Langerhans Cell Histiocytosis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Birbeck_granules.jpg",
+      "q": "This electron microscopy of a rare endocrine lesion shows Birbeck (tennis racket) granules. Diagnosis?",
+      "a": "Langerhans Cell Histiocytosis"
+    },
+    {
+      "points": 600,
+      "desc": "What does the Wolfram Syndrome acronym DIDMOAD stand",
+      "q": "What does the Wolfram Syndrome acronym DIDMOAD stand for?",
+      "a": "Diabetes Insipidus, Diabetes Mellitus, Optic Atrophy, Deafness"
+    },
+    {
+      "points": 600,
+      "desc": "A Pituitary source of ACTH",
+      "q": "A Cushing's patient undergoes Inferior Petrosal Sinus Sampling. The Central:Peripheral ACTH ratio after CRH is 4.0. This confirms what?",
+      "a": "A Pituitary source of ACTH (Cushing's Disease)"
+    },
+    {
+      "points": 600,
+      "desc": "Zellballen",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pheochromocytoma_zellballen.jpg",
+      "q": "This histology of an adrenal tumor shows nests of cells surrounded by sustentacular cells. Name the pattern.",
+      "a": "Zellballen (Pheochromocytoma)"
+    },
+    {
+      "points": 600,
+      "desc": "What is the exact molecular defect in Liddle",
+      "q": "What is the exact molecular defect in Liddle Syndrome that results in low renin and low aldosterone hypertension?",
+      "a": "Gain-of-function mutation in the ENaC channel causing decreased degradation"
+    },
+    {
+      "points": 600,
+      "desc": "Glucocorticoid-Remediable Aldosteronism",
+      "q": "Serum labs in a 15-year-old with HTN and low K show low PRA but inappropriately normal Aldosterone. Chimeric gene crossover is found. Diagnosis?",
+      "a": "Glucocorticoid-Remediable Aldosteronism (GRA)"
+    },
+    {
+      "points": 600,
+      "desc": "Craniopharyngioma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Craniopharyngioma_CT.jpg",
+      "q": "This CT scan shows multiple calcified cysts in the suprasellar region of a child. Diagnosis?",
+      "a": "Craniopharyngioma"
+    },
+    {
+      "points": 600,
+      "desc": "McCune-Albright Syndrome",
+      "q": "Which syndrome is caused by a somatic activating mutation in the GNAS gene, presenting with café-au-lait spots and fibrous dysplasia?",
+      "a": "McCune-Albright Syndrome"
+    },
+    {
+      "points": 600,
+      "desc": "Gastrinoma",
+      "q": "A patient with refractory peptic ulcers undergoes a secretin stimulation test. Gastrin paradoxically rises from 800 to 3500 pg/mL. Diagnosis?",
+      "a": "Gastrinoma (Zollinger-Ellison Syndrome)"
+    },
+    {
+      "points": 600,
+      "desc": "Yolk Sac Tumor",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schiller-Duval_body.jpg",
+      "q": "This histology shows a 'Schiller-Duval body' in a germ cell tumor producing AFP. Diagnosis?",
+      "a": "Yolk Sac Tumor"
+    },
+    {
+      "points": 600,
+      "desc": "Mutation in the AIRE",
+      "q": "What is the underlying genetic defect in Autoimmune Polyendocrine Syndrome Type 1 (APS-1)?",
+      "a": "Mutation in the AIRE (Autoimmune Regulator) gene"
+    },
+    {
+      "points": 600,
+      "desc": "Gs-alpha subunit",
+      "q": "Which specific G-protein subunit is mutated in somatotroph adenomas in roughly 40% of acromegaly cases (the 'gsp' oncogene)?",
+      "a": "Gs-alpha subunit"
+    },
+    {
+      "points": 600,
+      "desc": "Sarcoidosis",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Subacute_granulomatous_thyroiditis.jpg",
+      "q": "Identify this biopsy showing non-caseating granulomas in a patient with hypercalcemia and normal PTH.",
+      "a": "Sarcoidosis (activating 1-alpha-hydroxylase)"
+    },
+    {
+      "points": 600,
+      "desc": "PRKAR1A mutation",
+      "q": "Which mutation in the regulatory subunit of PKA is responsible for Carney Complex?",
+      "a": "PRKAR1A mutation"
+    },
+    {
+      "points": 600,
+      "desc": "Succinate Dehydrogenase",
+      "q": "A patient has familial paraganglioma. Genetic testing reveals a mutation in which specific mitochondrial Krebs cycle enzyme?",
+      "a": "Succinate Dehydrogenase (SDH)"
+    },
+    {
+      "points": 600,
+      "desc": "Follicular Thyroid Carcinoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Follicular_thyroid_carcinoma_capsule.jpg",
+      "q": "This histology of the thyroid shows follicular-derived cells with capsular and vascular invasion.",
+      "a": "Follicular Thyroid Carcinoma"
+    },
+    {
+      "points": 600,
+      "desc": "Downregulation of the Sodium-Iodide Symporter",
+      "q": "What is the molecular mechanism of the Wolff-Chaikoff effect seen with high iodine load?",
+      "a": "Downregulation of the Sodium-Iodide Symporter (NIS)"
+    },
+    {
+      "points": 600,
+      "desc": "Interferon-gamma",
+      "q": "In a patient with Graves' disease, which specific cytokine is primarily responsible for stimulating orbital fibroblast proliferation?",
+      "a": "Interferon-gamma (IFN-γ)"
+    },
+    {
+      "points": 600,
+      "desc": "ACTH-dependent Cushing's",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Adrenal_scintigraphy.jpg",
+      "q": "This scan shows uptake in both adrenal glands in a patient with high ACTH. What is the diagnosis?",
+      "a": "ACTH-dependent Cushing's (Pituitary source)"
+    },
+    {
+      "points": 600,
+      "desc": "17-beta-hydroxysteroid dehydrogenase",
+      "q": "Which enzyme converts androstenedione to testosterone in the testes and is deficient in some ambiguous genitalia cases?",
+      "a": "17-beta-hydroxysteroid dehydrogenase (Type 3)"
+    },
+    {
+      "points": 600,
+      "desc": "Refetoff Syndrome",
+      "q": "A patient has high T3/T4 and inappropriately high TSH. MRI is normal. Mutation in TR-beta is found. Diagnosis?",
+      "a": "Refetoff Syndrome (Resistance to Thyroid Hormone)"
+    },
+    {
+      "points": 600,
+      "desc": "Fragile X Syndrome",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fragile_X_syndrome.jpg",
+      "q": "This specific facial phenotype includes a long face, large ears, and macro-orchidism. Name the syndrome.",
+      "a": "Fragile X Syndrome (FMR1 premutation linked to POI)"
+    },
+    {
+      "points": 600,
+      "desc": "Pendrin",
+      "q": "What specific ion exchanger is mutated in Pendred Syndrome, leading to deafness and goiter?",
+      "a": "Pendrin (SLC26A4)"
+    },
+    {
+      "points": 600,
+      "desc": "Abetalipoproteinemia",
+      "q": "Serum studies in a patient with severe fat malabsorption show 'spur cells' and a mutation in the MTP gene. Diagnosis?",
+      "a": "Abetalipoproteinemia"
+    },
+    {
+      "points": 600,
+      "desc": "Waterhouse-Friderichsen Syndrome",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Waterhouse-Friderichsen_syndrome.jpg",
+      "q": "This MRI of the abdomen shows a bilateral adrenal hemorrhage in a patient with DIC and septic shock.",
+      "a": "Waterhouse-Friderichsen Syndrome"
+    },
+    {
+      "points": 600,
+      "desc": "MCT8",
+      "q": "What specific thyroid hormone transporter is mutated in the X-linked Allan-Herndon-Dudley syndrome?",
+      "a": "MCT8 (Monocarboxylate Transporter 8)"
+    },
+    {
+      "points": 600,
+      "desc": "Receptor Tyrosine Kinase",
+      "q": "A patient with MEN 2B presents with mucosal neuromas. What type of receptor is encoded by the mutated RET gene?",
+      "a": "Receptor Tyrosine Kinase"
+    },
+    {
+      "points": 600,
+      "desc": "CD1a",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Birbeck_granules_high_mag.jpg",
+      "q": "This electron microscopy shows Birbeck granules. Which CD marker is classic for these cells?",
+      "a": "CD1a (Langerhans Cell Histiocytosis)"
+    },
+    {
+      "points": 600,
+      "desc": "FGF23",
+      "q": "Which specific phosphatonin is overproduced in X-linked Hypophosphatemic Rickets due to a PHEX mutation?",
+      "a": "FGF23"
+    },
+    {
+      "points": 600,
+      "desc": "Glutamic Acid Decarboxylase",
+      "q": "A patient with Stiff-Person Syndrome and Type 1 Diabetes has autoantibodies against which enzyme?",
+      "a": "Glutamic Acid Decarboxylase (GAD65)"
+    },
+    {
+      "points": 600,
+      "desc": "Intracranial Pressure",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Empty_sella_syndrome_mri.jpg",
+      "q": "This MRI showing an empty sella turcica is typically caused by a chronic increase in what pressure?",
+      "a": "Intracranial Pressure (Idiopathic Intracranial Hypertension)"
+    },
+    {
+      "points": 600,
+      "desc": "POEMS Syndrome",
+      "q": "Which syndrome features Polyneuropathy, Organomegaly, Endocrinopathy, M-protein, and Skin changes?",
+      "a": "POEMS Syndrome"
+    },
+    {
+      "points": 600,
+      "desc": "Autosomal Recessive",
+      "q": "A patient with APS-1 presents with chronic mucocutaneous candidiasis. What is the inheritance pattern?",
+      "a": "Autosomal Recessive"
+    },
+    {
+      "points": 600,
+      "desc": "Hypophosphatasia",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beaten_copper_skull.jpg",
+      "q": "Identify this bone sign in a patient with rickets-like symptoms but extremely low Alkaline Phosphatase.",
+      "a": "Hypophosphatasia (Beaten copper skull)"
+    },
+    {
+      "points": 600,
+      "desc": "What is the molecular mechanism of Metformin's action",
+      "q": "What is the molecular mechanism of Metformin's action on mitochondrial Complex I?",
+      "a": "Inhibition of Complex I resulting in increased AMP:ATP ratio and AMPK activation"
+    },
+    {
+      "points": 600,
+      "desc": "Ectopic",
+      "q": "A Cushing's patient has an IPS:Peripheral ACTH ratio of 1.2. What is the source of the ACTH?",
+      "a": "Ectopic (Extrapituitary)"
+    },
+    {
+      "points": 600,
+      "desc": "Calcitonin",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Medullary_thyroid_carcinoma_histopathology.jpg",
+      "q": "This histology of a thyroid nodule shows amyloid. amyloid in this tumor is composed of which protein?",
+      "a": "Calcitonin (Medullary Thyroid Carcinoma)"
+    },
+    {
+      "points": 600,
+      "desc": "HNF1A",
+      "q": "Which gene mutation is responsible for Maturity-Onset Diabetes of the Young (MODY) type 3?",
+      "a": "HNF1A"
+    },
+    {
+      "points": 600,
+      "desc": "X-linked Adrenoleukodystrophy",
+      "q": "A patient has a mutation in the ABCD1 gene causing accumulation of very long-chain fatty acids. Diagnosis?",
+      "a": "X-linked Adrenoleukodystrophy"
+    },
+    {
+      "points": 600,
+      "desc": "Sezary Cell",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sezary_cell_2.jpg",
+      "q": "Identify this specific cell with indented, 'cerebriform' nuclei found in a rare T-cell lymphoma involving the skin.",
+      "a": "Sezary Cell (Mycosis Fungoides)"
+    },
+    {
+      "points": 600,
+      "desc": "GALT",
+      "q": "What specific enzyme is deficient in Classic Galactosemia causing early infantile cataracts?",
+      "a": "GALT (Galactose-1-phosphate uridyltransferase)"
+    },
+    {
+      "points": 600,
+      "desc": "HLA-DR3 and HLA-DR4",
+      "q": "A patient with APS-2 has Addison's and Type 1 Diabetes. Which HLA haplotypes are most strongly associated?",
+      "a": "HLA-DR3 and HLA-DR4"
+    },
+    {
+      "points": 600,
+      "desc": "Hypothalamic-Pituitary",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosenthal_fibers.jpg",
+      "q": "Identify this histology showing Rosenthal fibers. Which endocrine axis is most commonly affected by this tumor?",
+      "a": "Hypothalamic-Pituitary (causing DI or growth failure)"
+    },
+    {
+      "points": 600,
+      "desc": "Activating mutation in PTH1R",
+      "q": "Which mutation causes Jansen Metaphyseal Chondrodysplasia resulting in severe hypercalcemia?",
+      "a": "Activating mutation in PTH1R"
+    },
+    {
+      "points": 600,
+      "desc": "Ectopic",
+      "q": "A Cushing's patient has a high-dose dexamethasone test with zero suppression. What is the ACTH source?",
+      "a": "Ectopic (e.g., Small Cell Lung Cancer)"
+    },
+    {
+      "points": 600,
+      "desc": "Rathke's Pouch",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Craniopharyngioma_CT.jpg",
+      "q": "This CT scan of the brain shows a calcified mass in a child with growth failure. What is the embryological origin?",
+      "a": "Rathke's Pouch (Craniopharyngioma)"
+    },
+    {
+      "points": 600,
+      "desc": "Autosomal Dominant",
+      "q": "What is the genetic inheritance pattern of MEN 2A and 2B?",
+      "a": "Autosomal Dominant"
+    },
+    {
+      "points": 600,
+      "desc": "Medical management",
+      "q": "A patient with hyperaldosteronism has an adrenal vein sampling R:L ratio of 1:1. Management?",
+      "a": "Medical management (Mineralocorticoid antagonists)"
+    },
+    {
+      "points": 600,
+      "desc": "Burkitt Lymphoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Burkitt_lymphoma_histology.jpg",
+      "q": "Identify this histology showing a 'Starry Sky' pattern. It can present as a rapidly enlarging thyroid mass.",
+      "a": "Burkitt Lymphoma"
+    },
+    {
+      "points": 600,
+      "desc": "Donohue Syndrome",
+      "q": "Which insulin receptor mutation causes extreme insulin resistance and 'elfin' facies in newborns?",
+      "a": "Donohue Syndrome (Leprechaunism)"
+    },
+    {
+      "points": 600,
+      "desc": "Pseudopseudohypoparathyroidism",
+      "q": "What is the term for a patient who inherits a mutated GNAS gene from their father and has AHO phenotype but normal Ca/PO4?",
+      "a": "Pseudopseudohypoparathyroidism"
+    },
+    {
+      "points": 600,
+      "desc": "MEN 1",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pancreatic_NET.jpg",
+      "q": "This CT of the pancreas shows a neuroendocrine tumor. Which MEN syndrome must be ruled out?",
+      "a": "MEN 1"
+    },
+    {
+      "points": 600,
+      "desc": "Type 2 Deiodinase",
+      "q": "Which specific deiodinase enzyme is responsible for local conversion of T4 to T3 in the CNS and pituitary?",
+      "a": "Type 2 Deiodinase (D2)"
+    },
+    {
+      "points": 600,
+      "desc": "Candidiasis, Hypoparathyroidism, Addison's disease",
+      "q": "A patient has a mutation in the AIRE gene. What is the clinical triad of APS-1?",
+      "a": "Candidiasis, Hypoparathyroidism, Addison's disease"
+    },
+    {
+      "points": 600,
+      "desc": "Capsular or Vascular invasion",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Follicular_thyroid_carcinoma_capsule.jpg",
+      "q": "Identify this histology of a follicular lesion. What specific finding is required to diagnose malignancy over adenoma?",
+      "a": "Capsular or Vascular invasion"
+    },
+    {
+      "points": 600,
+      "desc": "Gs-protein -> Adenylyl Cyclase -> cAMP -> PKA",
+      "q": "What is the precise intracellular signaling pathway activated by the Glucagon receptor?",
+      "a": "Gs-protein -> Adenylyl Cyclase -> cAMP -> PKA"
+    },
+    {
+      "points": 600,
+      "desc": "Somatostatin",
+      "q": "Which hormone is the primary inhibitor of both insulin and glucagon secretion from the pancreas?",
+      "a": "Somatostatin"
+    },
+    {
+      "points": 600,
+      "desc": "Parathyroid Adenoma",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sestamibi_scan.png",
+      "q": "This scan shows uptake at the lower left pole. What is the most common histological diagnosis?",
+      "a": "Parathyroid Adenoma"
+    }
+  ]
+}
