@@ -1108,7 +1108,7 @@ def lammahli():
             {"role": "user",   "content": user_prompt}
         ],
         "temperature": 0.75,
-        "max_tokens": 200,
+        "max_tokens": 3000,
     }).encode("utf-8")
 
     MAX_RETRIES = 3
