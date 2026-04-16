@@ -13,9 +13,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg",
       "q": "A 55-year-old diabetic male presents with a painless ulcer on the plantar surface of his foot. He lacks protective sensation. What is the primary cause?",
-      "a": "Diabetic Peripheral Neuropathy",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg"
+      "a": "Diabetic Peripheral Neuropathy"
     },
     {
       "points": 200,
@@ -29,9 +29,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg",
       "q": "A 35-year-old female presents with a firm, non-tender, diffusely enlarged neck mass. Labs show high TPO antibodies and high TSH. Diagnosis?",
-      "a": "Hashimoto's Thyroiditis",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg"
+      "a": "Hashimoto's Thyroiditis"
     },
     {
       "points": 200,
@@ -45,9 +45,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg",
       "q": "A 32-year-old female with Graves' disease presents with a staring gaze and double vision. Exam shows scleral show above the iris. What is this sign?",
-      "a": "Exophthalmos (Proptosis)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg"
+      "a": "Exophthalmos (Proptosis)"
     },
     {
       "points": 200,
@@ -61,9 +61,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg",
       "q": "A 30-year-old female presents with central obesity, proximal muscle weakness, and purple abdominal marks. 24-hr urine free cortisol is highly elevated. Diagnosis?",
-      "a": "Cushing's Syndrome",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg"
+      "a": "Cushing's Syndrome"
     },
     {
       "points": 200,
@@ -77,9 +77,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg",
       "q": "A 15-year-old obese female presents with thickened, dark, velvety plaques on her posterior neck. Fasting glucose is 110 mg/dL. What is this skin finding?",
-      "a": "Acanthosis Nigricans",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg"
+      "a": "Acanthosis Nigricans"
     },
     {
       "points": 200,
@@ -93,9 +93,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg",
       "q": "A 50-year-old male with an LDL of 250 mg/dL presents with yellowish, raised plaques on the medial aspects of his upper eyelids. What are these lesions?",
-      "a": "Xanthelasma",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg"
+      "a": "Xanthelasma"
     },
     {
       "points": 200,
@@ -109,9 +109,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg",
       "q": "A patient with hyperthyroidism presents with raised, violaceous plaques on the shins. What is this specific dermatological finding called?",
-      "a": "Pretibial myxedema",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg"
+      "a": "Pretibial myxedema"
     },
     {
       "points": 200,
@@ -125,9 +125,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg",
       "q": "A blood pressure cuff is inflated above systolic pressure for 3 minutes, causing carpopedal spasm. What is the name of this sign?",
-      "a": "Trousseau's sign",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg"
+      "a": "Trousseau's sign"
     },
     {
       "points": 200,
@@ -141,9 +141,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg",
       "q": "Enlarged male breast tissue due to a decreased testosterone-to-estrogen ratio is known as what condition?",
-      "a": "Gynecomastia",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg"
+      "a": "Gynecomastia"
     },
     {
       "points": 200,
@@ -157,9 +157,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png",
       "q": "A fundus exam shows microaneurysms and dot-blot hemorrhages in a diabetic patient. What is the diagnosis?",
-      "a": "Diabetic Retinopathy",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png"
+      "a": "Diabetic Retinopathy"
     },
     {
       "points": 200,
@@ -173,9 +173,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg",
       "q": "What is the most important daily preventative measure for this specific complication?",
-      "a": "Daily foot inspection",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg"
+      "a": "Daily foot inspection"
     },
     {
       "points": 200,
@@ -189,9 +189,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg",
       "q": "What is the most common endemic cause of this clinical finding worldwide?",
-      "a": "Iodine deficiency",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg"
+      "a": "Iodine deficiency"
     },
     {
       "points": 200,
@@ -205,9 +205,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg",
       "q": "Which specific autoantibody directly causes this orbital finding?",
-      "a": "TSH receptor stimulating antibody",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg"
+      "a": "TSH receptor stimulating antibody"
     },
     {
       "points": 200,
@@ -221,9 +221,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg",
       "q": "This physical sign is caused by the weakening and breakdown of what specific dermal protein?",
-      "a": "Collagen",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg"
+      "a": "Collagen"
     },
     {
       "points": 200,
@@ -237,9 +237,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg",
       "q": "This skin finding is a strong clinical marker for what underlying metabolic state?",
-      "a": "Insulin Resistance",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg"
+      "a": "Insulin Resistance"
     },
     {
       "points": 200,
@@ -253,9 +253,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg",
       "q": "These raised plaques are composed of macrophages heavily laden with what lipid?",
-      "a": "Cholesterol",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg"
+      "a": "Cholesterol"
     },
     {
       "points": 200,
@@ -269,9 +269,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg",
       "q": "What specific electrolyte abnormality is directly demonstrated by this clinical sign?",
-      "a": "Hypocalcemia",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg"
+      "a": "Hypocalcemia"
     },
     {
       "points": 200,
@@ -285,9 +285,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg",
       "q": "Which chronic liver disease most commonly causes this specific endocrine finding in males?",
-      "a": "Liver Cirrhosis",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg"
+      "a": "Liver Cirrhosis"
     },
     {
       "points": 200,
@@ -301,9 +301,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png",
       "q": "What is the leading cause of this specific microvascular eye complication?",
-      "a": "Chronic hyperglycemia",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png"
+      "a": "Chronic hyperglycemia"
     },
     {
       "points": 200,
@@ -317,9 +317,9 @@
     },
     {
       "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg",
       "q": "What substance deposits in the dermis to cause this specific finding in Graves' disease?",
-      "a": "Glycosaminoglycans",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg"
+      "a": "Glycosaminoglycans"
     },
     {
       "points": 400,
@@ -333,9 +333,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg",
       "q": "In addition to neuropathy, what major vascular complication profoundly impairs the healing of this ulcer?",
-      "a": "Peripheral Arterial Disease (Micro/Macroangiopathy)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg"
+      "a": "Peripheral Arterial Disease (Micro/Macroangiopathy)"
     },
     {
       "points": 400,
@@ -349,9 +349,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg",
       "q": "If this patient presented with a bruit over the gland and tachycardia, what would be the most likely diagnosis?",
-      "a": "Graves' disease",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg"
+      "a": "Graves' disease"
     },
     {
       "points": 400,
@@ -365,9 +365,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg",
       "q": "What medication is generally contraindicated in this specific condition as it can severely worsen the eye findings?",
-      "a": "Radioactive Iodine",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg"
+      "a": "Radioactive Iodine"
     },
     {
       "points": 400,
@@ -381,9 +381,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg",
       "q": "What is the primary medical treatment for the endogenous pituitary cause of this finding?",
-      "a": "Transsphenoidal surgical resection",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg"
+      "a": "Transsphenoidal surgical resection"
     },
     {
       "points": 400,
@@ -397,9 +397,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg",
       "q": "Aside from diabetes, the sudden onset of these lesions in an elderly patient is a sign of what?",
-      "a": "Gastrointestinal malignancy (Gastric adenocarcinoma)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg"
+      "a": "Gastrointestinal malignancy (Gastric adenocarcinoma)"
     },
     {
       "points": 400,
@@ -413,9 +413,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg",
       "q": "If found in a 40-year-old female with elevated Alkaline Phosphatase and a positive AMA, what is the underlying disease?",
-      "a": "Primary Biliary Cholangitis (PBC)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg"
+      "a": "Primary Biliary Cholangitis (PBC)"
     },
     {
       "points": 400,
@@ -429,9 +429,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg",
       "q": "What is the first-line topical treatment for these specific skin plaques?",
-      "a": "High-potency topical corticosteroids",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg"
+      "a": "High-potency topical corticosteroids"
     },
     {
       "points": 400,
@@ -445,9 +445,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg",
       "q": "A patient post-thyroidectomy exhibits this. What IV medication must be given immediately?",
-      "a": "Calcium Gluconate",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg"
+      "a": "Calcium Gluconate"
     },
     {
       "points": 400,
@@ -461,9 +461,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg",
       "q": "What potassium-sparing diuretic notoriously causes this as an adverse effect?",
-      "a": "Spironolactone",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg"
+      "a": "Spironolactone"
     },
     {
       "points": 400,
@@ -477,9 +477,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png",
       "q": "The presence of neovascularization categorizes this into what advanced stage?",
-      "a": "Proliferative Diabetic Retinopathy (PDR)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png"
+      "a": "Proliferative Diabetic Retinopathy (PDR)"
     },
     {
       "points": 400,
@@ -493,9 +493,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg",
       "q": "What specific monofilament test is used to screen for the loss of protective sensation here?",
-      "a": "10-gram Semmes-Weinstein monofilament",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg"
+      "a": "10-gram Semmes-Weinstein monofilament"
     },
     {
       "points": 400,
@@ -509,9 +509,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg",
       "q": "In a patient with zero radioactive iodine uptake, a tender gland, and a high ESR, what is the diagnosis?",
-      "a": "Subacute (De Quervain) Thyroiditis",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg"
+      "a": "Subacute (De Quervain) Thyroiditis"
     },
     {
       "points": 400,
@@ -525,9 +525,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg",
       "q": "This condition is due to lymphocytic infiltration and the deposition of what?",
-      "a": "Glycosaminoglycans (Hyaluronic acid)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg"
+      "a": "Glycosaminoglycans (Hyaluronic acid)"
     },
     {
       "points": 400,
@@ -541,9 +541,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg",
       "q": "This physical sign occurs because cortisol directly inhibits the synthesis of what?",
-      "a": "Collagen",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg"
+      "a": "Collagen"
     },
     {
       "points": 400,
@@ -557,9 +557,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg",
       "q": "In a woman with oligo-ovulation and hirsutism, this skin finding points to what syndrome?",
-      "a": "Polycystic Ovary Syndrome (PCOS)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg"
+      "a": "Polycystic Ovary Syndrome (PCOS)"
     },
     {
       "points": 400,
@@ -573,9 +573,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg",
       "q": "What class of medications is the definitive first-line therapy to prevent cardiovascular events in this patient?",
-      "a": "Statins (HMG-CoA reductase inhibitors)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg"
+      "a": "Statins (HMG-CoA reductase inhibitors)"
     },
     {
       "points": 400,
@@ -589,9 +589,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg",
       "q": "Despite the name 'myxedema', is this patient typically hyperthyroid or hypothyroid?",
-      "a": "Hyperthyroid (Graves' disease)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg"
+      "a": "Hyperthyroid (Graves' disease)"
     },
     {
       "points": 400,
@@ -605,9 +605,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg",
       "q": "What other sign involving the facial nerve is tested alongside this?",
-      "a": "Chvostek's sign",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg"
+      "a": "Chvostek's sign"
     },
     {
       "points": 400,
@@ -621,9 +621,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg",
       "q": "Which H2-receptor antagonist notoriously causes this side effect?",
-      "a": "Cimetidine",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg"
+      "a": "Cimetidine"
     },
     {
       "points": 400,
@@ -637,9 +637,9 @@
     },
     {
       "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png",
       "q": "What is the primary class of intravitreal injections used to treat the proliferative stage?",
-      "a": "Anti-VEGF agents",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png"
+      "a": "Anti-VEGF agents"
     },
     {
       "points": 600,
@@ -653,9 +653,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg",
       "q": "In the pathogenesis of this ulcer, advanced glycation end-products (AGEs) cross-link what critical extracellular matrix protein?",
-      "a": "Collagen",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg"
+      "a": "Collagen"
     },
     {
       "points": 600,
@@ -669,9 +669,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg",
       "q": "If this is caused by a TSH-secreting pituitary adenoma, what is the expected TRH level?",
-      "a": "Low (suppressed by high T3/T4)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg"
+      "a": "Low (suppressed by high T3/T4)"
     },
     {
       "points": 600,
@@ -685,9 +685,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg",
       "q": "What surgical procedure is considered the last resort for severe, compressive optic neuropathy in this condition?",
-      "a": "Orbital decompression surgery",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg"
+      "a": "Orbital decompression surgery"
     },
     {
       "points": 600,
@@ -701,9 +701,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg",
       "q": "If this patient's high-dose dexamethasone suppression test showed >50% suppression, what is the exact site of pathology?",
-      "a": "Anterior Pituitary",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg"
+      "a": "Anterior Pituitary"
     },
     {
       "points": 600,
@@ -717,9 +717,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg",
       "q": "At a molecular level, extreme hyperinsulinemia binds to what closely related receptor to cause this keratinocyte proliferation?",
-      "a": "IGF-1 Receptor",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg"
+      "a": "IGF-1 Receptor"
     },
     {
       "points": 600,
@@ -733,9 +733,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg",
       "q": "The accumulation of this lipid specifically inside the macrophages creates what histological feature?",
-      "a": "Foam cells",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg"
+      "a": "Foam cells"
     },
     {
       "points": 600,
@@ -749,9 +749,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg",
       "q": "The infiltrating lymphocytes in this lesion primarily secrete what cytokine that stimulates the fibroblasts?",
-      "a": "Interferon-gamma (IFN-γ) or TNF-alpha",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg"
+      "a": "Interferon-gamma (IFN-γ) or TNF-alpha"
     },
     {
       "points": 600,
@@ -765,9 +765,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg",
       "q": "Severe cases of this electrolyte derangement can lead to prolongation of which interval on an ECG?",
-      "a": "QT interval",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg"
+      "a": "QT interval"
     },
     {
       "points": 600,
@@ -781,9 +781,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg",
       "q": "This finding can be a paraneoplastic syndrome of a testicular tumor secreting what hormone?",
-      "a": "hCG (Human Chorionic Gonadotropin)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg"
+      "a": "hCG (Human Chorionic Gonadotropin)"
     },
     {
       "points": 600,
@@ -797,9 +797,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png",
       "q": "Pathologically, the earliest finding in this microvascular disease is the loss of what specific supporting cells of the capillaries?",
-      "a": "Pericytes",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png"
+      "a": "Pericytes"
     },
     {
       "points": 600,
@@ -813,9 +813,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg",
       "q": "If this ulcer probes to the bone, what imaging modality is the gold standard to diagnose osteomyelitis?",
-      "a": "MRI of the foot",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350159/Diabetic_Foot_Ulcer.jpg"
+      "a": "MRI of the foot"
     },
     {
       "points": 600,
@@ -829,9 +829,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg",
       "q": "In an endemic goiter, the gland hypertrophies primarily due to the lack of what essential trace element?",
-      "a": "Iodine",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350178/Goiter.jpg"
+      "a": "Iodine"
     },
     {
       "points": 600,
@@ -845,9 +845,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg",
       "q": "Does definitive treatment of the thyroid gland (e.g., thyroidectomy) predictably cure this specific ocular manifestation?",
-      "a": "No (it runs an independent autoimmune course)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350188/Proptosis_and_lid_retraction_from_Graves_27_Disease.jpg"
+      "a": "No (it runs an independent autoimmune course)"
     },
     {
       "points": 600,
@@ -861,9 +861,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg",
       "q": "This finding, along with osteoporosis and hyperglycemia, characterizes what syndrome?",
-      "a": "Cushing's syndrome",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350157/CushingsBody.jpg"
+      "a": "Cushing's syndrome"
     },
     {
       "points": 600,
@@ -877,9 +877,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg",
       "q": "This dermatosis is a major diagnostic criterion for which severe insulin resistance syndrome presenting with hyperandrogenism?",
-      "a": "HAIR-AN syndrome",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350155/Acanthosis_nigricans.jpg"
+      "a": "HAIR-AN syndrome"
     },
     {
       "points": 600,
@@ -893,9 +893,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg",
       "q": "These lesions are composed of intracellular cholesterol. Which apolipoprotein directs LDL to peripheral tissues?",
-      "a": "ApoB-100",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350203/Xanthelasma.jpg"
+      "a": "ApoB-100"
     },
     {
       "points": 600,
@@ -909,9 +909,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg",
       "q": "What term is used to describe the triad of Graves' hyperthyroidism, exophthalmos, and this specific skin lesion?",
-      "a": "Graves' dermopathy",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350185/Myxedema.jpg"
+      "a": "Graves' dermopathy"
     },
     {
       "points": 600,
@@ -925,9 +925,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg",
       "q": "What concurrent electrolyte abnormality can make this hypocalcemia refractory to calcium replacement?",
-      "a": "Hypomagnesemia",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350200/Trousseau_27s_Sign_of_Latent_Tetany.jpg"
+      "a": "Hypomagnesemia"
     },
     {
       "points": 600,
@@ -941,9 +941,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg",
       "q": "What phase of male puberty is accompanied by a transient, physiological form of this finding?",
-      "a": "Mid-puberty (Tanner stage 3-4)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350183/Gynecomastia_001.jpg"
+      "a": "Mid-puberty (Tanner stage 3-4)"
     },
     {
       "points": 600,
@@ -957,9 +957,9 @@
     },
     {
       "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png",
       "q": "What is the most common cause of vision loss in the non-proliferative stage of this disease?",
-      "a": "Diabetic Macular Edema (DME)",
-      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776350161/Diabetic_Retinopathy_FA.png"
+      "a": "Diabetic Macular Edema (DME)"
     }
   ]
 }
