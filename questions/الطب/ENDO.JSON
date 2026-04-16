@@ -1,5 +1,5 @@
 {
-  "category": "(Diabetes & Endocrinology)",
+  "category": "Diabetes & Endocrinology",
   "questions": [
     { "points": 200, "q": "What is the threshold for diagnosing diabetes mellitus using a fasting plasma glucose test?", "a": "≥ 126 mg/dL (7.0 mmol/L)" },
     { "points": 200, "q": "What HbA1c percentage is diagnostic for Diabetes Mellitus?", "a": "≥ 6.5%" },
