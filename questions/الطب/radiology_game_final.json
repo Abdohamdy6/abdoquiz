@@ -1,1461 +1,1547 @@
 {
-  "category": "(Radiology Identify)",
+  "category": "(Radiology - Learning Radiology)",
   "questions": [
     {
       "points": 200,
-      "desc": "CT brain - subdural haematoma",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/sdh/sdh-13-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Subdural Haematoma (SDH) - bilateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419178/seen_game_radiology/iydvni7w85bkzgl0fubg.jpg",
+      "q": "39 year-old male with acute abdominal pain. What is the most likely diagnosis?",
+      "a": "Cecal volvulus"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/hand_boxer_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Boxer's metacarpal fracture - PA"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419180/seen_game_radiology/dhmhtfsxcfligdxwtsce.jpg",
+      "q": "51 year old with abdominal pain. What is the most likely diagnosis?",
+      "a": "Ureterocele"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/post_surg.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Cardiac surgery artifact"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419185/seen_game_radiology/utqjnqxnfubjslmg61pf.jpg",
+      "q": "41 year-old with congestive heart failure. What is the most likely diagnosis?",
+      "a": "Patent Ductus Arteriosus"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/pelvis_acetabular.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pelvis - Acetabular fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419190/seen_game_radiology/cp5474ubmxiu2ovzfwab.jpg",
+      "q": "38 year-old with blood dyscrasia. What is the most likely diagnosis?",
+      "a": "Thalassemia"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/elbow_radial_head_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Radial head fracture - Fat pads - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419199/seen_game_radiology/huuegx3yft6snblpks1x.jpg",
+      "q": "63 year-old male with screening skull radiograph prior to MRI. What is the most likely diagnosis?",
+      "a": "Osteoporosis Circumscripta in Paget Disease"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/bifid_rib.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Bifid rib"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419201/seen_game_radiology/xikzs7xyhcs7k09h0eld.jpg",
+      "q": "38 year-old with recent history of rash and cough. What is the most likely diagnosis?",
+      "a": "Varicella Pneumonia"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/l-spine_fracture_l3a.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "L-spine - Insufficiency fractures - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419204/seen_game_radiology/p42hjm5nzo1oulagc2ph.jpg",
+      "q": "14 year-old female with left facial pain and edema. What is the most likely diagnosis?",
+      "a": "Lemierre Syndrome"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_lbo_diverticular_stricture.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Large bowel obstruction"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419209/seen_game_radiology/k7dwa6tmgg0vlup8q0ii.jpg",
+      "q": "37 year old with hemoptysis. What is the most likely diagnosis?",
+      "a": "Arteriovenous malformation"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/rad_fibrosis_tracheal_deviation.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Radiation fibrosis"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419218/seen_game_radiology/my3tlhb3pkqljoii3h7z.jpg",
+      "q": "61 year-old female with pain in the right side. What is the most likely diagnosis?",
+      "a": "Renal Cell Carcinoma"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/l-spine_fracture_l2a.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "L-spine - Unstable fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419221/seen_game_radiology/s81kk604rne2vyt4msij.jpg",
+      "q": "1 year-old with persistent cough. What is the most likely diagnosis?",
+      "a": "Croup"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/hip_pathological_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Hip - Pathological fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419227/seen_game_radiology/f8lsrnbiwh0kopfg8zrh.jpg",
+      "q": "10 year-old with pain in ankle. What is the most likely diagnosis?",
+      "a": "Salter-Harris Type III Fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_gallstones_1.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Calcified gallstones"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419230/seen_game_radiology/r2ryuidirldixx9elcdt.jpg",
+      "q": "49 year-old with a previous history of sarcoid who develops hemoptysis. What is the most likely diagnosis?",
+      "a": "Aspergilloma"
     },
     {
       "points": 200,
-      "desc": "CT brain - meningioma",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/meningioma/meningioma-09-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Meningioma - Post-contrast CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419234/seen_game_radiology/bes22ltmgifmoy3qcb4e.jpg",
+      "q": "18 year-old asthmatic with cough. What is the most likely diagnosis?",
+      "a": "Allergic Bronchopulmonary Aspergillosis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/ankle_trimaleolar_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ankle - Trimalleolar fracture - AP ankle"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419237/seen_game_radiology/uincytzrffycdv67a1hs.jpg",
+      "q": "36 year-old male smoker with shortness of breath. What is the most likely diagnosis?",
+      "a": "Eosinophilic granuloma"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/bhl.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Bilateral hilar enlargement - Sarcoidosis"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419242/seen_game_radiology/gp94btvo8jwkdzi9d2qm.jpg",
+      "q": "Premature newborn with respiratory distress. What is the most likely diagnosis?",
+      "a": "Congenital Cystic Adenomatoid Malformation"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/scalp_haematoma.jpg?mtime=20210304211326&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scalp haematoma"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419244/seen_game_radiology/pbui2rng9iuzeg6raqab.jpg",
+      "q": "58 year-old male with abdominal pain and constipation. What is the most likely diagnosis?",
+      "a": "Sigmoid volvulus"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/knee_tib_plat_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Knee - Tibial plateau fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419254/seen_game_radiology/u05tbpmstkdfa3atmgfd.jpg",
+      "q": "22 year-old with diplopia. What is the most likely diagnosis?",
+      "a": "Blowout fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/toes_dislocation_b1.jpg?mtime=20210304211358&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Foot - MTPJ dislocation - DP and Oblique"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419259/seen_game_radiology/viagiwb2hjamlrdrbut7.jpg",
+      "q": "14 year-old female with short stature and delayed puberty. What is the most likely diagnosis?",
+      "a": "Turner Syndrome"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/stern_wires.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Cardiac surgery artifact"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419264/seen_game_radiology/ex7ljidcrojkhofbxbtn.jpg",
+      "q": "1 month old with blue sclera. What is the most likely diagnosis?",
+      "a": "Osteogenesis Imperfecta"
     },
     {
       "points": 200,
-      "desc": "CT brain - extradural haemorrhage",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ctb_extra/ctb_edh-18-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - EDH with contracoup injury"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419270/seen_game_radiology/nvl68zujjieolqld31d7.jpg",
+      "q": "29 year-old male with hemoptysis. What is the most likely diagnosis?",
+      "a": "Septic Emboli"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/bone_mets.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Skull metastases"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419282/seen_game_radiology/aoehb9t1s3s9u6tudnnx.jpg",
+      "q": "71 year-old with sudden pain in arm. What is the most likely diagnosis?",
+      "a": "Pathologic Fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_pneumothorax_large.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Large pneumothorax"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419286/seen_game_radiology/odywfeu0fx57ygns9zsd.jpg",
+      "q": "41 year-old with hip pain following a motor vehicle collision. What is the most likely diagnosis?",
+      "a": "Anterior Hip Dislocation"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_aaa.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Aneurysm - calcified"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419289/seen_game_radiology/xlgndgvi3o8bmwdq9cc0.jpg",
+      "q": "6 year-old fell on outstretched hand. What is the most likely diagnosis?",
+      "a": "Monteggia Fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/ankle_dislocation_a1.jpg?mtime=20210304211356&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ankle - Dislocation - AP view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419294/seen_game_radiology/konatgel0ydxvhsib19v.jpg",
+      "q": "62 year-old male with foot pain. What is the most likely diagnosis?",
+      "a": "Necrotizing Fasciitis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/hilar.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Hilar mass and effusion"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419301/seen_game_radiology/gacdgolswgexkx5d0yqz.jpg",
+      "q": "10 year-old who fell on shoulder. What is the most likely diagnosis?",
+      "a": "Unicameral bone cyst"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/pace_two.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pacemaker with lung mass"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419309/seen_game_radiology/jltd7l1otfwc4c6velfx.jpg",
+      "q": "23 year-old female with retrosternal discomfort. What is the most likely diagnosis?",
+      "a": "Teratoma"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/hip_dislocation_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Hip joint dislocation - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419311/seen_game_radiology/obeer70keyndd5f0xeam.jpg",
+      "q": "34 year-old immunocompromised male. What is the most likely diagnosis?",
+      "a": "Pneumocystis Pneumonia"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/rad_fibrosis.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Radiation fibrosis"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419325/seen_game_radiology/smth1ph1i8akcumffkpo.jpg",
+      "q": "59 year-old female with vague upper abdominal pain. What is the most likely diagnosis?",
+      "a": "Porcelain Gallbladder"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/c-spine_facet_dislocation_2.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "C-spine - Facet dislocation - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419336/seen_game_radiology/fpqt28rexmin8b3ivfdu.jpg",
+      "q": "8 year old with shoulder pain after fall. What is the most likely diagnosis?",
+      "a": "Salter 1 Fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/pneumonectomy.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pneumonectomy"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419343/seen_game_radiology/qlxuiaxdig2vresptaoq.jpg",
+      "q": "37 year-old in motor vehicle accident. What is the most likely diagnosis?",
+      "a": "Posterior Hip Dislocation"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/mass.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Lung cancer - Mass"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419359/seen_game_radiology/u2gz97jozjims2illauh.jpg",
+      "q": "32 year-old with fever and night sweats. What is the most likely diagnosis?",
+      "a": "Hodgkin Disease"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/golden.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Right upper lobe collapse"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419362/seen_game_radiology/wcrhgml8ovua3wy08jaa.jpg",
+      "q": "15 year-old boy with knee pain. What is the most likely diagnosis?",
+      "a": "Osgood-Schlatter Disease"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/pcp.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "PCP and nipple ring"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419379/seen_game_radiology/pzblki8sw5wcstnfizmh.jpg",
+      "q": "23 year-old male with stabbing pain after being stabbed. What is the most likely diagnosis?",
+      "a": "Tension Pneumothorax"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adi.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pneumothorax on CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419385/seen_game_radiology/kbuavexozqd9coaeawfe.jpg",
+      "q": "32 year-old female jogger with foot pain. What is the most likely diagnosis?",
+      "a": "Stress fracture of the foot"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/pneumomediatinum.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pneumomediastinum"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419388/seen_game_radiology/h45t7gwjq86zsbcamxxl.jpg",
+      "q": "31 year old with painless, palpable mass in the neck. What is the most likely diagnosis?",
+      "a": "Second Branchial Cleft Cyst"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/tb_1.jpg?mtime=20210304211318&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Primary TB"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419398/seen_game_radiology/seo4h2bcubegboyqtinh.jpg",
+      "q": "29 year-old unable to close mouth. What is the most likely diagnosis?",
+      "a": "Dislocation of Mandible"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/pelvis_diastasis.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pelvis - Pelvic diastasis - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419425/seen_game_radiology/g2zogd0tpvbnt1hg2zfo.jpg",
+      "q": "12 year-old male with knee pain. What is the most likely diagnosis?",
+      "a": "Chondroblastoma"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/abdomen_xray_volvulus.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Sigmoid volvulus - 'coffee bean' sign"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419427/seen_game_radiology/h2ugthz4l8m5pyuugghf.jpg",
+      "q": "37 year-old male with anemia and heme positive stool. What is the most likely diagnosis?",
+      "a": "Meckel's Diverticulum"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adb.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Tension pneumothorax"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419451/seen_game_radiology/buuhxkbczl0dyomn0vq6.jpg",
+      "q": "21 year-old with lump near knee. What is the most likely diagnosis?",
+      "a": "Osteochondroma"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/coarct_1.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Coarctation of the aorta"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419468/seen_game_radiology/ahep3bcm5efokokmmrqa.jpg",
+      "q": "14 year-old male with ankle pain after fall. What is the most likely diagnosis?",
+      "a": "Triplane Fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/right_aorta.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Right-sided aortic arch"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419470/seen_game_radiology/yf4pbju5a0ubaanwtz31.jpg",
+      "q": "28 year old in motor vehicle collision. What is the most likely diagnosis?",
+      "a": "Extension teardrop fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/pace_one.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pacemaker hiding mass"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419484/seen_game_radiology/jlnuszpduake9qagrgfp.jpg",
+      "q": "10 year-old with pain in ankle after fall. What is the most likely diagnosis?",
+      "a": "Salter-Harris IV fracture"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/knee_tib_spine.jpg?mtime=20210304211358&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Avulsion fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419486/seen_game_radiology/xqjhjxjwklqce1qiaxpm.jpg",
+      "q": "4 year-old with bowlegs. What is the most likely diagnosis?",
+      "a": "Blount Disease"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/ankle_weber_a_a3.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ankle - Malleolus fracture - Weber A - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419493/seen_game_radiology/g8qks0ap2huadel7cnnx.jpg",
+      "q": "47 year-old jumped from window. What is the most likely diagnosis?",
+      "a": "Burst Fracture"
     },
     {
       "points": 200,
-      "desc": "CT brain - subarachnoid haemorrhage",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ctb_sah/ctb_sah-15-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Subarachnoid haemorrhage (SAH)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419498/seen_game_radiology/ojge66zjhkwfu5yo4rtd.jpg",
+      "q": "48 year-old with injury 6 months earlier. What is the most likely diagnosis?",
+      "a": "Avascular Necrosis of Talus"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/gastrostomy_tube.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Gastrostomy tube"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419512/seen_game_radiology/rv1xrojpexuej5ldgtjg.jpg",
+      "q": "41 year-old female with abdominal fullness. What is the most likely diagnosis?",
+      "a": "Uterine Fibroids"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/lung_ca_mets.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Metastases (from lung to lung)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419550/seen_game_radiology/me4fulfdmotxcimanq4d.jpg",
+      "q": "18 month-old with limp. What is the most likely diagnosis?",
+      "a": "Rickets"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/vol_loss_mass_phrenic_palsy.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Phrenic nerve palsy"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419552/seen_game_radiology/kvohb03rtestwszeonf1.jpg",
+      "q": "34 year old with cough, fever and chest pain. What is the most likely diagnosis?",
+      "a": "Empyema"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/atypical_1.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Lobar pneumonia - Fungal infection"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419557/seen_game_radiology/asxyyvkpefgu0dyypla3.jpg",
+      "q": "67 year old with cough. What is the most likely diagnosis?",
+      "a": "Lung abscess"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/rib_fractures_haemothorax.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Rib fracture with haemothorax - PA chest"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419563/seen_game_radiology/gi6xae3zkyqrueateeff.jpg",
+      "q": "28 year-old with history of recurrent pulmonary infections and diabetes. What is the most likely diagnosis?",
+      "a": "Cystic Fibrosis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_mesenteric.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Calcified mesenteric lymph nodes"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419582/seen_game_radiology/l4nwtabwfemfjjahsgxw.jpg",
+      "q": "61 year-old with increasing shortness of breath. What is the most likely diagnosis?",
+      "a": "Mitral Stenosis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/t-spine_wedge_2.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "T-spine - Compression fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419589/seen_game_radiology/rxpjyuzvhwphhzs4otay.jpg",
+      "q": "62 year-old with fever and cough. What is the most likely diagnosis?",
+      "a": "Miliary Tuberculosis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/cxr_free_gas_post_colonoscopy.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Perforation - Erect Chest X-ray"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419595/seen_game_radiology/pgc6vczz9bglwuf5tmhm.jpg",
+      "q": "65 year-old with elbow pain. What is the most likely diagnosis?",
+      "a": "Gout"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/wrist_triquetral_a1.jpg?mtime=20210304211401&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Triquetrum fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419603/seen_game_radiology/jswebshirkcjqygkox3w.jpg",
+      "q": "16 month-old with wheezing. What is the most likely diagnosis?",
+      "a": "Aspirated foreign body"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/ankle_pilon_a2.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ankle - 'Pilon' fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419605/seen_game_radiology/mh7lg3zhl8xyliwfsc2k.jpg",
+      "q": "4 week old premature infant. What is the most likely diagnosis?",
+      "a": "Bronchopulmonary dysplasia"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/vol_loss_mass_phrenic_palsy_ct.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Left upper lobe collapse CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419609/seen_game_radiology/l5nkcxaooxzjkgzhxgcs.jpg",
+      "q": "71 year-old with dysphagia. What is the most likely diagnosis?",
+      "a": "Achalasia"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/lul_collapse_mass.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Left upper lobe collapse"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419612/seen_game_radiology/xesibst0dfad6bvzu7nx.jpg",
+      "q": "26 year-old with fever, shortness of breath. What is the most likely diagnosis?",
+      "a": "Acute Chest Syndrome"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/hip_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Neck of femur - Subcapital fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419614/seen_game_radiology/gpwnrptee0stlmuas9k1.jpg",
+      "q": "43 year-old in a previous swimming pool accident. What is the most likely diagnosis?",
+      "a": "Heterotopic ossification"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/lacunar_infarcts.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Lacunar infarcts"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419625/seen_game_radiology/puoop3z8rvkkrry1vkrt.jpg",
+      "q": "73 year-old with left arm pain. What is the most likely diagnosis?",
+      "a": "Pancoast Tumor"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/tibia_fib_fracture_a1.jpg?mtime=20210304211358&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Tibia/fibula fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419627/seen_game_radiology/rukdnuazebnmao4zrq2w.jpg",
+      "q": "41 year-old  male with severe knee pain. What is the most likely diagnosis?",
+      "a": "Dislocated knee"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/lung_zone_1.jpg?mtime=20210304211318&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Consolidation - Right lower zone"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419629/seen_game_radiology/oxnxrtf2r95046zbhwck.jpg",
+      "q": "41 year-old with back pain. What is the most likely diagnosis?",
+      "a": "Spondylolytic Spondylolisthesis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_pancreatic_calcification_1.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pancreatic calcification"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419632/seen_game_radiology/njhehs7dtzb66yix0pok.jpg",
+      "q": "Premature newborn with distended abdomen. What is the most likely diagnosis?",
+      "a": "Necrotizing Enterocolitis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/edh_contra.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Extradural haematoma (EDH) with contrecoup injury"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419641/seen_game_radiology/l773wvi2kbgb0funpd00.jpg",
+      "q": "18 year-old female presents with vaginal bleeding and a B-HCG over 440,000; LMP was 2 months ago. What is the most likely diagnosis?",
+      "a": "Complete Mole"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/clavicle_a.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Clavicle fracture - Displaced"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419645/seen_game_radiology/f8zdi7xvn3p5d05nu9pf.jpg",
+      "q": "58 year-old male with history of seizures. What is the most likely diagnosis?",
+      "a": "Cysticercosis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/copd_hyperexpansion.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "COPD – Hyperexpansion"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419649/seen_game_radiology/crt1m4slxuppfbxnpyl7.jpg",
+      "q": "Term infant at birth with mild respiratory distress. What is the most likely diagnosis?",
+      "a": "Transient Tachypnea of the Newborn"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/scoliosis_2.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scoliosis"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419656/seen_game_radiology/ozhdjftzaod3ylacrwgc.jpg",
+      "q": "37 year-old male after fall on outstretched hand. What is the most likely diagnosis?",
+      "a": "Scapholunate Dissociation"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/forearm_salter_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Salter-Harris fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419660/seen_game_radiology/rgx4fumbe7leuvdadjw7.jpg",
+      "q": "64 year-old with back pain. What is the most likely diagnosis?",
+      "a": "Diffuse Idiopathic Skeletal Hyperostosis"
     },
     {
       "points": 200,
-      "desc": "CT brain - insular ribbon/dense MCA sign",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ctb_acute_infarct/ctb_ribb-13-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Acute infarct - Dense MCA and insular ribbon signs"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419663/seen_game_radiology/rqowwxq6zrqlr5hc4wbd.jpg",
+      "q": "61 year-old with chronic back pain. What is the most likely diagnosis?",
+      "a": "Retroperitoneal Fibrosis"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/portocath.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Portacath"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419677/seen_game_radiology/ftyphy5ytb6f6uejqsan.jpg",
+      "q": "3 year-old male with abdominal mass. What is the most likely diagnosis?",
+      "a": "Wilm's Tumor"
     },
     {
       "points": 200,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adg.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Drain/surgical emphysema"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419692/seen_game_radiology/yp1hkl5zvtiglzmb4o6x.jpg",
+      "q": "18 month-old with skull deformity. What is the most likely diagnosis?",
+      "a": "Craniosynostosis"
     },
     {
-      "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adf.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Chest drain"
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419699/seen_game_radiology/suhvrvs2buvy3jk5mglk.jpg",
+      "q": "52 year-old with pain after fall on an outstretched hand. What is the most likely diagnosis?",
+      "a": "Barton's Fracture"
     },
     {
-      "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/effusions_1.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pleural effusions"
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419701/seen_game_radiology/q9uonhqnpc6qh6l9n26d.jpg",
+      "q": "6 year-old male of short stature. What is the most likely diagnosis?",
+      "a": "Achondroplasia"
     },
     {
-      "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/mca_dense.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Acute infarct - Dense MCA sign"
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419706/seen_game_radiology/g5juoaz9xttaomhivbs7.jpg",
+      "q": "71 year-old with chest pain and syncope. What is the most likely diagnosis?",
+      "a": "Aortic Stenosis"
     },
     {
-      "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/ureteric_stent.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ureteric stent"
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419715/seen_game_radiology/nakjfxlc2bgjzck2i4b6.jpg",
+      "q": "43 year-old with vague abdominal pain. What is the most likely diagnosis?",
+      "a": "Horseshoe Kidney"
     },
     {
-      "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_appendicolith.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419742/seen_game_radiology/ip6p3j5js0fydrybjavg.jpg",
+      "q": "27 year-old with right lower quadrant pain. What is the most likely diagnosis?",
       "a": "Appendicolith"
     },
     {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419755/seen_game_radiology/ife5w1b53sy0pcffuiso.jpg",
+      "q": "Newborn with abdominal distension and bilious vomiting. What is the most likely diagnosis?",
+      "a": "Meconium ileus"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419776/seen_game_radiology/gmgrahodmzbln8wnutiv.jpg",
+      "q": "73 year-old with pyuria. What is the most likely diagnosis?",
+      "a": "Emphysematous Cystitis"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419778/seen_game_radiology/geqdqqjjqqtgyhp6wpmy.jpg",
+      "q": "19 year old involved in motor vehicle accident. What is the most likely diagnosis?",
+      "a": "Diffuse axonal injury"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419781/seen_game_radiology/afdatuth7uqqzvr2daae.jpg",
+      "q": "34 year-old obese female with amenorrhea. What is the most likely diagnosis?",
+      "a": "Polycystic Ovary Syndrome"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419817/seen_game_radiology/qwsfv4cftswtlund6pne.jpg",
+      "q": "4 year old male with drooling. What is the most likely diagnosis?",
+      "a": "Coin in the esophagus"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419821/seen_game_radiology/dsrclwrt4dk4limsehxt.jpg",
+      "q": "83 year-old with abdominal pain and sepsis. What is the most likely diagnosis?",
+      "a": "Portal Venous Gas"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419823/seen_game_radiology/pm4anhycywdxseemlktu.jpg",
+      "q": "71 year-old with cough. What is the most likely diagnosis?",
+      "a": "Tuberculous Empyema"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419826/seen_game_radiology/khoyejup1sppa8vvdxxw.jpg",
+      "q": "73 year-old woman with pain, redness, swelling in joints. What is the most likely diagnosis?",
+      "a": "Erosive Osteoarthritis"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419830/seen_game_radiology/j06zoczuxnmxuxqknwbr.jpg",
+      "q": "63 year old with diarrhea. What is the most likely diagnosis?",
+      "a": "C. difficile colitis (Pseudomembranous colitis)"
+    },
+    {
+      "points": 200,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419832/seen_game_radiology/emlsvotcaopvfnwp3sb4.jpg",
+      "q": "51 year-old female with wrist pain. What is the most likely diagnosis?",
+      "a": "Rheumatoid Arthritis"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419183/seen_game_radiology/md2k1tseyjqnehcdldey.jpg",
+      "q": "57 year-old female with right upper quadrant pain. What radiological sign is demonstrated in this image?",
+      "a": "Milk of Calcium Bile"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419196/seen_game_radiology/whrbtqejuo2rehpbi12d.jpg",
+      "q": "45 year-old with abdominal pain. What radiological sign is demonstrated in this image?",
+      "a": "Target Sign"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419211/seen_game_radiology/ofndlnvrhl7q7zcjf4ez.jpg",
+      "q": "51 year-old female with long-standing gastro-esophageal reflux. What is the most likely diagnosis?",
+      "a": "Inflammatory Polyp"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419214/seen_game_radiology/njkttozlrwusl4aksfks.jpg",
+      "q": "41 year-old male with change in mental status. What is the most likely diagnosis?",
+      "a": "Pheochromocytoma"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419224/seen_game_radiology/bysofq2dequkznjqlws4.jpg",
+      "q": "52 year-old female with low back pain after an auto accident. What is the most likely diagnosis?",
+      "a": "Limbus Vertebra"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419239/seen_game_radiology/fkwdo1ghzx2batrykwa2.jpg",
+      "q": "81 year-old male with colicky RLQ pain. What is the most likely diagnosis?",
+      "a": "Foreign Body Perforation of Cecum"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419246/seen_game_radiology/bwuv022sfczvp7sij2jb.jpg",
+      "q": "85 year-old male with shortness of breath. What is the most likely diagnosis?",
+      "a": "Thoracoplasty for TB"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419250/seen_game_radiology/fsobllnwowxs3flynxzi.jpg",
+      "q": "Newborn  with bump on head. What is the most likely diagnosis?",
+      "a": "Cephalohematoma"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419262/seen_game_radiology/yainluhfnjz6hjsg6z2f.jpg",
+      "q": "59 year-old female with persistent cough. What is the most likely diagnosis?",
+      "a": "Right Middle Lobe Syndrome"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419284/seen_game_radiology/dmb55ormm1f9kwjzfhbb.jpg",
+      "q": "28 year-old with incidental finding on CT. What is the most likely diagnosis?",
+      "a": "Ingested foreign bodies (\"neck bones\")"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419291/seen_game_radiology/douvoddmj40aq2dtcdf7.jpg",
+      "q": "43 year-old woman presents with pain and swelling. What is the most likely diagnosis?",
+      "a": "Sarcoid"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419304/seen_game_radiology/icgvewbftepyccntpw4h.jpg",
+      "q": "21 year-old with colicky pain and eosinophilia. What is the most likely diagnosis?",
+      "a": "Ascariasis"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419307/seen_game_radiology/hhzv13zkyqyeo1lg1mhy.jpg",
+      "q": "63 year-old female with cough. What is the most likely diagnosis?",
+      "a": "Aberrant Right Subclavian Artery"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419347/seen_game_radiology/mgv02y26i9rbdam07bmw.jpg",
+      "q": "75 year-old with abdominal pain; the sign shown is called the:. What radiological sign is demonstrated in this image?",
+      "a": "Colon cutoff sign (here shown in mesenteric ischemia"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419364/seen_game_radiology/deqpzkdokbuxkeoz0lms.jpg",
+      "q": "67 year-old complaining of low back pain. What is the most likely diagnosis?",
+      "a": "Hemangioma"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419371/seen_game_radiology/kjhihipfzz7qyakgx1hp.jpg",
+      "q": "71 year-old with cough. What is the most likely diagnosis?",
+      "a": "Pulmonary Laceration"
+    },
+    {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/foot_5th_3a.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Foot - Metatarsal fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419393/seen_game_radiology/cxdd1brybtqiwi5fnuim.jpg",
+      "q": "42 year-old with chronic headaches. What is the most likely diagnosis?",
+      "a": "Colloid Cyst of the 3rd Ventricle"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/ankle_maison_a1.jpg?mtime=20210304211356&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Maisonneuve fracture - AP distal tibia/fibula"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419414/seen_game_radiology/hltappul3te9oklreusy.jpg",
+      "q": "62 year-old with increasing knee pain. What is the most likely diagnosis?",
+      "a": "Loosening of Knee Prosthesis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/abdomen_xray_coin_ap.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ingested coin - Chest X-ray"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419416/seen_game_radiology/lmehccy5auwkfockxy3y.jpg",
+      "q": "47 year-old with chronic productive cough. What is the most likely diagnosis?",
+      "a": "Cystic Bronchiectasis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/upper_zone.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Upper zone vascular prominence"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419432/seen_game_radiology/fat4voq8rpgqtyqknthp.jpg",
+      "q": "32 year old asthmatic with wheezing. What is the most likely diagnosis?",
+      "a": "Right Middle Lobe Atelectasis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/subdural_thin.jpg?mtime=20210304211326&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Small subdural haematoma (SDH)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419440/seen_game_radiology/jxmvmecbddnndeygosnv.jpg",
+      "q": "34 year-old in motor vehicle rollover accident. What is the most likely diagnosis?",
+      "a": "Flail chest"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/hernia_1.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Hiatus hernia – Large"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419443/seen_game_radiology/z8pn0szpsrxf12zoud4h.jpg",
+      "q": "47 year-old with abdominal fullness. What is the most likely diagnosis?",
+      "a": "Mesenteric Lymphoma"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/pericardial_2.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pericardial effusion"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419445/seen_game_radiology/zh3o55x5ut1juolptuet.jpg",
+      "q": "27 year-old male with pain in the foot. What is the most likely diagnosis?",
+      "a": "Enchondroma (with pathologic fracture)"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/cystic_2.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Glioma - pre and post-contrast CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419456/seen_game_radiology/bnrzc7g5afj0dlvguwxf.jpg",
+      "q": "71 year-old with abdominal pain and hematemesis. What is the most likely diagnosis?",
+      "a": "Gastric Ulcer, likely benign"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/nsclc_cavity.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Cavitated lung mass"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419459/seen_game_radiology/ajto6myarmxsxovfrsks.jpg",
+      "q": "45 year-old male with rhinitis and fever. What is the most likely diagnosis?",
+      "a": "Wegener's Granulomatosis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-quality/post_pneumonectomy.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Post-pneumonectomy chest X-ray"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419461/seen_game_radiology/cax3ziipxtrmnzmtggni.jpg",
+      "q": "47 year-old with dyspepsia. What is the most likely diagnosis?",
+      "a": "Gastric diverticulum"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_add.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Subtle pneumothorax"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419475/seen_game_radiology/luptgg4eqpllpp0e8hpt.jpg",
+      "q": "37 year-old male with pain in foot. What is the most likely diagnosis?",
+      "a": "Calcaneal Stress Fracture"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/behind_heart.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Mass behind heart"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419477/seen_game_radiology/gep285hw1enhij0skcur.jpg",
+      "q": "61 year-old man with shoulder pain. What is the most likely diagnosis?",
+      "a": "Hydroxyapatite Deposition Disease"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/abdomen_xray_evar.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "EVAR"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419479/seen_game_radiology/ikomo7j77chusqze3n9s.jpg",
+      "q": "42 year-old with crampy right lower quadrant pain. What radiological sign is demonstrated in this image?",
+      "a": "Crohn's Disease - String Sign"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_ureteric_a.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ureteric calculus - KUB control image"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419481/seen_game_radiology/wnhijumuj3byhtv2fmtv.jpg",
+      "q": "23 year-old with slowly enlarging testicular mass. What is the most likely diagnosis?",
+      "a": "Epidermoid Cyst"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adl.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pseudo-pneumothorax - large bulla"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419491/seen_game_radiology/znii47tv8qfpdyb3cnut.jpg",
+      "q": "61 year-old male with back pain. What is the most likely diagnosis?",
+      "a": "Schmorl's node"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/meningioma_2.jpg?mtime=20210304211326&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Meningioma - Post-contrast CT scan"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419500/seen_game_radiology/y8ijtvk7jnpkhpvhj8kf.jpg",
+      "q": "73 year-old male with heartburn. What is the most likely diagnosis?",
+      "a": "Duodenal Diverticulum"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/left_hickman.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Tunnelled line"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419503/seen_game_radiology/k1ana9aelnkqi8vvserq.jpg",
+      "q": "47 year-old with respiratory distress. What is the most likely diagnosis?",
+      "a": "Endotracheal Tube Too Low"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/septal_1.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Septal lines - Example 1"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419523/seen_game_radiology/vvjkd50r05jwiex7gra4.jpg",
+      "q": "12 year-old with pain in the knee after a fall. What is the most likely diagnosis?",
+      "a": "Benign Cortical Defect"
     },
     {
       "points": 400,
-      "desc": "CT brain - old MCA infarct",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/infarct_ct/infarct_old-14-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Old infarct"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419526/seen_game_radiology/ihwzjjkgp0vnvzfzdnbv.jpg",
+      "q": "57 year-old diabetic with flank pain and fever. What is the most likely diagnosis?",
+      "a": "Xanthogranulomatous pyelonephritis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adk.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "COPD bilateral pneumothoraces CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419530/seen_game_radiology/gfdp4wvkmfoucnzc89ai.jpg",
+      "q": "41 year-old with frequency and dysuria. What is the most likely diagnosis?",
+      "a": "Renal Tuberculosis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/cardiomegaly_mild.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Cardiomegaly - Mild"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419532/seen_game_radiology/sajqfftwewkk6sxorm6t.jpg",
+      "q": "Newborn with obvious abdominal wall defect. What is the most likely diagnosis?",
+      "a": "Gastroschisis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/l-spine_chance.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "L-spine - 'Chance-type' fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419535/seen_game_radiology/mnahpmtsc1mra0zvn5mz.jpg",
+      "q": "Newborn with bilious vomiting. What is the most likely diagnosis?",
+      "a": "\"Double Bubble\" sign in Duodenal atresia"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_urinary_catheter.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Urethral catheter"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419537/seen_game_radiology/yatzz12wa3xkrhyq6toc.jpg",
+      "q": "11 year-old with recurrent otitis media. What is the most likely diagnosis?",
+      "a": "Enlarged tonsils and adenoids"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/aorta_unfold.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Aortic unfolding"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419539/seen_game_radiology/gq62eunxkzt9w3vrfrz7.jpg",
+      "q": "51 year-old with wrist pain. What radiological sign is demonstrated in this image?",
+      "a": "Ring Sign"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/pelvis_rami.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pelvis - Superior and inferior ramus fractures - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419542/seen_game_radiology/i3l7afr0zscrajyqxt5n.jpg",
+      "q": "3 month-old male with chest x-ray for cold symptoms. What is the most likely diagnosis?",
+      "a": "Neuroblastoma"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/cavity_lung_abscess_2.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Lung cavity/abscess"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419545/seen_game_radiology/ysfjn7kgsqzc2aa8reot.jpg",
+      "q": "3 year-old with cough and fever. What is the most likely diagnosis?",
+      "a": "Reactive Airways Disease/Bronchiolitis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/copd_collapse_effusion_ct.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Effusion and collapse CT scan"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419547/seen_game_radiology/ubdesrrvio1ofezwejr8.jpg",
+      "q": "51 year-old female with dysphagia. What is the most likely diagnosis?",
+      "a": "Scleroderma"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/ett_mis.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Misplaced endotracheal tube (ETT)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419559/seen_game_radiology/ykasdxnf6hvmvq8zvoir.jpg",
+      "q": "63 year-old male with metastatic disease to the lungs. What is the most likely diagnosis?",
+      "a": "Carcinoma of the Esophagus"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/cervical_rib.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Cervical rib"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419566/seen_game_radiology/nkexwvnd2ryrvkxm5jwq.jpg",
+      "q": "41 year-old with left lower quadrant pain. What is the most likely diagnosis?",
+      "a": "Epiploic Appendagitis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/c-spine_jefferson.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "C-spine - Jefferson fracture - Open mouth view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419569/seen_game_radiology/vnddgc9uyljhr5iowrgl.jpg",
+      "q": "47 year-old male with cough and hemoptysis. What is the most likely diagnosis?",
+      "a": "Broncholith"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/humerus_prox_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Humerus - Surgical neck fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419584/seen_game_radiology/t4nj47fh7pwdk7bgffrq.jpg",
+      "q": "16 year-old mentally-challenged female with bloating. What is the most likely diagnosis?",
+      "a": "Bezoar"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_ade.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Large pneumothorax - early tension"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419665/seen_game_radiology/j2xd7jrirwac1xrhpanh.jpg",
+      "q": "36 year-old undergoing ERCP for RUQ pain. What is the most likely diagnosis?",
+      "a": "Primary sclerosing cholangitis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/progress_1.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Lung cancer progression - Pre-treatment"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419690/seen_game_radiology/f7buk6h1fcr3gktuzglv.jpg",
+      "q": "56 year-old with symptoms of heartburn. What is the most likely diagnosis?",
+      "a": "Hyperplastic polyps"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/vol_loss_hilar_mass.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Right lower lobe collapse"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419703/seen_game_radiology/odui1mocoslz8g5xqt7n.jpg",
+      "q": "51 year-old female with pre-hysterectomy study. What is the most likely diagnosis?",
+      "a": "Calcified Breast Implant"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/lung_contusion_1.jpg?mtime=20210304211318&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Lung contusion – displaced rib fractures"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419710/seen_game_radiology/vrcysumfagi5mprjugcm.jpg",
+      "q": "47 year-old feels like \"something is stuck\" in throat. What is the most likely diagnosis?",
+      "a": "Chicken Bone Perforation"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/femur_path_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Femoral shaft fracture - Pathological"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419722/seen_game_radiology/ipqsy9wgj03m7motulca.jpg",
+      "q": "63 year-old male with history of arthritis. What is the most likely diagnosis?",
+      "a": "Rheumatoid Nodules"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/bronchiectasis.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Bronchiectasis"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419728/seen_game_radiology/g0yfdisxctotbhxsrbjp.jpg",
+      "q": "51 year-old with chest pain. What is the most likely diagnosis?",
+      "a": "Epicardial Fat Pad"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/c-spine_fracture_3a.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "C-spine - C4 and C6 vertebral body fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419730/seen_game_radiology/kt2jwunb8gcnes68vznj.jpg",
+      "q": "51 year-old fell on outstretched arm. What is the most likely diagnosis?",
+      "a": "Inferior Dislocation"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/scapula_a2.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scapula fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419732/seen_game_radiology/eows839jvgjqy1si84if.jpg",
+      "q": "62 year-old with emphysema. What is the most likely diagnosis?",
+      "a": "Pleural Lipoma"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/lobar_ant_seg.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Consolidation - Right upper lobe"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419745/seen_game_radiology/zo1okwhe5r0tijsapgvi.jpg",
+      "q": "9 year-old with enlarged finger. What is the most likely diagnosis?",
+      "a": "Macrodactyly"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/compare_1.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Basal lung consolidation"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419805/seen_game_radiology/x8fzoj1j3fkzxqendqo1.jpg",
+      "q": "48 year-old female with a lump on the wrist. What is the most likely diagnosis?",
+      "a": "Ganglion Cyst"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/abdominal_xray_anastomotic_ring.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Anastomosis sutures"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419819/seen_game_radiology/lxvgdjvz0b8la1we1wwp.jpg",
+      "q": "22 year-old  with pain in calf after exercise. What is the most likely diagnosis?",
+      "a": "\"Shin Splints\""
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adh.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Iatrogenic pneumothorax"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419841/seen_game_radiology/obx6maoyqibhvhmtkyqj.jpg",
+      "q": "39 year-old female with pain in foot. What is the most likely diagnosis?",
+      "a": "Bunionette"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/copd_collapse_effusion.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Effusion and collapse"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419854/seen_game_radiology/f7hpimcqxkonwdwiip5b.jpg",
+      "q": "53 year-old male with cough. What radiological sign is demonstrated in this image?",
+      "a": "Eggshell calcification"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_biliary_gas_stent.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Biliary gas - Biliary stent"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419878/seen_game_radiology/o9vxdtwnkxipjq9tadci.jpg",
+      "q": "47 year-old with dyspnea. What is the most likely diagnosis?",
+      "a": "Constrictive Pericarditis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/bladder_wall_calcification.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Bladder wall calcification"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419882/seen_game_radiology/udmmdrmpiqm30pk6cgax.jpg",
+      "q": "18 month old male with swelling of wrist. What is the most likely diagnosis?",
+      "a": "Child abuse"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/oes_stent.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Oesophageal stent"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419876/seen_game_radiology/vr15tannuhdwwsxhb1oo.jpg",
+      "q": "57 year-old in motor vehicle collision. What is the most likely diagnosis?",
+      "a": "Jefferson Fracture"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/l-spine_fracture_burst.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "L-spine - Burst fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419867/seen_game_radiology/tjcmenpkmuvvfydjoqsx.jpg",
+      "q": "51 year-old male with mild RUQ pain. What is the most likely diagnosis?",
+      "a": "Hydatid Liver Cyst"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/ich.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Large intracerebral haemorrhage (ICH)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419863/seen_game_radiology/ksnfi5rrhyxluwfvp4vv.jpg",
+      "q": "40 year-old with weakness. What is the most likely diagnosis?",
+      "a": "Thymoma"
     },
     {
       "points": 400,
-      "desc": "To show/hide annotations - click and drag LEFT/RIGHT",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ctb_occipital/ctb_occ-12-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Occipital infarct"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419856/seen_game_radiology/r2ayb1ctrij3kzh8uznj.jpg",
+      "q": "62 year-old male with right upper quadrant pain. What is the most likely diagnosis?",
+      "a": "Emphysematous cholecystitis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/phrenic_1.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Phrenic nerve palsy - Image 1"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419851/seen_game_radiology/ubuukdk6tktite0lymh0.jpg",
+      "q": "63 year-old male with screening skull radiograph prior to MRI. What is the most likely diagnosis?",
+      "a": "Paget Disease"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/elbow_supracond_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Elbow - Supracondylar fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419845/seen_game_radiology/w7k2oissxfuiksxnmwgw.jpg",
+      "q": "9 year-old male with pain in the hip and a limp. What is the most likely diagnosis?",
+      "a": "Legg-Calve-Perthes Disease"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_renal_a.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Renal calculus - IVU control image"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419837/seen_game_radiology/elonpe70zwei2k4yofxr.jpg",
+      "q": "81 year-old man with bowed legs. What is the most likely diagnosis?",
+      "a": "Paget's Disease"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_caecal_volvulus_1.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Caecal volvulus"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419835/seen_game_radiology/qmrajrzeu4oro9zmsyfp.jpg",
+      "q": "41 year-old with chronic pain in wrist. What is the most likely diagnosis?",
+      "a": "Avascular necrosis of scaphoid"
     },
     {
       "points": 400,
-      "desc": "All the patients on this page presented with symptoms raising the concern of COVID-19 lung disease. None of them tested swab positive and the imaging appearances suggests another diagnosis.",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/covid-19-gallery/chest_xray_covid_012a.jpg?mtime=20210304211312&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "COVID-19 negative"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419885/seen_game_radiology/iwsx3vwimpm79dggdkh7.jpg",
+      "q": "32 year-old with hip pain after fall. What is the most likely diagnosis?",
+      "a": "Pelvic Digit"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/foot_lisfranc_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Foot - Lisfranc injury"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419870/seen_game_radiology/how3slxbeg1rc7osgepe.jpg",
+      "q": "28 year-old with flank pain. What is the most likely diagnosis?",
+      "a": "Medullary sponge kidneys"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/cxr_dextrocardia.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Dextrocardia with situs inversus"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419865/seen_game_radiology/ke3oydscfpysyzqvxtca.jpg",
+      "q": "52 year-old undergoing CT for RLQ pain. What is the most likely diagnosis?",
+      "a": "Pneumatosis cystoides intestinalis"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/mets_cholangio.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Metastases (to lung) - Cholangiocarcinoma"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419861/seen_game_radiology/qmtfbsbhdgpaewkhnr1p.jpg",
+      "q": "4 year old male with deformity of the forearm after falling from play gym. What is the most likely diagnosis?",
+      "a": "Fracture of radius with plastic bowing of ulna"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/wrist_hamate_a1.jpg?mtime=20210304211401&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Hamate fracture - PA view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419859/seen_game_radiology/rlk09solphvcbc9urdf9.jpg",
+      "q": "63 year-old with hip replacement 4 years earlier. What is the most likely diagnosis?",
+      "a": "Particle Disease"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/scaphoid_a3.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scaphoid view - Scapholunate widening"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419843/seen_game_radiology/ypu4ourlxrdv183y3kcf.jpg",
+      "q": "Close-up of chest radiograph following intubation of a  29 year-old in motor vehicle collision. What is the most likely diagnosis?",
+      "a": "Difficult intubation (tooth in the right lower lobe bronchus)"
     },
     {
       "points": 400,
-      "desc": "CT brain - Butterfly glioma",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ct_brain_glioma/gliom-13-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Glioma - Post-contrast CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419828/seen_game_radiology/ids6epzr2xstfecldzi7.jpg",
+      "q": "58 year-old with heartburn. What is the most likely diagnosis?",
+      "a": "Killian-Jamieson Diverticulum"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/scaphoid_radius_a1.jpg?mtime=20210304211401&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scaphoid view - Extracarpal fracture - Radius"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419815/seen_game_radiology/r1jprwz1bgrnrxhxo3lj.jpg",
+      "q": "40 year-old from Africa with pain in little toe. What is the most likely diagnosis?",
+      "a": "Ainhum"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/subdural_tent.jpg?mtime=20210304211326&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Subdural - extension onto tentorium cerebelli"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419812/seen_game_radiology/dx41a2nu6ksun8buuwj8.jpg",
+      "q": "68 year old male with cough. What is the most likely diagnosis?",
+      "a": "Hypertrophic pulmonary osteoarthropathy"
     },
     {
       "points": 400,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/meso_pushed_trachea.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Large pleural effusion"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419809/seen_game_radiology/fujxbgzkzalchpxljlxt.jpg",
+      "q": "23 year-old with systolic ejection murmur. What is the most likely diagnosis?",
+      "a": "Straight Back Syndrome"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419807/seen_game_radiology/c4l8sn3mgqidcpbhngue.jpg",
+      "q": "36 year-old female with flank pain. What is the most likely diagnosis?",
+      "a": "Cystic Nephroma"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419802/seen_game_radiology/mrsryns3exnul8zxyya4.jpg",
+      "q": "58 year-old with abdominal pain and diarrhea. What radiological sign is demonstrated in this image?",
+      "a": "Accordion sign"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419800/seen_game_radiology/sfwph2rxposx2yes4q1u.jpg",
+      "q": "56 year-old in motor vehicle collision; pelvic radiograph after injection of contrast into bladder. What is the most likely diagnosis?",
+      "a": "Intraperitoneal Bladder Rupture"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419798/seen_game_radiology/l1rslqcc2kbdj2ezimyo.jpg",
+      "q": "49 year-old with bilateral arm pain. What is the most likely diagnosis?",
+      "a": "Thalidomide-induced phocomelia"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419796/seen_game_radiology/hsnmooxo5r12nlsji8mg.jpg",
+      "q": "43 year-old mild shortness of breath. What is the most likely diagnosis?",
+      "a": "Pulmonary Alveolar Microlithiasis"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419793/seen_game_radiology/idzulavdnru3ikrfudoz.jpg",
+      "q": "60 year-old male with pain in finger. What is the most likely diagnosis?",
+      "a": "Melorheostosis"
+    },
+    {
+      "points": 400,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419787/seen_game_radiology/dy57heebsmbcxkaxh2c8.jpg",
+      "q": "37 year old man with leukemia and RLQ pain. What is the most likely diagnosis?",
+      "a": "Typhlitis"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419187/seen_game_radiology/mbtjaclqwtl6gjccp9rl.jpg",
+      "q": "53 year-old man with neck pain following fall. What is the most likely diagnosis?",
+      "a": "Paratracheal Air Cyst"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419194/seen_game_radiology/jfdblznbjevncu523xx8.jpg",
+      "q": "49 year-old with increasing headache and lethargy. What is the most likely diagnosis?",
+      "a": "Fracture of shunt"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419207/seen_game_radiology/ptmbhqbc4mjxbrr6an5o.jpg",
+      "q": "3 month-old with swallowing difficulties. What is the most likely diagnosis?",
+      "a": "Lacunar Skull"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419232/seen_game_radiology/lpvabpz5jsau53joh1o5.jpg",
+      "q": "48 year-old with abdominal pain following a test. What is the most likely diagnosis?",
+      "a": "Extraluminal barium from perforation during barium enema"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419257/seen_game_radiology/rfb82cm523d2eqdweqx8.jpg",
+      "q": "67 year-old female with diabetes. What is the most likely diagnosis?",
+      "a": "Ureteritis Cystica"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419266/seen_game_radiology/v0sozoseico6tzzzqtvg.jpg",
+      "q": "47 year-old female  with chronic cough. What is the most likely diagnosis?",
+      "a": "Alveolar Sarcoid"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419273/seen_game_radiology/lagoqb0u2jkw6tq4ltfi.jpg",
+      "q": "49 year-old  with dysphagia for years. What is the most likely diagnosis?",
+      "a": "Esophageal Duplication Cyst"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419277/seen_game_radiology/bqoykqpnfsicyynyjvg0.jpg",
+      "q": "49 year-old female undergoing cardiac CT for suspected coronary artery disease. What is the most likely diagnosis?",
+      "a": "Sinus Venosus Atrial Septal Defect"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419279/seen_game_radiology/emaqpuldvtiecdkolwdg.jpg",
+      "q": "47 year old with abdominal pain. What is the most likely diagnosis?",
+      "a": "Annular pancreas"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419296/seen_game_radiology/jc18wzcl0wcpjgfwcrlg.jpg",
+      "q": "71 year-old male with right lower quadrant pain. What is the most likely diagnosis?",
+      "a": "Pseudomyxoma peritonei"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419298/seen_game_radiology/kt4ywlakevbu6iyqurvo.jpg",
+      "q": "48 year old with back pain. What is the most likely diagnosis?",
+      "a": "Sacrococcygeal chordoma"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419315/seen_game_radiology/ltofxgyigaizgstove1y.jpg",
+      "q": "68 year-old male with abdominal pain and nausea. What is the most likely diagnosis?",
+      "a": "Mesenteric Panniculitis"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419320/seen_game_radiology/tcku7xi4zz6j2ojzsb5k.jpg",
+      "q": "51 year-old with newly inserted central line. What is the most likely diagnosis?",
+      "a": "Arterial Placement"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419322/seen_game_radiology/qgtsmclrgnggeso6fx9d.jpg",
+      "q": "47 year-old male with knee study unchanged in 4 years. What is the most likely diagnosis?",
+      "a": "Giant Bone Island"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419331/seen_game_radiology/c3kwgjrfqatkwwwbklqx.jpg",
+      "q": "46 year-old with back pain. What radiological sign is demonstrated in this image?",
+      "a": "Napoleon Hat Sign"
+    },
+    {
+      "points": 600,
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419334/seen_game_radiology/ridg4fdaikbfvwsgnqzn.jpg",
+      "q": "58 year-old  female with mild elevation of white blood count. What is the most likely diagnosis?",
+      "a": "Infected Bulla"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_bone_sclerotic_mets.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Sclerotic bone disease"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419340/seen_game_radiology/runa2ybxmsy3b9o8nb8i.jpg",
+      "q": "54 year-old female with neck pain after fall. What is the most likely diagnosis?",
+      "a": "Unilateral Locked Facet"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/face_tripod_a1.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Face - Tripod fracture - OM view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419345/seen_game_radiology/cqib962guely8henzjuu.jpg",
+      "q": "43 year-old female with hip stiffness. What is the most likely diagnosis?",
+      "a": "Acetabular Protrusio"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/shoulder_ant_dis_a1.jpg?mtime=20210304211401&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Shoulder - Anterior dislocation - AP view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419353/seen_game_radiology/uoczb0xrnwkupjviyjlj.jpg",
+      "q": "42 year-old female with chest pain. What is the most likely diagnosis?",
+      "a": "Cleidocranial dysostosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/pacemaker.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pacemaker"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419357/seen_game_radiology/ihegdwino9ilp8vouht0.jpg",
+      "q": "53 year-old with erythema, swelling and normal right leg. What is the most likely diagnosis?",
+      "a": "Lymphedema"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/chondral_calcification.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Costochondral calcification"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419367/seen_game_radiology/ovtetp5lzsqlwdnad7ky.jpg",
+      "q": "18 year-old with slow-growing mass in foot. What is the most likely diagnosis?",
+      "a": "Synovial Sarcoma"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/post_mass.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Posterior mediastinal mass"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419369/seen_game_radiology/nljyv8dazazrqwxwous6.jpg",
+      "q": "34 year-old male with RLQ pain. What is the most likely diagnosis?",
+      "a": "CSFoma ( Peritoneal Cerebrospinal Fluid Pseudocyst )"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/chemo_line.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Jugular line for chemotherapy"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419374/seen_game_radiology/bsrf6zvirsu7brifqry9.jpg",
+      "q": "31 year-old male, 3 days after motorcycle accident. What is the most likely diagnosis?",
+      "a": "Fracture Blisters"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/calcaneal_fracture_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Calcaneus fracture - Reduced Bohler's angle - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419376/seen_game_radiology/nz2vsyjj3fgu1e6teluf.jpg",
+      "q": "51 year-old woman with chest pain. What is the most likely diagnosis?",
+      "a": "Localized Fibrous Tumor of Pleura"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/rib_destroyed.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Bone destruction"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419381/seen_game_radiology/xfdsxentgxmos3qcmcbo.jpg",
+      "q": "37 year-old carpenter with a mass in the finger. What is the most likely diagnosis?",
+      "a": "Epidermal Inclusion Cyst"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/bats_wing.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Alveolar oedema - Bat's wing pattern"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419391/seen_game_radiology/eenm3s5o6kibn4m0uo06.jpg",
+      "q": "33 year-old male with back asymmetry. What is the most likely diagnosis?",
+      "a": "Sprengel's Deformity"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/scaphoid_a2.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scaphoid fracture - Occult on X-ray - MRI"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419396/seen_game_radiology/w4u78ihfcegygjip74yw.jpg",
+      "q": "36 year-old  male with odynophagia and CD4 count of 30. What is the most likely diagnosis?",
+      "a": "HIV Esophagitis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/cxr_pectus_ap.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pectus excavatum - PA chest X-ray"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419401/seen_game_radiology/mi37ttbxcfmewk8taf1f.jpg",
+      "q": "41 year-old male with shortness of breath. What is the most likely diagnosis?",
+      "a": "Vanishing Lung Syndrome"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_fibroid.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Fibroid - calcified"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419403/seen_game_radiology/jmrmqtjjyyeca1uviz5d.jpg",
+      "q": "15 year-old sprinter with hip pain. What is the most likely diagnosis?",
+      "a": "Avulsion of Ant. Inferior Iliac Spine"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/foot_stress_2.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Foot - Metatarsal stress fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419405/seen_game_radiology/myjmexfbm377c6yrf2nl.jpg",
+      "q": "49 year-old male with back pain. What is the most likely diagnosis?",
+      "a": "Adrenal Myelolipoma"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/finger_fb_d1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Finger - Intra-articular fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419408/seen_game_radiology/k1mbutnxjarvepgvqdna.jpg",
+      "q": "71 year-old with lower extremity swelling. What is the most likely diagnosis?",
+      "a": "Chronic Venous Insufficiency"
     },
     {
       "points": 600,
-      "desc": "CT brain - ventricles",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ctb_ventricles/ventricles-14-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Normal ventricles"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419410/seen_game_radiology/qpyr8obtj1bopusb91mq.jpg",
+      "q": "40 year-old with dry cough and shortness of breath. What is the most likely diagnosis?",
+      "a": "Alveolar Proteinosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_bladder_stones.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Bladder stones"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419419/seen_game_radiology/exuqypkbtodqkticrjtf.jpg",
+      "q": "51 year-old with intermittent RLQ pain. What is the most likely diagnosis?",
+      "a": "Small Bowel Lipoma"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/sah_basal.jpg?mtime=20210304211326&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Subarachnoid haemorrhage (SAH)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419422/seen_game_radiology/uyk0sibvbz85msotiezd.jpg",
+      "q": "23 year-old female with pain in both wrists. What is the most likely diagnosis?",
+      "a": "Madelung Deformity"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/tibia_stress_a1.jpg?mtime=20210304211358&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Tibial stress fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419435/seen_game_radiology/pdhfmihosvpmtxdddgq4.jpg",
+      "q": "43 year-old in motor vehicle accident 2 months earlier. What is the most likely diagnosis?",
+      "a": "Sternomanubrial Dislocation"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/mri-gallery/cerebellar_infarct.jpg?mtime=20210304211352&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "MRI Brain - Axial T2 - Cerebellar infarct"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419438/seen_game_radiology/qih1s60ybhbl6knloplc.jpg",
+      "q": "68 year-old  female with headaches. What is the most likely diagnosis?",
+      "a": "Hyperostosis frontalis interna"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/needle.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Ingested needle - Chest X-ray"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419449/seen_game_radiology/ocoxenljqe1xs5rpcwa4.jpg",
+      "q": "14 year-old with history of asthma and intermittent dysphagia. What is the most likely diagnosis?",
+      "a": "Eosinophilic Esophagitis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/forarm_radius_b1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Radius fracture - Intra-articular - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419454/seen_game_radiology/vtne7b0cdju4bzlumlkh.jpg",
+      "q": "29 year-old male weight-lifter with shoulder pain. What is the most likely diagnosis?",
+      "a": "Clavicular osteolysis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/scaphoid_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Scaphoid fracture - Scaphoid series"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419463/seen_game_radiology/qlisr594lk2zfc7naqfw.jpg",
+      "q": "37 year old male with hematuria. What is the most likely diagnosis?",
+      "a": "Retrocaval ureter"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/face_zygomatic_a1.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Face - Zygomatic arch fracture - OM view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419466/seen_game_radiology/ttqzxxqjatnokpifpnii.jpg",
+      "q": "31 year-old transgender male with shortness of breath. What is the most likely diagnosis?",
+      "a": "Silicone Embolism Syndrome"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/finger_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Finger - Avulsion fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419472/seen_game_radiology/lymcn32u5r2vjvzsmqy9.jpg",
+      "q": "79 year-old male with chronic shortness of breath. What is the most likely diagnosis?",
+      "a": "Left Ventricular Assist Device"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/forearm_greenstick_b1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Buckle fracture - Greenstick - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419496/seen_game_radiology/sdcjy5imrqf2cgndhzzv.jpg",
+      "q": "37 year-old female with abdominal pain. What is the most likely diagnosis?",
+      "a": "Osteopoikilosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/small_bowel_obstruction.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Small bowel obstruction"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419505/seen_game_radiology/dpkmc2yqlm2zn21dd4kj.jpg",
+      "q": "56 year-old with abdominal pain. What is the most likely diagnosis?",
+      "a": "Colonic Interposition between Diaphragm and Liver (Chilaiditi's Syndrome)"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/pelvis_pathological.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Pelvis - Pathological fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419507/seen_game_radiology/xhra7rd3wtniyjtwsrht.jpg",
+      "q": "62  year-old with hypercalcemia. What is the most likely diagnosis?",
+      "a": "Medullary Nephrocalcinosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/ileus_post_op.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Post-operative ileus"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419509/seen_game_radiology/fyqouq5kizrplbikvncf.jpg",
+      "q": "63 year-old with swollen and mildly painful right shoulder. What is the most likely diagnosis?",
+      "a": "Charcot Arthropathy"
     },
     {
       "points": 600,
-      "desc": "CT brain - intracebral haemorrhage",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ich/ctb_ich-08-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Intracerebral Haemorrhage (ICH)"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419514/seen_game_radiology/mhc7lrtnnul4cyn4wknr.jpg",
+      "q": "60 year-old female with hemoptysis. What is the most likely diagnosis?",
+      "a": "Pulmonary artery pseudoaneurysm"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/rul_collapse.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Right upper lobe collapse"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419517/seen_game_radiology/fk4nrssglowu13irgqro.jpg",
+      "q": "27 year-old with chest pain. What is the most likely diagnosis?",
+      "a": "Poland's Syndrome"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/forearm_colles_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Colles' fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419528/seen_game_radiology/pon3irn3u2pg9urfgept.jpg",
+      "q": "45 year-old male with hemoptysis. What radiological sign is demonstrated in this image?",
+      "a": "Monad's sign"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/elbow_dis_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Elbow dislocation - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419571/seen_game_radiology/ywaezq7fsubnp5pfcqmo.jpg",
+      "q": "61 year-old with incidental finding on chest radiograph; no hx of trauma. What is the most likely diagnosis?",
+      "a": "Ductus Diverticulum"
     },
     {
       "points": 600,
-      "desc": "CT brain - metastases",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/ctb_mets/ctb_mets-13-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Cerebral metastases - Post-contrast CT"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419573/seen_game_radiology/tysts5uhwioznf7ijukc.jpg",
+      "q": "64 year-old male undergoing pulmonary embolism work-up. What is the most likely diagnosis?",
+      "a": "Sinus of Valsalva Aneurysm"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/hip_c3.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Hip - Intertrochanteric fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419576/seen_game_radiology/upwqceqadfw2ek0n39h0.jpg",
+      "q": "35 year-old whose pre-employment chest radiograph shows abnormal shadow. What is the most likely diagnosis?",
+      "a": "Interrupted IVC with Azygos Continuation"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/fissure.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Accessory fissure"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419579/seen_game_radiology/zz2g3fqijtpfwy2ewifb.jpg",
+      "q": "78 year-old male who fell off ladder. What radiological sign is demonstrated in this image?",
+      "a": "Blade-of-Grass Sign"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/lv_aneurysm.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Left ventricular aneurysm"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419586/seen_game_radiology/wrpjnszgqaype3l0rq63.jpg",
+      "q": "79 year-old male with burning leg pain. What is the most likely diagnosis?",
+      "a": "Hypertrophic Osteoarthropathy"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/ctb-gallery/chronic_subdural_age.jpg?mtime=20210304211325&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Subdural haematoma (SDH) age"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419591/seen_game_radiology/g2bupvmwujamojpdhmei.jpg",
+      "q": "58 year-old with axillary adenopathy. What is the most likely diagnosis?",
+      "a": "Small Bowel Lymphoma"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/ant_mass.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Anterior mediastinal mass - Thymoma"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419593/seen_game_radiology/sskmjjb2cejxad0tjw9u.jpg",
+      "q": "50 year-old male with frequency. What is the most likely diagnosis?",
+      "a": "Pelvic Lipomatosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/fibrosis.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Reticular shadowing - Fibrosis"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419618/seen_game_radiology/gggd35t6wxtr7xjgcagk.jpg",
+      "q": "51 year-old with heel pain. What is the most likely diagnosis?",
+      "a": "Intraosseous lipoma of calcaneus"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/forearm_monteggia_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Monteggia fracture-dislocation - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419621/seen_game_radiology/tkij5ypxap5fhwi3bgzx.jpg",
+      "q": "73 year-old with hematuria and pain. What radiological sign is demonstrated in this image?",
+      "a": "Goblet sign"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/colonic_stent.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Colonic stent"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419623/seen_game_radiology/hietvhmchqm3kti2ltsg.jpg",
+      "q": "41 year-old male, pre-op for hernia surgery. What is the most likely diagnosis?",
+      "a": "Congenital Defect in the Pericardium"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/pace_broken.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Broken pacemaker wire"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419634/seen_game_radiology/br2l8ag89hdzshxbndwf.jpg",
+      "q": "67 year-old with pain and swelling in wrist. What is the most likely diagnosis?",
+      "a": "CPPD Arhropathy"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/radio_1.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Malignant lung nodule pre-treatment"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419638/seen_game_radiology/w82fv5iddqezd6gkpmjl.jpg",
+      "q": "47 year-old male with numbness in arms. What is the most likely diagnosis?",
+      "a": "Ossification of the Posterior Longitudinal Ligament (OPLL)"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_dermoid.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Dermoid cyst containing a tooth"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419652/seen_game_radiology/tn4in1tfaustldifdcnc.jpg",
+      "q": "36 year-old mother of four with back pain. What is the most likely diagnosis?",
+      "a": "Osteitis condensans ilii"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_sbo_hernia.jpg?mtime=20210304211310&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Inguinal hernia"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419654/seen_game_radiology/pqfy3eegslo8jryhpgnt.jpg",
+      "q": "64 year-old male with new onset of bradycardia. What is the most likely diagnosis?",
+      "a": "Lead migration (perforation)"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/stent.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Coronary artery stent"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419667/seen_game_radiology/uiboif8kgnzvwnhf7bxc.jpg",
+      "q": "61 year-old with abdominal pain. What is the most likely diagnosis?",
+      "a": "Intraosseous Pneumatocysts"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pneumothorax/cxr_gall_adj.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "COPD bilateral pneumothoraces"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419669/seen_game_radiology/qofcjjq330ubivvl6thi.jpg",
+      "q": "62 year-old female with history of reflux. What is the most likely diagnosis?",
+      "a": "Intramural Pseudodiverticula"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/hilar_mass.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Unilateral hilar enlargement - Lung cancer"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419673/seen_game_radiology/pljjqjwrpz0qoc1r17dl.jpg",
+      "q": "53 year-old with discoloration of the fingers. What is the most likely diagnosis?",
+      "a": "Calcinosis Circumscripta"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-lung-cancer/below_diaph_1.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Mass below diaphragm"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419679/seen_game_radiology/hgdymsq13uo4oj6we1tq.jpg",
+      "q": "62 year-old with cardiac arrhythmia. What is the most likely diagnosis?",
+      "a": "Lipomatous Hypertrophy of the Interatrial Septum"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/toe_fracture_a1.jpg?mtime=20210304211358&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Foot - Phalangeal fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419681/seen_game_radiology/qfk4nlcx24dlz3qy5ffh.jpg",
+      "q": "27 year-old with neck pain after fall. What is the most likely diagnosis?",
+      "a": "Atlanto-axial Subluxation"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/knee_patella_bipart.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Knee - Bipartite patella - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419688/seen_game_radiology/zj1z7glvwgvlatfrg4en.jpg",
+      "q": "76 year-old with hypertension. What is the most likely diagnosis?",
+      "a": "Caseous Calcification of the Mitral Annulus"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/knee_patella_dis_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Knee - Dislocation - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419695/seen_game_radiology/o2sui7tpxqqx4jymgtmx.jpg",
+      "q": "11 year-old male who struck left knee. What is the most likely diagnosis?",
+      "a": "Cortical Desmoid"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-pulmonary/asbestos_1.jpg?mtime=20210304211317&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Asbestos plaques - Example 1"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419697/seen_game_radiology/aabyjgr6lxwhnzdenuak.jpg",
+      "q": "37 year-old female with deformities of both hands. What is the most likely diagnosis?",
+      "a": "Multicentric reticulohistiocytosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-cardiac/asd.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Atrial septal defect"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419708/seen_game_radiology/lbpmcsxbyn5ubnnhgagf.jpg",
+      "q": "68 year-old with fever and chest pain. What is the most likely diagnosis?",
+      "a": "Postpericardiotomy Syndrome"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/foot_glass_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Foot - Glass foreign body - DP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419713/seen_game_radiology/sf6eori9tu6wd8yyeui2.jpg",
+      "q": "69 yo with surgery 10 years ago for gunshot wound. What is the most likely diagnosis?",
+      "a": "Gossypiboma"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/axr_adrenal_calc.jpg?mtime=20210304211309&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Adrenal calcification"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419718/seen_game_radiology/zwnt1efiivq4i2ecyppf.jpg",
+      "q": "51 year-old man with elevated creatinine. What is the most likely diagnosis?",
+      "a": "Hyperparathyroidism"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/abdomen-images/gallery-abdomen/riglers.jpg?mtime=20210304211311&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Rigler's sign"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419720/seen_game_radiology/qscrexd6tpat1jqxixhj.jpg",
+      "q": "38 year-old female with foot pain and swelling. What is the most likely diagnosis?",
+      "a": "Complex Regional Pain Syndrome"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-airways/left_low_lobe_col.jpg?mtime=20210304211314&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Left lower lobe collapse"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419725/seen_game_radiology/niwb4wgvwupwo17i3yrj.jpg",
+      "q": "34 year-old female with foot pain and swelling. What is the most likely diagnosis?",
+      "a": "Thyroid Acropachy"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/face_blowout.jpg?mtime=20210304211354&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Face - Blowout fracture - OM view"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419734/seen_game_radiology/saegcfymfj93dxlytlko.jpg",
+      "q": "45 year-old female with incontinence. What is the most likely diagnosis?",
+      "a": "Urethral diverticulum"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/shoulder_ant_dis_b1.jpg?mtime=20210304211401&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Shoulder - Anterior dislocation/ humerus fracture - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419740/seen_game_radiology/luk4gbkdn4l1nkkbymgx.jpg",
+      "q": "72 year-old with knee pain. What radiological sign is demonstrated in this image?",
+      "a": "Tooth Sign"
     },
     {
       "points": 600,
-      "desc": "CT brain - Large MCA infarct",
-      "image": "https://www.radiologymasterclass.co.uk/images/ct/ct-brain/templates/mca_infarct/mca_large-12-02.jpg",
-      "q": "What is the diagnosis?",
-      "a": "CT Brain - Large MCA infarct"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419750/seen_game_radiology/f6wwrcpnbj88uwouyg3y.jpg",
+      "q": "61 year-old being treated for a bone malignancy. What is the most likely diagnosis?",
+      "a": "Bisphosphonate-related Osteonecrosis"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/mid_mass.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Superior mediastinal mass - Lymphoma"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419760/seen_game_radiology/r61yz32eajbsdxd6chop.jpg",
+      "q": "68 year old female with loss of appetite. What is the most likely diagnosis?",
+      "a": "Carcinoma in a porcelain gallbladder, metastatic to the liver"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-mediastinum/aorta_desc.jpg?mtime=20210304211316&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Aneurysmal descending aorta"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419764/seen_game_radiology/oe2yftehariqfogb0dbs.jpg",
+      "q": "36 year-old undergoing retrograde pyelogram. What is the most likely diagnosis?",
+      "a": "Pyelovenous backflow"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-variants/azygous.jpg?mtime=20210304211319&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Azygos fissure"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419766/seen_game_radiology/wropznoadnkg23odytrs.jpg",
+      "q": "50 year-old male with abdominal pain, diarrhea. What is the most likely diagnosis?",
+      "a": "Carcinoid Tumor of the Small Bowel"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/upper-limb-gallery/shoulder_post_a1.jpg?mtime=20210304211400&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Shoulder - Posterior dislocation - AP"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419768/seen_game_radiology/rth7pmmvwwjkatvdqnln.jpg",
+      "q": "42 year-old with lump on head. What is the most likely diagnosis?",
+      "a": "Dermoid Cyst of Skull"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/lower-limb-gallery/knee_patella_a1.jpg?mtime=20210304211357&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Knee - Patellar fracture - Lateral"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419772/seen_game_radiology/sqe2iujtd3acbjxbeytx.jpg",
+      "q": "57 year-old female with normal arm and leg pressures. What is the most likely diagnosis?",
+      "a": "Pseudocoarctation"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/musculoskeletal-images/axial-trauma-gallery/c-spine_c2_fracture.jpg?mtime=20210304211353&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "C-spine - C2/Axis - Normal v fracture"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419783/seen_game_radiology/kashotkjyuxafgfb0rjt.jpg",
+      "q": "47 year-old with pulsatile left supraclavicular mass. What is the most likely diagnosis?",
+      "a": "Cervical Aortic Arch"
     },
     {
       "points": 600,
-      "desc": "Hover on/off image to show/hide findings",
-      "image": "https://www.radiologymasterclass.co.uk/images/chest-images/gallery-devices/mv_scout.jpg?mtime=20210304211315&amp;focal=none",
-      "q": "What is the diagnosis?",
-      "a": "Mitral valve replacement"
+      "image": "https://res.cloudinary.com/dorellxj8/image/upload/v1776419785/seen_game_radiology/wrkhn67eg11fg61fg3st.jpg",
+      "q": "71 year-old male with urinary tract symptoms 6 months after a procedure. What is the most likely diagnosis?",
+      "a": "Spilled Gallstones"
     }
   ]
 }
