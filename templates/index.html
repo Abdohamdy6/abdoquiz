@@ -4456,6 +4456,17 @@ function restoreDefaultQuestionModalUI() {
   const passBtn = document.getElementById('btn-pass');
   if (passBtn) passBtn.style.display = '';
 
+  // تصفير واجهة seen_bet تمامًا عند فتح أي سؤال جديد
+  const sbUiReset = document.getElementById('seen-bet-ui');
+  if (sbUiReset) {
+    sbUiReset.style.display = 'none';
+    sbUiReset._sbBets = null; sbUiReset._sbRender = null; sbUiReset._sbQ = null;
+    const sbOpts = document.getElementById('seen-bet-options');
+    if (sbOpts) sbOpts.innerHTML = '';
+    const sbRes = document.getElementById('seen-bet-result');
+    if (sbRes) { sbRes.style.display = 'none'; sbRes.innerHTML = ''; }
+  }
+
   const ansEl = document.getElementById('answer-section');
   if (ansEl) { ansEl.classList.remove('visible'); ansEl.style.display = ''; }
   const scEl = document.getElementById('scoring-section');
@@ -5441,6 +5452,17 @@ function seenBetClose() {
   state.currentTurn = state.currentTurn === 1 ? 2 : 1;
   state.currentQ    = null;
   state.activePower = null;
+
+  // إخفاء وتصفير واجهة seen_bet بالكامل عند الإغلاق
+  const sbUiClose = document.getElementById('seen-bet-ui');
+  if (sbUiClose) {
+    sbUiClose.style.display = 'none';
+    sbUiClose._sbBets = null; sbUiClose._sbRender = null; sbUiClose._sbQ = null;
+    const sbOpts = document.getElementById('seen-bet-options');
+    if (sbOpts) sbOpts.innerHTML = '';
+    const sbRes = document.getElementById('seen-bet-result');
+    if (sbRes) { sbRes.style.display = 'none'; sbRes.innerHTML = ''; }
+  }
 
   document.getElementById('q-modal').classList.remove('open');
   clearInterval(state.timerInterval);
@@ -7611,6 +7633,8 @@ function setupLineupGame(q) {
   // إيقاف أي interval أو state من مباراة سابقة قبل أي حاجة
   clearInterval(lineupState.interval);
   lineupState.interval = null;
+  // تصفير seen-bet-ui قبل فتح أي نوع سؤال
+  (function(){ const s=document.getElementById('seen-bet-ui'); if(s){s.style.display='none';s._sbBets=null;s._sbRender=null;s._sbQ=null;} const o=document.getElementById('seen-bet-options');if(o)o.innerHTML=''; const r=document.getElementById('seen-bet-result');if(r){r.style.display='none';r.innerHTML='';} })();
   lineupState.q = q;
   lineupState.guessed = [];
   // First match → team1 starts, second match → team2 starts (fairness)
@@ -7897,9 +7921,14 @@ function switchLineupTurn() {
 // GUESS THE DIAGNOSIS
 // ============================================================
 function openDiagnosisRound(isDouble, q, cat) {
-  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui'].forEach(id => {
+  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui','seen-bet-ui'].forEach(id => {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
+  // تصفير seen-bet-ui تمامًا
+  const sbUiDx = document.getElementById('seen-bet-ui');
+  if (sbUiDx) { sbUiDx._sbBets = null; sbUiDx._sbRender = null; sbUiDx._sbQ = null; }
+  const sbOptsDx = document.getElementById('seen-bet-options'); if (sbOptsDx) sbOptsDx.innerHTML = '';
+  const sbResDx  = document.getElementById('seen-bet-result');  if (sbResDx)  { sbResDx.style.display='none'; sbResDx.innerHTML=''; }
   document.getElementById('phase-pre').style.display = 'none';
   document.getElementById('phase-main').style.display = 'none';
   document.getElementById('phase-pass').style.display = 'none';
@@ -9165,6 +9194,8 @@ function _gFitBoth(lat1,lng1,lat2,lng2){
 /* ── open round ── */
 function openGlobeRound(q,catIdx,qIdx,btnEl){
   SFX.play('open');
+  // تصفير seen-bet-ui قبل فتح أي نوع سؤال
+  (function(){ const s=document.getElementById('seen-bet-ui'); if(s){s.style.display='none';s._sbBets=null;s._sbRender=null;s._sbQ=null;} const o=document.getElementById('seen-bet-options');if(o)o.innerHTML=''; const r=document.getElementById('seen-bet-result');if(r){r.style.display='none';r.innerHTML='';} })();
   const teamNum=state.currentTurn||1;
   const teamColor=teamNum===1?'#4f8ef7':'#f7614f';
   const teamName=state.teams[teamNum]?.name||('فريق '+teamNum);
@@ -10439,7 +10470,10 @@ function ttOpenGame(catIndex, qIndex, btnEl) {
   ttS.surrendered  = false;
 
   ttLoadQuestion(0);
-  document.getElementById('tt-overlay').classList.add('tt-open');
+
+  // تصفير seen-bet-ui قبل فتح أي نوع سؤال
+  (function(){ const s=document.getElementById('seen-bet-ui'); if(s){s.style.display='none';s._sbBets=null;s._sbRender=null;s._sbQ=null;} const o=document.getElementById('seen-bet-options');if(o)o.innerHTML=''; const r=document.getElementById('seen-bet-result');if(r){r.style.display='none';r.innerHTML='';} })();
+    document.getElementById('tt-overlay').classList.add('tt-open');
 }
 
 // ── LOAD QUESTION ─────────────────────────────────────────
