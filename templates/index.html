@@ -8171,6 +8171,7 @@ function confirmDiagnosisScore() {
     state.playerAnswers[winner.playerName] = (state.playerAnswers[winner.playerName] || 0) + 1;
     SFX.play('score');
     flashScreen(team===1?'var(--team1)':'var(--team2)');
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, team===1?'var(--team1)':'var(--team2)', 25);
     showToast(`✅ ${matchedAnswer} — ${winner.playerName} +${pts} نقطة`, team===1?'var(--team1)':'var(--team2)');
   } else if (!(ap && ap.type === 'red')) {
     state.playerAnswers = state.playerAnswers || {};
@@ -8499,12 +8500,40 @@ function endLineupGame(allGuessed = false) {
       العودة للوحة الرئيسية
     </button>`;
 
-  // تعليم السؤال كمنتهي
+  // تعليم السؤال كمنتهي + تلوين الزرار بالفايز + أنيميشن النقاط
   const cq = state.currentQ;
   if (cq) {
     state.gameData[cq.catIndex].questions[cq.qIndex].isDone = true;
-    const btn = document.getElementById(`qbtn-${cq.catIndex}-${cq.qIndex}`);
-    if (btn) markBtnNobody(btn);
+    const luPts1 = lineupState.points[1] || 0;
+    const luPts2 = lineupState.points[2] || 0;
+    const luWinner = luPts1 > luPts2 ? 1 : luPts2 > luPts1 ? 2 : 0;
+    const luWinColor = luWinner === 1 ? 'var(--team1)' : luWinner === 2 ? 'var(--team2)' : null;
+
+    // أنيميشن النقاط
+    if (luWinner) {
+      SFX.play('score');
+      animateScoreEl(luWinner);
+      flashScreen(luWinColor);
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, luWinColor, 25);
+    } else if (luPts1 > 0 || luPts2 > 0) {
+      SFX.play('score');
+      animateScoreEl(1); animateScoreEl(2);
+    }
+
+    // تلوين الزرار
+    const luBtn = document.getElementById(`qbtn-${cq.catIndex}-${cq.qIndex}`) || cq.btnEl;
+    const luKey = `${cq.catIndex}-${cq.qIndex}`;
+    if (luBtn) {
+      if (luWinner) {
+        const luName = state.teams[luWinner].name;
+        const luShort = luName.length > 6 ? luName.slice(0,6)+'…' : luName;
+        luBtn.classList.add('done', `done-t${luWinner}`);
+        luBtn.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">✓</span><span class="q-btn-who">${luShort}</span></span>`;
+        state.questionAnswers[luKey] = { team: luWinner, playerName: luName };
+      } else {
+        markBtnNobody(luBtn);
+      }
+    }
   }
   saveGameState();
 }
@@ -10871,19 +10900,40 @@ function ttCloseGame() {
   state.scores[1] = (state.scores[1]||0) + pts1;
   state.scores[2] = (state.scores[2]||0) + pts2;
   updateGameHeader();
+
+  // تحديد الفايز وإضافة الأنيميشن
+  const ttWinner = pts1 > pts2 ? 1 : pts2 > pts1 ? 2 : 0;
+  const ttWinColor = ttWinner === 1 ? 'var(--team1)' : ttWinner === 2 ? 'var(--team2)' : null;
+  if (ttWinner) {
+    SFX.play('score');
+    animateScoreEl(ttWinner);
+    flashScreen(ttWinColor);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, ttWinColor, 25);
+  } else if (pts1 > 0 || pts2 > 0) {
+    SFX.play('score');
+    animateScoreEl(1); animateScoreEl(2);
+  }
+
   if (typeof saveGameState==='function') saveGameState();
 
-  // Mark only this specific topten question as done
+  // تلوين الزرار بلون الفايز وكتابة اسمه
   if (ttS.catIndex !== null && ttS.qIndex !== null) {
-    const q = state.gameData[ttS.catIndex]?.questions?.[ttS.qIndex];
-    if (q && q.type === 'topten') q.isDone = true;
-    const btn = document.getElementById(`qbtn-${ttS.catIndex}-${ttS.qIndex}`);
-    if (btn) { btn.classList.add('done', 'done-nobody'); }
+    const ttQ = state.gameData[ttS.catIndex]?.questions?.[ttS.qIndex];
+    if (ttQ && ttQ.type === 'topten') ttQ.isDone = true;
+    const ttKey = `${ttS.catIndex}-${ttS.qIndex}`;
+    if (ttWinner) state.questionAnswers[ttKey] = { team: ttWinner, playerName: state.teams[ttWinner].name };
   }
   if (ttS.btnEl) {
-    ttS.btnEl.classList.add('done','done-nobody');
-    const inner = ttS.btnEl.querySelector('.q-btn-inner');
-    if (inner) inner.innerHTML = `<span class="q-btn-pts">✓</span>`;
+    if (ttWinner) {
+      const ttWinName = state.teams[ttWinner].name;
+      const ttShort = ttWinName.length > 6 ? ttWinName.slice(0,6)+'…' : ttWinName;
+      ttS.btnEl.classList.add('done', `done-t${ttWinner}`);
+      ttS.btnEl.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">✓</span><span class="q-btn-who">${ttShort}</span></span>`;
+    } else {
+      ttS.btnEl.classList.add('done', 'done-nobody');
+      const inner = ttS.btnEl.querySelector('.q-btn-inner');
+      if (inner) inner.innerHTML = `<span class="q-btn-pts">✓</span>`;
+    }
   }
 
   if (typeof switchTurn==='function') switchTurn();
@@ -12076,12 +12126,38 @@ function tikiCloseGame() {
 
   state.scores[1] = (state.scores[1]||0) + pts1;
   state.scores[2] = (state.scores[2]||0) + pts2;
-updateGameHeader();
+  updateGameHeader();
+
+  // تحديد الفريق الفايز لإضافة الأنيميشن والتلوين
+  const tikiWinner = pts1 > pts2 ? 1 : pts2 > pts1 ? 2 : 0;
+  const tikiWinColor = tikiWinner === 1 ? 'var(--team1)' : tikiWinner === 2 ? 'var(--team2)' : null;
+  if (tikiWinner) {
+    SFX.play('score');
+    animateScoreEl(tikiWinner);
+    flashScreen(tikiWinColor);
+    spawnParticles(window.innerWidth/2, window.innerHeight/2, tikiWinColor, 25);
+  } else if (pts1 > 0 || pts2 > 0) {
+    SFX.play('score');
+    animateScoreEl(1); animateScoreEl(2);
+  }
+
   if (typeof saveGameState === 'function') saveGameState();
   if (tikiS.btnEl) {
-    tikiS.btnEl.classList.add('done');
     const cat = state.gameData?.[tikiS.catIndex];
     if (cat?.questions?.[tikiS.qIndex]) cat.questions[tikiS.qIndex].isDone = true;
+    // تلوين الزرار بلون الفايز وكتابة اسمه عليه
+    if (tikiWinner) {
+      const winName = state.teams[tikiWinner].name;
+      const shortWin = winName.length > 6 ? winName.slice(0,6)+'…' : winName;
+      tikiS.btnEl.classList.add('done', `done-t${tikiWinner}`);
+      tikiS.btnEl.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">✓</span><span class="q-btn-who">${shortWin}</span></span>`;
+    } else {
+      tikiS.btnEl.classList.add('done', 'done-nobody');
+      tikiS.btnEl.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">✓</span></span>`;
+    }
+    // مزامنة state.questionAnswers عشان buildGameBoard يعرف يعيد رسم الزرار صح
+    const tikiKey = `${tikiS.catIndex}-${tikiS.qIndex}`;
+    if (tikiWinner) state.questionAnswers[tikiKey] = { team: tikiWinner, playerName: state.teams[tikiWinner].name };
   }
   if (typeof switchTurn === 'function') switchTurn();
   if (typeof checkGameOver === 'function') checkGameOver();
