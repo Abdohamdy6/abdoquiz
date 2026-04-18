@@ -1058,6 +1058,68 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
 .diagnosis-result.bad { background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.3); color:var(--card-red); }
 @media (max-width: 768px) { .diagnosis-answer-row { flex-direction:column; } }
 
+/* ── SEEN BET 🎯 ───────────────────────────────────────────── */
+#seen-bet-ui { display:none; width:100%; margin-top:8px; }
+.seen-bet-remaining-bar {
+  background: rgba(245,158,11,.15);
+  border: 1px solid rgba(245,158,11,.35);
+  border-radius: 10px;
+  padding: 7px 14px;
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #f59e0b;
+  font-weight: 700;
+}
+.seen-bet-remaining-bar .sb-count {
+  font-size: 22px;
+  font-weight: 900;
+  display: inline-block;
+  min-width: 26px;
+}
+.seen-bet-options-wrap { display:flex; flex-direction:column; gap:8px; }
+.seen-bet-option {
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition: border-color .3s, background .3s, opacity .3s;
+}
+.seen-bet-option.sb-correct {
+  border-color: #00d4aa !important;
+  background: rgba(0,212,170,.1) !important;
+  opacity: 1 !important;
+}
+.seen-bet-option.sb-wrong { opacity:.42; }
+.seen-bet-opt-label { font-weight:700; font-size:14px; margin-bottom:7px; color:var(--text); }
+.seen-bet-circles { display:flex; flex-wrap:wrap; gap:5px; }
+.bet-circle {
+  width:28px; height:28px;
+  border-radius:50%;
+  border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800;
+  cursor:pointer;
+  color:var(--text-dim);
+  user-select:none;
+  transition:all .18s;
+  flex-shrink:0;
+}
+.bet-circle:hover:not(.sb-disabled) { border-color:var(--accent); color:var(--accent); transform:scale(1.12); }
+.bet-circle.sb-filled { background:var(--accent); border-color:var(--accent); color:#fff; }
+.bet-circle.sb-disabled { cursor:not-allowed; opacity:.28; }
+.seen-bet-result {
+  display:none;
+  margin-top:10px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:14px;
+  text-align:center;
+  border:1px solid;
+  line-height:1.7;
+}
+
 /* ========== POWER ACTIVATION MODAL ========== */
 .power-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:1100; justify-content:center; align-items:center; padding: 16px; }
 .power-modal.open { display:flex; }
@@ -3033,6 +3095,15 @@ canvas.gm-conf-canvas  { position:absolute; inset:0; width:100%; height:100%; po
         <div class="diagnosis-result" id="diagnosis-result"></div>
       </div>
 
+      <!-- ── SEEN BET UI 🎯 ──────────────────────────────── -->
+      <div id="seen-bet-ui">
+        <div class="seen-bet-remaining-bar">
+          النقاط المتبقية: <span class="sb-count" id="seen-bet-remaining">10</span>
+        </div>
+        <div class="seen-bet-options-wrap" id="seen-bet-options"></div>
+        <div class="seen-bet-result" id="seen-bet-result"></div>
+      </div>
+
       <div class="answer-section" id="answer-section">
         <div class="answer-label">الإجابة الصحيحة</div>
         <div class="answer-text" id="answer-text">-</div>
@@ -4387,7 +4458,7 @@ function restoreDefaultQuestionModalUI() {
 function _openQuestionModal(isDouble, q, cat) {
   restoreDefaultQuestionModalUI();
   // سطر التنظيف الشامل: يخفي كل الواجهات المخصصة قبل عرض السؤال الجديد
-  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui','diagnosis-ui'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui','diagnosis-ui','seen-bet-ui'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
   // ── GOAL SORT ──────────────────────────────────────────────────────
   if (q.type === 'goal_sort') {
     if (state.activePower && state.activePower.type === 'bomb') {
@@ -4497,6 +4568,95 @@ function _openQuestionModal(isDouble, q, cat) {
     // لمّحلي: reset hint box and refresh button for jersey_number
     { const hb = document.getElementById('lammahli-hint-box'); if(hb) hb.style.display='none'; }
     refreshLammahliBtn();
+    document.getElementById('q-modal').classList.add('open');
+    return;
+  }
+
+  // ── SEEN BET 🎯 ──────────────────────────────────────────────────
+  if (q.type === 'seen_bet') {
+    const sbUi = document.getElementById('seen-bet-ui');
+    if (sbUi) sbUi.style.display = 'block';
+
+    document.getElementById('modal-cat-label').textContent = cat.category;
+    document.getElementById('modal-q-text').textContent    = q.q;
+
+    const pts   = isDouble ? q.points * 2 : q.points;
+    const badge = document.getElementById('modal-pts-badge');
+    badge.textContent      = `${pts} نقطة${isDouble ? ' ⚡' : ''}`;
+    badge.style.background = q.points===200?'rgba(79,142,247,.2)':q.points===400?'rgba(0,212,170,.2)':'rgba(255,215,0,.2)';
+    badge.style.color      = q.points===200?'#4f8ef7':q.points===400?'#00d4aa':'#ffd700';
+
+    const doubleBadge = document.getElementById('double-badge');
+    const modalBox    = document.querySelector('#q-modal .modal-box');
+    if (isDouble) { doubleBadge.classList.add('shown'); modalBox.classList.add('is-double'); }
+    else          { doubleBadge.classList.remove('shown'); modalBox.classList.remove('is-double'); }
+
+    // ── بناء الـ UI ──
+    const SB_BUDGET = 10;
+    const sbBets    = [0, 0, 0, 0];
+
+    function sbRender(revealed) {
+      const remaining = SB_BUDGET - sbBets.reduce((a, b) => a + b, 0);
+      const remEl = document.getElementById('seen-bet-remaining');
+      if (remEl) remEl.textContent = remaining;
+
+      let html = '';
+      (q.options || []).forEach((opt, oi) => {
+        let cls = 'seen-bet-option';
+        if (revealed) cls += (oi === q.correct_answer) ? ' sb-correct' : ' sb-wrong';
+        let circles = '';
+        for (let v = 1; v <= 10; v++) {
+          const filled   = v <= sbBets[oi];
+          const disabled = revealed || (!filled && remaining <= 0);
+          circles += `<span class="bet-circle${filled ? ' sb-filled' : ''}${disabled ? ' sb-disabled' : ''}"
+            data-oi="${oi}" data-v="${v}">${v}</span>`;
+        }
+        html += `<div class="${cls}">
+          <div class="seen-bet-opt-label">${opt}</div>
+          <div class="seen-bet-circles">${circles}</div>
+        </div>`;
+      });
+
+      const wrap = document.getElementById('seen-bet-options');
+      if (wrap) {
+        wrap.innerHTML = html;
+        if (!revealed) {
+          wrap.querySelectorAll('.bet-circle').forEach(el => {
+            el.addEventListener('click', () => {
+              const oi  = +el.dataset.oi;
+              const v   = +el.dataset.v;
+              const tot = sbBets.reduce((a, b, i) => i !== oi ? a + b : a, 0);
+              sbBets[oi] = (sbBets[oi] === v) ? 0 : Math.min(v, SB_BUDGET - tot);
+              sbRender(false);
+            });
+          });
+        }
+      }
+    }
+
+    // نخزن الـ bets والـ render على الـ element عشان skipToReveal يوصلهم
+    sbUi._sbBets   = sbBets;
+    sbUi._sbRender = sbRender;
+    sbUi._sbQ      = q;
+
+    sbRender(false);
+    document.getElementById('seen-bet-result').style.display = 'none';
+
+    document.getElementById('answer-section').classList.remove('visible');
+    document.getElementById('scoring-section').classList.remove('visible');
+    document.getElementById('btn-confirm').disabled = true;
+
+    updatePowerBanners(); updateMiniScore();
+    document.getElementById('phase-pre').style.display  = 'block';
+    document.getElementById('phase-main').style.display = 'none';
+    document.getElementById('phase-pass').style.display = 'none';
+    document.getElementById('timer-row').style.display  = 'none';
+    document.getElementById('timer-label').textContent  = `سؤال ${state.teams[state.currentTurn].name}`;
+    document.getElementById('timer-team-indicator').textContent = '';
+
+    buildScoringPlayers();
+    refreshLammahliBtn();
+    refreshModalPowers();
     document.getElementById('q-modal').classList.add('open');
     return;
   }
@@ -5090,6 +5250,16 @@ function skipToReveal() {
     return;
   }
 
+  // ── SEEN BET hook 🎯 ────────────────────────────────────────────
+  if (state.currentQ && state.currentQ.q.type === 'seen_bet') {
+    clearInterval(state.timerInterval);
+    document.getElementById('phase-pre').style.display  = 'none';
+    document.getElementById('phase-main').style.display = 'none';
+    document.getElementById('phase-pass').style.display = 'none';
+    seenBetReveal();
+    return;
+  }
+
   clearInterval(state.timerInterval);
   document.getElementById('phase-pre').style.display = 'none';
   document.getElementById('phase-main').style.display = 'none';
@@ -5143,8 +5313,96 @@ function markBtnNobody(btn) {
 }
 
 // ============================================================
-// SCORING & GAME OVER
+// SEEN BET — Reveal & Close 🎯
 // ============================================================
+function seenBetReveal() {
+  const cq = state.currentQ;
+  if (!cq) return;
+  const q        = cq.q;
+  const isDouble = cq.isDouble;
+  const sbUi     = document.getElementById('seen-bet-ui');
+  const sbBets   = sbUi?._sbBets   || [0, 0, 0, 0];
+  const render   = sbUi?._sbRender;
+
+  const correctIdx   = q.correct_answer;
+  const betOnCorrect = sbBets[correctIdx] || 0;
+  const pts          = isDouble ? q.points * 2 : q.points;
+  const earned       = Math.round((betOnCorrect / 10) * pts);
+  const team         = state.currentTurn;
+
+  // كشف الإجابات الصح والغلط
+  if (render) render(true);
+
+  // رسالة النتيجة
+  const resEl = document.getElementById('seen-bet-result');
+  if (resEl) {
+    if (earned > 0) {
+      resEl.innerHTML =
+        `✅ حطيت <strong>${betOnCorrect}</strong> من 10 على الإجابة الصح!<br>` +
+        `مكسبت <strong style="font-size:18px;">${earned} نقطة</strong> من ${pts} 🎯`;
+      resEl.style.cssText = 'display:block; color:#00d4aa; background:rgba(0,212,170,.08); border-color:rgba(0,212,170,.3);';
+    } else {
+      resEl.innerHTML =
+        `❌ مكسبتش نقطة<br>` +
+        `الإجابة الصح: <strong>${q.options[correctIdx]}</strong>`;
+      resEl.style.cssText = 'display:block; color:#ef4444; background:rgba(239,68,68,.08); border-color:rgba(239,68,68,.3);';
+    }
+  }
+
+  // إضافة النقاط تلقائياً
+  if (earned > 0) {
+    state.scores[team] += earned;
+    document.getElementById('score-team1').textContent = state.scores[1];
+    document.getElementById('score-team2').textContent = state.scores[2];
+    animateScoreEl(team, earned);
+    SFX.play('score');
+    flashScreen(team === 1 ? 'var(--team1)' : 'var(--team2)');
+    spawnParticles(window.innerWidth / 2, window.innerHeight / 2,
+      team === 1 ? 'var(--team1)' : 'var(--team2)', 20);
+  }
+
+  updateMiniScore(team);
+
+  // زر الإغلاق
+  const scoringSection = document.getElementById('scoring-section');
+  if (scoringSection) {
+    scoringSection.innerHTML = `
+      <div style="text-align:center;margin-bottom:8px;font-size:13px;color:var(--text-dim);">
+        تم إضافة <strong>${earned}</strong> نقطة لـ ${state.teams[team].name} تلقائياً
+      </div>
+      <button class="btn-confirm-score" onclick="seenBetClose()"
+        style="background:linear-gradient(135deg,#00d4aa,#00a88a);">
+        إغلاق وتأكيد ✓
+      </button>`;
+    scoringSection.style.display = '';
+    scoringSection.classList.add('visible');
+  }
+}
+
+function seenBetClose() {
+  const cq = state.currentQ;
+  if (!cq) return;
+
+  // تحديد الـ button كـ done مع لون الفريق
+  const key      = `${cq.catIndex}-${cq.qIndex}`;
+  const team     = state.currentTurn;
+  const teamName = state.teams[team].name;
+  state.gameData[cq.catIndex].questions[cq.qIndex].isDone = true;
+  state.questionAnswers[key] = { team, playerName: teamName };
+  if (cq.btnEl) markBtnAnswered(cq.btnEl, team, teamName);
+
+  // تبديل الدور
+  state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+  state.currentQ    = null;
+  state.activePower = null;
+
+  document.getElementById('q-modal').classList.remove('open');
+  clearInterval(state.timerInterval);
+
+  updateBoard();
+  updateMiniScore();
+  checkGameOver();
+}
 function buildScoringPlayers() {
   [1,2].forEach(t => {
     const container = document.getElementById(`score-players-t${t}`);
@@ -5316,7 +5574,7 @@ function showEndgameSequence() {
 
   // كاتيجوريز مؤهلة للعجلة والرهان (مفيهاش lineup أو globe أو goal_sort)
   const hasEligibleCatsForWheel = state.selectedCategories.some((c, ci) =>
-    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki')
+    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet')
   );
 
   const loserHasWager  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('finalWager')  && !state.finalWagerDone && hasEligibleCatsForWheel;
@@ -5495,6 +5753,26 @@ function openQuestion(catIndex, qIndex) {
     state.selectedWinner = null;
     if (isDouble) showDoubleDrama(() => openDiagnosisRound(isDouble, q, cat));
     else { SFX.play('open'); openDiagnosisRound(isDouble, q, cat); }
+    return;
+  }
+
+  // ── SEEN BET: مفيش خواص، الفريق الحالي بس 🎯 ───────────────────
+  if (q.type === 'seen_bet') {
+    if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
+    if (state.activePower) {
+      showToast('🎯 بنط مئة لا يدعم الخواص! هترجع للفريق', '#f59e0b');
+      const pt = state.activePower.type;
+      if (state.powers[state.activePower.team]) state.powers[state.activePower.team][pt] = false;
+      state.activePower = null;
+      updatePowerBanners(); refreshBoardPowers();
+    }
+    const isDouble = state.doubleInfo &&
+      state.doubleInfo.cat_index === catIndex &&
+      state.doubleInfo.q_index   === qIndex;
+    state.currentQ = { catIndex, qIndex, q, cat, isDouble, btnEl: btn, bombPenaltyApplied: false };
+    state.selectedWinner = null;
+    SFX.play('open');
+    _openQuestionModal(isDouble, q, cat);
     return;
   }
 
@@ -5931,7 +6209,7 @@ async function startFinalWager() {
 
   // ── 1. جلب السؤال الأول ──────────────────────────────────
   const playedCats = state.selectedCategories
-    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki'))
+    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet'))
     .map(c => ({ file: c.file, name: c.name }));
 
   const inGameIndices = {};
@@ -6171,7 +6449,7 @@ function fwJudge(result) {
     ov.classList.remove('active');
     clearInterval(fwPollInterval);
     const hasEligible = state.selectedCategories.some((c, ci) =>
-      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki')
+      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet')
     );
     const hasWheel = (state.teamPowerPool[1]?.includes('wheel') || state.teamPowerPool[2]?.includes('wheel')) && !state.wheelDone && hasEligible;
     setTimeout(hasWheel ? showWheelOrEnd : showEndGame, 400);
@@ -6437,7 +6715,7 @@ function drawCatWheel(rotationDeg) {
   const cx = canvas.width/2, cy = canvas.height/2, r = cx - 4;
   // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const cats = state.selectedCategories.filter((c, i) =>
-    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'topten')
+    !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'topten' || q.type === 'seen_bet')
   );
   const n = cats.length;
   const arc = (Math.PI * 2) / n;
@@ -6497,7 +6775,7 @@ function spinCatWheel() {
   // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const eligibleIndices = state.selectedCategories
     .map((c, i) => i)
-    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki'));
+    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet'));
   const n = eligibleIndices.length || state.selectedCategories.length;
   const randomPick = Math.floor(Math.random() * n);
   const catIdx = eligibleIndices[randomPick] ?? randomPick;
@@ -6857,7 +7135,7 @@ function showWheelOrEnd() {
   const hasEligible = state.selectedCategories.some((c, ci) =>
     !state.gameData[ci]?.questions?.some(q =>
       q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' ||
-      q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki'
+      q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet'
     )
   );
   const s1 = state.scores[1], s2 = state.scores[2];
