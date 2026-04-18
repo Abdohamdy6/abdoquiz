@@ -4438,6 +4438,39 @@ function restoreDefaultQuestionModalUI() {
     audioContainer.style.display = 'none';
   }
 
+  // ── تنظيف شامل لمحتوى المودال — يمنع ظهور بقايا السؤال القديم ──
+  const qText = document.getElementById('modal-q-text');
+  if (qText) qText.textContent = '';
+  const qCatLabel = document.getElementById('modal-cat-label');
+  if (qCatLabel) qCatLabel.textContent = '';
+  const qImg = document.getElementById('modal-q-image');
+  if (qImg) { qImg.src = ''; qImg.style.display = 'none'; }
+  const interBoard = document.getElementById('interactive-board');
+  if (interBoard) { interBoard.innerHTML = ''; interBoard.style.display = 'none'; }
+  const futCard = document.getElementById('fut-card-container');
+  if (futCard) { futCard.innerHTML = ''; futCard.style.display = 'none'; }
+  const fplCard = document.getElementById('fpl-card-container');
+  if (fplCard) { fplCard.innerHTML = ''; fplCard.style.display = 'none'; }
+  const answerText = document.getElementById('answer-text');
+  if (answerText) answerText.textContent = '';
+  const answerImg = document.getElementById('answer-image');
+  if (answerImg) { answerImg.src = ''; answerImg.style.display = 'none'; }
+
+  // إخفاء كل الـ overlays الخاصة (tiki, topten, globe) — يمنع أي تداخل
+  const tikiOv = document.getElementById('tiki-overlay');
+  if (tikiOv) tikiOv.classList.remove('tiki-open');
+  const ttOv = document.getElementById('tt-overlay');
+  if (ttOv) ttOv.classList.remove('tt-open');
+  const globeOv = document.getElementById('g-globe-overlay');
+  if (globeOv) globeOv.style.display = 'none';
+
+  // إخفاء كل واجهات الأسئلة الخاصة داخل المودال
+  ['goal-map-ui','goal-sort-ui','jersey-number-ui','diagnosis-ui','seen-bet-ui',
+   'lineup-phase','phase-lineup'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.display = 'none'; if (el.classList) el.classList.remove('shown'); }
+  });
+
   // Reset لمّحلي hint box (keep section visible — refreshLammahliBtn decides)
   const lhb = document.getElementById('lammahli-hint-box');
   if (lhb) lhb.style.display = 'none';
@@ -5738,6 +5771,18 @@ function fwChoiceNo() {
 function openQuestion(catIndex, qIndex) {
   const btn = document.getElementById(`qbtn-${catIndex}-${qIndex}`);
   if (btn.classList.contains('done')) return;
+
+  // ── تنظيف شامل قبل فتح أي سؤال مهما كان نوعه ──
+  stopAllAudio();
+  document.getElementById('q-modal').classList.remove('open');
+  const _tikiOvClean = document.getElementById('tiki-overlay');
+  if (_tikiOvClean) _tikiOvClean.classList.remove('tiki-open');
+  const _ttOvClean = document.getElementById('tt-overlay');
+  if (_ttOvClean) _ttOvClean.classList.remove('tt-open');
+  const _globeOvClean = document.getElementById('g-globe-overlay');
+  if (_globeOvClean) _globeOvClean.style.display = 'none';
+  restoreDefaultQuestionModalUI();
+
   const cat = state.gameData[catIndex];
   const q = cat.questions[qIndex];
   const isLineup = q.type === 'lineup';
