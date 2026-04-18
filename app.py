@@ -895,7 +895,27 @@ def ai_judge():
         text = re.sub(r"\s+", " ", text).strip()
         return text
 
-    if judge_mode == "diagnosis":
+    # ── Auto-detect if remaining answers are player names or diagnoses ──
+    # If judge_mode is "diagnosis" but the answers look like footballer names, treat as player mode.
+    def _looks_like_player_names(answers):
+        """Heuristic: player names are short (1-4 words), no medical keywords."""
+        medical_keywords = ["syndrome", "disease", "disorder", "infection", "failure",
+                            "cancer", "tumor", "itis", "osis", "emia", "التهاب", "قصور",
+                            "سرطان", "فيروس", "بكتيريا", "داء", "متلازمة"]
+        for ans in answers:
+            ans_l = (ans or "").lower()
+            if any(kw in ans_l for kw in medical_keywords):
+                return False
+        # Player names: typically 1-4 tokens, no long medical phrases
+        avg_len = sum(len((a or "").split()) for a in answers) / max(len(answers), 1)
+        return avg_len <= 4
+
+    # Determine effective mode
+    effective_mode = judge_mode
+    if judge_mode == "diagnosis" and remaining and _looks_like_player_names(remaining):
+        effective_mode = "player"
+
+    if effective_mode == "diagnosis":
         guess_norm = _norm_diag(guess)
         remaining_norm_map = {_norm_diag(ans): ans for ans in remaining if ans}
 
@@ -907,7 +927,7 @@ def ai_judge():
             ans_norm = _norm_diag(ans)
             if guess_compact and guess_compact == ans_norm.replace(" ", ""):
                 return jsonify({"result": ans})
-                
+
         system_prompt = "You are a strict medical judge validating diagnosis guesses."
         prompt = f"""User Guess: "{guess}"
 Valid Answers: [{remaining_str}]
@@ -923,6 +943,55 @@ Examples:
 - Guess: "Flu", Answers: ["Common cold", "COVID-19"] -> NO
 
 Now, process this:
+Guess: "{guess}"
+Answers: [{remaining_str}]"""
+
+    elif effective_mode == "player":
+        # ── Local fuzzy first ──
+        fuzzy_result = _fuzzy_football(guess, remaining)
+        if fuzzy_result:
+            return jsonify({"result": fuzzy_result})
+
+        system_prompt = (
+            "You are a bilingual Arabic-English football expert specialized in identifying football players. "
+            "The valid answers are real footballer names written in Arabic. "
+            "Your task: decide if the user's guess (which may be in Arabic or English) refers to any player in the answer list. "
+            "Arabic answers may use different transliterations of the same player — be smart about this. "
+            "NEVER match two different real-world players."
+        )
+        prompt = f"""User Guess: "{guess}"
+Valid Arabic Player Answers: [{remaining_str}]
+
+Rules:
+1. The guess may be in Arabic or English. The answers are footballer names written in Arabic.
+2. Perform Arabic↔English translation/transliteration to find a match.
+   - e.g. Guess "Torres" or "توريس" → matches "فرناندو توريس" ✓
+   - e.g. Guess "Mbappe" or "مبابي" → matches "كيليان مبابى" ✓
+   - e.g. Guess "Drogba" or "دروجبا" → matches "ديديه دروجبا" ✓
+3. Accept first name only, last name only, or a well-known nickname if it clearly identifies one player.
+4. If it matches → return the EXACT text from the answers list (copy it character by character, do NOT translate it).
+5. If no clear match → return exactly: NO (nothing else).
+6. CRITICAL: Never confuse two different real players. Phonetic similarity alone is NOT enough.
+
+Arabic → English transliteration guide:
+ا=a, ب=b, ت=t, ث=s, ج=j, ح=h, خ=kh, د=d, ذ=z, ر=r, ز=z, س=s, ش=sh, ص=s, ض=d, ط=t, ظ=z, ع=a, غ=gh, ف=f, ق=k, ك=k, ل=l, م=m, ن=n, ه=h, و=w/u, ي=y/i
+
+Examples:
+- Guess: "توريس", Answers: ["فرناندو توريس", "كافاني"] → فرناندو توريس
+- Guess: "Torres", Answers: ["فرناندو توريس", "كافاني"] → فرناندو توريس
+- Guess: "كافاني", Answers: ["فرناندو توريس", "كافاني"] → كافاني
+- Guess: "Cavani", Answers: ["فرناندو توريس", "كافاني"] → كافاني
+- Guess: "Drogba", Answers: ["ديديه دروجبا", "فيرجيل فان دايك"] → ديديه دروجبا
+- Guess: "فان دايك", Answers: ["ديديه دروجبا", "فيرجيل فان دايك"] → فيرجيل فان دايك
+- Guess: "Van Dijk", Answers: ["ديديه دروجبا", "فيرجيل فان دايك"] → فيرجيل فان دايك
+- Guess: "فيرجيل", Answers: ["ديديه دروجبا", "فيرجيل فان دايك"] → فيرجيل فان دايك
+- Guess: "مبابي", Answers: ["كيليان مبابى", "رونالدينيو"] → كيليان مبابى
+- Guess: "Mbappe", Answers: ["كيليان مبابى", "رونالدينيو"] → كيليان مبابى
+- Guess: "رونالدينيو", Answers: ["كيليان مبابى", "🇧🇷 رونالدينيو"] → 🇧🇷 رونالدينيو
+- Guess: "Ronaldinho", Answers: ["كيليان مبابى", "🇧🇷 رونالدينيو"] → 🇧🇷 رونالدينيو
+- Guess: "Messi", Answers: ["فرناندو توريس", "كافاني"] → NO
+
+Now process:
 Guess: "{guess}"
 Answers: [{remaining_str}]"""
 
