@@ -1,4 +1,6 @@
 import json
+import os
+import glob
 from groq import Groq
 
 client = Groq(
@@ -12,9 +14,9 @@ def fix_numerical_options(question_data):
 
     شروط التعديل:
     - اجعل الأرقام الخاطئة قريبة جداً ومربكة مقارنة بالإجابة الصحيحة.
-    - 🔴 هام جداً: إذا كانت الاختيارات تحتوي على نصوص أو وحدات قياس بجوار الرقم (مثل "50 متراً" أو "3 أهداف")، يجب عليك الحفاظ على هذا النص في الاختيارات الجديدة وتعديل الرقم فقط (مثلاً لتصبح: "45 متراً"، "65 متراً").
+    - 🔴 هام جداً: إذا كانت الاختيارات تحتوي على نصوص أو وحدات قياس بجوار الرقم (مثل "50 متراً" أو "3 أهداف")، يجب عليك الحفاظ على هذا النص في الاختيارات الجديدة وتعديل الرقم فقط.
     - ممنوع منعاً باتاً تغيير ترتيب الإجابة الصحيحة. يجب أن تبقى في نفس الـ index الخاص بها.
-    - لا تقم بترتيب الاختيارات تصاعدياً أو تنازلياً، استبدل الاختيارات الخاطئة في مكانها فقط لتجنب إفساد اللعبة.
+    - لا تقم بترتيب الاختيارات تصاعدياً أو تنازلياً، استبدل الاختيارات الخاطئة في مكانها فقط.
     - أعد الـ JSON فقط بدون أي نص إضافي، بدون Markdown tags، وبدون مقدمات.
     
     السؤال الحالي: 
@@ -23,45 +25,57 @@ def fix_numerical_options(question_data):
     
     try:
         chat_completion = client.chat.completions.create(
-            messages=[
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
+            messages=[{"role": "user", "content": prompt}],
             model="openai/gpt-oss-120b",
             temperature=0.2, 
         )
         
         response_text = chat_completion.choices[0].message.content.strip()
         clean_json = response_text.removeprefix('```json').removesuffix('```').strip()
-        
         return json.loads(clean_json)
     except Exception as e:
         print(f"Error processing question: {question_data.get('q', 'Unknown')} - Error: {e}")
         return question_data
 
-print("Loading questions...")
-try:
-    with open('seen_bet_questions.json', 'r', encoding='utf-8') as file:
-        data = json.load(file)
-except FileNotFoundError:
-    print("Error: seen_bet_questions.json not found!")
-    exit(1)
+print("Searching for JSON files...")
+# جلب كل ملفات الجيسون في الريبو (حتى اللي جوه فولدرات)
+json_files = glob.glob('**/*.json', recursive=True)
 
-for i, question in enumerate(data['questions']):
-    if question.get('type') == 'seen_bet':
-        # الفلتر دا هيصطاد أي اختيارات فيها رقم، سواء رقم صافي أو رقم معاه كلام
-        options_string = " ".join(str(opt) for opt in question.get('options', []))
+if not json_files:
+    print("No JSON files found in the repository!")
+    exit(0)
+
+for file_path in json_files:
+    print(f"\nScanning file: {file_path}")
+    try:
+        with open(file_path, 'r', encoding='utf-8') as file:
+            data = json.load(file)
+    except Exception as e:
+        print(f"Skipping file {file_path} (Not a valid JSON) - Error: {e}")
+        continue
+    
+    # التأكد إن الملف فيه الهيكل بتاع الأسئلة
+    if not isinstance(data, dict) or 'questions' not in data:
+        print(f"Skipping {file_path} - No 'questions' array found.")
+        continue
         
-        if any(char.isdigit() for char in options_string):
-            print(f"Fixing numerical options for: {question['q']}")
-            data['questions'][i] = fix_numerical_options(question)
-        else:
-            print(f"Skipping text-based options for: {question['q']}")
+    file_modified = False
+    
+    for i, question in enumerate(data['questions']):
+        # دعم الاسمين سواء seen_bet أو seen_bot
+        if question.get('type') in ['seen_bet', 'seen_bot']:
+            options_string = " ".join(str(opt) for opt in question.get('options', []))
+            
+            if any(char.isdigit() for char in options_string):
+                print(f" -> Fixing numerical options for: {question['q']}")
+                data['questions'][i] = fix_numerical_options(question)
+                file_modified = True
+            else:
+                print(f" -> Skipping text-based options for: {question['q']}")
+                
+    if file_modified:
+        print(f"Saving updates to {file_path}...")
+        with open(file_path, 'w', encoding='utf-8') as file:
+            json.dump(data, file, ensure_ascii=False, indent=2)
 
-print("Saving updated questions directly to the same file...")
-with open('seen_bet_questions.json', 'w', encoding='utf-8') as file:
-    json.dump(data, file, ensure_ascii=False, indent=2)
-
-print("Done!")
+print("\nDone scanning and updating all files!")
