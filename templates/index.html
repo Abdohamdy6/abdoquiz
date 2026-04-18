@@ -3923,19 +3923,31 @@ function buildGameBoard(fogMode) {
         </div>`;
       });
     } else {
-      // NORMAL MODE: 6 buttons
+      // NORMAL MODE: 6 buttons — مع مراعاة isDone لمنع إعادة فتح الأسئلة المُجابة
       const q200 = cat.questions.filter(q=>q.points===200);
       const q400 = cat.questions.filter(q=>q.points===400);
       const q600 = cat.questions.filter(q=>q.points===600);
       const pairs = [[q200[0],q200[1]],[q400[0],q400[1]],[q600[0],q600[1]]];
       pairs.forEach(([qa,qb]) => {
         if(!qa || !qb) return;
-        const pts = qa.points;
+        const pts  = qa.points;
         const idxA = cat.questions.findIndex(x=>x.index===qa.index);
         const idxB = cat.questions.findIndex(x=>x.index===qb.index);
+        const ansA = state.questionAnswers[`${ci}-${idxA}`];
+        const ansB = state.questionAnswers[`${ci}-${idxB}`];
+        const doneClsA = qa.isDone ? (ansA ? ` done done-t${ansA.team}` : ' done done-nobody') : '';
+        const doneClsB = qb.isDone ? (ansB ? ` done done-t${ansB.team}` : ' done done-nobody') : '';
+        const trimA = ansA?.playerName ? (ansA.playerName.length>6 ? ansA.playerName.slice(0,6)+'\u2026' : ansA.playerName) : '';
+        const trimB = ansB?.playerName ? (ansB.playerName.length>6 ? ansB.playerName.slice(0,6)+'\u2026' : ansB.playerName) : '';
+        const innerA = qa.isDone
+          ? `<span class="q-btn-inner"><span class="q-btn-pts">\u2713</span>${trimA ? `<span class="q-btn-who">${trimA}</span>` : ''}</span>`
+          : `<span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span>`;
+        const innerB = qb.isDone
+          ? `<span class="q-btn-inner"><span class="q-btn-pts">\u2713</span>${trimB ? `<span class="q-btn-who">${trimB}</span>` : ''}</span>`
+          : `<span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span>`;
         armsHTML += `<div class="q-pair">
-          <button class="q-btn pts-${pts}" id="qbtn-${ci}-${idxA}" onclick="openQuestion(${ci},${idxA})"><span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span></button>
-          <button class="q-btn pts-${pts}" id="qbtn-${ci}-${idxB}" onclick="openQuestion(${ci},${idxB})"><span class="q-btn-inner"><span class="q-btn-pts">${pts}</span></span></button>
+          <button class="q-btn pts-${pts}${doneClsA}" id="qbtn-${ci}-${idxA}" onclick="openQuestion(${ci},${idxA})">${innerA}</button>
+          <button class="q-btn pts-${pts}${doneClsB}" id="qbtn-${ci}-${idxB}" onclick="openQuestion(${ci},${idxB})">${innerB}</button>
         </div>`;
       });
     }
