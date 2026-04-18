@@ -4,93 +4,91 @@ import glob
 import time
 from groq import Groq
 
-# إعداد العميل والمفتاح مدمج مباشرة
+# API Key مدمج
 client = Groq(
     api_key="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",
 )
 
-def fix_numerical_options(question_data):
-    # البرومبت التفصيلي الكامل مع الأمثلة والقيود
-    prompt = f"""
-    أنت خبير محترف في تصميم أسئلة المسابقات الرياضية والترفيهية لبرنامج "Seen-Game".
-    لديك سؤال مسابقة واختياراته التي تحتوي على أرقام (سواء أرقام صافية أو أرقام معها وحدات قياس).
+def fix_numerical_options(question_data, retry_count=0):
+    english_prompt = f"""
+    You are a trivia expert. Modify 'wrong options' in the provided JSON to be numerically close to the 'correct_answer'.
     
-    مهمتك الأساسية: تعديل 'الاختيارات الخاطئة' فقط لتكون قريبة جداً ومحيرة وصعبة التخمين.
+    RULES:
+    1. Numerical Proximity: Make wrong options very close and confusing (e.g., if correct is 320, use [310, 330, 315, 320]).
+    2. Maintain Context: Keep units/suffixes (e.g., "50 meters" -> "55 meters").
+    3. STRICT: Do NOT change the index of the correct answer.
+    4. Randomize: Do NOT sort options; keep them in their original slots.
+    5. Output: Return ONLY raw JSON. No markdown, no preamble.
 
-    القواعد الذهبية للتعديل:
-    1. **استراتيجية التقارب الرقمي**: اجعل الأرقام الخاطئة قريبة جداً ومربكة للإجابة الصحيحة.
-       - مثال: إذا كانت الإجابة الصحيحة هي 320 والاختيارات الحالية [600, 500, 400, 320].
-       - التعديل المطلوب: اجعلها مثلاً [310, 340, 350, 320] أو [325, 315, 330, 320].
-    
-    2. **الحفاظ على السياق (التمييز)**: إذا كان الرقم معه نص (مثل "50 متراً"، "3 أهداف"، "عام 1994")، يجب الحفاظ على الكلمة كما هي وتغيير الرقم فقط.
-       - مثال: "60 متراً" -> تصبح "55 متراً" أو "65 متراً".
-    
-    3. **منع تغيير الترتيب (Index)**: ممنوع منعاً باتاً تغيير مكان الإجابة الصحيحة في المصفوفة. يجب أن تبقى في نفس الـ index الخاص بها تماماً.
-    
-    4. **عشوائية التوزيع**: لا تقم بترتيب الأرقام تصاعدياً أو تنازلياً؛ استبدل كل رقم خاطئ في مكانه الأصلي فقط.
-    
-    5. **شكل المخرجات**: أعد لي كائن الـ JSON للسؤال فقط، بدون أي مقدمات، وبدون Markdown (لا تضع ```json).
-
-    السؤال المراد تعديله: 
+    DATA:
     {json.dumps(question_data, ensure_ascii=False)}
     """
     
     try:
         chat_completion = client.chat.completions.create(
-            messages=[{"role": "user", "content": prompt}],
-            model="openai/gpt-oss-120b",
-            temperature=0.2, 
+            messages=[{"role": "user", "content": english_prompt}],
+            model="llama3-70b-8192",
+            temperature=0.1, 
         )
-        
         response_text = chat_completion.choices[0].message.content.strip()
-        # تنظيف أي زيادات قد تظهر من الموديل
         clean_json = response_text.removeprefix('```json').removesuffix('```').strip()
         return json.loads(clean_json)
-    
     except Exception as e:
-        # التعامل الذكي مع الـ Rate Limit (429)
         if "429" in str(e):
-            print("Rate limit reached! Waiting 15 seconds before retry...")
-            time.sleep(15)
-            return fix_numerical_options(question_data)
-        print(f"Error in question '{question_data.get('q', 'N/A')}': {e}")
+            time.sleep(10)
+            return fix_numerical_options(question_data, retry_count + 1)
         return question_data
 
-print("--- Starting AI Trivia Fixer ---")
-# البحث في كل ملفات الـ JSON داخل الريبو
+print("--- Fast AI Trivia Fixer Started ---")
+
+# 1. جمع كل ملفات الـ JSON
 json_files = glob.glob('**/*.json', recursive=True)
 
+# 2. جولة سريعة لعد الأسئلة المستهدفة فقط
+total_to_process = 0
+files_data = []
+
+print("Counting total questions to process...")
 for file_path in json_files:
-    print(f"\nProcessing file: {file_path}")
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-    except:
-        continue
-    
-    if not isinstance(data, dict) or 'questions' not in data:
-        continue
-        
+            content = json.load(f)
+            if isinstance(content, dict) and 'questions' in content:
+                # فلترة الأسئلة اللي فيها أرقام ومن النوع المطلوب
+                count_in_file = sum(1 for q in content['questions'] 
+                                   if q.get('type') in ['seen_bet', 'seen_bot'] 
+                                   and any(char.isdigit() for char in " ".join(str(o) for o in q.get('options', []))))
+                total_to_process += count_in_file
+                files_data.append({'path': file_path, 'data': content})
+    except: continue
+
+print(f"Total questions found to update: {total_to_process}")
+print("Starting processing...\n")
+
+# 3. البدء في المعالجة مع العداد
+processed_count = 0
+for entry in files_data:
+    file_path = entry['path']
+    data = entry['data']
     file_modified = False
+    
     for i, question in enumerate(data['questions']):
-        # استهداف الأنواع المطلوبة
         if question.get('type') in ['seen_bet', 'seen_bot']:
-            options = question.get('options', [])
-            options_str = " ".join(str(o) for o in options)
+            options_str = " ".join(str(o) for o in question.get('options', []))
             
-            # التأكد إن السؤال فيه أرقام قبل استهلاك الـ API
             if any(char.isdigit() for char in options_str):
-                print(f" -> Updating Question: {question['q'][:50]}...")
+                processed_count += 1
+                # إظهار التقدم في جيت هاب
+                print(f"[{processed_count}/{total_to_process}] Updating: {question['q'][:40]}...")
+                
                 data['questions'][i] = fix_numerical_options(question)
                 file_modified = True
-                # انتظار ثانيتين لتجنب الـ Rate Limit العادي
-                time.sleep(2)
-            else:
-                print(f" -> Skipping (Text only): {question['q'][:50]}...")
+                
+                # انتظار بسيط جداً للثبات
+                time.sleep(0.4) 
                 
     if file_modified:
-        print(f"Successfully updated {file_path}")
         with open(file_path, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
 
-print("\n--- All Files Processed Successfully! ---")
+print(f"\n--- Done! Processed {processed_count} questions successfully ---")
