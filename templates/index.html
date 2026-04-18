@@ -4449,6 +4449,27 @@ function restoreDefaultQuestionModalUI() {
   const scEl = document.getElementById('scoring-section');
   if (scEl) { scEl.classList.remove('visible'); scEl.style.display = ''; }
 
+  // إعادة بناء scoring-section لو seenBetReveal استبدلت محتواها وحذفت btn-confirm
+  if (!document.getElementById('btn-confirm') && scEl) {
+    scEl.innerHTML = `
+      <div class="modal-powers shown" id="powers-red" style="margin-bottom:10px;">
+        <span class="modal-powers-label" id="red-powers-label">🟥 كارت أحمر (الفريق الآخر):</span>
+        <button class="modal-power-btn red-p" id="mred-other" onclick="useModalPower('other','red')">🟥 كارت أحمر</button>
+      </div>
+      <div class="scoring-teams">
+        <div class="scoring-team-col t1">
+          <div class="scoring-team-name" id="score-t1-name">الفريق الأول</div>
+          <div id="score-players-t1"></div>
+        </div>
+        <div class="scoring-team-col t2">
+          <div class="scoring-team-name" id="score-t2-name">الفريق الثاني</div>
+          <div id="score-players-t2"></div>
+        </div>
+      </div>
+      <button class="btn-nobody" onclick="awardNobody()">لا أحد 🚫</button>
+      <button class="btn-confirm-score" id="btn-confirm" onclick="confirmScore()" disabled>تأكيد وإضافة النقاط ✓</button>`;
+  }
+
   ['phase-pre','phase-main','phase-pass'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
