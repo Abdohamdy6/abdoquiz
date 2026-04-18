@@ -27,7 +27,7 @@ def fix_numerical_options(question_data, retry_count=0):
     try:
         chat_completion = client.chat.completions.create(
             messages=[{"role": "user", "content": english_prompt}],
-            model="llama3-70b-8192",
+            model="llama-3.3-70b-versatile",
             temperature=0.1, 
         )
         response_text = chat_completion.choices[0].message.content.strip()
