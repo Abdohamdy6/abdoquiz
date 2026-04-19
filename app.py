@@ -556,7 +556,7 @@ def get_categories_structure(user_id):
                         raw_km = smart_load_json(json_file)
                         subjects = {}
                         for item in raw_km:
-                            key = f"{item['subject_name']}||{item['level']}"
+                            key = f"{item['subject_name']}||{item.get('date_fetched', '')}||{item['level']}"
                             if key not in subjects:
                                 subjects[key] = item["level"]
                         level1_keys = [k for k, v in subjects.items() if v == 1]
@@ -670,10 +670,10 @@ def pick_questions_for_category(file_rel_path, user_id):
         full_path = BASE_DIR / file_rel_path
         raw = smart_load_json(full_path)
 
-        # تجميع الأسئلة حسب (subject_name, level)
+        # تجميع الأسئلة حسب (subject_name, date_fetched, level)
         subjects = {}
         for item in raw:
-            key = f"{item['subject_name']}||{item['level']}"
+            key = f"{item['subject_name']}||{item.get('date_fetched', '')}||{item['level']}"
             if key not in subjects:
                 subjects[key] = {
                     "subject_name": item["subject_name"],
