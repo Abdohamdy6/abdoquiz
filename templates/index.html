@@ -10666,39 +10666,40 @@ function revealJerseyNumber(q) {
   padding: 8px 14px;
 }
 
-/* ══ Answer Grid — Beautiful Cards ══ */
+/* ══ Answer Grid — Square Cards ══ */
 .km-answers-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(8px, 1.8vw, 14px);
-  padding: clamp(8px, 1.5vw, 14px) clamp(10px, 2vw, 18px) clamp(8px, 1.5vw, 14px);
+  gap: clamp(8px, 1.5vw, 12px);
+  padding: clamp(8px, 1.5vw, 12px) clamp(10px, 2vw, 16px);
   flex: 1;
   overflow: hidden;
   position: relative; z-index: 2;
-  align-content: stretch;
+  align-content: center;
 }
 
 .km-answer-card {
   background: rgba(18,18,30,.9);
   border: 2px solid rgba(255,255,255,.08);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 0;
   cursor: pointer;
   transition: transform .2s cubic-bezier(.34,1.56,.64,1), border-color .2s, box-shadow .2s;
   overflow: hidden;
   display: flex; flex-direction: column;
   position: relative;
-  min-height: 0;
+  /* مربع تماماً */
+  aspect-ratio: 1 / 1;
   backdrop-filter: blur(4px);
 }
 .km-answer-card:hover:not(.km-ans-locked) {
-  transform: translateY(-4px) scale(1.025);
+  transform: translateY(-3px) scale(1.03);
   border-color: rgba(108,99,255,.6);
-  box-shadow: 0 8px 32px rgba(108,99,255,.25), 0 0 0 1px rgba(108,99,255,.3);
+  box-shadow: 0 8px 28px rgba(108,99,255,.25), 0 0 0 1px rgba(108,99,255,.3);
 }
 .km-answer-card.km-ans-locked { cursor: default; }
 
-/* Image wrapper — fills top of card */
+/* Image wrapper — يملا الكارت مع مساحة للنص */
 .km-ans-img-wrap {
   flex: 1;
   position: relative; overflow: hidden;
@@ -10708,27 +10709,28 @@ function revealJerseyNumber(q) {
 .km-ans-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover;
+  object-position: center top;
   transition: transform .35s ease;
 }
-/* bottom gradient overlay on image */
+/* bottom gradient overlay */
 .km-ans-img-wrap::after {
   content: '';
-  position: absolute; bottom: 0; left: 0; right: 0; height: 45%;
-  background: linear-gradient(to top, rgba(10,10,20,.85) 0%, transparent 100%);
+  position: absolute; bottom: 0; left: 0; right: 0; height: 35%;
+  background: linear-gradient(to top, rgba(8,8,20,.9) 0%, transparent 100%);
   pointer-events: none; z-index: 1;
 }
 .km-answer-card:hover:not(.km-ans-locked) .km-ans-img { transform: scale(1.06); }
 
-/* Text label — below image, styled */
+/* Text label */
 .km-ans-text {
   flex-shrink: 0;
-  padding: 7px 10px 8px;
+  padding: 6px 8px 7px;
   text-align: center;
-  font-size: clamp(11px, 2.2vw, 14px);
+  font-size: clamp(10px, 2vw, 13px);
   font-weight: 800;
   color: #eeeeff;
-  line-height: 1.3;
-  background: rgba(8,8,20,.95);
+  line-height: 1.2;
+  background: rgba(8,8,20,.97);
   border-top: 1px solid rgba(255,255,255,.07);
   letter-spacing: .2px;
 }
