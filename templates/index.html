@@ -4455,6 +4455,8 @@ function restoreDefaultQuestionModalUI() {
   if (answerText) answerText.textContent = '';
   const answerImg = document.getElementById('answer-image');
   if (answerImg) { answerImg.src = ''; answerImg.style.display = 'none'; }
+  const answerOrigImg = document.getElementById('answer-original-image');
+  if (answerOrigImg) { answerOrigImg.src = ''; answerOrigImg.style.display = 'none'; }
 
   // إخفاء كل الـ overlays الخاصة (tiki, topten, globe) — يمنع أي تداخل
   const tikiOv = document.getElementById('tiki-overlay');
@@ -4535,7 +4537,7 @@ function restoreDefaultQuestionModalUI() {
 function _openQuestionModal(isDouble, q, cat) {
   restoreDefaultQuestionModalUI();
   // سطر التنظيف الشامل: يخفي كل الواجهات المخصصة قبل عرض السؤال الجديد
-  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui','diagnosis-ui','seen-bet-ui'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  ['goal-map-ui','modal-q-image','interactive-board','fpl-card-container','fut-card-container','goal-sort-ui','jersey-number-ui','diagnosis-ui','seen-bet-ui','answer-original-image'].forEach(id => { const el = document.getElementById(id); if (el) { el.style.display = 'none'; if (el.tagName === 'IMG') el.src = ''; } });
   // ── GOAL SORT ──────────────────────────────────────────────────────
   if (q.type === 'goal_sort') {
     if (state.activePower && state.activePower.type === 'bomb') {
