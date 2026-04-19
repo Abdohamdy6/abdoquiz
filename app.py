@@ -125,19 +125,28 @@ def get_categories_structure(user_id):
                     })
                     continue
 
-                if json_file.stem == "topten_data":
+                # Dynamic: أي فايل اسمه topten*_data.json يتعامل معاه كـ topten category
+                if json_file.stem.startswith("topten") and json_file.stem.endswith("_data"):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        tt_data = smart_load_json(json_file)
+                        raw_tt = smart_load_json(json_file)
+                        # بيدعم format قديم (array) أو جديد (dict فيه "name" و "questions")
+                        if isinstance(raw_tt, dict):
+                            tt_display_name = raw_tt.get("name", "Top Ten 🔢")
+                            tt_data = raw_tt.get("questions", [])
+                        else:
+                            tt_display_name = "Football Top Ten ⚽🔢"
+                            tt_data = raw_tt
                         tt_used_doc = used_q_col.find_one({"user_id": user_id})
                         tt_used = tt_used_doc.get("used", {}) if tt_used_doc else {}
                         tt_used_set = set(tt_used.get(file_key, []))
                         tt_available = [i for i in range(len(tt_data)) if i not in tt_used_set]
                         possible_games = len(tt_available) // 3
                     except:
+                        tt_display_name = "Top Ten 🔢"
                         possible_games = 999
                     structure[group_name].append({
-                        "name": "Football Top Ten ⚽🔢",
+                        "name": tt_display_name,
                         "file": file_key,
                         "possible_games": possible_games,
                         "is_topten": True,
@@ -196,9 +205,18 @@ def pick_questions_for_category(file_rel_path, user_id):
             ]
         }
 
-    if Path(file_rel_path).stem == "topten_data":
+    # Dynamic: أي فايل اسمه topten*_data يتعامل معاه كـ topten category
+    _stem = Path(file_rel_path).stem
+    if _stem.startswith("topten") and _stem.endswith("_data"):
         full_path = BASE_DIR / file_rel_path
-        all_q = smart_load_json(full_path)
+        raw = smart_load_json(full_path)
+        # بيدعم format قديم (array) أو جديد (dict فيه "name" و "questions")
+        if isinstance(raw, dict):
+            display_name = raw.get("name", "Top Ten 🔢")
+            all_q = raw.get("questions", [])
+        else:
+            display_name = "Football Top Ten ⚽🔢"
+            all_q = raw
         used_doc = used_q_col.find_one({"user_id": user_id})
         used = used_doc.get("used", {}) if used_doc else {}
         file_key = file_rel_path.replace("\\", "/")
@@ -218,7 +236,7 @@ def pick_questions_for_category(file_rel_path, user_id):
             q["points"] = 0
             questions.append(q)
         return {
-            "category": "Football Top Ten ⚽🔢",
+            "category": display_name,
             "questions": questions
         }
 
@@ -585,7 +603,11 @@ def final_wager_question():
     random.shuffle(cats_shuffled)
 
     def is_endgame_excluded(file_key):
-        if Path(file_key).stem == "tiki_data":
+        _fk_stem = Path(file_key).stem
+        if _fk_stem == "tiki_data":
+            return True
+        # أي topten*_data يتـexclude من الـ endgame wager
+        if _fk_stem.startswith("topten") and _fk_stem.endswith("_data"):
             return True
         try:
             cat_data = smart_load_json(BASE_DIR / file_key)
