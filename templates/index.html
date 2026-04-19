@@ -10827,7 +10827,8 @@ async function ttSubmit() {
       ttS.guessed.push(idx);
 
       // Points = rank of first occurrence of this value (tie group shares same pts)
-      const ptsRank = ttS.tieMap[matchedVal] || (idx + 1);
+      // لو مفيش value → استخدم الترتيب الأصلي في الفايل (origIdx + 1)
+      const ptsRank = matchedVal ? (ttS.tieMap[matchedVal] || (idx + 1)) : (idx + 1);
       const pts = ttPtsForRank(ptsRank);
       ttS.roundPts[ttS.activeTeam] = (ttS.roundPts[ttS.activeTeam]||0) + pts;
 
