@@ -549,6 +549,36 @@ def get_categories_structure(user_id):
                     })
                     continue
 
+                # ── KNOW ME: أي فايل اسمه know_me*.json أو deeerby_score_it*.json ────────────────
+                if json_file.stem.startswith("know_me") or json_file.stem.startswith("deeerby_score_it"):
+                    file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
+                    try:
+                        raw_km = smart_load_json(json_file)
+                        subjects = {}
+                        for item in raw_km:
+                            key = f"{item['subject_name']}||{item['level']}"
+                            if key not in subjects:
+                                subjects[key] = item["level"]
+                        level1_keys = [k for k, v in subjects.items() if v == 1]
+                        level2_keys = [k for k, v in subjects.items() if v == 2]
+                        km_used_doc = used_q_col.find_one({"user_id": user_id})
+                        km_used = km_used_doc.get("used_km", {}) if km_used_doc else {}
+                        used_km_set = set(km_used.get(file_key, []))
+                        avail_l1 = [k for k in level1_keys if k not in used_km_set]
+                        avail_l2 = [k for k in level2_keys if k not in used_km_set]
+                        possible_games = min(len(avail_l1) // 2, len(avail_l2) // 2) if (len(avail_l1) >= 2 and len(avail_l2) >= 2) else 0
+                    except Exception as km_e:
+                        print(f"know_me load error: {km_e}")
+                        possible_games = 999
+                    structure[group_name].append({
+                        "name": "تعرفني ولا لا؟ 🧠",
+                        "file": file_key,
+                        "possible_games": possible_games,
+                        "is_know_me": True,
+                        "questions": [{"type": "know_me"}]
+                    })
+                    continue
+
                 if json_file.name.endswith("_data.json"):
                     continue
 
@@ -635,8 +665,73 @@ def pick_questions_for_category(file_rel_path, user_id):
             "questions": questions
         }
 
+    # ── KNOW ME ────────────────────────────────────────────────────────
+    if _stem.startswith("know_me") or _stem.startswith("deeerby_score_it"):
+        full_path = BASE_DIR / file_rel_path
+        raw = smart_load_json(full_path)
+
+        # تجميع الأسئلة حسب (subject_name, level)
+        subjects = {}
+        for item in raw:
+            key = f"{item['subject_name']}||{item['level']}"
+            if key not in subjects:
+                subjects[key] = {
+                    "subject_name": item["subject_name"],
+                    "subject_image": item.get("subject_image", ""),
+                    "level": item["level"],
+                    "qs": []
+                }
+            subjects[key]["qs"].append(item)
+
+        # Used tracking في حقل منفصل used_km
+        km_used_doc = used_q_col.find_one({"user_id": user_id})
+        km_used = km_used_doc.get("used_km", {}) if km_used_doc else {}
+        file_key = file_rel_path.replace("\\", "/")
+        used_set = set(km_used.get(file_key, []))
+
+        avail_l1 = [k for k, v in subjects.items() if v["level"] == 1 and k not in used_set]
+        avail_l2 = [k for k, v in subjects.items() if v["level"] == 2 and k not in used_set]
+
+        if len(avail_l1) < 2 or len(avail_l2) < 2:
+            return None
+
+        chosen_l1 = random.sample(avail_l1, 2)
+        chosen_l2 = random.sample(avail_l2, 2)
+        all_chosen_keys = chosen_l1 + chosen_l2  # [200a, 200b, 400a, 400b]
+
+        # Mark as used
+        km_used.setdefault(file_key, [])
+        km_used[file_key].extend(all_chosen_keys)
+        used_q_col.update_one({"user_id": user_id}, {"$set": {"used_km": km_used}}, upsert=True)
+
+        point_values = [200, 200, 400, 400]
+        questions = []
+        for i, key in enumerate(all_chosen_keys):
+            subj = subjects[key]
+            sq_list = []
+            for sq in subj["qs"]:
+                sq_copy = sq.copy()
+                answers = list(sq_copy.get("answers", []))
+                random.shuffle(answers)
+                sq_copy["answers"] = answers
+                sq_list.append(sq_copy)
+            random.shuffle(sq_list)
+            questions.append({
+                "type": "know_me",
+                "points": point_values[i],
+                "subject_name": subj["subject_name"],
+                "subject_image": subj["subject_image"],
+                "level": subj["level"],
+                "sub_questions": sq_list,
+                "index": i
+            })
+
+        return {
+            "category": "تعرفني ولا لا؟ 🧠",
+            "questions": questions
+        }
+
     full_path = BASE_DIR / file_rel_path
-    data = smart_load_json(full_path)
 
     used_doc = used_q_col.find_one({"user_id": user_id})
     used = used_doc.get("used", {}) if used_doc else {}
@@ -1003,6 +1098,9 @@ def final_wager_question():
             return True
         # أي topten*_data يتـexclude من الـ endgame wager
         if _fk_stem.startswith("topten") and _fk_stem.endswith("_data"):
+            return True
+        # know_me يتـexclude من الـ endgame wager
+        if _fk_stem.startswith("know_me") or _fk_stem.startswith("deeerby_score_it"):
             return True
         try:
             cat_data = smart_load_json(BASE_DIR / file_key)
