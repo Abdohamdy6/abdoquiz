@@ -4,7 +4,7 @@ import re
 import random
 
 def generate_smart_distractor(correct_num, used_nums, is_percentage=False):
-    """توليد رقم سليم لتعويض الرقم البايظ فقط"""
+    """توليد رقم سليم لتعويض الرقم البايظ (ممنوع الصفر)"""
     attempts = 0
     while attempts < 50:
         if 1000 <= correct_num <= 2100: deviation = random.randint(2, 15)
@@ -15,25 +15,30 @@ def generate_smart_distractor(correct_num, used_nums, is_percentage=False):
         op = random.choice([1, -1])
         new_val = correct_num + (op * deviation)
         
-        if new_val < 0: new_val = correct_num + deviation
+        # منع السوالب والأصفار تماماً
+        if new_val <= 0: new_val = correct_num + deviation
+        
         # حماية مشددة للنسب المئوية
         if is_percentage and new_val > 100: new_val = correct_num - deviation
-        if is_percentage and new_val < 0: new_val = max(0, correct_num - int(deviation/2))
-        if correct_num > 3 and new_val == 0: new_val = correct_num + random.randint(1, 4)
+        if is_percentage and new_val <= 0: new_val = max(1, correct_num - int(deviation/2))
+        
+        # منع الصفر نهائياً كاختيار خاطئ
+        if new_val == 0: new_val = correct_num + random.randint(1, 4)
         
         if new_val != correct_num and new_val not in used_nums and new_val > 0 and not (is_percentage and new_val > 100):
             return new_val
         attempts += 1
         
     fallback = correct_num + len(used_nums) + 1
-    if is_percentage and fallback > 100: fallback = max(0, correct_num - len(used_nums) - 1)
+    if is_percentage and fallback > 100: fallback = max(1, correct_num - len(used_nums) - 1)
     return fallback
 
 def is_invalid(num, correct_num, is_percentage):
     """شروط تحديد إذا كان الاختيار بايظ"""
     if num < 0: return True # لو بالسالب
-    if is_percentage and num > 100: return True # لو نسبة معدية 100 (الشرط الأساسي بتاعنا)
-    if correct_num > 3 and num == 0: return True # لو صفر والإجابة الصح رقم كبير
+    if is_percentage and num > 100: return True # لو نسبة معدية 100
+    # التعديل الحاسم: الصفر مرفوض تماماً طالما الإجابة الصح مش صفر
+    if num == 0 and correct_num != 0: return True 
     return False
 
 def process_file(file_path):
@@ -57,10 +62,7 @@ def process_file(file_path):
                 if correct_match:
                     correct_num = int(correct_match.group(1))
                     
-                    # الفلتر الجديد بيتعرف على كل أشكال النسبة المئوية
                     is_percentage = any(sign in correct_text for sign in ["%", "٪", "مائة", "مئة", "في الميه", "في المية"])
-                    
-                    # لو الإجابة الصح مفيهاش علامة، بس سؤال نفسه بيسأل عن نسبة
                     if not is_percentage and any(sign in question.get('q', '') for sign in ["نسبة", "%", "٪"]):
                         is_percentage = True
                         
@@ -108,14 +110,14 @@ def process_file(file_path):
             json.dump(data, f, ensure_ascii=False, indent=2)
     return repaired_count
 
-print("--- Starting Advanced Inspector Script (Over 100% Fix) ---")
+print("--- Starting Zero-Tolerance Inspector Script ---")
 json_files = glob.glob('**/*.json', recursive=True)
 total_repaired = 0
 
 for file_path in json_files:
     count = process_file(file_path)
     if count > 0:
-        print(f"Repaired {count} buggy percentages/numbers in: {file_path}")
+        print(f"Purged {count} zeros/bugs in: {file_path}")
         total_repaired += count
 
-print(f"\n--- Done! Total files cleaned up: {total_repaired} ---")
+print(f"\n--- Done! Total questions sanitized from zeros: {total_repaired} ---")
