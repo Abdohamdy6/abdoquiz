@@ -3905,6 +3905,28 @@ function buildGameBoard(fogMode) {
           </button>
         </div>`;
       });
+    } else if (cat.questions.length > 0 && cat.questions[0].type === 'know_me') {
+      // KNOW ME MODE: 4 أزرار — 2×200pt و2×400pt
+      const km200 = cat.questions.filter(q => q.points === 200);
+      const km400 = cat.questions.filter(q => q.points === 400);
+      [[km200[0], km200[1]], [km400[0], km400[1]]].forEach(([qa, qb]) => {
+        if (!qa || !qb) return;
+        const pts = qa.points;
+        const idxA = cat.questions.findIndex(x => x.index === qa.index);
+        const idxB = cat.questions.findIndex(x => x.index === qb.index);
+        const doneA = qa.isDone ? ' done done-nobody' : '';
+        const doneB = qb.isDone ? ' done done-nobody' : '';
+        const innerA = qa.isDone
+          ? `<span class="q-btn-inner"><span class="q-btn-pts">✓</span></span>`
+          : `<span class="q-btn-inner"><span class="q-btn-pts">🧠 ${pts}</span></span>`;
+        const innerB = qb.isDone
+          ? `<span class="q-btn-inner"><span class="q-btn-pts">✓</span></span>`
+          : `<span class="q-btn-inner"><span class="q-btn-pts">🧠 ${pts}</span></span>`;
+        armsHTML += `<div class="q-pair">
+          <button class="q-btn pts-${pts}${doneA}" id="qbtn-${ci}-${idxA}" onclick="openQuestion(${ci},${idxA})">${innerA}</button>
+          <button class="q-btn pts-${pts}${doneB}" id="qbtn-${ci}-${idxB}" onclick="openQuestion(${ci},${idxB})">${innerB}</button>
+        </div>`;
+      });
     } else if (cat.questions.length > 0 && cat.questions[0].type === 'diagnosis_clues') {
       const q200 = cat.questions.filter(q=>q.points===200);
       const q400 = cat.questions.filter(q=>q.points===400);
@@ -5095,7 +5117,7 @@ function refreshLammahliBtn() {
   if (!curHas) { section.style.display = 'none'; return; }
 
   // Hide for question types without a clear single answer
-  const excludedTypes = ['lineup', 'tiki', 'topten', 'globe'];
+  const excludedTypes = ['lineup', 'tiki', 'topten', 'globe', 'know_me'];
   if (q && excludedTypes.includes(q.type)) { section.style.display = 'none'; return; }
 
   section.style.display = 'block';
@@ -5680,7 +5702,7 @@ function showEndgameSequence() {
 
   // كاتيجوريز مؤهلة للعجلة والرهان (مفيهاش lineup أو globe أو goal_sort)
   const hasEligibleCatsForWheel = state.selectedCategories.some((c, ci) =>
-    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet')
+    !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet' || q.type === 'know_me')
   );
 
   const loserHasWager  = losingTeam  && state.teamPowerPool[losingTeam]?.includes('finalWager')  && !state.finalWagerDone && hasEligibleCatsForWheel;
@@ -5783,6 +5805,8 @@ function openQuestion(catIndex, qIndex) {
   if (_ttOvClean) _ttOvClean.classList.remove('tt-open');
   const _globeOvClean = document.getElementById('g-globe-overlay');
   if (_globeOvClean) _globeOvClean.style.display = 'none';
+  const _kmOvClean = document.getElementById('km-overlay');
+  if (_kmOvClean) _kmOvClean.classList.remove('km-open');
   restoreDefaultQuestionModalUI();
 
   const cat = state.gameData[catIndex];
@@ -5825,6 +5849,23 @@ function openQuestion(catIndex, qIndex) {
     state.selectedWinner = null;
     SFX.play('open');
     ttOpenGame(catIndex, qIndex, btn);
+    return;
+  }
+
+  // ─── KNOW ME ───
+  if (q.type === 'know_me') {
+    if (state.dictatorPending) { state.dictatorPending = null; updatePowerBanners(); }
+    if (state.activePower) {
+      showToast('🧠 تعرفني لا يدعم الخواص! هترجع للفريق', '#f59e0b');
+      const pt = state.activePower.type;
+      if (state.powers[state.activePower.team]) state.powers[state.activePower.team][pt] = false;
+      state.activePower = null;
+      updatePowerBanners(); refreshBoardPowers();
+    }
+    state.currentQ = {catIndex, qIndex, q, cat, isDouble:false, btnEl:btn, bombPenaltyApplied:false};
+    state.selectedWinner = null;
+    SFX.play('open');
+    kmOpenGame(catIndex, qIndex, btn);
     return;
   }
 
@@ -6327,7 +6368,7 @@ async function startFinalWager() {
 
   // ── 1. جلب السؤال الأول ──────────────────────────────────
   const playedCats = state.selectedCategories
-    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet'))
+    .filter((c, ci) => !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet' || q.type === 'know_me'))
     .map(c => ({ file: c.file, name: c.name }));
 
   const inGameIndices = {};
@@ -6567,7 +6608,7 @@ function fwJudge(result) {
     ov.classList.remove('active');
     clearInterval(fwPollInterval);
     const hasEligible = state.selectedCategories.some((c, ci) =>
-      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet')
+      !state.gameData[ci]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet' || q.type === 'know_me')
     );
     const hasWheel = (state.teamPowerPool[1]?.includes('wheel') || state.teamPowerPool[2]?.includes('wheel')) && !state.wheelDone && hasEligible;
     setTimeout(hasWheel ? showWheelOrEnd : showEndGame, 400);
@@ -6893,7 +6934,7 @@ function spinCatWheel() {
   // استبعاد كاتيجوري التشكيلات والخريطة وترتيب الأهداف من العجلة
   const eligibleIndices = state.selectedCategories
     .map((c, i) => i)
-    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet'));
+    .filter(i => !state.gameData[i]?.questions?.some(q => q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' || q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet' || q.type === 'know_me'));
   const n = eligibleIndices.length || state.selectedCategories.length;
   const randomPick = Math.floor(Math.random() * n);
   const catIdx = eligibleIndices[randomPick] ?? randomPick;
@@ -7253,7 +7294,7 @@ function showWheelOrEnd() {
   const hasEligible = state.selectedCategories.some((c, ci) =>
     !state.gameData[ci]?.questions?.some(q =>
       q.type === 'lineup' || q.type === 'globe' || q.type === 'goal_sort' ||
-      q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet'
+      q.type === 'jersey_number' || q.type === 'diagnosis_clues' || q.type === 'tiki' || q.type === 'seen_bet' || q.type === 'know_me'
     )
   );
   const s1 = state.scores[1], s2 = state.scores[2];
@@ -10489,6 +10530,308 @@ function revealJerseyNumber(q) {
   </div>
 </div>
 
+<!-- ══════════════════════════════════════════════════════
+     KNOW ME OVERLAY — تعرفني ولا لا؟ 🧠
+══════════════════════════════════════════════════════ -->
+<style>
+/* ── KNOW ME OVERLAY ── */
+#km-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 1460;
+  background: #04040e;
+  flex-direction: column;
+  font-family: 'Cairo', sans-serif;
+  overflow: hidden;
+}
+#km-overlay.km-open { display: flex; }
+
+/* Header */
+.km-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px;
+  background: rgba(6,6,18,.97);
+  border-bottom: 1px solid rgba(108,99,255,.2);
+  flex-shrink: 0;
+}
+.km-logo { font-size: 15px; font-weight: 900; background: linear-gradient(135deg, #6c63ff, #ff6b9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.km-team-pill {
+  padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 800;
+  background: rgba(79,142,247,.15); color: var(--team1);
+  border: 1px solid rgba(79,142,247,.4);
+  transition: all .35s;
+}
+.km-team-pill.t2 { background: rgba(247,97,79,.15); color: var(--team2); border-color: rgba(247,97,79,.4); }
+
+/* Timer bar */
+.km-timer-wrap {
+  flex-shrink: 0;
+  background: rgba(12,12,22,.95);
+  padding: 8px 18px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.km-timer-bar-bg {
+  flex: 1; height: 8px; border-radius: 4px;
+  background: rgba(255,255,255,.08);
+  overflow: hidden;
+}
+.km-timer-fill {
+  height: 100%; border-radius: 4px; width: 100%;
+  background: linear-gradient(90deg, #6c63ff, #a78bfa);
+  transition: width 1s linear, background .5s;
+}
+.km-timer-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.km-timer-fill.danger { background: linear-gradient(90deg, #ef4444, #f87171); }
+.km-timer-num { font-size: 18px; font-weight: 900; color: var(--text); min-width: 28px; text-align: center; }
+.km-q-counter { font-size: 11px; color: var(--text-dim); font-weight: 700; min-width: 52px; text-align: left; }
+
+/* Subject hero */
+.km-subject-hero {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 16px 6px;
+  flex-shrink: 0;
+}
+.km-subject-img-wrap {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 3px solid rgba(108,99,255,.6);
+  box-shadow: 0 0 20px rgba(108,99,255,.35), 0 0 40px rgba(108,99,255,.15);
+  overflow: hidden; background: var(--surface2);
+  transition: border-color .4s;
+  position: relative;
+}
+.km-subject-img-wrap::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(108,99,255,.1), transparent 60%);
+}
+.km-subject-img { width: 100%; height: 100%; object-fit: cover; }
+.km-subject-name {
+  font-size: 16px; font-weight: 900; margin-top: 8px;
+  background: linear-gradient(135deg, #e8e8f0, #a0a0c0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.km-level-badge {
+  font-size: 10px; padding: 3px 10px; border-radius: 12px; font-weight: 700; margin-top: 4px;
+  background: rgba(108,99,255,.15); color: #a78bfa; border: 1px solid rgba(108,99,255,.3);
+}
+.km-level-badge.hard { background: rgba(255,107,157,.15); color: #ff6b9d; border-color: rgba(255,107,157,.3); }
+
+/* Question text */
+.km-question-area {
+  padding: 10px 18px 6px;
+  text-align: center; flex-shrink: 0;
+}
+.km-q-text {
+  font-size: 15px; font-weight: 700; color: var(--text);
+  line-height: 1.5; min-height: 44px;
+}
+
+/* Answer grid */
+.km-answers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 14px 14px;
+  flex: 1; overflow: hidden;
+  align-content: start;
+}
+
+.km-answer-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 0;
+  cursor: pointer;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+  transform: translateY(0);
+}
+.km-answer-card:hover:not(.km-ans-locked) {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(108,99,255,.5);
+  box-shadow: 0 6px 24px rgba(108,99,255,.2);
+}
+.km-answer-card.km-ans-locked { cursor: default; }
+
+.km-ans-img-wrap {
+  width: 100%; padding-top: 75%;
+  position: relative; overflow: hidden;
+  background: var(--surface2);
+}
+.km-ans-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .3s;
+}
+.km-answer-card:hover:not(.km-ans-locked) .km-ans-img { transform: scale(1.04); }
+
+.km-ans-text {
+  padding: 6px 8px; text-align: center;
+  font-size: 12px; font-weight: 700; color: var(--text);
+  line-height: 1.3; background: rgba(0,0,0,.3);
+  min-height: 34px; display: flex; align-items: center; justify-content: center;
+}
+
+/* Answer states */
+.km-answer-card.km-ans-correct {
+  border-color: #00d4aa !important;
+  box-shadow: 0 0 20px rgba(0,212,170,.4), 0 0 0 3px rgba(0,212,170,.15) !important;
+  animation: km-correct-pop .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.km-answer-card.km-ans-wrong {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 16px rgba(239,68,68,.3) !important;
+  animation: km-shake .4s both;
+}
+.km-answer-card.km-ans-reveal {
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 24px rgba(255,215,0,.4), 0 0 0 3px rgba(255,215,0,.12) !important;
+  animation: km-gold-glow .6s ease both;
+}
+.km-answer-card.km-ans-dim { opacity: .35; }
+
+@keyframes km-correct-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08); }
+  70%  { transform: scale(.97); }
+  100% { transform: scale(1); }
+}
+@keyframes km-shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-6px); }
+  40%      { transform: translateX(6px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+@keyframes km-gold-glow {
+  0%   { transform: scale(.97); opacity: .6; }
+  60%  { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Overlay badge on card */
+.km-ans-badge {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 40px; opacity: 0;
+  background: rgba(0,0,0,.45);
+  transition: opacity .25s;
+  border-radius: 12px;
+  z-index: 2;
+}
+.km-answer-card.km-ans-correct .km-ans-badge,
+.km-answer-card.km-ans-wrong .km-ans-badge,
+.km-answer-card.km-ans-reveal .km-ans-badge { opacity: 1; }
+
+/* Result overlay */
+.km-result-ov {
+  display: none;
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(4,4,14,.95);
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 30px;
+  animation: km-res-in .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+.km-result-ov.km-res-show { display: flex; }
+@keyframes km-res-in {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.km-res-trophy { font-size: 64px; line-height: 1; }
+.km-res-title { font-size: 26px; font-weight: 900; color: var(--text); text-align: center; }
+.km-res-sub { font-size: 15px; color: var(--text-dim); text-align: center; }
+.km-res-pts-badge {
+  font-size: 48px; font-weight: 900;
+  background: linear-gradient(135deg, #ffd700, #f59e0b);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(255,215,0,.4));
+}
+.km-res-close-btn {
+  background: linear-gradient(135deg, #6c63ff, #8b83ff);
+  color: white; border: none; border-radius: 14px;
+  padding: 14px 36px; font-family: 'Cairo', sans-serif;
+  font-size: 16px; font-weight: 800; cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(108,99,255,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.km-res-close-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,99,255,.5); }
+
+/* Slide animation between sub-questions */
+@keyframes km-slide-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.km-slide-in { animation: km-slide-in .35s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* Feedback toast inside overlay */
+.km-feedback {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  text-align: center; padding: 8px;
+  font-size: 14px; font-weight: 700;
+  border-radius: 0 0 0 0;
+  opacity: 0; transition: opacity .25s;
+  z-index: 5; pointer-events: none;
+}
+.km-feedback.visible { opacity: 1; }
+.km-feedback.ok { background: rgba(0,212,170,.15); color: #00d4aa; border-top: 1px solid rgba(0,212,170,.3); }
+.km-feedback.err { background: rgba(239,68,68,.12); color: #f87171; border-top: 1px solid rgba(239,68,68,.25); }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .km-answers-grid { gap: 8px; padding: 8px 10px 12px; }
+  .km-ans-text { font-size: 11px; padding: 5px 6px; min-height: 30px; }
+  .km-q-text { font-size: 14px; }
+}
+</style>
+
+<div id="km-overlay">
+  <!-- Header -->
+  <div class="km-header">
+    <div class="km-logo">🧠 تعرفني ولا لا؟</div>
+    <div class="km-team-pill t1" id="km-team-pill">دور …</div>
+    <div style="font-size:12px;color:var(--text-dim);font-weight:700;" id="km-pts-label">200 نقطة</div>
+  </div>
+
+  <!-- Timer -->
+  <div class="km-timer-wrap">
+    <div class="km-q-counter" id="km-q-counter">1 / 3</div>
+    <div class="km-timer-bar-bg">
+      <div class="km-timer-fill" id="km-timer-fill"></div>
+    </div>
+    <div class="km-timer-num" id="km-timer-num">20</div>
+  </div>
+
+  <!-- Subject hero -->
+  <div class="km-subject-hero">
+    <div class="km-subject-img-wrap">
+      <img class="km-subject-img" id="km-subject-img" src="" alt="" referrerpolicy="no-referrer">
+    </div>
+    <div class="km-subject-name" id="km-subject-name">-</div>
+    <div class="km-level-badge" id="km-level-badge">مستوى 1</div>
+  </div>
+
+  <!-- Question -->
+  <div class="km-question-area">
+    <div class="km-q-text" id="km-q-text">-</div>
+  </div>
+
+  <!-- Answers grid -->
+  <div class="km-answers-grid" id="km-answers-grid"></div>
+
+  <!-- Feedback -->
+  <div class="km-feedback" id="km-feedback"></div>
+
+  <!-- Result overlay -->
+  <div class="km-result-ov" id="km-result-ov">
+    <div class="km-res-trophy" id="km-res-trophy">🏆</div>
+    <div class="km-res-title" id="km-res-title">أحسنت!</div>
+    <div class="km-res-sub" id="km-res-sub">أجبت 3 من 3 صح</div>
+    <div class="km-res-pts-badge" id="km-res-pts">+200</div>
+    <button class="km-res-close-btn" onclick="kmCloseGame()">إضافة النقاط والخروج ✓</button>
+  </div>
+</div>
+
 <script>
 // ════════════════════════════════════════════════════════
 // FOOTBALL TOP TEN — State & Logic
@@ -12237,6 +12580,304 @@ function tikiFireConfetti() {
   }
 }
 </script>{% endraw %}
+
+<!-- ════════════════════════════════════════════════════════
+     KNOW ME — State & Logic
+════════════════════════════════════════════════════════ -->
+<script>
+const kmS = {
+  catIndex:      null,
+  qIndex:        null,
+  btnEl:         null,
+  question:      null,      // full know_me question object
+  subQuestions:  [],        // shuffled sub_questions array
+  sqIdx:         0,         // current sub-question index
+  totalSQ:       0,
+  correctCount:  0,
+  timerInterval: null,
+  timeLeft:      20,
+  locked:        false,     // يمنع الضغط بعد الاختيار
+  pendingPts:    0,
+  activeTeam:    1,
+};
+
+const KM_TIMER_SEC = 20;
+
+function kmOpenGame(catIndex, qIndex, btnEl) {
+  const cat = state.gameData[catIndex];
+  if (!cat) return;
+  const q = cat.questions[qIndex];
+  if (!q || q.type !== 'know_me') return;
+
+  kmS.catIndex     = catIndex;
+  kmS.qIndex       = qIndex;
+  kmS.btnEl        = btnEl;
+  kmS.question     = q;
+  kmS.subQuestions = q.sub_questions || [];
+  kmS.totalSQ      = kmS.subQuestions.length;
+  kmS.sqIdx        = 0;
+  kmS.correctCount  = 0;
+  kmS.locked       = false;
+  kmS.pendingPts   = 0;
+  kmS.activeTeam   = state.currentTurn;
+
+  // Hide result overlay
+  const resOv = document.getElementById('km-result-ov');
+  resOv.classList.remove('km-res-show');
+
+  // Team pill
+  const teamPill = document.getElementById('km-team-pill');
+  teamPill.textContent = state.teams[kmS.activeTeam].name;
+  teamPill.className = `km-team-pill t${kmS.activeTeam}`;
+
+  // Points label
+  document.getElementById('km-pts-label').textContent = `${q.points} نقطة`;
+
+  // Subject
+  document.getElementById('km-subject-img').src = q.subject_image || '';
+  document.getElementById('km-subject-name').textContent = q.subject_name || '-';
+  const badge = document.getElementById('km-level-badge');
+  badge.textContent = q.level === 2 ? 'مستوى 2 🔥' : 'مستوى 1 ⭐';
+  badge.className = `km-level-badge${q.level === 2 ? ' hard' : ''}`;
+
+  // Open overlay
+  document.getElementById('km-overlay').classList.add('km-open');
+
+  // Load first sub-question
+  kmLoadSQ(0);
+}
+
+function kmLoadSQ(idx) {
+  clearInterval(kmS.timerInterval);
+  kmS.sqIdx  = idx;
+  kmS.locked = false;
+  kmS.timeLeft = KM_TIMER_SEC;
+
+  const sq = kmS.subQuestions[idx];
+  if (!sq) { kmShowResult(); return; }
+
+  // Counter
+  document.getElementById('km-q-counter').textContent = `${idx+1} / ${kmS.totalSQ}`;
+
+  // Question text with slide animation
+  const qEl = document.getElementById('km-q-text');
+  qEl.classList.remove('km-slide-in');
+  void qEl.offsetWidth;
+  qEl.classList.add('km-slide-in');
+  qEl.textContent = sq.question || '-';
+
+  // Clear feedback
+  kmHideFeedback();
+
+  // Build answer cards
+  const grid = document.getElementById('km-answers-grid');
+  grid.classList.remove('km-slide-in');
+  void grid.offsetWidth;
+  grid.classList.add('km-slide-in');
+  grid.innerHTML = '';
+
+  (sq.answers || []).forEach((ans, ai) => {
+    const card = document.createElement('div');
+    card.className = 'km-answer-card';
+    card.dataset.ai = ai;
+    card.dataset.text = ans.answer_text || '';
+
+    card.innerHTML = `
+      <div class="km-ans-img-wrap">
+        <img class="km-ans-img" src="${ans.answer_image || ''}" alt="${ans.answer_text || ''}"
+          referrerpolicy="no-referrer" loading="lazy"
+          onerror="this.style.display='none'">
+        <div class="km-ans-badge" id="km-badge-${ai}"></div>
+      </div>
+      <div class="km-ans-text">${ans.answer_text || ''}</div>
+    `;
+
+    card.addEventListener('click', () => kmHandleAnswer(ai, ans.answer_text, sq.correct_answer));
+    grid.appendChild(card);
+  });
+
+  // Start timer
+  kmUpdateTimer(KM_TIMER_SEC);
+  kmS.timerInterval = setInterval(() => {
+    kmS.timeLeft--;
+    kmUpdateTimer(kmS.timeLeft);
+    if (kmS.timeLeft <= 0) {
+      clearInterval(kmS.timerInterval);
+      if (!kmS.locked) kmHandleTimeout(sq.correct_answer);
+    }
+  }, 1000);
+}
+
+function kmUpdateTimer(t) {
+  const fill = document.getElementById('km-timer-fill');
+  const num  = document.getElementById('km-timer-num');
+  const pct  = (t / KM_TIMER_SEC) * 100;
+  fill.style.width = pct + '%';
+  fill.className = 'km-timer-fill' + (t <= 5 ? ' danger' : t <= 10 ? ' warn' : '');
+  num.textContent = t;
+  num.style.color = t <= 5 ? '#f87171' : t <= 10 ? '#fbbf24' : '';
+}
+
+function kmHandleAnswer(ai, selectedText, correctText) {
+  if (kmS.locked) return;
+  kmS.locked = true;
+  clearInterval(kmS.timerInterval);
+
+  const isCorrect = (selectedText || '').trim() === (correctText || '').trim();
+  const cards = document.querySelectorAll('.km-answer-card');
+
+  // Lock all cards
+  cards.forEach(c => c.classList.add('km-ans-locked'));
+
+  // Find correct card index
+  let correctIdx = -1;
+  cards.forEach((c, i) => {
+    if ((c.dataset.text || '').trim() === (correctText || '').trim()) correctIdx = i;
+  });
+
+  if (isCorrect) {
+    cards[ai].classList.add('km-ans-correct');
+    document.getElementById(`km-badge-${ai}`).textContent = '✅';
+    // Dim others
+    cards.forEach((c, i) => { if (i !== ai) c.classList.add('km-ans-dim'); });
+    kmS.correctCount++;
+    kmShowFeedback('✅ إجابة صحيحة! ممتاز 🔥', 'ok');
+    if (typeof SFX !== 'undefined') SFX.play('score');
+  } else {
+    cards[ai].classList.add('km-ans-wrong');
+    document.getElementById(`km-badge-${ai}`).textContent = '❌';
+    // Reveal correct
+    if (correctIdx >= 0) {
+      setTimeout(() => {
+        cards[correctIdx].classList.add('km-ans-reveal');
+        document.getElementById(`km-badge-${correctIdx}`).textContent = '⭐';
+      }, 350);
+    }
+    // Dim rest
+    cards.forEach((c, i) => { if (i !== ai && i !== correctIdx) c.classList.add('km-ans-dim'); });
+    kmShowFeedback(`❌ غلط! الإجابة الصحيحة: ${correctText}`, 'err');
+  }
+
+  // Advance to next sub-question after 2.5s
+  setTimeout(() => {
+    if (kmS.sqIdx + 1 < kmS.totalSQ) {
+      kmLoadSQ(kmS.sqIdx + 1);
+    } else {
+      kmShowResult();
+    }
+  }, 2500);
+}
+
+function kmHandleTimeout(correctText) {
+  kmS.locked = true;
+  const cards = document.querySelectorAll('.km-answer-card');
+  cards.forEach(c => c.classList.add('km-ans-locked'));
+
+  // Reveal correct answer
+  cards.forEach((c, i) => {
+    if ((c.dataset.text || '').trim() === (correctText || '').trim()) {
+      c.classList.add('km-ans-reveal');
+      document.getElementById(`km-badge-${i}`).textContent = '⭐';
+    } else {
+      c.classList.add('km-ans-dim');
+    }
+  });
+  kmShowFeedback(`⏱ انتهى الوقت! الإجابة: ${correctText}`, 'err');
+
+  setTimeout(() => {
+    if (kmS.sqIdx + 1 < kmS.totalSQ) {
+      kmLoadSQ(kmS.sqIdx + 1);
+    } else {
+      kmShowResult();
+    }
+  }, 2500);
+}
+
+function kmShowFeedback(msg, type) {
+  const fb = document.getElementById('km-feedback');
+  fb.textContent = msg;
+  fb.className = `km-feedback visible ${type}`;
+}
+function kmHideFeedback() {
+  const fb = document.getElementById('km-feedback');
+  fb.className = 'km-feedback';
+  fb.textContent = '';
+}
+
+function kmShowResult() {
+  clearInterval(kmS.timerInterval);
+  const q = kmS.question;
+  const total   = kmS.totalSQ;
+  const correct = kmS.correctCount;
+  const basePoints = q.points || 200;
+
+  // Points = proportional, rounded to nearest 10
+  const rawPts = (correct / total) * basePoints;
+  const earnedPts = Math.round(rawPts / 10) * 10;
+  kmS.pendingPts = earnedPts;
+
+  // Result text
+  let trophy = '🏆', title = '', sub = '';
+  if (correct === total) {
+    trophy = '🥇'; title = 'مكملش! إجابات مثالية 🔥'; if (typeof SFX !== 'undefined') SFX.play('fanfare');
+  } else if (correct >= Math.ceil(total / 2)) {
+    trophy = '😎'; title = 'أداء ممتاز!'; if (typeof SFX !== 'undefined') SFX.play('score');
+  } else if (correct > 0) {
+    trophy = '😅'; title = 'ماشي... بس ممكن أحسن!';
+  } else {
+    trophy = '💀'; title = 'صفر!! بتعرفه ولا لأ؟';
+  }
+  sub = `أجبت ${correct} من ${total} صح`;
+
+  document.getElementById('km-res-trophy').textContent = trophy;
+  document.getElementById('km-res-title').textContent  = title;
+  document.getElementById('km-res-sub').textContent    = sub;
+  document.getElementById('km-res-pts').textContent    = `+${earnedPts}`;
+
+  setTimeout(() => {
+    document.getElementById('km-result-ov').classList.add('km-res-show');
+    if (earnedPts > 0) {
+      if (typeof spawnParticles === 'function')
+        spawnParticles(window.innerWidth/2, window.innerHeight/2, '#6c63ff', 20);
+    }
+  }, 400);
+}
+
+function kmCloseGame() {
+  clearInterval(kmS.timerInterval);
+  document.getElementById('km-overlay').classList.remove('km-open');
+
+  const earnedPts = kmS.pendingPts || 0;
+  const team = kmS.activeTeam;
+
+  if (earnedPts > 0) {
+    state.scores[team] = (state.scores[team] || 0) + earnedPts;
+    updateGameHeader();
+    if (typeof animateScoreEl === 'function') animateScoreEl(team);
+    if (typeof flashScreen === 'function') flashScreen(team === 1 ? 'var(--team1)' : 'var(--team2)');
+    if (typeof SFX !== 'undefined') SFX.play('score');
+  }
+
+  // Mark question as done
+  const q = kmS.question;
+  if (q) q.isDone = true;
+
+  // Color the board button
+  if (kmS.btnEl) {
+    kmS.btnEl.classList.add('done', earnedPts > 0 ? `done-t${team}` : 'done-nobody');
+    const pts = Math.round((kmS.correctCount / kmS.totalSQ) * (q?.points || 200) / 10) * 10;
+    const short = `${kmS.correctCount}/${kmS.totalSQ}`;
+    kmS.btnEl.innerHTML = `<span class="q-btn-inner"><span class="q-btn-pts">✓</span><span class="q-btn-who">${short}</span></span>`;
+  }
+
+  // Switch turn
+  state.currentTurn = team === 1 ? 2 : 1;
+  updateGameHeader();
+
+  if (typeof saveGameState === 'function') saveGameState();
+  if (typeof renderBoard === 'function') renderBoard();
+}
+</script>
 
 <!-- ── Floating category counter — body level so position:fixed always works ── -->
 <div id="cat-sticky-bar" style="display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:1500;background:var(--surface);border:1px solid var(--border);border-radius:40px;padding:10px 24px;box-shadow:0 8px 32px rgba(0,0,0,.55);backdrop-filter:blur(10px);align-items:center;gap:14px;font-family:'Cairo',sans-serif;white-space:nowrap;">
