@@ -477,7 +477,7 @@
         "18",
         "10",
         "25",
-        "0"
+        "8"
       ],
       "correct_answer": 1
     },
@@ -873,7 +873,7 @@
         "3",
         "26",
         "15",
-        "0"
+        "22"
       ],
       "correct_answer": 2
     },
@@ -1317,7 +1317,7 @@
         "21-15%",
         "10-15%",
         "4-15%",
-        "0-15%"
+        "14-15%"
       ],
       "correct_answer": 1
     },
@@ -1784,7 +1784,7 @@
       "options": [
         "85%",
         "93%",
-        "111%",
+        "90%",
         "99%"
       ],
       "correct_answer": 3
@@ -1866,7 +1866,7 @@
       "points": 600,
       "q": "What is the exact percentage of blood flow that the brain receives from cardiac output at rest?",
       "options": [
-        "0%",
+        "9%",
         "15%",
         "8%",
         "7%"
@@ -1965,7 +1965,7 @@
         "27",
         "5",
         "13",
-        "0"
+        "17"
       ],
       "correct_answer": 2
     },
