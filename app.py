@@ -732,6 +732,7 @@ def pick_questions_for_category(file_rel_path, user_id):
         }
 
     full_path = BASE_DIR / file_rel_path
+    data = smart_load_json(full_path)
 
     used_doc = used_q_col.find_one({"user_id": user_id})
     used = used_doc.get("used", {}) if used_doc else {}
