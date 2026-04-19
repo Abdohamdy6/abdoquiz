@@ -10832,8 +10832,8 @@ async function ttSubmit() {
       const pts = ttPtsForRank(ptsRank);
       ttS.roundPts[ttS.activeTeam] = (ttS.roundPts[ttS.activeTeam]||0) + pts;
 
-      // Check if any tied siblings exist (same value, un-guessed)
-      const siblings = Object.keys(ttS.tieMap).length > 0
+      // Check if any tied siblings exist (same value, un-guessed) — بس لو في value فعلي
+      const siblings = (matchedVal && Object.keys(ttS.tieMap).length > 0)
         ? (ttS.questions[ttS.qIdx].answers||[])
             .map((a,i)=>({...a,origIdx:i}))
             .filter(a => (a.value||'').toString().trim()===matchedVal && a.origIdx!==idx && !ttS.guessed.includes(a.origIdx))
