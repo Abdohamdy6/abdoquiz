@@ -6,96 +6,96 @@
       "points": 200,
       "q": "How many amino acids make up a mature human insulin molecule?",
       "options": [
+        "41",
         "64",
         "51",
-        "41",
         "59"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the normal lifespan of a human red blood cell in days?",
       "options": [
+        "130",
         "109",
         "120",
-        "130",
         "104"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many pairs of spinal nerves exit the human spinal cord?",
       "options": [
-        "18",
         "46",
-        "31",
-        "41"
+        "18",
+        "41",
+        "31"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the typical volume of cerebrospinal fluid (CSF) in a normal adult?",
       "options": [
-        "150 mL",
         "166 mL",
         "162 mL",
+        "150 mL",
         "143 mL"
       ],
-      "correct_answer": 0
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many true ribs (attached directly to the sternum) are in the human body?",
       "options": [
+        "7 pairs",
         "9 pairs",
         "10 pairs",
-        "7 pairs",
         "4 pairs"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the upper limit of normal for a PR interval on an ECG?",
       "options": [
-        "3.2 seconds",
-        "1.2 seconds",
+        "2.2 seconds",
         "0.20 seconds",
-        "2.2 seconds"
+        "3.2 seconds",
+        "1.2 seconds"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many carpal bones are in one human wrist?",
       "options": [
+        "8",
         "5",
         "10",
-        "8",
         "11"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the maximum score on the Glasgow Coma Scale (GCS)?",
       "options": [
-        "26",
-        "8",
         "15",
-        "27"
+        "26",
+        "27",
+        "8"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -103,23 +103,23 @@
       "q": "At what gestational week is surfactant production typically sufficient to prevent neonatal respiratory distress?",
       "options": [
         "22 weeks",
-        "26 weeks",
         "35 weeks",
+        "26 weeks",
         "48 weeks"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the normal fasting blood glucose upper limit (mg/dL) before it is considered prediabetes?",
       "options": [
+        "114",
         "87",
         "99",
-        "113",
-        "114"
+        "113"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -127,71 +127,71 @@
       "q": "How many segments are in the right liver lobe?",
       "options": [
         "5",
-        "1",
         "4",
+        "1",
         "6"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the classic diagnostic HbA1c threshold for Diabetes Mellitus?",
       "options": [
+        "6.5% or higher",
         "9.5% or higher",
         "4.5% or higher",
-        "3.5% or higher",
-        "6.5% or higher"
+        "3.5% or higher"
       ],
-      "correct_answer": 3
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many total primary (deciduous) teeth does a human child have?",
       "options": [
-        "5",
-        "20",
         "11",
-        "14"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "What is the minimum platelet count required for diagnosing thrombocytopenia?",
-      "options": [
-        "139< ,000",
-        "< 150,000",
-        "167< ,000",
-        "164< ,000"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "How many stages of labor are defined in obstetrics?",
-      "options": [
-        "6",
-        "7",
-        "4",
-        "2"
+        "14",
+        "20",
+        "5"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
-      "q": "What is the normal glomerular filtration rate (GFR) in a healthy young adult (mL/min/1.73m2)?",
+      "q": "What is the minimum platelet count required for diagnosing thrombocytopenia?",
       "options": [
-        "90-120",
-        "103-120",
-        "100-120",
-        "104-120"
+        "164< ,000",
+        "139< ,000",
+        "167< ,000",
+        "< 150,000"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
+      "q": "How many stages of labor are defined in obstetrics?",
+      "options": [
+        "4",
+        "7",
+        "6",
+        "2"
       ],
       "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
+      "q": "What is the normal glomerular filtration rate (GFR) in a healthy young adult (mL/min/1.73m2)?",
+      "options": [
+        "104-120",
+        "103-120",
+        "100-120",
+        "90-120"
+      ],
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -199,59 +199,59 @@
       "q": "How many lobes does the normal human prostate gland have anatomically?",
       "options": [
         "7",
-        "1",
         "4",
+        "1",
         "2"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "At what core body temperature (Celsius) does clinical hypothermia begin?",
       "options": [
-        "25.0",
         "41.0",
-        "35.0",
-        "40.0"
+        "40.0",
+        "25.0",
+        "35.0"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many parathyroid glands does a typical human have?",
       "options": [
-        "3",
-        "4",
         "5",
-        "6"
+        "3",
+        "6",
+        "4"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the normal percentage of neutrophils in a healthy adult's WBC differential?",
       "options": [
-        "41-70%",
-        "40-70%",
         "55-70%",
-        "43-70%"
+        "40-70%",
+        "43-70%",
+        "41-70%"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many major blood groups are there in the ABO system?",
       "options": [
-        "1",
         "4",
         "6",
-        "2"
+        "2",
+        "1"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -259,11 +259,11 @@
       "q": "What is the resting membrane potential of a typical neuron (in mV)?",
       "options": [
         "55-",
-        "-70",
+        "59-",
         "57-",
-        "59-"
+        "-70"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -271,59 +271,59 @@
       "q": "How many days after fertilization does blastocyst implantation typically occur?",
       "options": [
         "5-7 days",
+        "7-7 days",
         "6-7 days",
-        "8-7 days",
-        "7-7 days"
+        "8-7 days"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the maximum normal vertical pocket of amniotic fluid (in cm) before diagnosing polyhydramnios?",
       "options": [
+        "9 cm",
         "10 cm",
-        "8 cm",
         "7 cm",
-        "9 cm"
+        "8 cm"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many hours of fasting are required for a standard lipid profile?",
       "options": [
-        "20 hours",
-        "26 hours",
         "12 hours",
-        "21 hours"
+        "21 hours",
+        "26 hours",
+        "20 hours"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the lower limit of normal for ejection fraction (EF) in a healthy heart?",
       "options": [
-        "40%",
-        "50%",
         "55%",
-        "61%"
+        "61%",
+        "40%",
+        "50%"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many half-lives does it typically take for a drug to reach steady state?",
       "options": [
-        "1-5",
-        "4-5",
+        "3-5",
         "5-5",
-        "3-5"
+        "4-5",
+        "1-5"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -331,71 +331,71 @@
       "q": "What is the normal QRS complex duration on an ECG?",
       "options": [
         "3< .12 s",
-        "< 0.12 s",
         "2< .12 s",
+        "< 0.12 s",
         "1< .12 s"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many criteria must be met in the Centor criteria to strongly suspect Acute Rheumatic Fever?",
       "options": [
-        "2 major",
-        "3 major",
         "4 major",
-        "5 major"
+        "2 major",
+        "5 major",
+        "3 major"
       ],
-      "correct_answer": 0
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the anatomical dead space volume in an average adult?",
       "options": [
-        "172 mL",
         "150 mL",
-        "140 mL",
-        "139 mL"
+        "172 mL",
+        "139 mL",
+        "140 mL"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many layers make up the epidermis of thick skin?",
       "options": [
-        "6",
         "7",
-        "5",
-        "4"
+        "4",
+        "6",
+        "5"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the standard dose of Epinephrine in adult cardiac arrest (ACLS protocol)?",
       "options": [
-        "3.0 mg",
         "1.0 mg",
-        "4.0 mg",
-        "2.0 mg"
+        "2.0 mg",
+        "3.0 mg",
+        "4.0 mg"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many days does a normal menstrual cycle typically last?",
       "options": [
-        "36",
-        "42",
         "28",
+        "42",
+        "36",
         "19"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -403,11 +403,11 @@
       "q": "What is the classic cutoff for hypertension according to JNC 8 guidelines?",
       "options": [
         "124/90",
+        "155/90",
         "140/90",
-        "160/90",
-        "155/90"
+        "160/90"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -415,35 +415,35 @@
       "q": "How many types of hypersensitivity reactions are defined in the Gell and Coombs classification?",
       "options": [
         "5",
-        "4",
         "3",
-        "6"
+        "6",
+        "4"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the percentage of total body water in an average young adult male?",
       "options": [
-        "74%",
-        "60%",
+        "50%",
         "53%",
-        "50%"
+        "60%",
+        "74%"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many essential amino acids are there for adult humans?",
       "options": [
+        "8",
         "7",
-        "9",
         "12",
-        "8"
+        "9"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -451,11 +451,11 @@
       "q": "What is the typical tidal volume in a resting adult?",
       "options": [
         "544 mL",
-        "500 mL",
         "532 mL",
-        "525 mL"
+        "525 mL",
+        "500 mL"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -463,23 +463,23 @@
       "q": "How many cranial bones make up the human neurocranium?",
       "options": [
         "5",
-        "8",
+        "6",
         "7",
-        "6"
+        "8"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the maximum APGAR score a newborn can receive?",
       "options": [
-        "18",
         "10",
+        "18",
         "25",
         "8"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -487,35 +487,35 @@
       "q": "How many stages of sleep (including REM) are currently recognized by the AASM?",
       "options": [
         "2",
-        "4",
+        "3",
         "7",
-        "3"
+        "4"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the optimal BMI upper limit before being classified as overweight?",
       "options": [
-        "29.9",
-        "24.9",
         "35.9",
-        "13.9"
+        "13.9",
+        "29.9",
+        "24.9"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many components are in the classic Tetralogy of Fallot?",
       "options": [
-        "5",
         "4",
-        "2",
-        "1"
+        "1",
+        "5",
+        "2"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -524,46 +524,46 @@
       "options": [
         "18-21 days",
         "3-21 days",
-        "10-21 days",
-        "20-21 days"
+        "20-21 days",
+        "10-21 days"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many grams of glucose are administered in a standard oral glucose tolerance test (OGTT) for adults?",
       "options": [
+        "89g",
         "62g",
         "75g",
-        "89g",
         "81g"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the expected lifespan of a platelet in circulation?",
       "options": [
-        "8-10 days",
-        "7-10 days",
+        "4-10 days",
         "10-10 days",
-        "4-10 days"
+        "7-10 days",
+        "8-10 days"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many major criteria are there in the Duke Criteria for Infective Endocarditis?",
       "options": [
+        "4",
         "2",
         "5",
-        "4",
         "3"
       ],
-      "correct_answer": 0
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -571,11 +571,11 @@
       "q": "What is the normal intraocular pressure (IOP) range in mmHg?",
       "options": [
         "22-21",
-        "10-21",
+        "16-21",
         "19-21",
-        "16-21"
+        "10-21"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -583,23 +583,23 @@
       "q": "How many extrinsic muscles control the movement of one human eye?",
       "options": [
         "4",
-        "8",
         "6",
+        "8",
         "7"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the daily recommended dietary allowance of Iodine for adults?",
       "options": [
-        "134 mcg",
-        "140 mcg",
+        "159 mcg",
         "150 mcg",
-        "159 mcg"
+        "140 mcg",
+        "134 mcg"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -608,10 +608,10 @@
       "options": [
         "21",
         "36",
-        "31",
-        "22"
+        "22",
+        "31"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -619,23 +619,23 @@
       "q": "What is the normal common bile duct (CBD) diameter limit on ultrasound for a patient under 60 with a gallbladder?",
       "options": [
         "9 mm",
+        "7 mm",
         "6 mm",
-        "3 mm",
-        "7 mm"
+        "3 mm"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many fontanelles are typically present in a newborn skull?",
       "options": [
-        "8",
-        "9",
         "6",
+        "9",
+        "8",
         "5"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -643,11 +643,11 @@
       "q": "What is the standard compression-to-ventilation ratio for adult basic life support (BLS)?",
       "options": [
         "38:2",
-        "30:2",
         "35:2",
-        "44:2"
+        "44:2",
+        "30:2"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -655,59 +655,59 @@
       "q": "How many distinct phases are in the normal cell cycle?",
       "options": [
         "3",
+        "7",
         "4",
-        "2",
-        "7"
+        "2"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the critical threshold for diagnosing massive hemoptysis (mL/24h)?",
       "options": [
-        "513 mL",
-        "633 mL",
         "600 mL",
-        "550 mL"
+        "550 mL",
+        "633 mL",
+        "513 mL"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many half-lives are required to eliminate >95% of a drug from the body?",
       "options": [
-        "6 to 5",
         "4 to 5",
+        "6 to 5",
         "2 to 5",
         "5 to 5"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "What is the minimal clinically important difference in oxygen saturation to define hypoxemia?",
       "options": [
+        "98< %",
         "76< %",
         "82< %",
-        "< 90%",
-        "98< %"
+        "< 90%"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "How many pairs of 'floating ribs' exist in typical human anatomy?",
       "options": [
+        "3",
         "5",
         "2",
-        "4",
-        "3"
+        "4"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -715,11 +715,11 @@
       "q": "What is the classic diagnostic heart rate threshold for fetal tachycardia?",
       "options": [
         "173>  bpm",
-        "> 160 bpm",
+        "144>  bpm",
         "169>  bpm",
-        "144>  bpm"
+        "> 160 bpm"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -727,23 +727,23 @@
       "q": "What chromosome is associated with the mutation causing Cystic Fibrosis (CFTR gene)?",
       "options": [
         "9Chromosome ",
-        "Chromosome 7",
+        "10Chromosome ",
         "8Chromosome ",
-        "10Chromosome "
+        "Chromosome 7"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "Which chromosome is associated with Huntington's disease (HTT gene)?",
       "options": [
-        "Chromosome 4",
-        "3Chromosome ",
         "6Chromosome ",
-        "7Chromosome "
+        "7Chromosome ",
+        "3Chromosome ",
+        "Chromosome 4"
       ],
-      "correct_answer": 0
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -751,284 +751,56 @@
       "q": "What is the specific chromosomal translocation associated with Philadelphia chromosome in CML?",
       "options": [
         "6t(;22)",
-        "t(9;22)",
         "10t(;22)",
-        "12t(;22)"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the classic half-life of Amiodarone?",
-      "options": [
-        "70 days",
-        "69 days",
-        "58 days",
-        "49 days"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "At what CD4 count does PCP (Pneumocystis jirovecii pneumonia) prophylaxis typically begin in HIV patients?",
-      "options": [
-        "186< ",
-        "188< ",
-        "< 200",
-        "210< "
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the diagnostic fasting plasma gastrin level (pg/mL) highly suggestive of Zollinger-Ellison syndrome?",
-      "options": [
-        "1004> ",
-        "1024> ",
-        "> 1000",
-        "1021> "
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "In the TIMI risk score for NSTEMI/UA, how many clinical variables are evaluated?",
-      "options": [
-        "8",
-        "6",
-        "7",
-        "10"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the classic 'Rule of 9s' percentage for an entire adult leg burn?",
-      "options": [
-        "23%",
-        "18%",
-        "31%",
-        "24%"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "How many days is the standard treatment duration for uncomplicated acute otitis media with Amoxicillin in children?",
-      "options": [
-        "4 days",
-        "20 days",
-        "10 days",
-        "15 days"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the threshold for pulmonary hypertension defined by mean pulmonary arterial pressure (mPAP) in mmHg?",
-      "options": [
-        "13≥ ",
-        "≥ 20",
-        "12≥ ",
-        "32≥ "
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "How many parameters are assessed in the biophysical profile (BPP) of a fetus?",
-      "options": [
-        "8",
-        "6",
-        "5",
-        "3"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the normal half-life of intravenous Heparin?",
-      "options": [
-        "3-2 hours",
-        "1-2 hours",
-        "2-2 hours",
-        "4-2 hours"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "In the Child-Pugh score for cirrhosis mortality, what is the maximum possible score?",
-      "options": [
-        "3",
-        "26",
-        "15",
-        "22"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the specific chromosomal translocation for Burkitt lymphoma?",
-      "options": [
-        "t(8;14)",
-        "11t(;14)",
-        "10t(;14)",
-        "9t(;14)"
-      ],
-      "correct_answer": 0
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "How many hours is the typical therapeutic window for tPA in acute ischemic stroke?",
-      "options": [
-        "5.5 hours",
-        "4.5 hours",
-        "6.5 hours",
-        "2.5 hours"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the CHADS2 score maximum value used for determining stroke risk in A-fib? (Wait, CHADS2 is max 6, CHA2DS2-VASc is 9). What is max for CHA2DS2-VASc?",
-      "options": [
-        "10",
-        "12",
-        "11",
-        "9"
+        "12t(;22)",
+        "t(9;22)"
       ],
       "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "What percentage of beta cell mass is typically lost before the clinical onset of type 1 diabetes?",
+      "q": "What is the classic half-life of Amiodarone?",
       "options": [
-        "65-90%",
-        "89-90%",
-        "80-90%",
-        "71-90%"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "At what degree of scoliosis curvature (Cobb angle) is surgical intervention typically indicated?",
-      "options": [
-        "29> -45 degrees",
-        "54> -45 degrees",
-        "> 40-45 degrees",
-        "45> -45 degrees"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the classic size cutoff (in cm) for considering an abdominal aortic aneurysm (AAA) repair in males?",
-      "options": [
-        "4. cm",
-        "8. cm",
-        "5.5 cm",
-        "3. cm"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "How many points on the Wells Score for PE indicate a 'high probability' of pulmonary embolism?",
-      "options": [
-        "4> ",
-        "5> ",
-        "> 6",
-        "7> "
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the half-life of free T4 (thyroxine) in the blood?",
-      "options": [
-        "7-7 days",
-        "5-7 days",
-        "6-7 days",
-        "3-7 days"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the half-life of T3 (triiodothyronine) in the blood?",
-      "options": [
-        "1 day",
-        "3 day",
-        "2 day",
-        "4 day"
+        "58 days",
+        "70 days",
+        "49 days",
+        "69 days"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "How many days after a streptococcal infection does post-streptococcal glomerulonephritis typically present?",
+      "q": "At what CD4 count does PCP (Pneumocystis jirovecii pneumonia) prophylaxis typically begin in HIV patients?",
       "options": [
-        "6-14 days (throat) or 3-6 weeks (skin)",
-        "7-14 days (throat) or 3-6 weeks (skin)",
-        "8-14 days (throat) or 3-6 weeks (skin)",
-        "10-14 days (throat) or 3-6 weeks (skin)"
+        "< 200",
+        "186< ",
+        "210< ",
+        "188< "
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "What is the classic triad of symptoms in Meniere's disease? (How many symptoms in the classic presentation?)",
+      "q": "What is the diagnostic fasting plasma gastrin level (pg/mL) highly suggestive of Zollinger-Ellison syndrome?",
       "options": [
-        "2",
-        "3",
-        "5",
-        "4"
+        "1024> ",
+        "1021> ",
+        "1004> ",
+        "> 1000"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "What is the therapeutic INR range for a patient with a mechanical mitral valve?",
+      "q": "In the TIMI risk score for NSTEMI/UA, how many clinical variables are evaluated?",
       "options": [
-        "4.5 - 3.5",
-        "2.5 - 3.5",
-        "1.5 - 3.5",
-        "5.5 - 3.5"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "How many stages are there in the CKD (Chronic Kidney Disease) classification based on GFR?",
-      "options": [
-        "4",
-        "5",
-        "2",
+        "10",
+        "7",
+        "6",
         "8"
       ],
       "correct_answer": 1
@@ -1036,47 +808,227 @@
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "What is the minimal width (in mm) of the common bile duct that suggests biliary obstruction post-cholecystectomy?",
+      "q": "What is the classic 'Rule of 9s' percentage for an entire adult leg burn?",
       "options": [
-        "25>  mm",
-        "23>  mm",
-        "> 10 mm",
-        "16>  mm"
+        "23%",
+        "31%",
+        "24%",
+        "18%"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "What is the classic intraocular pressure defining acute angle-closure glaucoma?",
+      "q": "How many days is the standard treatment duration for uncomplicated acute otitis media with Amoxicillin in children?",
       "options": [
-        "35> -50 mmHg",
-        "51> -50 mmHg",
-        "> 40-50 mmHg",
-        "30> -50 mmHg"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "What is the specific chromosomal translocation in follicular lymphoma?",
-      "options": [
-        "t(8;14)",
-        "10t(;14)",
-        "7t(;14)",
-        "11t(;14)"
+        "10 days",
+        "20 days",
+        "15 days",
+        "4 days"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "How many items are assessed in the MELD score for end-stage liver disease?",
+      "q": "What is the threshold for pulmonary hypertension defined by mean pulmonary arterial pressure (mPAP) in mmHg?",
+      "options": [
+        "32≥ ",
+        "12≥ ",
+        "≥ 20",
+        "13≥ "
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "How many parameters are assessed in the biophysical profile (BPP) of a fetus?",
       "options": [
         "3",
-        "5",
+        "8",
         "6",
+        "5"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the normal half-life of intravenous Heparin?",
+      "options": [
+        "4-2 hours",
+        "2-2 hours",
+        "1-2 hours",
+        "3-2 hours"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "In the Child-Pugh score for cirrhosis mortality, what is the maximum possible score?",
+      "options": [
+        "22",
+        "26",
+        "3",
+        "15"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the specific chromosomal translocation for Burkitt lymphoma?",
+      "options": [
+        "10t(;14)",
+        "t(8;14)",
+        "9t(;14)",
+        "11t(;14)"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "How many hours is the typical therapeutic window for tPA in acute ischemic stroke?",
+      "options": [
+        "4.5 hours",
+        "5.5 hours",
+        "2.5 hours",
+        "6.5 hours"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the CHADS2 score maximum value used for determining stroke risk in A-fib? (Wait, CHADS2 is max 6, CHA2DS2-VASc is 9). What is max for CHA2DS2-VASc?",
+      "options": [
+        "9",
+        "11",
+        "10",
+        "12"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What percentage of beta cell mass is typically lost before the clinical onset of type 1 diabetes?",
+      "options": [
+        "80-90%",
+        "71-90%",
+        "89-90%",
+        "65-90%"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "At what degree of scoliosis curvature (Cobb angle) is surgical intervention typically indicated?",
+      "options": [
+        "> 40-45 degrees",
+        "45> -45 degrees",
+        "54> -45 degrees",
+        "29> -45 degrees"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the classic size cutoff (in cm) for considering an abdominal aortic aneurysm (AAA) repair in males?",
+      "options": [
+        "3. cm",
+        "4. cm",
+        "8. cm",
+        "5.5 cm"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "How many points on the Wells Score for PE indicate a 'high probability' of pulmonary embolism?",
+      "options": [
+        "> 6",
+        "7> ",
+        "5> ",
+        "4> "
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the half-life of free T4 (thyroxine) in the blood?",
+      "options": [
+        "3-7 days",
+        "6-7 days",
+        "5-7 days",
+        "7-7 days"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the half-life of T3 (triiodothyronine) in the blood?",
+      "options": [
+        "4 day",
+        "1 day",
+        "2 day",
+        "3 day"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "How many days after a streptococcal infection does post-streptococcal glomerulonephritis typically present?",
+      "options": [
+        "7-14 days (throat) or 3-6 weeks (skin)",
+        "8-14 days (throat) or 3-6 weeks (skin)",
+        "10-14 days (throat) or 3-6 weeks (skin)",
+        "6-14 days (throat) or 3-6 weeks (skin)"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the classic triad of symptoms in Meniere's disease? (How many symptoms in the classic presentation?)",
+      "options": [
+        "4",
+        "5",
+        "2",
+        "3"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the therapeutic INR range for a patient with a mechanical mitral valve?",
+      "options": [
+        "5.5 - 3.5",
+        "1.5 - 3.5",
+        "2.5 - 3.5",
+        "4.5 - 3.5"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "How many stages are there in the CKD (Chronic Kidney Disease) classification based on GFR?",
+      "options": [
+        "5",
+        "2",
+        "8",
         "4"
       ],
       "correct_answer": 0
@@ -1084,26 +1036,74 @@
     {
       "type": "seen_bet",
       "points": 400,
+      "q": "What is the minimal width (in mm) of the common bile duct that suggests biliary obstruction post-cholecystectomy?",
+      "options": [
+        "> 10 mm",
+        "16>  mm",
+        "25>  mm",
+        "23>  mm"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the classic intraocular pressure defining acute angle-closure glaucoma?",
+      "options": [
+        "51> -50 mmHg",
+        "30> -50 mmHg",
+        "35> -50 mmHg",
+        "> 40-50 mmHg"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "What is the specific chromosomal translocation in follicular lymphoma?",
+      "options": [
+        "7t(;14)",
+        "10t(;14)",
+        "11t(;14)",
+        "t(8;14)"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "How many items are assessed in the MELD score for end-stage liver disease?",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "5"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
       "q": "What is the classic opening pressure in lumbar puncture for diagnosing idiopathic intracranial hypertension (pseudotumor cerebri) in adults?",
       "options": [
+        "> 25 cm H2O",
         "40>  cm H2O",
         "13>  cm H2O",
-        "> 25 cm H2O",
         "17>  cm H2O"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many days is the standard incubation period for the measles virus?",
       "options": [
-        "15-14 days",
-        "10-14 days",
+        "17-14 days",
         "21-14 days",
-        "17-14 days"
+        "10-14 days",
+        "15-14 days"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1112,58 +1112,58 @@
       "options": [
         "34-25%",
         "5-25%",
-        "20-25%",
-        "14-25%"
+        "14-25%",
+        "20-25%"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the diagnostic threshold for microalbuminuria (mg/day) in diabetic nephropathy?",
       "options": [
-        "35-0",
         "30-300",
         "41-0",
+        "35-0",
         "25-0"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the classic size threshold (cm) for a solitary pulmonary nodule before it is classified as a mass?",
       "options": [
-        "6 cm",
-        "5 cm",
+        "4 cm",
         "3 cm",
-        "4 cm"
+        "5 cm",
+        "6 cm"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many criteria form the qSOFA score for sepsis?",
       "options": [
-        "2",
-        "3",
+        "1",
         "5",
-        "1"
+        "3",
+        "2"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the classic volume of blood loss defining primary postpartum hemorrhage after a vaginal delivery?",
       "options": [
-        "527>  mL",
         "> 500 mL",
         "528>  mL",
+        "527>  mL",
         "460>  mL"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1171,59 +1171,59 @@
       "q": "What is the half-life of Carboxyhemoglobin in room air?",
       "options": [
         "1-5 hours",
+        "2-5 hours",
         "4-5 hours",
-        "3-5 hours",
-        "2-5 hours"
+        "3-5 hours"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "At what age in weeks does the anterior fontanelle typically close?",
       "options": [
-        "19-18 months (52-78 weeks)",
-        "12-18 months (52-78 weeks)",
         "4-18 months (52-78 weeks)",
-        "20-18 months (52-78 weeks)"
+        "20-18 months (52-78 weeks)",
+        "19-18 months (52-78 weeks)",
+        "12-18 months (52-78 weeks)"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the classic time window to administer Rho(D) immune globulin postpartum?",
       "options": [
-        "81Within  hours",
         "66Within  hours",
         "Within 72 hours",
+        "81Within  hours",
         "77Within  hours"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "How many categories are evaluated in the APGAR score?",
-      "options": [
-        "4",
-        "5",
-        "7",
-        "6"
       ],
       "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
+      "q": "How many categories are evaluated in the APGAR score?",
+      "options": [
+        "5",
+        "7",
+        "4",
+        "6"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
       "q": "What is the definitive diagnostic CD4 count for AIDS?",
       "options": [
-        "216< ",
-        "184< ",
+        "214< ",
         "< 200",
-        "214< "
+        "184< ",
+        "216< "
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1231,23 +1231,23 @@
       "q": "In the Ranson criteria for predicting DVT, what is the maximum possible score?",
       "options": [
         "12",
-        "6",
         "9",
-        "11"
+        "11",
+        "6"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many days does it take for a spermatozoon to mature in the epididymis?",
       "options": [
-        "7-14 days",
         "12-14 days",
+        "7-14 days",
         "18-14 days",
         "24-14 days"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1255,35 +1255,35 @@
       "q": "What is the typical time onset of delirium tremens after alcohol withdrawal?",
       "options": [
         "37-96 hours",
-        "56-96 hours",
+        "48-96 hours",
         "36-96 hours",
-        "48-96 hours"
+        "56-96 hours"
       ],
-      "correct_answer": 3
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many degrees defines a first-degree AV block by PR interval?",
       "options": [
-        "2> .2 s",
         "1> .2 s",
         "> 0.20 s",
+        "2> .2 s",
         "3> .2 s"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the cutoff for absolute neutropenia (ANC) predisposing to severe infections?",
       "options": [
-        "567< ",
         "526< ",
         "< 500",
-        "539< "
+        "539< ",
+        "567< "
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1291,23 +1291,23 @@
       "q": "How many days of antibiotics are typically recommended for treating an uncomplicated UTI in a healthy adult?",
       "options": [
         "4-5 days",
-        "3-5 days",
+        "5-5 days",
         "2-5 days",
-        "5-5 days"
+        "3-5 days"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the diagnostic fractional excretion of sodium (FeNa) in prerenal acute kidney injury?",
       "options": [
-        "< 1%",
         "3< %",
+        "4< %",
         "2< %",
-        "4< %"
+        "< 1%"
       ],
-      "correct_answer": 0
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1315,35 +1315,35 @@
       "q": "What percentage of patients with primary syphilis develop neurosyphilis if left untreated?",
       "options": [
         "21-15%",
-        "10-15%",
         "4-15%",
-        "14-15%"
+        "14-15%",
+        "10-15%"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many millimeters of induration indicates a positive PPD (Tuberculin) test in a healthy person with no known risk factors?",
       "options": [
-        "1≥  mm",
         "20≥  mm",
         "≥ 15 mm",
-        "7≥  mm"
+        "7≥  mm",
+        "1≥  mm"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the classic triad of reactive arthritis (Reiter's syndrome)? (Number of main clinical features)",
       "options": [
+        "2",
         "4",
         "3",
-        "5",
-        "2"
+        "5"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1351,35 +1351,35 @@
       "q": "How many distinct genotypes of Hepatitis C virus are currently identified?",
       "options": [
         "3",
-        "4",
         "6",
+        "4",
         "7"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "What is the chromosome involved in Marfan syndrome (FBN1 gene)?",
       "options": [
-        "7Chromosome ",
-        "21Chromosome ",
         "Chromosome 15",
-        "2Chromosome "
+        "2Chromosome ",
+        "21Chromosome ",
+        "7Chromosome "
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many classes of hemorrhagic shock are defined by the ATLS guidelines?",
       "options": [
-        "6",
         "4",
         "2",
-        "1"
+        "1",
+        "6"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1387,23 +1387,23 @@
       "q": "What is the cutoff thickness (in mm) of the endometrial stripe in a postmenopausal woman indicating need for biopsy?",
       "options": [
         "5>  mm",
-        "> 4 mm",
         "3>  mm",
-        "6>  mm"
+        "6>  mm",
+        "> 4 mm"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "How many days typically separate the two doses of the standard MMR vaccine in children?",
       "options": [
-        "19Given years apart (-15m & 4-6y)",
         "7Given years apart (-15m & 4-6y)",
+        "Given years apart (12-15m & 4-6y)",
         "3Given years apart (-15m & 4-6y)",
-        "Given years apart (12-15m & 4-6y)"
+        "19Given years apart (-15m & 4-6y)"
       ],
-      "correct_answer": 3
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1412,10 +1412,10 @@
       "options": [
         "41> %",
         "18> %",
-        "> 30%",
-        "22> %"
+        "22> %",
+        "> 30%"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1423,11 +1423,11 @@
       "q": "How many points on the modified Centor criteria indicate the need for empiric antibiotics for strep throat?",
       "options": [
         "5 or 5",
+        "6 or 5",
         "1 or 5",
-        "4 or 5",
-        "6 or 5"
+        "4 or 5"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1435,47 +1435,47 @@
       "q": "What is the classic size of a macule in dermatology?",
       "options": [
         "3<  cm",
-        "< 1 cm",
+        "2<  cm",
         "4<  cm",
-        "2<  cm"
+        "< 1 cm"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "In what year did Dr. Christiaan Barnard perform the world's first successful human heart transplant?",
       "options": [
-        "1980",
-        "1976",
+        "1981",
         "1967",
-        "1981"
+        "1976",
+        "1980"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many precise amino acids are present in the human Albumin molecule?",
       "options": [
-        "627",
+        "519",
         "631",
-        "585",
-        "519"
+        "627",
+        "585"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact molecular weight of IgG in kilodaltons (kDa)?",
       "options": [
-        "131 kDa",
-        "150 kDa",
         "129 kDa",
-        "166 kDa"
+        "131 kDa",
+        "166 kDa",
+        "150 kDa"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1483,11 +1483,11 @@
       "q": "How many CAG repeats are typically required to cause full-penetrance Huntington's disease?",
       "options": [
         "45> ",
-        "50> ",
         "29> ",
-        "> 40"
+        "> 40",
+        "50> "
       ],
-      "correct_answer": 3
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1495,23 +1495,23 @@
       "q": "In what exact year was Penicillin discovered by Alexander Fleming?",
       "options": [
         "1952",
-        "1940",
         "1928",
-        "1917"
+        "1917",
+        "1940"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact number of amino acids in a normal Myoglobin chain?",
       "options": [
-        "143",
-        "140",
         "153",
-        "163"
+        "143",
+        "163",
+        "140"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1519,35 +1519,35 @@
       "q": "How many base pairs are in the complete human mitochondrial DNA genome (mtDNA)?",
       "options": [
         "9,569",
+        "1,569",
         "16,569",
-        "21,569",
-        "1,569"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "In the rare 'Bombay phenotype' blood group, which essential antigen is missing?",
-      "options": [
-        "A antigen",
-        "B antigen",
-        "H antigen",
-        "D antigen"
+        "21,569"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "What is the exact half-life of biologically active human insulin in the bloodstream?",
+      "q": "In the rare 'Bombay phenotype' blood group, which essential antigen is missing?",
       "options": [
-        "4-6 minutes",
-        "1-6 minutes",
-        "7-6 minutes",
-        "2-6 minutes"
+        "H antigen",
+        "A antigen",
+        "D antigen",
+        "B antigen"
       ],
       "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "What is the exact half-life of biologically active human insulin in the bloodstream?",
+      "options": [
+        "7-6 minutes",
+        "4-6 minutes",
+        "1-6 minutes",
+        "2-6 minutes"
+      ],
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1556,22 +1556,22 @@
       "options": [
         "84+",
         "101+",
-        "90+",
-        "97+"
+        "97+",
+        "90+"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact weight in kilograms of the heaviest surgically removed human tumor on record (ovarian cyst)?",
       "options": [
-        "131 kg",
-        "130 kg",
         "138 kg",
+        "130 kg",
+        "131 kg",
         "152 kg"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1579,47 +1579,47 @@
       "q": "In what year was the first successful human in vitro fertilization (IVF) birth (Louise Brown)?",
       "options": [
         "1968",
-        "1969",
         "1978",
-        "1980"
+        "1980",
+        "1969"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What percentage of normal individuals possess a completely intact Circle of Willis without any hypoplastic segments?",
       "options": [
-        "41%",
-        "34%",
+        "40%",
         "20%",
-        "40%"
+        "34%",
+        "41%"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many individual nephrons are present in an average, healthy adult human kidney?",
       "options": [
-        "2 million",
-        "1 million",
         "3 million",
-        "4 million"
+        "4 million",
+        "2 million",
+        "1 million"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact resting oxygen consumption of a standard 70 kg adult (in mL/min)?",
       "options": [
+        "268 mL/min",
         "283 mL/min",
         "250 mL/min",
-        "230 mL/min",
-        "268 mL/min"
+        "230 mL/min"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1627,35 +1627,35 @@
       "q": "How many hours can a human liver safely remain ischemic during transport for transplantation?",
       "options": [
         "11-12 hours",
-        "8-12 hours",
         "6-12 hours",
-        "10-12 hours"
+        "10-12 hours",
+        "8-12 hours"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "In what year did the World Health Organization (WHO) officially declare the global eradication of Smallpox?",
       "options": [
-        "1994",
         "1972",
         "1980",
+        "1994",
         "1955"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many total coding genes are roughly estimated in the human genome?",
       "options": [
-        "28,000 - 25,000",
-        "20,000 - 25,000",
         "11,000 - 25,000",
-        "13,000 - 25,000"
+        "28,000 - 25,000",
+        "13,000 - 25,000",
+        "20,000 - 25,000"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1663,47 +1663,47 @@
       "q": "What is the precise duration of a single cardiac cycle at a heart rate of 75 bpm?",
       "options": [
         "1.8 seconds",
-        "0.8 seconds",
+        "3.8 seconds",
         "2.8 seconds",
-        "3.8 seconds"
+        "0.8 seconds"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many milligrams of iron are lost by a menstruating female per mL of blood lost?",
       "options": [
+        "2.5 mg",
         "1.5 mg",
         "0.5 mg",
-        "2.5 mg",
         "3.5 mg"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "What is the exact size in nanometers of the HIV virion?",
-      "options": [
-        "130 nm",
-        "134 nm",
-        "120 nm",
-        "112 nm"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "How many subtypes of HPV are known to be 'high-risk' for cervical cancer?",
+      "q": "What is the exact size in nanometers of the HIV virion?",
       "options": [
-        "20",
-        "14",
-        "1",
-        "21"
+        "134 nm",
+        "120 nm",
+        "112 nm",
+        "130 nm"
       ],
       "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "How many subtypes of HPV are known to be 'high-risk' for cervical cancer?",
+      "options": [
+        "14",
+        "20",
+        "21",
+        "1"
+      ],
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1711,11 +1711,11 @@
       "q": "In what year did Wilhelm Röntgen discover X-rays?",
       "options": [
         "1912",
-        "1895",
         "1873",
-        "1909"
+        "1909",
+        "1895"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1723,11 +1723,11 @@
       "q": "What is the maximum number of times a normal human somatic cell can divide in vitro (Hayflick limit)?",
       "options": [
         "30-60",
+        "35-60",
         "40-60",
-        "49-60",
-        "35-60"
+        "49-60"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1735,11 +1735,11 @@
       "q": "How many days did the longest recorded human pregnancy last (Beulah Hunter, 1945)?",
       "options": [
         "354",
-        "423",
         "375",
-        "422"
+        "422",
+        "423"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1747,215 +1747,215 @@
       "q": "What is the specific mutation point in Sickle Cell Anemia (deltaF508 is CFTR, what is Sickle cell)?",
       "options": [
         "5Glutamic acid to Valine at position ",
+        "8Glutamic acid to Valine at position ",
         "Glutamic acid to Valine at position 6",
-        "7Glutamic acid to Valine at position ",
-        "8Glutamic acid to Valine at position "
+        "7Glutamic acid to Valine at position "
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact normal portal venous pressure in mmHg?",
       "options": [
+        "3-10 mmHg",
         "4-10 mmHg",
         "5-10 mmHg",
-        "3-10 mmHg",
         "7-10 mmHg"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many liters of primary filtrate are produced by human kidneys daily?",
       "options": [
-        "191 L",
-        "156 L",
         "180 L",
-        "193 L"
+        "191 L",
+        "193 L",
+        "156 L"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What percentage of total body calcium is stored in bones and teeth?",
       "options": [
-        "85%",
         "93%",
-        "90%",
-        "99%"
+        "99%",
+        "85%",
+        "90%"
       ],
-      "correct_answer": 3
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many known serotypes of Dengue virus exist?",
       "options": [
-        "1",
         "4",
+        "1",
         "5",
         "6"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "In what year was the Polio vaccine introduced by Jonas Salk?",
       "options": [
-        "1948",
-        "1955",
         "1957",
-        "1965"
+        "1965",
+        "1948",
+        "1955"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many different cell types are officially classified in the human adult body?",
       "options": [
-        "225",
         "200",
-        "220",
-        "175"
+        "225",
+        "175",
+        "220"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact probability of transmitting an autosomal recessive disorder if both parents are carriers?",
       "options": [
-        "17%",
-        "25%",
         "12%",
-        "33%"
+        "33%",
+        "25%",
+        "17%"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many distinct stages are defined in the Braak staging of Alzheimer's disease pathology?",
       "options": [
-        "4",
-        "3",
         "6",
-        "9"
+        "4",
+        "9",
+        "3"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact volume (in mL) of a standard unit of packed red blood cells (PRBCs) typically?",
       "options": [
+        "263-300 mL",
         "281-300 mL",
         "250-300 mL",
-        "263-300 mL",
         "226-300 mL"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact percentage of blood flow that the brain receives from cardiac output at rest?",
       "options": [
-        "9%",
         "15%",
+        "7%",
         "8%",
-        "7%"
+        "9%"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many milligrams of elemental iron are present in a 325 mg tablet of Ferrous Sulfate?",
       "options": [
-        "55 mg",
+        "76 mg",
         "51 mg",
-        "65 mg",
-        "76 mg"
+        "55 mg",
+        "65 mg"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "In what year did the FDA approve the first oral contraceptive pill (Enovid)?",
       "options": [
-        "1977",
-        "1976",
+        "1955",
         "1960",
-        "1955"
+        "1977",
+        "1976"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact mutation causing Achondroplasia (dwarfism) in 98% of cases?",
       "options": [
+        "6FGFR G118A",
         "FGFR3 G1138A",
-        "5FGFR G118A",
         "2FGFR G118A",
-        "6FGFR G118A"
+        "5FGFR G118A"
       ],
-      "correct_answer": 0
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many years did the longest-surviving conjoined twins (Ronnie & Donnie Galyon) live?",
       "options": [
-        "76 years",
         "55 years",
-        "68 years",
-        "74 years"
+        "76 years",
+        "74 years",
+        "68 years"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the precise duration of the absolute refractory period of a cardiac action potential?",
       "options": [
-        "224 ms",
-        "234 ms",
         "250 ms",
-        "265 ms"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "How many functional genes are present on the human Y chromosome?",
-      "options": [
-        "~70",
-        "60~",
-        "78~",
-        "61~"
+        "265 ms",
+        "224 ms",
+        "234 ms"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "What is the exact molecular weight limit for molecules to pass freely through the glomerular basement membrane?",
+      "q": "How many functional genes are present on the human Y chromosome?",
       "options": [
-        "77 kDa",
-        "64 kDa",
-        "70 kDa",
-        "79 kDa"
+        "78~",
+        "61~",
+        "~70",
+        "60~"
       ],
       "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "What is the exact molecular weight limit for molecules to pass freely through the glomerular basement membrane?",
+      "options": [
+        "70 kDa",
+        "77 kDa",
+        "64 kDa",
+        "79 kDa"
+      ],
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1963,11 +1963,11 @@
       "q": "How many distinct clinical subtypes of Ehlers-Danlos Syndrome are recognized in the 2017 classification?",
       "options": [
         "27",
-        "5",
         "13",
+        "5",
         "17"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1975,47 +1975,47 @@
       "q": "In what year did Kary Mullis invent the Polymerase Chain Reaction (PCR) technique?",
       "options": [
         "1994",
-        "1983",
+        "1998",
         "2006",
-        "1998"
+        "1983"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many milligrams of atropine are in a standard adult EpiPen auto-injector? (Trick question, it's epinephrine, but how much Epi?)",
       "options": [
+        "1.3 mg",
         "2.3 mg",
         "0.3 mg",
-        "1.3 mg",
         "3.3 mg"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "What is the exact incidence rate of true Hermaphroditism (Ovotesticular DSD) worldwide?",
-      "options": [
-        "3 in 83,000 (extremely rare)",
-        "4 in 83,000 (extremely rare)",
-        "1 in 83,000 (extremely rare)",
-        "2 in 83,000 (extremely rare)"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "How many days does the proliferative phase of wound healing typically last?",
+      "q": "What is the exact incidence rate of true Hermaphroditism (Ovotesticular DSD) worldwide?",
       "options": [
-        "5-24 days",
-        "3-24 days",
-        "6-24 days",
-        "4-24 days"
+        "4 in 83,000 (extremely rare)",
+        "1 in 83,000 (extremely rare)",
+        "2 in 83,000 (extremely rare)",
+        "3 in 83,000 (extremely rare)"
       ],
       "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "How many days does the proliferative phase of wound healing typically last?",
+      "options": [
+        "3-24 days",
+        "5-24 days",
+        "4-24 days",
+        "6-24 days"
+      ],
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -2024,10 +2024,10 @@
       "options": [
         "93-150 mmHg",
         "92-150 mmHg",
-        "87-150 mmHg",
-        "100-150 mmHg"
+        "100-150 mmHg",
+        "87-150 mmHg"
       ],
-      "correct_answer": 3
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -2035,11 +2035,11 @@
       "q": "How many millimeters per day does human hair grow on average?",
       "options": [
         "2.3-.4 mm",
-        "0.3-0.4 mm",
+        "3.3-.4 mm",
         "1.3-.4 mm",
-        "3.3-.4 mm"
+        "0.3-0.4 mm"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -2047,119 +2047,119 @@
       "q": "What percentage of the world's population possesses a palmaris longus muscle? (It's absent in some)",
       "options": [
         "92%",
-        "91%",
         "85%",
+        "91%",
         "99%"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many total bones form the human orbit (eye socket)?",
       "options": [
-        "9",
         "5",
         "7",
+        "9",
         "4"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "In the Ann Arbor staging system for lymphoma, how many primary stages exist?",
       "options": [
-        "3",
         "4",
-        "6",
-        "7"
+        "7",
+        "3",
+        "6"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the exact half-life of Tetanus antitoxin (TIG) when administered intramuscularly?",
       "options": [
-        "7-28 days",
-        "32-28 days",
         "21-28 days",
-        "27-28 days"
+        "7-28 days",
+        "27-28 days",
+        "32-28 days"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many different visual pigments (opsins) does a person with normal color vision possess?",
       "options": [
-        "2 (including rhodopsin)",
-        "7 (including rhodopsin)",
         "4 (including rhodopsin)",
+        "7 (including rhodopsin)",
+        "2 (including rhodopsin)",
         "1 (including rhodopsin)"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the precise normal diameter of the descending aorta in a healthy adult male?",
       "options": [
-        "3.0-.5 cm",
-        "2.0-2.5 cm",
+        "4.0-.5 cm",
         "5.0-.5 cm",
-        "4.0-.5 cm"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "How many known types of collagen exist in the human body?",
-      "options": [
-        "43",
-        "22",
-        "13",
-        "28"
+        "3.0-.5 cm",
+        "2.0-2.5 cm"
       ],
       "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
+      "q": "How many known types of collagen exist in the human body?",
+      "options": [
+        "28",
+        "13",
+        "22",
+        "43"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
       "q": "In what year did the first successful administration of general anesthesia (Ether) take place by Morton?",
       "options": [
+        "1866",
         "1834",
         "1846",
-        "1831",
-        "1866"
+        "1831"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "What is the precise number of amino acids in human Growth Hormone (Somatotropin)?",
       "options": [
+        "191",
         "181",
         "208",
-        "191",
         "177"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "How many individual segments form the adult human coccyx (tailbone) before fusion?",
       "options": [
-        "5",
         "7",
         "4",
+        "5",
         "6"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     }
   ]
 }

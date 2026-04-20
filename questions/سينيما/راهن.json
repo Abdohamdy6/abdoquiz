@@ -6,60 +6,60 @@
       "points": 200,
       "q": "كم عدد حلقات مسلسل 'Friends' بالكامل؟",
       "options": [
-        "248",
-        "208",
         "236",
-        "253"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "في أي عام تم إصدار الجزء الأول من فيلم 'Harry Potter'؟",
-      "options": [
-        "2001",
-        "2011",
-        "2005",
-        "2013"
+        "253",
+        "248",
+        "208"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
+      "q": "في أي عام تم إصدار الجزء الأول من فيلم 'Harry Potter'؟",
+      "options": [
+        "2013",
+        "2005",
+        "2011",
+        "2001"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
       "q": "كم عدد المواسم التي استمر فيها مسلسل 'Game of Thrones'؟",
       "options": [
-        "7",
         "9",
         "8",
+        "7",
         "10"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد حلقات مسلسل 'Breaking Bad'؟",
       "options": [
-        "72",
-        "48",
+        "76",
         "62",
-        "76"
+        "48",
+        "72"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام صدر فيلم 'Titanic' في السينمات؟",
       "options": [
-        "1992",
-        "1979",
         "1997",
-        "1975"
+        "1975",
+        "1979",
+        "1992"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -68,10 +68,10 @@
       "options": [
         "26",
         "17",
-        "11",
-        "22"
+        "22",
+        "11"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -79,95 +79,95 @@
       "q": "في أي عام بدأ عرض مسلسل 'The Simpsons'؟",
       "options": [
         "1987",
+        "2001",
         "1989",
-        "2002",
-        "2001"
+        "2002"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم مليار دولار حقق فيلم 'Avatar' الأول في شباك التذاكر تقريباً (الأعلى تاريخياً)؟",
       "options": [
-        "5.9",
-        "3.9",
         "4.9",
-        "2.9"
+        "5.9",
+        "2.9",
+        "3.9"
       ],
-      "correct_answer": 3
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد الأفلام الرسمية في سلسلة 'James Bond' (حتى عام 2023)؟",
       "options": [
-        "16",
-        "10",
+        "31",
         "25",
-        "31"
+        "16",
+        "10"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم مرة فاز النجم ليوناردو دي كابريو بجائزة الأوسكار (أفضل ممثل)؟",
       "options": [
-        "4",
         "1",
+        "3",
         "2",
-        "3"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "في أي عام صدر أول أجزاء سلسلة 'The Matrix'؟",
-      "options": [
-        "1999",
-        "1991",
-        "2023",
-        "1982"
+        "4"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
-      "q": "كم عدد المواسم لمسلسل 'The Office' (النسخة الأمريكية)؟",
+      "q": "في أي عام صدر أول أجزاء سلسلة 'The Matrix'؟",
       "options": [
-        "10",
-        "6",
-        "9",
-        "12"
+        "2023",
+        "1991",
+        "1999",
+        "1982"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
+      "q": "كم عدد المواسم لمسلسل 'The Office' (النسخة الأمريكية)؟",
+      "options": [
+        "9",
+        "10",
+        "6",
+        "12"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
       "q": "كم عدد الأفلام في السلسلة الرئيسية لـ 'Star Wars' (ملحمة سكاي ووكر)؟",
       "options": [
+        "9",
         "6",
-        "11",
         "12",
-        "9"
+        "11"
       ],
-      "correct_answer": 3
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام أقيم أول حفل لتوزيع جوائز الأوسكار؟",
       "options": [
+        "1927",
         "1923",
         "1929",
-        "1921",
-        "1927"
+        "1921"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -175,23 +175,23 @@
       "q": "كم عدد حلقات مسلسل الأنمي 'Death Note'؟",
       "options": [
         "24",
-        "37",
+        "50",
         "48",
-        "50"
+        "37"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد أجزاء فيلم 'Toy Story' الرئيسية؟",
       "options": [
+        "5",
         "2",
         "4",
-        "5",
         "3"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -199,47 +199,47 @@
       "q": "في أي عام صدر فيلم 'The Godfather' الجزء الأول؟",
       "options": [
         "1987",
+        "1949",
         "1972",
-        "1986",
-        "1949"
+        "1986"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد مواسم مسلسل 'Peaky Blinders'؟",
       "options": [
-        "3",
         "4",
-        "6",
-        "7"
+        "7",
+        "3",
+        "6"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد جوائز الأوسكار التي فاز بها فيلم 'The Lord of the Rings: The Return of the King'؟",
       "options": [
-        "3",
-        "23",
         "11",
-        "18"
+        "3",
+        "18",
+        "23"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام صدر أول أفلام 'Jurassic Park'؟",
       "options": [
+        "1987",
         "1979",
         "1982",
-        "1993",
-        "1987"
+        "1993"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -247,119 +247,119 @@
       "q": "كم عدد أفلام 'John Wick' (السلسلة الرئيسية حتى 2023)؟",
       "options": [
         "5",
-        "4",
+        "6",
         "7",
-        "6"
+        "4"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام انطلق مسلسل 'SpongeBob SquarePants'؟",
       "options": [
+        "2017",
         "2018",
-        "1999",
         "2011",
-        "2017"
+        "1999"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد حلقات مسلسل 'La Casa de Papel' (بأجزائه الخمسة)؟",
       "options": [
-        "50",
-        "41",
         "48",
-        "34"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "في أي عام تم إطلاق منصة 'Netflix' كخدمة بث رقمي (Streaming)؟",
-      "options": [
-        "1992",
-        "2007",
-        "2022",
-        "2000"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "كم عدد الممثلين الذين أدوا دور 'Batman' في الأفلام السينمائية الحية (حتى 2023)؟",
-      "options": [
-        "9",
-        "10",
-        "7",
-        "5"
+        "34",
+        "41",
+        "50"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
+      "q": "في أي عام تم إطلاق منصة 'Netflix' كخدمة بث رقمي (Streaming)؟",
+      "options": [
+        "2007",
+        "2000",
+        "2022",
+        "1992"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
+      "q": "كم عدد الممثلين الذين أدوا دور 'Batman' في الأفلام السينمائية الحية (حتى 2023)؟",
+      "options": [
+        "10",
+        "5",
+        "9",
+        "7"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
       "q": "كم عدد المواسم التي عُرضت من مسلسل 'Stranger Things' (حتى عام 2023)؟",
       "options": [
-        "3",
-        "4",
+        "1",
         "7",
-        "1"
+        "4",
+        "3"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام تم إنتاج فيلم الكرتون 'The Lion King' الأصلي؟",
       "options": [
-        "1980",
         "1994",
+        "1980",
         "1978",
         "2014"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد حلقات الموسم الأول من 'Squid Game' (لعبة الحبار)؟",
       "options": [
-        "11",
         "9",
-        "8",
-        "6"
+        "6",
+        "11",
+        "8"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد المرات التي فاز فيها توم هانكس بجائزة الأوسكار؟",
       "options": [
-        "3",
         "2",
-        "1",
-        "5"
+        "5",
+        "3",
+        "1"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام تم إطلاق فيلم 'Home Alone'؟",
       "options": [
+        "1983",
         "2012",
         "1990",
-        "1977",
-        "1983"
+        "1977"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -368,58 +368,58 @@
       "options": [
         "39",
         "26",
-        "33",
-        "40"
+        "40",
+        "33"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد حلقات مسلسل 'Prison Break'؟",
       "options": [
+        "90",
         "84",
         "96",
-        "90",
         "103"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام بدأ عرض مسلسل 'Vikings'؟",
       "options": [
-        "2023",
-        "2013",
+        "2028",
         "1991",
-        "2028"
+        "2013",
+        "2023"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد أجزاء سلسلة أفلام 'The Terminator' التي قام ببطولتها آرنولد شوارزنيجر؟",
       "options": [
-        "4",
-        "5",
         "2",
-        "6"
+        "6",
+        "5",
+        "4"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد حلقات مسلسل الأنمي 'Attack on Titan'؟",
       "options": [
-        "77",
         "89",
-        "82",
-        "104"
+        "104",
+        "77",
+        "82"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -428,10 +428,10 @@
       "options": [
         "2015",
         "2016",
-        "2009",
-        "2001"
+        "2001",
+        "2009"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -439,59 +439,59 @@
       "q": "كم عدد المواسم لمسلسل 'The Walking Dead' الأصلي؟",
       "options": [
         "20",
+        "24",
         "1",
-        "11",
-        "24"
+        "11"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد جوائز الأوسكار التي نالتها ميريل ستريب؟",
       "options": [
+        "1",
         "4",
         "3",
-        "5",
-        "1"
+        "5"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام تم إصدار أول أفلام 'Shrek'؟",
       "options": [
+        "2017",
         "2004",
         "1989",
-        "2001",
-        "2017"
+        "2001"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد الأفلام التي أخرجها كريستوفر نولان (حتى فيلم Oppenheimer)؟",
       "options": [
-        "5",
         "1",
-        "12",
-        "2"
+        "2",
+        "5",
+        "12"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام بدأ عرض مسلسل 'Lost'؟",
       "options": [
-        "2001",
         "2004",
         "2026",
-        "2024"
+        "2024",
+        "2001"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -499,71 +499,71 @@
       "q": "كم عدد حلقات مسلسل 'The Big Bang Theory'؟",
       "options": [
         "251",
+        "298",
         "244",
-        "279",
-        "298"
+        "279"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام تم عرض أول حلقة من 'South Park'؟",
       "options": [
-        "1972",
-        "1997",
         "1993",
-        "2000"
+        "1972",
+        "2000",
+        "1997"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد المواسم التي عُرضت من مسلسل 'Dexter' الأصلي؟",
       "options": [
-        "5",
-        "10",
         "8",
-        "11"
+        "10",
+        "11",
+        "5"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد أجزاء فيلم 'Fast & Furious' في السلسلة الرئيسية (حتى 2023)؟",
       "options": [
-        "3",
-        "15",
+        "18",
         "10",
-        "18"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 200,
-      "q": "في أي عام تم إصدار أول فيلم طويل كرتوني من إنتاج ديزني (Snow White)؟",
-      "options": [
-        "1939",
-        "1937",
-        "1926",
-        "1953"
+        "15",
+        "3"
       ],
       "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 200,
+      "q": "في أي عام تم إصدار أول فيلم طويل كرتوني من إنتاج ديزني (Snow White)؟",
+      "options": [
+        "1937",
+        "1953",
+        "1939",
+        "1926"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 200,
       "q": "كم عدد جوائز الأوسكار التي فاز بها فيلم 'Ben-Hur'؟",
       "options": [
-        "3",
+        "23",
         "22",
-        "11",
-        "23"
+        "3",
+        "11"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -571,35 +571,35 @@
       "q": "كم عدد أفلام 'Spider-Man' التي أخرجها سام رايمي (نسخة توبي ماجواير)؟",
       "options": [
         "6",
-        "3",
         "5",
-        "1"
+        "1",
+        "3"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "في أي عام بدأ عرض مسلسل 'Doctor Who' بنسخته الكلاسيكية الأولى؟",
       "options": [
-        "1973",
         "1963",
+        "1973",
         "1950",
         "1968"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 200,
       "q": "كم عدد الأجزاء الرسمية لسلسلة أفلام 'Indiana Jones' (حتى 2023)؟",
       "options": [
-        "2",
-        "4",
         "5",
-        "3"
+        "3",
+        "2",
+        "4"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -608,22 +608,22 @@
       "options": [
         "28",
         "26",
-        "15",
-        "9"
+        "9",
+        "15"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم مليون دولار كانت ميزانية إنتاج ثلاثية 'The Lord of the Rings' بالكامل تقريباً؟",
       "options": [
-        "307",
         "281",
+        "316",
         "258",
-        "316"
+        "307"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -631,35 +631,35 @@
       "q": "كم كان أجر أبطال مسلسل 'Friends' الستة لكل حلقة في الموسمين الأخيرين؟",
       "options": [
         "2 مليون دولار",
-        "4 مليون دولار",
         "1 مليون دولار",
+        "4 مليون دولار",
         "3 مليون دولار"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم عدد الكلمات التي نطق بها آرنولد شوارزنيجر في فيلم 'The Terminator' الأول؟",
       "options": [
-        "58 كلمة",
         "51 كلمة",
+        "70 كلمة",
         "46 كلمة",
-        "70 كلمة"
+        "58 كلمة"
       ],
-      "correct_answer": 0
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم مليون أسرة شاهدت مسلسل 'Squid Game' في أول 28 يوماً ليصبح الأنجح في تاريخ نتفليكس؟",
       "options": [
-        "154",
         "135",
         "142",
-        "159"
+        "159",
+        "154"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -667,47 +667,47 @@
       "q": "كم عدد ترشيحات الأوسكار التي نالتها الممثلة ميريل ستريب طوال مسيرتها (الرقم القياسي)؟",
       "options": [
         "16",
-        "11",
         "21",
-        "34"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليون دولار كانت تكلفة إنتاج الموسم الأول من مسلسل 'The Lord of the Rings: The Rings of Power'؟",
-      "options": [
-        "405",
-        "504",
-        "465",
-        "522"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم شخصاً قتل 'John Wick' في الجزء الأول من الفيلم؟",
-      "options": [
-        "88",
-        "77",
-        "82",
-        "86"
+        "34",
+        "11"
       ],
       "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
+      "q": "كم مليون دولار كانت تكلفة إنتاج الموسم الأول من مسلسل 'The Lord of the Rings: The Rings of Power'؟",
+      "options": [
+        "522",
+        "465",
+        "405",
+        "504"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم شخصاً قتل 'John Wick' في الجزء الأول من الفيلم؟",
+      "options": [
+        "77",
+        "88",
+        "86",
+        "82"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
       "q": "كم شخصاً قتل 'John Wick' في الجزء الثاني من الفيلم؟",
       "options": [
-        "138",
-        "118",
+        "114",
         "128",
-        "114"
+        "118",
+        "138"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -715,23 +715,23 @@
       "q": "كم عدد المرات التي قيلت فيها كلمة (F-word) في فيلم 'The Wolf of Wall Street'؟",
       "options": [
         "568",
-        "574",
         "506",
-        "464"
+        "464",
+        "574"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم مليون دولار بلغت تكلفة إنتاج فيلم 'Avengers: Endgame' (من أغلى الأفلام في التاريخ)؟",
       "options": [
-        "372",
-        "456",
         "400",
-        "427"
+        "427",
+        "456",
+        "372"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -739,59 +739,59 @@
       "q": "كم دقيقة استغرق تصوير المشهد الافتتاحي المستمر (One-take) في فيلم '1917'؟ (خدعة: الفيلم مقطوع ولكن أطول مشهد متصل كان..)",
       "options": [
         "6.5 دقائق",
-        "8.5 دقائق",
         "7.5 دقائق",
-        "5.5 دقائق"
+        "5.5 دقائق",
+        "8.5 دقائق"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم عدد الدقائق التي ظهر فيها 'Darth Vader' في فيلم 'Star Wars: A New Hope' الأول؟",
       "options": [
+        "6 دقيقة",
         "12 دقيقة",
         "2 دقيقة",
-        "6 دقيقة",
         "18 دقيقة"
-      ],
-      "correct_answer": 0
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم كان عمر توم هولاند عندما ظهر لأول مرة بشخصية سبايدرمان في فيلم Civil War؟",
-      "options": [
-        "25",
-        "19",
-        "9",
-        "31"
       ],
       "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "كم عدد البدلات والدروع التي صنعها 'Tony Stark' في عالم مارفل حتى ظهوره الأخير في Endgame؟",
+      "q": "كم كان عمر توم هولاند عندما ظهر لأول مرة بشخصية سبايدرمان في فيلم Civil War؟",
       "options": [
-        "99",
-        "95",
-        "85",
-        "70"
+        "9",
+        "25",
+        "19",
+        "31"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 400,
+      "q": "كم عدد البدلات والدروع التي صنعها 'Tony Stark' في عالم مارفل حتى ظهوره الأخير في Endgame؟",
+      "options": [
+        "95",
+        "85",
+        "99",
+        "70"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
       "q": "كم وزن تمثال الأوسكار الذهبي بالباوند (الرطل) تقريباً؟",
       "options": [
-        "10.5 باوند",
-        "7.5 باوند",
+        "6.5 باوند",
         "8.5 باوند",
-        "6.5 باوند"
+        "7.5 باوند",
+        "10.5 باوند"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -799,248 +799,32 @@
       "q": "كم عدد الأفلام التي ترشحت لـ 14 جائزة أوسكار في تاريخ السينما (الرقم القياسي للترشيحات)؟",
       "options": [
         "2",
+        "1",
         "3",
-        "5",
-        "1"
+        "5"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم يوم استغرق تصوير فيلم 'Rocky' الجزء الأول (عام 1976)؟",
       "options": [
+        "37 يوماً",
         "28 يوماً",
         "38 يوماً",
-        "37 يوماً",
         "19 يوماً"
       ],
-      "correct_answer": 0
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم عدد الحلقات التي أخرجها 'كوينتن تارانتينو' من مسلسل CSI؟",
       "options": [
-        "3",
-        "2",
         "4",
-        "1"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليون دولار دفعها كيانو ريفز من أرباحه لطاقم المؤثرات البصرية في فيلم 'The Matrix'؟",
-      "options": [
-        "67",
-        "70",
-        "75",
-        "88"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد أجزاء سلسلة أفلام 'Saw' التي تم إصدارها (حتى عام 2023)؟",
-      "options": [
-        "13",
-        "25",
-        "10",
-        "23"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليون دولار تكلفة الحلقة الواحدة من مسلسل 'Stranger Things' في موسمه الرابع؟",
-      "options": [
-        "37",
-        "17",
-        "38",
-        "30"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد الروايات في سلسلة 'A Song of Ice and Fire' التي اقتُبس منها Game of Thrones (التي نُشرت حتى الآن)؟",
-      "options": [
+        "1",
         "2",
-        "5",
-        "8",
-        "7"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد الدقائق التي ظهر فيها 'Joker' (هيث ليدجر) في فيلم 'The Dark Knight'؟",
-      "options": [
-        "44",
-        "33",
-        "23",
-        "21"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليار دولار بلغت أرباح فيلم 'The Super Mario Bros. Movie' لعام 2023 تقريباً؟",
-      "options": [
-        "2.36",
-        "3.36",
-        "1.36",
-        "4.36"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد الشخصيات التي ماتت على الشاشة في فيلم 'Lord of the Rings: Return of the King' (رقم قياسي)؟",
-      "options": [
-        "774",
-        "723",
-        "836",
-        "955"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم كان عمر الممثل الراحل 'هيث ليدجر' عند وفاته؟",
-      "options": [
-        "19",
-        "28",
-        "22",
-        "41"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم كان عمر الممثل 'بول ووكر' عند وفاته بحادث سيارة؟",
-      "options": [
-        "49",
-        "40",
-        "45",
-        "55"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليون دولار تلقاها روبرت داوني جونيور كراتب عن فيلم 'Avengers: Endgame'؟",
-      "options": [
-        "61",
-        "69",
-        "75",
-        "85"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليون دولار بلغت تكلفة إنتاج فيلم الرعب 'Paranormal Activity' الأول (الذي حقق 193 مليون)؟",
-      "options": [
-        "15,000",
-        "5,000",
-        "28,000",
-        "27,000"
-      ],
-      "correct_answer": 0
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم كان عمر المخرج 'ستيفن سبيلبرج' عندما أخرج فيلم Jaws (الفك المفترس)؟",
-      "options": [
-        "21",
-        "27",
-        "16",
-        "14"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد الجوائز الإيمي التي فاز بها مسلسل 'Game of Thrones' طوال فترة عرضه (الرقم القياسي)؟",
-      "options": [
-        "54",
-        "72",
-        "51",
-        "59"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم دقيقة استغرق أطول مشهد تصفيق متواصل في تاريخ مهرجان كان السينمائي (فيلم Pan's Labyrinth)؟",
-      "options": [
-        "13 دقيقة",
-        "29 دقيقة",
-        "22 دقيقة",
-        "12 دقيقة"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد السيارات التي تم تدميرها في تصوير فيلم 'Fast & Furious 6'؟",
-      "options": [
-        "384",
-        "315",
-        "350",
-        "394"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد حلقات مسلسل 'Doctor Who' (النسختين الكلاسيكية والحديثة معاً حتى 2022) تقريباً؟",
-      "options": [
-        "787",
-        "770",
-        "871",
-        "944"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم مليون مشترك كانت تمتلكهم منصة Netflix حول العالم بنهاية عام 2023 تقريباً؟",
-      "options": [
-        "296 مليون",
-        "283 مليون",
-        "260 مليون",
-        "279 مليون"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 400,
-      "q": "كم عدد الأفلام التي لعب فيها 'جوني ديب' شخصية الكابتن جاك سبارو؟",
-      "options": [
-        "8",
-        "2",
-        "5",
         "3"
       ],
       "correct_answer": 2
@@ -1048,98 +832,314 @@
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "كم عدد المرات التي رُشح فيها الممثل 'آل باتشينو' للأوسكار قبل أن يفوز بها أخيراً عن فيلم Scent of a Woman؟",
+      "q": "كم مليون دولار دفعها كيانو ريفز من أرباحه لطاقم المؤثرات البصرية في فيلم 'The Matrix'؟",
       "options": [
-        "10",
-        "5",
-        "7",
-        "4"
+        "88",
+        "75",
+        "67",
+        "70"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "كم دقيقة ظهر فيها الديناصور (T-Rex) في فيلم 'Jurassic Park' الأول بالكامل؟",
+      "q": "كم عدد أجزاء سلسلة أفلام 'Saw' التي تم إصدارها (حتى عام 2023)؟",
       "options": [
-        "8",
         "10",
-        "9",
-        "5"
+        "23",
+        "13",
+        "25"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
-      "q": "كم عدد الممثلين الذين جسدوا شخصية جيمس بوند في الأفلام الرسمية؟",
+      "q": "كم مليون دولار تكلفة الحلقة الواحدة من مسلسل 'Stranger Things' في موسمه الرابع؟",
       "options": [
-        "5",
-        "6",
+        "30",
+        "37",
+        "38",
+        "17"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد الروايات في سلسلة 'A Song of Ice and Fire' التي اقتُبس منها Game of Thrones (التي نُشرت حتى الآن)؟",
+      "options": [
         "7",
-        "8"
+        "8",
+        "5",
+        "2"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد الدقائق التي ظهر فيها 'Joker' (هيث ليدجر) في فيلم 'The Dark Knight'؟",
+      "options": [
+        "23",
+        "21",
+        "33",
+        "44"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم مليار دولار بلغت أرباح فيلم 'The Super Mario Bros. Movie' لعام 2023 تقريباً؟",
+      "options": [
+        "1.36",
+        "4.36",
+        "2.36",
+        "3.36"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد الشخصيات التي ماتت على الشاشة في فيلم 'Lord of the Rings: Return of the King' (رقم قياسي)؟",
+      "options": [
+        "723",
+        "774",
+        "955",
+        "836"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم كان عمر الممثل الراحل 'هيث ليدجر' عند وفاته؟",
+      "options": [
+        "28",
+        "41",
+        "22",
+        "19"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم كان عمر الممثل 'بول ووكر' عند وفاته بحادث سيارة؟",
+      "options": [
+        "55",
+        "49",
+        "40",
+        "45"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم مليون دولار تلقاها روبرت داوني جونيور كراتب عن فيلم 'Avengers: Endgame'؟",
+      "options": [
+        "85",
+        "69",
+        "61",
+        "75"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم مليون دولار بلغت تكلفة إنتاج فيلم الرعب 'Paranormal Activity' الأول (الذي حقق 193 مليون)؟",
+      "options": [
+        "27,000",
+        "28,000",
+        "15,000",
+        "5,000"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم كان عمر المخرج 'ستيفن سبيلبرج' عندما أخرج فيلم Jaws (الفك المفترس)؟",
+      "options": [
+        "27",
+        "21",
+        "14",
+        "16"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد الجوائز الإيمي التي فاز بها مسلسل 'Game of Thrones' طوال فترة عرضه (الرقم القياسي)؟",
+      "options": [
+        "72",
+        "54",
+        "59",
+        "51"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم دقيقة استغرق أطول مشهد تصفيق متواصل في تاريخ مهرجان كان السينمائي (فيلم Pan's Labyrinth)؟",
+      "options": [
+        "13 دقيقة",
+        "22 دقيقة",
+        "29 دقيقة",
+        "12 دقيقة"
       ],
       "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد السيارات التي تم تدميرها في تصوير فيلم 'Fast & Furious 6'؟",
+      "options": [
+        "350",
+        "315",
+        "384",
+        "394"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد حلقات مسلسل 'Doctor Who' (النسختين الكلاسيكية والحديثة معاً حتى 2022) تقريباً؟",
+      "options": [
+        "944",
+        "871",
+        "770",
+        "787"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم مليون مشترك كانت تمتلكهم منصة Netflix حول العالم بنهاية عام 2023 تقريباً؟",
+      "options": [
+        "283 مليون",
+        "279 مليون",
+        "296 مليون",
+        "260 مليون"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد الأفلام التي لعب فيها 'جوني ديب' شخصية الكابتن جاك سبارو؟",
+      "options": [
+        "8",
+        "5",
+        "3",
+        "2"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد المرات التي رُشح فيها الممثل 'آل باتشينو' للأوسكار قبل أن يفوز بها أخيراً عن فيلم Scent of a Woman؟",
+      "options": [
+        "5",
+        "7",
+        "4",
+        "10"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم دقيقة ظهر فيها الديناصور (T-Rex) في فيلم 'Jurassic Park' الأول بالكامل؟",
+      "options": [
+        "5",
+        "9",
+        "8",
+        "10"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 400,
+      "q": "كم عدد الممثلين الذين جسدوا شخصية جيمس بوند في الأفلام الرسمية؟",
+      "options": [
+        "8",
+        "7",
+        "5",
+        "6"
+      ],
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم كان عمر الممثلة أصغر فائزة بجائزة الأوسكار (تاتوم أونيل)؟",
       "options": [
-        "17 سنوات",
         "10 سنوات",
         "25 سنوات",
+        "17 سنوات",
         "24 سنوات"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم عدد الأغاني الأصلية التي تم تلحينها لفيلم الكرتون 'Encanto'؟",
       "options": [
-        "11",
         "8",
+        "6",
         "10",
-        "6"
+        "11"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم مليون دولار كانت ميزانية أول فيلم طويل كرتوني بالكمبيوتر (Toy Story)؟",
       "options": [
-        "41",
         "30",
         "15",
-        "44"
+        "44",
+        "41"
       ],
-      "correct_answer": 1
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم مرة رددت شخصية 'Groot' جملة (I am Groot) في فيلم Guardians of the Galaxy الأول تقريباً؟",
       "options": [
-        "6",
-        "15",
         "1",
-        "9"
+        "6",
+        "9",
+        "15"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم عدد الشخصيات التي أداها الممثل توم هانكس بصوته في فيلم 'The Polar Express'؟",
       "options": [
-        "8",
-        "3",
         "9",
-        "6"
+        "6",
+        "8",
+        "3"
       ],
-      "correct_answer": 3
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1148,22 +1148,22 @@
       "options": [
         "154",
         "159",
-        "180",
-        "167"
+        "167",
+        "180"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم مليون مشاهدة حقق التريلر الأول لفيلم 'Spider-Man: No Way Home' في أول 24 ساعة (رقم قياسي)؟",
       "options": [
-        "317",
         "336",
         "355",
-        "326"
+        "326",
+        "317"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1172,58 +1172,58 @@
       "options": [
         "5 مليون",
         "9 مليون",
-        "6 مليون",
-        "3 مليون"
+        "3 مليون",
+        "6 مليون"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم يوماً استغرق تصوير فيلم 'The Blair Witch Project' الذي حقق 248 مليون دولار؟",
       "options": [
-        "8 أيام",
         "10 أيام",
-        "11 أيام",
-        "7 أيام"
+        "8 أيام",
+        "7 أيام",
+        "11 أيام"
       ],
-      "correct_answer": 0
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 400,
       "q": "كم عدد الأفلام في سلسلة 'Rocky' و 'Creed' مجتمعة (حتى 2023)؟",
       "options": [
-        "10",
-        "12",
+        "8",
         "9",
-        "8"
+        "12",
+        "10"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم عدد ساعات أطول فيلم تم صنعه في التاريخ (فيلم Logistics)؟",
       "options": [
-        "750 ساعة",
-        "959 ساعة",
+        "923 ساعة",
         "857 ساعة",
-        "923 ساعة"
+        "959 ساعة",
+        "750 ساعة"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم دقيقة تبلغ مدة أقصر فيلم فاز بجائزة الأوسكار (فيلم Fresh Guacamole)؟",
       "options": [
-        "1.6 دقيقة",
         "2.6 دقيقة",
-        "4.6 دقيقة",
-        "3.6 دقيقة"
+        "1.6 دقيقة",
+        "3.6 دقيقة",
+        "4.6 دقيقة"
       ],
-      "correct_answer": 0
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
@@ -1231,143 +1231,143 @@
       "q": "كم عدد الكومبارس (Extras) الذين شاركوا في مشهد الجنازة في فيلم 'Gandhi' (الرقم القياسي)؟",
       "options": [
         "263,000",
-        "275,000",
         "300,000",
+        "275,000",
         "282,000"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد مرات إعادة التصوير (Takes) لمشهد الدم في المصعد في فيلم 'The Shining'؟",
-      "options": [
-        "1",
-        "3",
-        "2",
-        "6"
       ],
       "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "كم عدد مرات إعادة التصوير (Takes) لمشهد توبي ماجواير وهو يمسك صينية الطعام في Spider-Man بدون مؤثرات؟",
+      "q": "كم عدد مرات إعادة التصوير (Takes) لمشهد الدم في المصعد في فيلم 'The Shining'؟",
       "options": [
-        "174",
-        "141",
-        "156",
-        "178"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد البالونات التي رُسمت لترفع المنزل في فيلم الأنيميشن 'Up' (حسب تصريح بيكسار)؟",
-      "options": [
-        "26,622",
-        "33,622",
-        "20,622",
-        "35,622"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد البقع السوداء التي تم رسمها يدوياً لكل الكلاب في فيلم '101 Dalmatians' الكرتوني الأصلي؟",
-      "options": [
-        "8,49,952",
-        "7,49,952",
-        "6,469,952",
-        "9,49,952"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم سنة استغرق تصوير فيلم 'Boyhood' لتصوير البطل وهو يكبر في العمر الحقيقي؟",
-      "options": [
-        "17 سنة",
-        "4 سنة",
-        "12 سنة",
-        "23 سنة"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم ساعة من اللقطات الخام تم تصويرها في فيلم 'Apocalypse Now' قبل المونتاج النهائي؟",
-      "options": [
-        "252 ساعة",
-        "254 ساعة",
-        "236 ساعة",
-        "204 ساعة"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الأبواب الموجودة في مشهد مخزن الأبواب الضخم في فيلم 'Monsters, Inc.'؟",
-      "options": [
-        "7.7 مليون",
-        "4.7 مليون",
-        "5.7 مليون",
-        "3.7 مليون"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم شعرة تم تصميمها وبرمجتها على جسد 'Sulley' في فيلم Monsters, Inc.؟",
-      "options": [
-        "5.3 مليون",
-        "1.3 مليون",
-        "2.3 مليون",
-        "3.3 مليون"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد حلقات أطول مسلسل تلفزيوني في التاريخ (Guiding Light) والذي عُرض من 1952 لـ 2009؟",
-      "options": [
-        "3,762",
-        "27,762",
-        "15,762",
-        "22,762"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم مرة تمت إعادة تصوير مشهد القتال بالمروحة لجاكي شان في فيلم 'Dragon Lord' (أكثر مشهد أُعيد في التاريخ)؟",
-      "options": [
-        "2556 مرة",
-        "2525 مرة",
-        "2595 مرة",
-        "2900 مرة"
+        "2",
+        "6",
+        "1",
+        "3"
       ],
       "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
+      "q": "كم عدد مرات إعادة التصوير (Takes) لمشهد توبي ماجواير وهو يمسك صينية الطعام في Spider-Man بدون مؤثرات؟",
+      "options": [
+        "178",
+        "156",
+        "174",
+        "141"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد البالونات التي رُسمت لترفع المنزل في فيلم الأنيميشن 'Up' (حسب تصريح بيكسار)؟",
+      "options": [
+        "35,622",
+        "26,622",
+        "33,622",
+        "20,622"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد البقع السوداء التي تم رسمها يدوياً لكل الكلاب في فيلم '101 Dalmatians' الكرتوني الأصلي؟",
+      "options": [
+        "6,469,952",
+        "7,49,952",
+        "8,49,952",
+        "9,49,952"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم سنة استغرق تصوير فيلم 'Boyhood' لتصوير البطل وهو يكبر في العمر الحقيقي؟",
+      "options": [
+        "23 سنة",
+        "12 سنة",
+        "17 سنة",
+        "4 سنة"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم ساعة من اللقطات الخام تم تصويرها في فيلم 'Apocalypse Now' قبل المونتاج النهائي؟",
+      "options": [
+        "236 ساعة",
+        "204 ساعة",
+        "254 ساعة",
+        "252 ساعة"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الأبواب الموجودة في مشهد مخزن الأبواب الضخم في فيلم 'Monsters, Inc.'؟",
+      "options": [
+        "3.7 مليون",
+        "4.7 مليون",
+        "7.7 مليون",
+        "5.7 مليون"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم شعرة تم تصميمها وبرمجتها على جسد 'Sulley' في فيلم Monsters, Inc.؟",
+      "options": [
+        "2.3 مليون",
+        "1.3 مليون",
+        "3.3 مليون",
+        "5.3 مليون"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد حلقات أطول مسلسل تلفزيوني في التاريخ (Guiding Light) والذي عُرض من 1952 لـ 2009؟",
+      "options": [
+        "15,762",
+        "3,762",
+        "27,762",
+        "22,762"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم مرة تمت إعادة تصوير مشهد القتال بالمروحة لجاكي شان في فيلم 'Dragon Lord' (أكثر مشهد أُعيد في التاريخ)؟",
+      "options": [
+        "2900 مرة",
+        "2556 مرة",
+        "2595 مرة",
+        "2525 مرة"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
       "q": "كم ساعة استغرق وضع مكياج شخصية الـ 'Grinch' للممثل جيم كاري يومياً؟",
       "options": [
-        "7.5 ساعات",
+        "5.5 ساعات",
         "9.5 ساعات",
-        "8.5 ساعات",
-        "5.5 ساعات"
+        "7.5 ساعات",
+        "8.5 ساعات"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
@@ -1375,107 +1375,107 @@
       "q": "كم عدد الثعابين الحية التي تم استخدامها في مشهد بئر الأرواح في فيلم 'Indiana Jones: Raiders of the Lost Ark'؟",
       "options": [
         "8,000",
-        "5,000",
         "4,000",
-        "3,000"
+        "3,000",
+        "5,000"
       ],
-      "correct_answer": 1
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم مليون دولار بلغت تكلفة فستان الممثلة أودري هيبورن الشهير في فيلم 'Breakfast at Tiffany's' عندما بيع في مزاد؟",
       "options": [
-        "1.9",
         "0.9",
+        "3.9",
         "2.9",
-        "3.9"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم دقيقة من الصمت التام توجد في بداية فيلم 'There Will Be Blood' قبل نطق أول كلمة؟",
-      "options": [
-        "8 دقيقة",
-        "2 دقيقة",
-        "14 دقيقة",
-        "4 دقيقة"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الكلمات في سيناريو فيلم 'All Is Lost' للممثل روبرت ريدفورد بالكامل؟",
-      "options": [
-        "51 كلمة",
-        "37 كلمة",
-        "61 كلمة",
-        "65 كلمة"
+        "1.9"
       ],
       "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
+      "q": "كم دقيقة من الصمت التام توجد في بداية فيلم 'There Will Be Blood' قبل نطق أول كلمة؟",
+      "options": [
+        "14 دقيقة",
+        "2 دقيقة",
+        "4 دقيقة",
+        "8 دقيقة"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الكلمات في سيناريو فيلم 'All Is Lost' للممثل روبرت ريدفورد بالكامل؟",
+      "options": [
+        "65 كلمة",
+        "37 كلمة",
+        "61 كلمة",
+        "51 كلمة"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
       "q": "كم عدد الطيور التي تم تدريبها لفيلم 'The Birds' للمخرج ألفريد هيتشكوك؟",
       "options": [
+        "3200",
         "3416",
         "2746",
-        "3200",
         "2870"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم عدد مرات إعادة مشهد بكاء تشارلي تشابلن للفتاة العمياء في فيلم 'City Lights'؟",
       "options": [
-        "364",
         "361",
         "307",
-        "342"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد لقطات المؤثرات البصرية (VFX shots) في فيلم 'Avengers: Endgame'؟",
-      "options": [
-        "5,000",
-        "2,000",
-        "6,000",
-        "3,000"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الأسنان المتحركة الفردية التي صُممت في فم شخصية 'Venom' بفيلم 2018؟",
-      "options": [
-        "82",
-        "89",
-        "75",
-        "86"
+        "342",
+        "364"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
+      "q": "كم عدد لقطات المؤثرات البصرية (VFX shots) في فيلم 'Avengers: Endgame'؟",
+      "options": [
+        "6,000",
+        "2,000",
+        "3,000",
+        "5,000"
+      ],
+      "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الأسنان المتحركة الفردية التي صُممت في فم شخصية 'Venom' بفيلم 2018؟",
+      "options": [
+        "89",
+        "82",
+        "86",
+        "75"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
       "q": "كم عدد الوجوه التعبيرية المختلفة التي صُممت لشخصية جاك سكيلينغتون في 'The Nightmare Before Christmas'؟",
       "options": [
+        "368",
         "357",
         "400",
-        "368",
         "420"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1483,247 +1483,103 @@
       "q": "كم كان وزن بدلة الدب في فيلم 'The Revenant' التي صارعها ليوناردو دي كابريو (التي كان يرتديها المؤدي)؟",
       "options": [
         "89 رطل",
-        "75 رطل",
         "88 رطل",
+        "75 رطل",
         "90 رطل"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم كان وزن بدلة شخصية 'Chewbacca' الأصلية في حرب النجوم؟",
       "options": [
-        "8 باوند",
-        "9 باوند",
         "10 باوند",
-        "7 باوند"
+        "9 باوند",
+        "7 باوند",
+        "8 باوند"
       ],
-      "correct_answer": 0
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم عدد اللقطات (Cuts) في مشهد الاستحمام الشهير في فيلم 'Psycho' والذي مدته 3 دقائق فقط؟",
       "options": [
-        "88",
-        "72",
+        "87",
         "78",
-        "87"
+        "72",
+        "88"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم شهر استغرق تدريب الممثلة ناتالي بورتمان على رقص الباليه لفيلم 'Black Swan'؟",
       "options": [
-        "19 شهور",
         "22 شهور",
         "10 شهور",
+        "19 شهور",
         "23 شهور"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم عدد الأرانب التي دربوها لفيلم 'The Favourite'؟",
       "options": [
+        "30",
         "29",
         "17",
-        "30",
         "24"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم عدد النسخ المطابقة من خاتم القوة (The One Ring) التي صُنعت لثلاثية Lord of the Rings؟",
       "options": [
+        "55",
         "28",
         "47",
-        "40",
-        "55"
+        "40"
       ],
-      "correct_answer": 2
+      "correct_answer": 3
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم عدد الأقدام المزيفة التي صُنعت لشخصيات الهوبيت في ثلاثية 'Lord of the Rings'؟",
       "options": [
-        "1789",
-        "1793",
+        "1800",
         "1808",
-        "1800"
+        "1789",
+        "1793"
       ],
-      "correct_answer": 3
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم ساعة كان يستغرق تطبيق مكياج شخصية 'Mystique' للممثلة جينيفر لورانس في أفلام X-Men الأولى؟",
       "options": [
-        "8 ساعات",
-        "5 ساعات",
         "7 ساعات",
-        "9 ساعات"
+        "9 ساعات",
+        "8 ساعات",
+        "5 ساعات"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم مرة طُعن يوليوس قيصر في مسرحية شكسبير وفي الاقتباسات السينمائية الدقيقة تاريخياً؟",
       "options": [
-        "9",
         "16",
         "23",
-        "10"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الكلمات التي قالها شخصية 'Boba Fett' في فيلم Star Wars: The Empire Strikes Back؟",
-      "options": [
-        "41",
-        "27",
-        "21",
-        "38"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم دقيقة ظهر فيها أنتوني هوبكنز بشخصية هانيبال ليكتر ليفوز بأوسكار أفضل ممثل في Silence of the Lambs؟",
-      "options": [
-        "16 دقيقة",
-        "26 دقيقة",
-        "10 دقيقة",
-        "28 دقيقة"
-      ],
-      "correct_answer": 0
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد النجوم المحفورة على ممشى المشاهير في هوليوود تقريباً (حتى 2023)؟",
-      "options": [
-        "5,750",
-        "3,750",
-        "2,750",
-        "1,750"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الأزياء التي ارتداها الممثلون في فيلم 'Cleopatra' عام 1963؟",
-      "options": [
-        "36,000",
-        "15,000",
-        "38,000",
-        "26,000"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم فستاناً ارتدته الممثلة إليزابيث تايلور وحدها في فيلم 'Cleopatra' (رقم قياسي لممثلة واحدة)؟",
-      "options": [
-        "79",
-        "57",
-        "65",
-        "70"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم دقيقة من فيلم 'Gravity' تضمنت مؤثرات بصرية (CGI) من أصل 91 دقيقة؟",
-      "options": [
-        "88 دقيقة",
-        "70 دقيقة",
-        "80 دقيقة",
-        "92 دقيقة"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الدمى (Puppets) التي استخدمت في تصوير فيلم الرسوم المتحركة 'Coraline'؟",
-      "options": [
-        "23",
-        "28",
-        "40",
-        "20"
-      ],
-      "correct_answer": 1
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الدبابات الحقيقية التي وفرها الجيش السوفيتي لتصوير فيلم 'Waterloo' عام 1970 ككومبارس؟",
-      "options": [
-        "5,000 جندي (بدون دبابات)",
-        "6,000 جندي (بدون دبابات)",
-        "26,000 جندي (بدون دبابات)",
-        "15,000 جندي (بدون دبابات)"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد مرات فوز 'والت ديزني' بجائزة الأوسكار (أكثر شخص فاز بها في التاريخ)؟",
-      "options": [
-        "11",
-        "37",
-        "22",
-        "36"
-      ],
-      "correct_answer": 2
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الكاميرات التي تم تحطيمها أثناء تصوير مشهد مطاردة الشاحنة في 'The Dark Knight'؟",
-      "options": [
-        "1 (كاميرا IMAX ثمينة)",
-        "3 (كاميرا IMAX ثمينة)",
-        "2 (كاميرا IMAX ثمينة)",
-        "4 (كاميرا IMAX ثمينة)"
-      ],
-      "correct_answer": 0
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الأيام التي قضاها الممثل توم هانكس على الجزيرة أثناء تصوير 'Cast Away' ليفقد وزنه؟",
-      "options": [
-        "120 يوماً",
-        "200 يوم",
-        "365 يوماً",
-        "توقف التصوير عاماً كاملاً ليفقد وزنه"
-      ],
-      "correct_answer": 3
-    },
-    {
-      "type": "seen_bet",
-      "points": 600,
-      "q": "كم عدد الأغاني التي كتبها 'لين مانويل ميراندا' لفيلم 'Moana'؟",
-      "options": [
-        "5",
-        "7",
         "10",
         "9"
       ],
@@ -1732,26 +1588,170 @@
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "كم مليون إطار (Frames) تم رسمه يدوياً في فيلم 'Snow White' لعام 1937؟",
+      "q": "كم عدد الكلمات التي قالها شخصية 'Boba Fett' في فيلم Star Wars: The Empire Strikes Back؟",
       "options": [
-        "3.5 مليون",
-        "2.5 مليون",
-        "1.5 مليون",
-        "4.5 مليون"
+        "38",
+        "41",
+        "21",
+        "27"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم دقيقة ظهر فيها أنتوني هوبكنز بشخصية هانيبال ليكتر ليفوز بأوسكار أفضل ممثل في Silence of the Lambs؟",
+      "options": [
+        "26 دقيقة",
+        "16 دقيقة",
+        "28 دقيقة",
+        "10 دقيقة"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد النجوم المحفورة على ممشى المشاهير في هوليوود تقريباً (حتى 2023)؟",
+      "options": [
+        "3,750",
+        "2,750",
+        "5,750",
+        "1,750"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الأزياء التي ارتداها الممثلون في فيلم 'Cleopatra' عام 1963؟",
+      "options": [
+        "36,000",
+        "26,000",
+        "38,000",
+        "15,000"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم فستاناً ارتدته الممثلة إليزابيث تايلور وحدها في فيلم 'Cleopatra' (رقم قياسي لممثلة واحدة)؟",
+      "options": [
+        "57",
+        "65",
+        "79",
+        "70"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم دقيقة من فيلم 'Gravity' تضمنت مؤثرات بصرية (CGI) من أصل 91 دقيقة؟",
+      "options": [
+        "88 دقيقة",
+        "80 دقيقة",
+        "92 دقيقة",
+        "70 دقيقة"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الدمى (Puppets) التي استخدمت في تصوير فيلم الرسوم المتحركة 'Coraline'؟",
+      "options": [
+        "23",
+        "20",
+        "28",
+        "40"
       ],
       "correct_answer": 2
     },
     {
       "type": "seen_bet",
       "points": 600,
-      "q": "كم عدد سنوات الفجوة الزمنية بين الجزء الأول والثاني من فيلم 'Avatar'؟",
+      "q": "كم عدد الدبابات الحقيقية التي وفرها الجيش السوفيتي لتصوير فيلم 'Waterloo' عام 1970 ككومبارس؟",
       "options": [
-        "19 سنة",
-        "5 سنة",
-        "13 سنة",
-        "23 سنة"
+        "15,000 جندي (بدون دبابات)",
+        "26,000 جندي (بدون دبابات)",
+        "5,000 جندي (بدون دبابات)",
+        "6,000 جندي (بدون دبابات)"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد مرات فوز 'والت ديزني' بجائزة الأوسكار (أكثر شخص فاز بها في التاريخ)؟",
+      "options": [
+        "36",
+        "22",
+        "11",
+        "37"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الكاميرات التي تم تحطيمها أثناء تصوير مشهد مطاردة الشاحنة في 'The Dark Knight'؟",
+      "options": [
+        "2 (كاميرا IMAX ثمينة)",
+        "4 (كاميرا IMAX ثمينة)",
+        "3 (كاميرا IMAX ثمينة)",
+        "1 (كاميرا IMAX ثمينة)"
+      ],
+      "correct_answer": 3
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الأيام التي قضاها الممثل توم هانكس على الجزيرة أثناء تصوير 'Cast Away' ليفقد وزنه؟",
+      "options": [
+        "200 يوم",
+        "120 يوماً",
+        "توقف التصوير عاماً كاملاً ليفقد وزنه",
+        "365 يوماً"
       ],
       "correct_answer": 2
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد الأغاني التي كتبها 'لين مانويل ميراندا' لفيلم 'Moana'؟",
+      "options": [
+        "7",
+        "9",
+        "10",
+        "5"
+      ],
+      "correct_answer": 0
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم مليون إطار (Frames) تم رسمه يدوياً في فيلم 'Snow White' لعام 1937؟",
+      "options": [
+        "3.5 مليون",
+        "1.5 مليون",
+        "4.5 مليون",
+        "2.5 مليون"
+      ],
+      "correct_answer": 1
+    },
+    {
+      "type": "seen_bet",
+      "points": 600,
+      "q": "كم عدد سنوات الفجوة الزمنية بين الجزء الأول والثاني من فيلم 'Avatar'؟",
+      "options": [
+        "13 سنة",
+        "19 سنة",
+        "23 سنة",
+        "5 سنة"
+      ],
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
@@ -1759,11 +1759,11 @@
       "q": "كم عدد اللغات المصطنعة (المخترعة) التي صُممت خصيصاً لمسلسل Game of Thrones (مثل الدوثراكي والفاليري)؟",
       "options": [
         "5",
+        "6",
         "4",
-        "2",
-        "6"
+        "2"
       ],
-      "correct_answer": 1
+      "correct_answer": 2
     },
     {
       "type": "seen_bet",
@@ -1771,35 +1771,35 @@
       "q": "كم عدد الدقائق التي يستغرقها مشهد الغرق في فيلم 'Titanic' بالزمن الفعلي للفيلم (والذي يطابق زمن غرق السفينة الحقيقي)؟",
       "options": [
         "5 ساعة و 40 دقيقة",
-        "1 ساعة و 40 دقيقة",
         "2 ساعة و 40 دقيقة",
-        "4 ساعة و 40 دقيقة"
+        "4 ساعة و 40 دقيقة",
+        "1 ساعة و 40 دقيقة"
       ],
-      "correct_answer": 2
+      "correct_answer": 1
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم مليون دولار بلغت تكلفة الإعلان الترويجي الأغلى في التاريخ (للمخرج مارتن سكورسيزي عن كازينو)؟",
       "options": [
+        "70 مليون",
         "83 مليون",
         "61 مليون",
-        "70 مليون",
         "85 مليون"
       ],
-      "correct_answer": 2
+      "correct_answer": 0
     },
     {
       "type": "seen_bet",
       "points": 600,
       "q": "كم كان عمر المخرج 'أورسن ويلز' عندما أخرج فيلمه الأيقوني Citizen Kane؟",
       "options": [
-        "25",
+        "14",
         "16",
-        "18",
-        "14"
+        "25",
+        "18"
       ],
-      "correct_answer": 0
+      "correct_answer": 2
     }
   ]
 }
