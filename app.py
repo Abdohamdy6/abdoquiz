@@ -704,7 +704,7 @@ def pick_questions_for_category(file_rel_path, user_id):
         km_used[file_key].extend(all_chosen_keys)
         used_q_col.update_one({"user_id": user_id}, {"$set": {"used_km": km_used}}, upsert=True)
 
-        point_values = [200, 200, 400, 400]
+        point_values = [400, 400, 600, 600]
         questions = []
         for i, key in enumerate(all_chosen_keys):
             subj = subjects[key]
