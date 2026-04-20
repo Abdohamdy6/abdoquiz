@@ -3906,10 +3906,10 @@ function buildGameBoard(fogMode) {
         </div>`;
       });
     } else if (cat.questions.length > 0 && cat.questions[0].type === 'know_me') {
-      // KNOW ME MODE: 4 أزرار — 2×200pt و2×400pt
-      const km200 = cat.questions.filter(q => q.points === 200);
+      // KNOW ME MODE: 4 أزرار — 2×400pt و2×600pt
       const km400 = cat.questions.filter(q => q.points === 400);
-      [[km200[0], km200[1]], [km400[0], km400[1]]].forEach(([qa, qb]) => {
+      const km600 = cat.questions.filter(q => q.points === 600);
+      [[km400[0], km400[1]], [km600[0], km600[1]]].forEach(([qa, qb]) => {
         if (!qa || !qb) return;
         const pts = qa.points;
         const idxA = cat.questions.findIndex(x => x.index === qa.index);
