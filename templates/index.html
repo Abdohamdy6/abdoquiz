@@ -10670,12 +10670,13 @@ function revealJerseyNumber(q) {
 .km-answers-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(8px, 1.5vw, 12px);
-  padding: clamp(8px, 1.5vw, 12px) clamp(10px, 2vw, 16px);
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(6px, 1.2vw, 10px);
+  padding: clamp(6px, 1vw, 10px) clamp(10px, 1.8vw, 16px);
   flex: 1;
+  min-height: 0;
   overflow: hidden;
   position: relative; z-index: 2;
-  align-content: center;
 }
 
 .km-answer-card {
@@ -10688,8 +10689,7 @@ function revealJerseyNumber(q) {
   overflow: hidden;
   display: flex; flex-direction: column;
   position: relative;
-  /* مربع تماماً */
-  aspect-ratio: 1 / 1;
+  min-height: 0;
   backdrop-filter: blur(4px);
 }
 .km-answer-card:hover:not(.km-ans-locked) {
@@ -10699,7 +10699,7 @@ function revealJerseyNumber(q) {
 }
 .km-answer-card.km-ans-locked { cursor: default; }
 
-/* Image wrapper — يملا الكارت مع مساحة للنص */
+/* Image wrapper — يملا كل الكارت عدا النص */
 .km-ans-img-wrap {
   flex: 1;
   position: relative; overflow: hidden;
