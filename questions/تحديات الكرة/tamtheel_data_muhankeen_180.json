@@ -1,0 +1,1459 @@
+{
+  "category": "التمثيل 🎭",
+  "notes": {
+    "description": "نسخة محدثة للاعبي كرة القدم للمحنكين كروياً",
+    "scope": "لاعبون معروفون وبارزون من 2014 حتى الآن",
+    "distribution": {
+      "200": 60,
+      "400": 60,
+      "600": 60
+    },
+    "filters": [
+      "بدون لاعبين مغمورين جدًا",
+      "تركيز على لاعبين معروفين لمتابعي الكرة الجادين",
+      "إضافة رابط ويكيبيديا لكل لاعب"
+    ]
+  },
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ليونيل ميسي",
+      "nationality": "🇦🇷",
+      "hint": "8 كرات ذهبية، الأرجنتين وبرشلونة وإنتر ميامي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كريستيانو رونالدو",
+      "nationality": "🇵🇹",
+      "hint": "5 كرات ذهبية، ريال مدريد ومانشستر يونايتد والنصر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "محمد صلاح",
+      "nationality": "🇪🇬",
+      "hint": "الفرعون المصري، ليفربول وسرعة ولمسة شمال",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "نيمار",
+      "nationality": "🇧🇷",
+      "hint": "البرازيل، برشلونة وباريس والهلال",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Neymar"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كيليان مبابي",
+      "nationality": "🇫🇷",
+      "hint": "فرنسا، سرعة مرعبة وكأس عالم 2018",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إيرلينغ هالاند",
+      "nationality": "🇳🇴",
+      "hint": "مهاجم نرويجي، ماكينة أهداف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كيفن دي بروين",
+      "nationality": "🇧🇪",
+      "hint": "ملك الأسيست، مانشستر سيتي وبلجيكا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لوكا مودريتش",
+      "nationality": "🇭🇷",
+      "hint": "كرواتيا، كرة ذهبية 2018",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Luka_Modri%C4%87"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "توني كروس",
+      "nationality": "🇩🇪",
+      "hint": "تمريرات دقيقة وهدوء أعصاب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Toni_Kroos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "روبرت ليفاندوفسكي",
+      "nationality": "🇵🇱",
+      "hint": "آلة أهداف بولندية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Robert_Lewandowski"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هاري كين",
+      "nationality": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hint": "هداف إنجلترا وتوتنهام ثم بايرن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أنطوان غريزمان",
+      "nationality": "🇫🇷",
+      "hint": "فرنسا وأتلتيكو، احتفالاته مشهورة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Antoine_Griezmann"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رياض محرز",
+      "nationality": "🇩🇿",
+      "hint": "الجزائر، ليستر وسيتي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Riyad_Mahrez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ساديو ماني",
+      "nationality": "🇸🇳",
+      "hint": "السنغال، ليفربول وبايرن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sadio_Man%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فينيسيوس جونيور",
+      "nationality": "🇧🇷",
+      "hint": "جناح برازيلي سريع ومهاري",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جود بيلينغهام",
+      "nationality": "🏴",
+      "hint": "موهبة إنجلترا، وسط شامل",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jude_Bellingham"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لامين يامال",
+      "nationality": "🇪🇸",
+      "hint": "موهبة برشلونة وإسبانيا الخارقة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lamine_Yamal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بوكايو ساكا",
+      "nationality": "🏴",
+      "hint": "جناح أرسنال وإنجلترا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فيل فودين",
+      "nationality": "🏴",
+      "hint": "ولد السيتي الذهبي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Phil_Foden"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ديكلان رايس",
+      "nationality": "🏴",
+      "hint": "محور إنجلترا وأرسنال",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Declan_Rice"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "برونو فيرنانديز",
+      "nationality": "🇵🇹",
+      "hint": "البرتغال ومانشستر يونايتد، أرقام وصناعة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bruno_Fernandes"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "برناردو سيلفا",
+      "nationality": "🇵🇹",
+      "hint": "مرن جدًا بين الوسط والجناح",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bernardo_Silva"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رودري",
+      "nationality": "🇪🇸",
+      "hint": "محور السيتي وإسبانيا، هدوء وتحكم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rodri"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جمال موسيالا",
+      "nationality": "🇩🇪",
+      "hint": "مراوغات ألمانية بطابع برازيلي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jamal_Musiala"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فلوريان فيرتس",
+      "nationality": "🇩🇪",
+      "hint": "صانع لعب ليفركوزن الذهبي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Florian_Wirtz"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بيدري",
+      "nationality": "🇪🇸",
+      "hint": "وسط برشلونة الصغير الكبير",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pedri"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "غافي",
+      "nationality": "🇪🇸",
+      "hint": "مقاتل برشلونة وإسبانيا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gavi_(footballer)"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ألكسيس ماك أليستر",
+      "nationality": "🇦🇷",
+      "hint": "بطل عالم ووسط متوازن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Alexis_Mac_Allister"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "خوليان ألفاريز",
+      "nationality": "🇦🇷",
+      "hint": "العنكبوت الأرجنتيني",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Juli%C3%A1n_%C3%81lvarez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لاوتارو مارتينيز",
+      "nationality": "🇦🇷",
+      "hint": "مهاجم إنتر والأرجنتين",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أنخيل دي ماريا",
+      "nationality": "🇦🇷",
+      "hint": "أجنحة وحسم في المباريات الكبيرة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/%C3%81ngel_Di_Mar%C3%ADa"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لويس سواريز",
+      "nationality": "🇺🇾",
+      "hint": "عضّاض لكن هداف تاريخي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إدين هازارد",
+      "nationality": "🇧🇪",
+      "hint": "ساحر تشيلسي السابق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Eden_Hazard"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "زلاتان إبراهيموفيتش",
+      "nationality": "🇸🇪",
+      "hint": "كاريزما وكعبات وحضور",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سيرخيو راموس",
+      "nationality": "🇪🇸",
+      "hint": "مدافع هداف وخصم مشاغب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sergio_Ramos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فيرجيل فان دايك",
+      "nationality": "🇳🇱",
+      "hint": "قائد دفاعي وهيبة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Virgil_van_Dijk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مارسيلو",
+      "nationality": "🇧🇷",
+      "hint": "ظهير هجومي بشعره الكيرلي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Marcelo_(footballer,_born_1988)"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تيبو كورتوا",
+      "nationality": "🇧🇪",
+      "hint": "حارس بلجيكي طويل جدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مانويل نوير",
+      "nationality": "🇩🇪",
+      "hint": "الحارس الليبرو",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Manuel_Neuer"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أليسون بيكر",
+      "nationality": "🇧🇷",
+      "hint": "حارس ليفربول البرازيلي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Alisson"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إيدرسون",
+      "nationality": "🇧🇷",
+      "hint": "حارس بقدم لاعب وسط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ederson_(footballer,_born_1993)"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "يان أوبلاك",
+      "nationality": "🇸🇮",
+      "hint": "حارس أتلتيكو الثابت",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jan_Oblak"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أشرف حكيمي",
+      "nationality": "🇲🇦",
+      "hint": "ظهير سريع جدًا، المغرب وباريس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ياسين بونو",
+      "nationality": "🇲🇦",
+      "hint": "بونو الحارس، بطل مونديال العرب يعرفه",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Yassine_Bounou"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ألكسندر أرنولد",
+      "nationality": "🏴",
+      "hint": "ظهير بقدم صانع لعب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Trent_Alexander-Arnold"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أندرو روبرتسون",
+      "nationality": "🏴",
+      "hint": "اسكتلندي، ضغط وعرضيات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Andrew_Robertson"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "روبن دياز",
+      "nationality": "🇵🇹",
+      "hint": "قلب دفاع برتغالي صلب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/R%C3%BAben_Dias"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جوشوا كيميش",
+      "nationality": "🇩🇪",
+      "hint": "جوكر بايرن بين الظهير والمحور",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Joshua_Kimmich"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كاسيميرو",
+      "nationality": "🇧🇷",
+      "hint": "الميزان الدفاعي في الوسط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Casemiro"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إنغولو كانتي",
+      "nationality": "🇫🇷",
+      "hint": "ثلاجة متحركة في الملعب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/N%27Golo_Kant%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "باولو ديبالا",
+      "nationality": "🇦🇷",
+      "hint": "الماسك والأناقة اليسارية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Paulo_Dybala"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سون هيونغ مين",
+      "nationality": "🇰🇷",
+      "hint": "سرعة وابتسامة وهداف كوريا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Son_Heung-min"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جيرارد بيكيه",
+      "nationality": "🇪🇸",
+      "hint": "مدافع برشلونة الطويل",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gerard_Piqu%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رافاييل فاران",
+      "nationality": "🇫🇷",
+      "hint": "مدافع فرنسا وريال سابقًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rapha%C3%ABl_Varane"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إلكاي غوندوغان",
+      "nationality": "🇩🇪",
+      "hint": "وسط ذكي وحاسم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/%C4%B0lkay_G%C3%BCndo%C4%9Fan"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رافينيا",
+      "nationality": "🇧🇷",
+      "hint": "جناح برازيلي أعسر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Raphinha"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "عثمان ديمبيلي",
+      "nationality": "🇫🇷",
+      "hint": "مهارة وسرعة وإصابات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ماركوس راشفورد",
+      "nationality": "🏴",
+      "hint": "ولد مانشستر السريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Marcus_Rashford"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فيكتور أوسيمين",
+      "nationality": "🇳🇬",
+      "hint": "مهاجم نيجيري بقناع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Victor_Osimhen"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "روميلو لوكاكو",
+      "nationality": "🇧🇪",
+      "hint": "بلجيكي قوي بدنيًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Romelu_Lukaku"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إيفان راكيتيتش",
+      "nationality": "🇭🇷",
+      "hint": "كرواتي لعب لبرشلونة وإشبيلية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ivan_Rakiti%C4%87"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماتيو كوفاتشيتش",
+      "nationality": "🇭🇷",
+      "hint": "كرواتي أنيق بين المراوغة والافتكاك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mateo_Kova%C4%8Di%C4%87"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "نيكولو باريلا",
+      "nationality": "🇮🇹",
+      "hint": "وسط إنتر النشيط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nicol%C3%B2_Barella"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فيديريكو فالفيردي",
+      "nationality": "🇺🇾",
+      "hint": "أوروغوياني موتور لا يهدأ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Federico_Valverde"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مارتن أوديغارد",
+      "nationality": "🇳🇴",
+      "hint": "قائد أرسنال وصانع لعب نرويجي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Martin_%C3%98degaard"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جون ستونز",
+      "nationality": "🏴",
+      "hint": "مدافع/محور مع غوارديولا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/John_Stones"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كايل ووكر",
+      "nationality": "🏴",
+      "hint": "سرعة دفاعية خارقة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kyle_Walker"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جواو كانسيلو",
+      "nationality": "🇵🇹",
+      "hint": "ظهير برتغالي فني جدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Cancelo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ألفونسو ديفيز",
+      "nationality": "🇨🇦",
+      "hint": "ظهير سريع جدًا من كندا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Alphonso_Davies"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ثيو هيرنانديز",
+      "nationality": "🇫🇷",
+      "hint": "ظهير ميلان الهجومي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Th%C3%A9o_Hernandez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مايك مينيان",
+      "nationality": "🇫🇷",
+      "hint": "حارس فرنسا وميلان",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mike_Maignan"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مارك أندريه تير شتيغن",
+      "nationality": "🇩🇪",
+      "hint": "حارس برشلونة الألماني",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Marc-Andr%C3%A9_ter_Stegen"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جيانلويجي دوناروما",
+      "nationality": "🇮🇹",
+      "hint": "حارس إيطاليا وباريس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gianluigi_Donnarumma"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كالفيدو كوليبالي",
+      "nationality": "🇸🇳",
+      "hint": "قلب دفاع سنغالي قوي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kalidou_Koulibaly"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أنتونيو روديغر",
+      "nationality": "🇩🇪",
+      "hint": "مدافع ألماني شرس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Antonio_R%C3%BCdiger"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دايوت أوباميكانو",
+      "nationality": "🇫🇷",
+      "hint": "قوة بدنية وسرعة في الدفاع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dayot_Upamecano"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إبراهيما كوناتي",
+      "nationality": "🇫🇷",
+      "hint": "مدافع ليفربول وفرنسا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ibrahima_Konat%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماتياس دي ليخت",
+      "nationality": "🇳🇱",
+      "hint": "هولندي بدأ نجمًا مبكرًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Matthijs_de_Ligt"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ناثان أكي",
+      "nationality": "🇳🇱",
+      "hint": "هولندي مرن دفاعيًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nathan_Ak%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "راؤول أراوخو",
+      "nationality": "🇺🇾",
+      "hint": "قلب دفاع أوروغوياني شرس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ronald_Ara%C3%BAjo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جول كوندي",
+      "nationality": "🇫🇷",
+      "hint": "مدافع/ظهير فرنسي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jules_Kound%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أليساندرو باستوني",
+      "nationality": "🇮🇹",
+      "hint": "قلب دفاع أعسر من إنتر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Alessandro_Bastoni"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فرينكي دي يونغ",
+      "nationality": "🇳🇱",
+      "hint": "الهولندي اللي يهرب بالكرة من الضغط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Frenkie_de_Jong"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أوريليان تشواميني",
+      "nationality": "🇫🇷",
+      "hint": "محور فرنسا وريال",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Aur%C3%A9lien_Tchouam%C3%A9ni"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إدواردو كامافينغا",
+      "nationality": "🇫🇷",
+      "hint": "جوكر وسط فرنسا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Eduardo_Camavinga"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إنزو فرنانديز",
+      "nationality": "🇦🇷",
+      "hint": "وسط أرجنتيني بطل عالم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Enzo_Fern%C3%A1ndez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "رودريغو",
+      "nationality": "🇧🇷",
+      "hint": "برازيلي يحسم ليالي الأبطال",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rodrygo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "برادلي باركولا",
+      "nationality": "🇫🇷",
+      "hint": "جناح فرنسي صاعد بقوة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bradley_Barcola"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كولو مواني",
+      "nationality": "🇫🇷",
+      "hint": "سرعة ومساحات مع فرنسا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Randal_Kolo_Muani"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "رافاييل لياو",
+      "nationality": "🇵🇹",
+      "hint": "جناح ميلان السريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rafael_Le%C3%A3o"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "خفيتشا كفاراتسخيليا",
+      "nationality": "🇬🇪",
+      "hint": "جورجي بمهارة وانطلاق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Khvicha_Kvaratskhelia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جيريمي دوكو",
+      "nationality": "🇧🇪",
+      "hint": "انفجارات مراوغة من بلجيكا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9my_Doku"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كول بالمر",
+      "nationality": "🏴",
+      "hint": "أعسر ذكي وهادئ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cole_Palmer"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جواو فيليكس",
+      "nationality": "🇵🇹",
+      "hint": "موهبة برتغالية ناعمة اللمسة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jo%C3%A3o_F%C3%A9lix"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دومينيك سوبوسلاي",
+      "nationality": "🇭🇺",
+      "hint": "مجري بقدم قوية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dominik_Szoboszlai"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "نيكو ويليامز",
+      "nationality": "🇪🇸",
+      "hint": "جناح إسباني سريع ومباشر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nico_Williams"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ميكيل أويارزابال",
+      "nationality": "🇪🇸",
+      "hint": "قائد هجومي من سوسيداد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mikel_Oyarzabal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "داني أولمو",
+      "nationality": "🇪🇸",
+      "hint": "صانع لعب إسباني مرن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dani_Olmo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إيسكو",
+      "nationality": "🇪🇸",
+      "hint": "فنان منتصف المساحات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Isco"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماركو رويس",
+      "nationality": "🇩🇪",
+      "hint": "رمز دورتموند الأنيق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Marco_Reus"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "توماس مولر",
+      "nationality": "🇩🇪",
+      "hint": "تفسير صعب… لكنه دائمًا موجود",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ليروي ساني",
+      "nationality": "🇩🇪",
+      "hint": "جناح ألماني سريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Leroy_San%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سيرج غنابري",
+      "nationality": "🇩🇪",
+      "hint": "ألماني يحب المباريات الكبيرة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Serge_Gnabry"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كاي هافيرتز",
+      "nationality": "🇩🇪",
+      "hint": "ألماني متعدد الأدوار",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kai_Havertz"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جوشوا زيركزي",
+      "nationality": "🇳🇱",
+      "hint": "مهاجم هولندي بلمسة ناعمة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Joshua_Zirkzee"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دوشان فلاهوفيتش",
+      "nationality": "🇷🇸",
+      "hint": "مهاجم صربي أعسر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Du%C5%A1an_Vlahovi%C4%87"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أديمولا لوكمان",
+      "nationality": "🇳🇬",
+      "hint": "نيجيري متألق أوروبيًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ademola_Lookman"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سيرهو غيراسي",
+      "nationality": "🇬🇳",
+      "hint": "هداف غيني انفجر متأخرًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Serhou_Guirassy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جوناثان ديفيد",
+      "nationality": "🇨🇦",
+      "hint": "الكندي الهادئ أمام المرمى",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jonathan_David_(footballer)"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جيريمي فريمبونغ",
+      "nationality": "🇳🇱",
+      "hint": "ظهير/جناح طائر في ليفركوزن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jeremie_Frimpong"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ويلفريد نديدي",
+      "nationality": "🇳🇬",
+      "hint": "محور افتكاك نيجيري",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Wilfred_Ndidi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إسماعيل بن ناصر",
+      "nationality": "🇩🇿",
+      "hint": "محور جزائري أنيق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Isma%C3%ABl_Bennacer"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سفيان أمرابط",
+      "nationality": "🇲🇦",
+      "hint": "وسط مغربي قتالي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sofyan_Amrabat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "عز الدين أوناحي",
+      "nationality": "🇲🇦",
+      "hint": "مغربي لمساته لافتة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Azzedine_Ounahi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "يوسف النصيري",
+      "nationality": "🇲🇦",
+      "hint": "رأسياته قوية وسريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Youssef_En-Nesyri"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ريان آيت نوري",
+      "nationality": "🇩🇿",
+      "hint": "ظهير جزائري مراوغ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rayan_A%C3%AFt-Nouri"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "حكيم زياش",
+      "nationality": "🇲🇦",
+      "hint": "قدم يسار مغربية ساحرة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hakim_Ziyech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بيير إيميريك أوباميانغ",
+      "nationality": "🇬🇦",
+      "hint": "سرعة واحتفال قلب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pierre-Emerick_Aubameyang"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ويلفريد زاها",
+      "nationality": "🇨🇮",
+      "hint": "مراوغ مزعج للمدافعين",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Wilfried_Zaha"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "هينريك مخيتاريان",
+      "nationality": "🇦🇲",
+      "hint": "أرميني متعدد الاستخدامات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "نيكولو فاجيولي",
+      "nationality": "🇮🇹",
+      "hint": "موهبة وسط يوفنتوس يعرفها متابعو الكالتشيو",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nicol%C3%B2_Fagioli"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مانويل لوكاتيلي",
+      "nationality": "🇮🇹",
+      "hint": "محور إيطالي طويل النفس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Manuel_Locatelli"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تيجاني رايندرز",
+      "nationality": "🇳🇱",
+      "hint": "وسط ميلان الهولندي المتحرك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tijjani_Reijnders"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هاكان تشالهان أوغلو",
+      "nationality": "🇹🇷",
+      "hint": "تركي متخصص كرات ثابتة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hakan_%C3%87alhano%C4%9Flu"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هنريك مخيتاريان",
+      "nationality": "🇦🇲",
+      "hint": "أرميني خبرة وذكاء تمركز",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دافيدي فراتيسي",
+      "nationality": "🇮🇹",
+      "hint": "وسط إيطالي يصل للصندوق كثيرًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Davide_Frattesi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ريكو لويس",
+      "nationality": "🏴",
+      "hint": "جوكر سيتي الصغير",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rico_Lewis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دستني أودوجي",
+      "nationality": "🇮🇹",
+      "hint": "ظهير حديث وقوي بدنيًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Destiny_Udogie"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ماتيس تيل",
+      "nationality": "🇫🇷",
+      "hint": "مهاجم فرنسي شاب عنده انفجار",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mathys_Tel"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كينان يلدز",
+      "nationality": "🇹🇷",
+      "hint": "موهبة تركية في يوفنتوس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kenan_Y%C4%B1ld%C4%B1z"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بنجامين شيسكو",
+      "nationality": "🇸🇮",
+      "hint": "سلوفيني طويل وسريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Benjamin_%C5%A0e%C5%A1ko"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لويس أوبيندا",
+      "nationality": "🇧🇪",
+      "hint": "بلجيكي سريع جدًا في العمق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lo%C3%AFs_Openda"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جون دوران",
+      "nationality": "🇨🇴",
+      "hint": "مهاجم كولومبي بدني وشرس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jhon_Dur%C3%A1n"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سانتياغو خيمينيز",
+      "nationality": "🇲🇽",
+      "hint": "مكسيكي هداف في أوروبا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Santiago_Gim%C3%A9nez"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "برايان مبويمو",
+      "nationality": "🇨🇲",
+      "hint": "كاميروني/فرنسي مزعج في التحولات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bryan_Mbeumo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "محمد قدوس",
+      "nationality": "🇬🇭",
+      "hint": "غاني مهاري متعدد الأدوار",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mohammed_Kudus"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تاكيفوسا كوبو",
+      "nationality": "🇯🇵",
+      "hint": "ياباني مهاري جدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كاورو ميتوما",
+      "nationality": "🇯🇵",
+      "hint": "دكتور المراوغة الياباني",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kaoru_Mitoma"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "وورو إندو",
+      "nationality": "🇯🇵",
+      "hint": "محور ياباني خبرة وافتكاك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Wataru_Endo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لي كانغ إن",
+      "nationality": "🇰🇷",
+      "hint": "كوري جنوبي بقدم يسرى ذكية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lee_Kang-in"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أردا غولر",
+      "nationality": "🇹🇷",
+      "hint": "تركي أعسر بلمسة مميزة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Arda_G%C3%BCler"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أوركون كوكجو",
+      "nationality": "🇹🇷",
+      "hint": "وسط تركي يعرفه متابعو هولندا والبرتغال",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Orkun_K%C3%B6k%C3%A7%C3%BC"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إسماعيل سار",
+      "nationality": "🇸🇳",
+      "hint": "سنغالي سريع في المساحات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Isma%C3%AFla_Sarr"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إليمان ندياي",
+      "nationality": "🇸🇳",
+      "hint": "مهاجم/صانع لعب سنغالي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Iliman_Ndiaye"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أمارا ضيوف",
+      "nationality": "🇸🇳",
+      "hint": "موهبة سنغالية شابة متابعو المواهب يعرفوها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Amara_Diouf"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بلال الخنوس",
+      "nationality": "🇲🇦",
+      "hint": "صانع لعب مغربي شاب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bilal_El_Khannouss"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إبراهيم دياز",
+      "nationality": "🇲🇦",
+      "hint": "يلعب للمغرب بمهارة عالية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Brahim_D%C3%ADaz"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "شمس الدين طالبي",
+      "nationality": "🇲🇦",
+      "hint": "موهبة مغربية يتابعها محبو المواهب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chemsdine_Talbi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إلياس أخوماش",
+      "nationality": "🇲🇦",
+      "hint": "جناح مغربي مهاري",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ilias_Akhomach"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إسماعيل صيباري",
+      "nationality": "🇲🇦",
+      "hint": "مغربي يعرفه متابعو أيندهوفن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ismael_Saibari"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أنس زروري",
+      "nationality": "🇲🇦",
+      "hint": "مغربي مراوغ يعرفه متابعو الشامبيونشيب والليغ 1",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Anass_Zaroury"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إلياس بن صغير",
+      "nationality": "🇲🇦",
+      "hint": "موهبة موناكو المغربية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Eliesse_Ben_Seghir"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ريان شرقي",
+      "nationality": "🇫🇷",
+      "hint": "فرنسي مهاري جدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rayan_Cherki"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "وران زاير إيمري",
+      "nationality": "🇫🇷",
+      "hint": "محرك باريس الصغير",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Warren_Za%C3%AFre-Emery"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مايكل أوليسي",
+      "nationality": "🇫🇷",
+      "hint": "أعسر أنيق بين الخطوط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Michael_Olise"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ماغنس أكليوش",
+      "nationality": "🇫🇷",
+      "hint": "جناح موناكو يعرفه متابعو الليغ 1",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Maghnes_Akliouche"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ديزيريه دويه",
+      "nationality": "🇫🇷",
+      "hint": "موهبة فرنسية صاعدة جدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/D%C3%A9sir%C3%A9_Dou%C3%A9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هارفي إليوت",
+      "nationality": "🏴",
+      "hint": "أعسر ليفربول الذكي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Harvey_Elliott"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كيرتس جونز",
+      "nationality": "🏴",
+      "hint": "وسط إنجليزي بلمسة ناعمة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Curtis_Jones"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مورغان روجرز",
+      "nationality": "🏴",
+      "hint": "موهبة هجومية متأخرة الانفجار",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Morgan_Rogers_(footballer)"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أنتوني غوردون",
+      "nationality": "🏴",
+      "hint": "جناح إنجليزي مباشر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Anthony_Gordon"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إيبيريتشي إيزي",
+      "nationality": "🏴",
+      "hint": "صانع لعب بمراوغات جميلة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Eberechi_Eze"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مورغان جيبس وايت",
+      "nationality": "🏴",
+      "hint": "يعرفه متابعو البريمير جيدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Morgan_Gibbs-White"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جيمس ماديسون",
+      "nationality": "🏴",
+      "hint": "صانع لعب وكرات ثابتة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/James_Maddison"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جارود بوين",
+      "nationality": "🏴",
+      "hint": "هداف من الطرف في وست هام",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jarrod_Bowen"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أولي واتكينز",
+      "nationality": "🏴",
+      "hint": "مهاجم متكامل أكثر مما يبدو",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ollie_Watkins"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "يوري تيليمانس",
+      "nationality": "🇧🇪",
+      "hint": "بلجيكي بقدم ممتازة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Youri_Tielemans"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "شارل دي كيتيلاري",
+      "nationality": "🇧🇪",
+      "hint": "بلجيكي طويل أنيق بالكرة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Charles_De_Ketelaere"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "آرثر فيرميرين",
+      "nationality": "🇧🇪",
+      "hint": "محور بلجيكي شاب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Arthur_Vermeeren"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "يوناس فيند",
+      "nationality": "🇩🇰",
+      "hint": "دانماركي يعرفه متابعو البوندسليغا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jonas_Wind"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "راسموس هويلوند",
+      "nationality": "🇩🇰",
+      "hint": "مهاجم دانماركي سريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rasmus_H%C3%B8jlund"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غوستاف إيساكسن",
+      "nationality": "🇩🇰",
+      "hint": "جناح دنماركي من مدرسة الأجنحة السريعة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gustav_Isaksen"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أندرياس شيلدروب",
+      "nationality": "🇳🇴",
+      "hint": "موهبة نرويجية يتابعها مكتشفو المواهب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Andreas_Schjelderup"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أنطونيو سيلفا",
+      "nationality": "🇵🇹",
+      "hint": "قلب دفاع برتغالي شاب",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ant%C3%B3nio_Silva_(footballer,_born_2003)"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غونزالو إيناسيو",
+      "nationality": "🇵🇹",
+      "hint": "مدافع لشبونة المميز",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gon%C3%A7alo_In%C3%A1cio"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جواو نيفيز",
+      "nationality": "🇵🇹",
+      "hint": "محور برتغالي قصير لكنه شرس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Neves"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فرانسيسكو كونسيساو",
+      "nationality": "🇵🇹",
+      "hint": "ابن سيرجيو ومراوغ مزعج",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Francisco_Concei%C3%A7%C3%A3o"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بيدرو نيتو",
+      "nationality": "🇵🇹",
+      "hint": "جناح برتغالي سريع جدًا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pedro_Neto"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ماتيوس نونيز",
+      "nationality": "🇵🇹",
+      "hint": "وسط برتغالي انتقاله للسيتي مشهور",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Matheus_Nunes"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فيكتور غيوكيريش",
+      "nationality": "🇸🇪",
+      "hint": "مهاجم سويدي انفجر مع سبورتينغ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Viktor_Gy%C3%B6keres"
+    }
+  ]
+}
