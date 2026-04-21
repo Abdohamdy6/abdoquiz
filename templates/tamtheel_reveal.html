@@ -547,7 +547,8 @@ function loadFromURL() {
   const raw = new URLSearchParams(window.location.search).get('d');
   if (!raw) return false;
   try {
-    const data = JSON.parse(atob(decodeURIComponent(raw)));
+    const bytes = Uint8Array.from(atob(decodeURIComponent(raw)), c => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
     renderPlayer(data);
     // إخفاء الـ demo bar في الإنتاج
     const db = document.getElementById('demo-bar');
