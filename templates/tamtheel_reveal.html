@@ -425,7 +425,7 @@ html,body{
     </a>
 
     <!-- YouTube -->
-    <a class="link-card yt" id="yt-link" href="#" target="_blank" rel="noopener">
+    <a class="link-card yt" id="yt-link" href="#" onclick="openYTLink(event)" rel="noopener">
       <div class="link-icon">
         <svg class="yt-logo" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="28" height="20" rx="5" fill="#FF0000"/>
@@ -522,7 +522,7 @@ function renderPlayer(d) {
 
   // YouTube link
   const ytEl = document.getElementById('yt-link');
-  ytEl.href = d.yt || '#';
+  ytEl.dataset.ytUrl = d.yt || '';
 
   // Points pill
   const pill = document.getElementById('pts-pill');
@@ -571,6 +571,17 @@ function markReady() {
   const ov = document.getElementById('ready-overlay');
   ov.classList.add('show');
   setTimeout(() => ov.classList.remove('show'), 2800);
+}
+
+// ══════════════════════════════════════════════════
+//  YouTube open — window.open بدل href عشان الموبايل
+// ══════════════════════════════════════════════════
+function openYTLink(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const url = document.getElementById('yt-link').dataset.ytUrl;
+  if (url) window.open(url, '_blank');
+  return false;
 }
 
 // ══════════════════════════════════════════════════
