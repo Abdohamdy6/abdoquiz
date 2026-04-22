@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a25;
+    --border: #2a2a3a;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --text: #e8e8f0;
+    --text2: #888899;
+    --danger: #ff4757;
+    --warn: #ffa502;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ─── LOGIN ─── */
+  #login-screen {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 60% 40%, #1a0e3a 0%, #0a0a0f 60%);
+  }
+  .login-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 380px;
+    box-shadow: 0 40px 80px rgba(108,99,255,.15);
+    animation: slideUp .4s ease;
+  }
+  .login-box h1 {
+    font-size: 28px; font-weight: 800; text-align: center;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .login-box p { text-align: center; color: var(--text2); margin-bottom: 32px; font-size: 14px; }
+  .input-group { margin-bottom: 16px; }
+  .input-group label { display: block; font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+  .input-group input {
+    width: 100%; padding: 12px 16px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-family: inherit; font-size: 15px;
+    outline: none; transition: border-color .2s;
+    direction: ltr; text-align: left;
+  }
+  .input-group input:focus { border-color: var(--accent); }
+  .btn-primary {
+    width: 100%; padding: 14px; margin-top: 8px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    border: none; border-radius: 10px; color: #fff;
+    font-family: inherit; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(108,99,255,.35); }
+  .login-error { color: var(--danger); font-size: 13px; text-align: center; margin-top: 12px; min-height: 18px; }
+
+  /* ─── MAIN ─── */
+  #main-screen { display: none; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 28px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .topbar-title {
+    font-size: 20px; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .topbar-nav { display: flex; gap: 8px; }
+  .nav-btn {
+    padding: 8px 18px; border-radius: 8px; font-family: inherit;
+    font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--text2); transition: all .2s;
+  }
+  .nav-btn.active, .nav-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .logout-btn {
+    padding: 8px 16px; border-radius: 8px; font-family: inherit;
+    font-size: 13px; cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--danger); transition: all .2s;
+  }
+  .logout-btn:hover { background: var(--danger); color: #fff; }
+
+  .content { padding: 28px; max-width: 1400px; margin: 0 auto; }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .stat-card {
+    flex: 1; min-width: 160px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 22px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .stat-icon { font-size: 28px; }
+  .stat-val { font-size: 26px; font-weight: 800; }
+  .stat-lbl { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* ─── SECTIONS ─── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── FOLDERS ─── */
+  .toolbar {
+    display: flex; gap: 10px; margin-bottom: 20px; align-items: center; flex-wrap: wrap;
+  }
+  .search-input {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-family: inherit; font-size: 14px;
+    outline: none; min-width: 220px;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .btn-sm {
+    padding: 9px 16px; border-radius: 8px; font-family: inherit;
+    font-size: 13px; font-weight: 600; cursor: pointer; border: none;
+    background: var(--surface2); color: var(--text); transition: all .2s;
+    border: 1px solid var(--border);
+  }
+  .btn-sm:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-danger { color: var(--danger); }
+  .btn-danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .btn-success { color: var(--accent3); }
+  .btn-success:hover { background: var(--accent3); color: #000; border-color: var(--accent3); }
+
+  .folders-grid { display: flex; flex-direction: column; gap: 12px; }
+  .folder-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color .2s;
+  }
+  .folder-card:hover { border-color: var(--accent); }
+  .folder-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; cursor: pointer;
+    background: var(--surface2);
+    user-select: none;
+  }
+  .folder-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .folder-count {
+    font-size: 12px; color: var(--text2); background: var(--border);
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .folder-toggle { font-size: 18px; transition: transform .2s; color: var(--text2); }
+  .folder-card.open .folder-toggle { transform: rotate(180deg); }
+  .folder-files { display: none; padding: 12px; }
+  .folder-card.open .folder-files { display: block; }
+
+  .file-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all .2s; margin-bottom: 6px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .file-row:hover { border-color: var(--border); background: var(--surface2); }
+  .file-row.selected { border-color: var(--accent); background: rgba(108,99,255,.08); }
+  .file-check { width: 18px; height: 18px; }
+  .file-info { flex: 1; min-width: 0; }
+  .file-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .file-id { color: var(--accent3); font-size: 11px; }
+  .file-no-id { color: var(--warn); font-size: 11px; }
+  .file-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface2); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; transition: all .15s; color: var(--text);
+  }
+  .icon-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .icon-btn.red:hover { background: var(--danger); border-color: var(--danger); }
+
+  /* ─── SELECTION BAR ─── */
+  .selection-bar {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 14px; padding: 14px 20px;
+    display: flex; gap: 12px; align-items: center;
+    box-shadow: 0 12px 40px rgba(108,99,255,.25);
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    transform: translateX(-50%) translateY(20px);
+    min-width: 460px;
+  }
+  .selection-bar.visible { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+  .sel-count { font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .folder-select {
+    flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-family: inherit; font-size: 13px; outline: none;
+  }
+  .btn-move {
+    padding: 9px 20px; border-radius: 8px; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; border: none;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6); color: #fff;
+    white-space: nowrap; transition: transform .15s;
+  }
+  .btn-move:hover { transform: scale(1.03); }
+  .btn-cancel-sel {
+    padding: 9px 14px; border-radius: 8px; font-family: inherit;
+    font-size: 13px; cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--text2);
+  }
+
+  /* ─── USERS ─── */
+  .users-table { width: 100%; border-collapse: collapse; }
+  .users-table th, .users-table td {
+    padding: 12px 16px; text-align: right;
+    border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .users-table th { color: var(--text2); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+  .users-table tr:hover td { background: var(--surface2); }
+  .user-expand-btn {
+    padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border);
+    background: transparent; color: var(--text2); font-family: inherit; font-size: 12px; cursor: pointer;
+    transition: all .2s;
+  }
+  .user-expand-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .user-detail-row { display: none; }
+  .user-detail-row.open { display: table-row; }
+  .user-detail-cell {
+    padding: 0 16px 16px !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .user-stats-grid { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+  .ustat-chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px; font-size: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ustat-chip .k { color: var(--text2); }
+  .ustat-chip .v { font-weight: 700; color: var(--accent); }
+  .ustat-chip .reset-btn {
+    background: none; border: none; cursor: pointer; color: var(--danger);
+    font-size: 14px; padding: 0 2px; line-height: 1;
+  }
+
+  /* ─── MODAL ─── */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .modal-bg.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 32px; width: 420px;
+    max-width: 95vw;
+    transform: scale(.95); transition: transform .2s;
+  }
+  .modal-bg.open .modal { transform: scale(1); }
+  .modal h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .modal p { color: var(--text2); font-size: 14px; margin-bottom: 20px; }
+  .modal-input {
+    width: 100%; padding: 11px 14px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); font-family: inherit; font-size: 14px; outline: none; margin-bottom: 16px;
+  }
+  .modal-input:focus { border-color: var(--accent); }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .btn-modal-ok {
+    padding: 10px 22px; border-radius: 8px; border: none;
+    background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .btn-modal-cancel {
+    padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border);
+    background: transparent; color: var(--text2); font-family: inherit; font-size: 14px; cursor: pointer;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 24px;
+    font-size: 14px; font-weight: 600;
+    opacity: 0; transition: all .3s; pointer-events: none; z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { border-color: var(--accent3); color: var(--accent3); }
+  .toast.error { border-color: var(--danger); color: var(--danger); }
+
+  /* ─── SPINNER ─── */
+  .spinner {
+    width: 20px; height: 20px; border: 2px solid var(--border);
+    border-top-color: var(--accent); border-radius: 50%;
+    animation: spin .7s linear infinite; display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes slideUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+  .loading-center { display: flex; justify-content: center; padding: 60px; }
+  .empty-state { text-align: center; padding: 60px; color: var(--text2); font-size: 16px; }
+
+  /* ─── NEW FOLDER FORM ─── */
+  .new-folder-form {
+    display: flex; gap: 10px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;
+  }
+  .new-folder-form input {
+    flex: 1; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  }
+  .new-folder-form input:focus { border-color: var(--accent3); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>⚙️ لوحة التحكم</h1>
+    <p>ادخل بيانات الأدمن</p>
+    <div class="input-group">
+      <label>اسم المستخدم</label>
+      <input type="text" id="login-user" value="admin" placeholder="admin">
+    </div>
+    <div class="input-group">
+      <label>كلمة المرور</label>
+      <input type="password" id="login-pass" placeholder="••••••••">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">دخول</button>
+    <div class="login-error" id="login-err"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-screen">
+  <div class="topbar">
+    <div class="topbar-title">⚙️ لوحة التحكم</div>
+    <div class="topbar-nav">
+      <button class="nav-btn active" onclick="showSection('files')">📁 الفئات</button>
+      <button class="nav-btn" onclick="showSection('users')">👥 اليوزرز</button>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">خروج</button>
+  </div>
+
+  <div class="content">
+    <!-- STATS -->
+    <div class="stats-strip" id="stats-strip">
+      <div class="stat-card"><div class="stat-icon">📁</div><div><div class="stat-val" id="st-folders">—</div><div class="stat-lbl">فولدر</div></div></div>
+      <div class="stat-card"><div class="stat-icon">📄</div><div><div class="stat-val" id="st-files">—</div><div class="stat-lbl">فايل أسئلة</div></div></div>
+      <div class="stat-card"><div class="stat-icon">❓</div><div><div class="stat-val" id="st-questions">—</div><div class="stat-lbl">سؤال</div></div></div>
+      <div class="stat-card"><div class="stat-icon">👥</div><div><div class="stat-val" id="st-users">—</div><div class="stat-lbl">يوزر</div></div></div>
+    </div>
+
+    <!-- FILES SECTION -->
+    <div class="section active" id="sec-files">
+      <div class="new-folder-form">
+        <span style="font-size:14px;font-weight:600;white-space:nowrap">➕ فولدر جديد</span>
+        <input type="text" id="new-folder-name" placeholder="اسم الفولدر بالعربي...">
+        <button class="btn-sm btn-success" onclick="createFolder()">إنشاء</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 ابحث عن فايل..." oninput="filterFiles()">
+        <button class="btn-sm" onclick="expandAll()">فتح الكل</button>
+        <button class="btn-sm" onclick="collapseAll()">إغلاق الكل</button>
+        <button class="btn-sm" onclick="loadOverview()" style="margin-right:auto">🔄 تحديث</button>
+      </div>
+      <div class="folders-grid" id="folders-grid">
+        <div class="loading-center"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- USERS SECTION -->
+    <div class="section" id="sec-users">
+      <div class="toolbar">
+        <button class="btn-sm" onclick="loadUsers()">🔄 تحديث</button>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+        <table class="users-table" id="users-table">
+          <thead>
+            <tr>
+              <th>اليوزر</th>
+              <th>أسئلة مستخدمة</th>
+              <th>فئات</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="4" class="empty-state">جارٍ التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SELECTION BAR -->
+<div class="selection-bar" id="sel-bar">
+  <span class="sel-count" id="sel-count">0 فايل</span>
+  <select class="folder-select" id="move-target"></select>
+  <button class="btn-move" onclick="moveSelected()">نقل ▶</button>
+  <button class="btn-cancel-sel" onclick="clearSelection()">✕ إلغاء</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h2 id="modal-title">تأكيد</h2>
+    <p id="modal-msg"></p>
+    <input type="text" class="modal-input" id="modal-input" style="display:none">
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal()">إلغاء</button>
+      <button class="btn-modal-ok" id="modal-ok">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+let adminToken = '';
+let overviewData = null;
+let selectedFiles = new Set();
+
+/* ─── AUTH ─── */
+async function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value.trim();
+  const err = document.getElementById('login-err');
+  err.textContent = '';
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({username: u, password: p})
+    });
+    const data = await res.json();
+    if (data.token) {
+      adminToken = data.token;
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('main-screen').style.display = 'block';
+      loadOverview();
+    } else {
+      err.textContent = data.error || 'بيانات خاطئة';
+    }
+  } catch(e) { err.textContent = 'خطأ في الاتصال'; }
+}
+document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogout() {
+  adminToken = '';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('main-screen').style.display = 'none';
+}
+
+function authHeaders() {
+  return {'Content-Type':'application/json','Authorization': adminToken};
+}
+
+/* ─── SECTIONS ─── */
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'users') loadUsers();
+}
+
+/* ─── OVERVIEW ─── */
+async function loadOverview() {
+  document.getElementById('folders-grid').innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+  try {
+    const res = await fetch('/api/admin/overview', {headers: authHeaders()});
+    overviewData = await res.json();
+    renderFolders(overviewData.folders);
+    // stats
+    let totalFiles = 0, totalQ = 0;
+    overviewData.folders.forEach(f => {
+      totalFiles += f.files.length;
+      f.files.forEach(fi => totalQ += fi.q_count);
+    });
+    document.getElementById('st-folders').textContent = overviewData.folders.length;
+    document.getElementById('st-files').textContent = totalFiles;
+    document.getElementById('st-questions').textContent = totalQ.toLocaleString('ar');
+    document.getElementById('st-users').textContent = overviewData.user_count;
+    populateMoveTarget(overviewData.folders);
+  } catch(e) {
+    document.getElementById('folders-grid').innerHTML = '<div class="empty-state">خطأ في التحميل</div>';
+  }
+}
+
+function renderFolders(folders) {
+  const grid = document.getElementById('folders-grid');
+  if (!folders || folders.length === 0) {
+    grid.innerHTML = '<div class="empty-state">لا توجد فولدرات</div>';
+    return;
+  }
+  grid.innerHTML = folders.map(folder => `
+    <div class="folder-card" id="folder-${CSS.escape(folder.name)}">
+      <div class="folder-header" onclick="toggleFolder('${folder.name}')">
+        <div class="folder-name">
+          📂 ${folder.name}
+          <span class="folder-count">${folder.files.length} فايل</span>
+        </div>
+        <span class="folder-toggle">▼</span>
+      </div>
+      <div class="folder-files">
+        ${folder.files.length === 0
+          ? '<div style="color:var(--text2);font-size:13px;padding:8px">لا توجد ملفات</div>'
+          : folder.files.map(f => renderFileRow(f, folder.name)).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFileRow(f, folderName) {
+  const idBadge = f.id
+    ? `<span class="file-id">🔑 ${f.id}</span>`
+    : `<span class="file-no-id">⚠ بدون ID</span>`;
+  const fileKey = f.id || f.path;
+  return `
+    <div class="file-row" id="row-${encodeURIComponent(f.path)}" onclick="toggleSelect('${f.path}')">
+      <input type="checkbox" class="file-check" id="chk-${encodeURIComponent(f.path)}"
+        onclick="event.stopPropagation();toggleSelect('${f.path}')"
+        ${selectedFiles.has(f.path) ? 'checked' : ''}>
+      <div class="file-info">
+        <div class="file-name">📄 ${f.name}</div>
+        <div class="file-meta">${idBadge} &nbsp;·&nbsp; ${f.q_count} سؤال &nbsp;·&nbsp; ${f.size_kb} KB</div>
+      </div>
+      <div class="file-actions" onclick="event.stopPropagation()">
+        <button class="icon-btn" title="إعادة تعيين لكل اليوزرز" onclick="resetFile('${fileKey}', '${f.name}')">🔄</button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleFolder(name) {
+  const card = document.getElementById('folder-' + CSS.escape(name));
+  if (card) card.classList.toggle('open');
+}
+function expandAll() { document.querySelectorAll('.folder-card').forEach(c => c.classList.add('open')); }
+function collapseAll() { document.querySelectorAll('.folder-card').forEach(c => c.classList.remove('open')); }
+
+function filterFiles() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  if (!overviewData) return;
+  if (!q) { renderFolders(overviewData.folders); return; }
+  const filtered = overviewData.folders.map(f => ({
+    ...f,
+    files: f.files.filter(fi =>
+      fi.name.toLowerCase().includes(q) ||
+      (fi.id && fi.id.toLowerCase().includes(q))
+    )
+  })).filter(f => f.files.length > 0);
+  renderFolders(filtered);
+  expandAll();
+}
+
+/* ─── SELECTION ─── */
+function toggleSelect(path) {
+  if (selectedFiles.has(path)) selectedFiles.delete(path);
+  else selectedFiles.add(path);
+  // update checkbox and row style
+  const encoded = encodeURIComponent(path);
+  const row = document.getElementById('row-' + encoded);
+  const chk = document.getElementById('chk-' + encoded);
+  if (row) row.classList.toggle('selected', selectedFiles.has(path));
+  if (chk) chk.checked = selectedFiles.has(path);
+  updateSelectionBar();
+}
+
+function clearSelection() {
+  selectedFiles.clear();
+  document.querySelectorAll('.file-row').forEach(r => r.classList.remove('selected'));
+  document.querySelectorAll('.file-check').forEach(c => c.checked = false);
+  updateSelectionBar();
+}
+
+function updateSelectionBar() {
+  const bar = document.getElementById('sel-bar');
+  const count = selectedFiles.size;
+  document.getElementById('sel-count').textContent = `${count} فايل محدد`;
+  bar.classList.toggle('visible', count > 0);
+}
+
+function populateMoveTarget(folders) {
+  const sel = document.getElementById('move-target');
+  sel.innerHTML = folders.map(f => `<option value="${f.name}">${f.name}</option>`).join('');
+}
+
+/* ─── MOVE ─── */
+async function moveSelected() {
+  const dst = document.getElementById('move-target').value;
+  if (!dst || selectedFiles.size === 0) return;
+  const files = [...selectedFiles];
+
+  showConfirm(
+    `نقل ${files.length} فايل إلى "${dst}"؟`,
+    `سيتم نقل الفايلات وتحديث سجلات كل اليوزرز تلقائياً.`,
+    async () => {
+      let done = 0, errors = 0;
+      for (const src of files) {
+        try {
+          const res = await fetch('/api/admin/move-file', {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({src, dst_folder: dst})
+          });
+          const data = await res.json();
+          if (data.success) done++;
+          else { errors++; console.warn(data.error); }
+        } catch(e) { errors++; }
+      }
+      clearSelection();
+      await loadOverview();
+      if (errors === 0) toast(`✅ تم نقل ${done} فايل بنجاح`, 'success');
+      else toast(`⚠ ${done} نجح، ${errors} فشل`, 'error');
+    }
+  );
+}
+
+/* ─── RESET ─── */
+async function resetFile(fileKey, fileName) {
+  showConfirm(
+    `إعادة تعيين "${fileName}"؟`,
+    'سيتم حذف سجل الأسئلة المستخدمة لكل اليوزرز في هذا الفايل.',
+    async () => {
+      try {
+        const res = await fetch('/api/admin/reset-file', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({file_key: fileKey})
+        });
+        const data = await res.json();
+        if (data.success) toast('✅ تم إعادة التعيين', 'success');
+        else toast('❌ ' + data.error, 'error');
+      } catch(e) { toast('❌ خطأ', 'error'); }
+    }
+  );
+}
+
+async function resetFileForUser(fileKey, userId) {
+  try {
+    const res = await fetch('/api/admin/reset-file', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({file_key: fileKey, user_id: userId})
+    });
+    const data = await res.json();
+    if (data.success) toast('✅ تم إعادة التعيين', 'success');
+    else toast('❌ ' + data.error, 'error');
+  } catch(e) { toast('❌ خطأ', 'error'); }
+}
+
+/* ─── CREATE FOLDER ─── */
+async function createFolder() {
+  const name = document.getElementById('new-folder-name').value.trim();
+  if (!name) { toast('اكتب اسم الفولدر', 'error'); return; }
+  try {
+    const res = await fetch('/api/admin/create-folder', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({name})
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('new-folder-name').value = '';
+      await loadOverview();
+      toast(`✅ تم إنشاء "${name}"`, 'success');
+    } else toast('❌ ' + data.error, 'error');
+  } catch(e) { toast('❌ خطأ', 'error'); }
+}
+
+/* ─── USERS ─── */
+let usersData = [];
+async function loadUsers() {
+  const tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = '<tr><td colspan="4" class="empty-state"><div class="spinner"></div></td></tr>';
+  try {
+    const res = await fetch('/api/admin/users', {headers: authHeaders()});
+    usersData = await res.json();
+    renderUsers(usersData);
+  } catch(e) {
+    tbody.innerHTML = '<tr><td colspan="4" class="empty-state">خطأ في التحميل</td></tr>';
+  }
+}
+
+function renderUsers(users) {
+  const tbody = document.getElementById('users-tbody');
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="empty-state">لا يوجد يوزرز</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td><strong>${u.username}</strong></td>
+      <td>${u.total_used_questions.toLocaleString('ar')}</td>
+      <td>${u.categories_touched}</td>
+      <td>
+        <button class="user-expand-btn" onclick="toggleUserDetail('${u.id}', this)">تفاصيل ▼</button>
+      </td>
+    </tr>
+    <tr class="user-detail-row" id="detail-${u.id}">
+      <td class="user-detail-cell" colspan="4">
+        <div class="user-stats-grid" id="ustats-${u.id}">
+          <div class="spinner"></div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function toggleUserDetail(userId, btn) {
+  const row = document.getElementById('detail-' + userId);
+  const isOpen = row.classList.contains('open');
+  row.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? 'تفاصيل ▼' : 'إخفاء ▲';
+  if (!isOpen) {
+    const container = document.getElementById('ustats-' + userId);
+    container.innerHTML = '<div class="spinner"></div>';
+    try {
+      const res = await fetch(`/api/admin/user-stats/${userId}`, {headers: authHeaders()});
+      const stats = await res.json();
+      if (stats.length === 0) {
+        container.innerHTML = '<span style="color:var(--text2);font-size:13px">لا توجد بيانات</span>';
+        return;
+      }
+      container.innerHTML = stats.map(s => `
+        <div class="ustat-chip">
+          <span class="k">${s.key.split('/').pop()}</span>
+          <span class="v">${s.count}</span>
+          <button class="reset-btn" title="إعادة تعيين" onclick="resetFileForUser('${s.key}','${userId}')">×</button>
+        </div>
+      `).join('');
+    } catch(e) {
+      container.innerHTML = '<span style="color:var(--danger)">خطأ في التحميل</span>';
+    }
+  }
+}
+
+/* ─── MODAL ─── */
+let modalCallback = null;
+function showConfirm(title, msg, cb) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-msg').textContent = msg;
+  document.getElementById('modal-input').style.display = 'none';
+  document.getElementById('modal-bg').classList.add('open');
+  document.getElementById('modal-ok').textContent = 'تأكيد';
+  modalCallback = cb;
+}
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  modalCallback = null;
+}
+document.getElementById('modal-ok').onclick = () => {
+  if (modalCallback) { modalCallback(); closeModal(); }
+};
+document.getElementById('modal-bg').onclick = e => {
+  if (e.target === document.getElementById('modal-bg')) closeModal();
+};
+
+/* ─── TOAST ─── */
+function toast(msg, type='success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.className = 'toast', 3000);
+}
+</script>
+</body>
+</html>
