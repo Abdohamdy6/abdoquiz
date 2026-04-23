@@ -1,0 +1,24 @@
+name: Sync MongoDB Keys
+
+on:
+  push:
+    paths:
+      - 'questions/**'   # يشتغل بس لو في تغيير في فولدر الأسئلة
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # محتاج آخر commit والي قبله
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install pymongo
+
+      - run: python3 sync_mongo_keys.py
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
