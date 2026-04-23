@@ -3,10 +3,6 @@ sync_mongo_keys.py
 ──────────────────
 يكتشف أوتوماتيك الملفات اللي اتنقلت في الـ repo
 ويحدّث مفاتيح MongoDB بدون ما يمسح أي بيانات.
-
-الاستخدام:
-    1. انقل الملفات في GitHub وعمل pull على جهازك
-    2. شغّل: python3 sync_mongo_keys.py
 """
 
 import os
@@ -15,24 +11,22 @@ from pathlib import Path
 from pymongo import MongoClient
 
 # ══════════════════════════════════════════
-#  ⚙️  إعدادات — غيّر السطرين دول فقط
+#  ⚙️  إعدادات
 # ══════════════════════════════════════════
-MONGO_URI  = os.environ.get("MONGO_URI")
-REPO_PATH  = Path(".")
-# ══════════════════════════════════════════
-
+MONGO_URI       = os.environ.get("MONGO_URL")
+REPO_PATH       = Path(".")
 DB_NAME         = "hamdy_quiz_db"
 COLLECTION_NAME = "used_questions"
-QUESTIONS_DIR   = "questions"   # اسم فولدر الأسئلة داخل الـ repo
-
+QUESTIONS_DIR   = "questions"
+# ══════════════════════════════════════════
 
 if not MONGO_URI:
-    print("❌ MONGO_URI غير موجود في environment variables!")
+    print("❌ MONGO_URL غير موجود في environment variables!")
     exit(1)
 
 
 def get_renamed_files():
-    """يجيب الملفات اللي اتنقلت/اتسمّت من آخر commit."""
+    """يجيب الملفات اللي اتنقلت — يدعم R (rename) وD+A (delete+add من GitHub UI)."""
     try:
         result = subprocess.run(
             ["git", "diff", "--name-status", "HEAD~1", "HEAD"],
@@ -43,15 +37,39 @@ def get_renamed_files():
         print(f"❌ فشل git diff: {e}")
         return []
 
-    moves = []
+    moves   = []
+    deleted = set()
+    added   = set()
+
     for line in lines:
-        parts = line.split("\t")
-        # R = renamed/moved  →  R100\told_path\tnew_path
-        if parts[0].startswith("R") and len(parts) == 3:
+        parts  = line.split("\t")
+        status = parts[0]
+
+        # حالة 1: git عارف إنه rename مباشرة
+        if status.startswith("R") and len(parts) == 3:
             old, new = parts[1], parts[2]
-            # بس الملفات داخل فولدر الأسئلة
             if old.startswith(QUESTIONS_DIR) and new.startswith(QUESTIONS_DIR):
                 moves.append((old, new))
+
+        # حالة 2: GitHub UI عمل delete + add
+        elif status == "D" and len(parts) == 2:
+            path = parts[1]
+            if path.startswith(QUESTIONS_DIR) and path.endswith(".json"):
+                deleted.add(path)
+
+        elif status == "A" and len(parts) == 2:
+            path = parts[1]
+            if path.startswith(QUESTIONS_DIR) and path.endswith(".json"):
+                added.add(path)
+
+    # طابق deleted مع added بنفس اسم الملف
+    for old in deleted:
+        old_name = Path(old).name
+        for new in added:
+            if Path(new).name == old_name and old != new:
+                moves.append((old, new))
+                break
+
     return moves
 
 
@@ -89,7 +107,6 @@ if __name__ == "__main__":
 
     if not moves:
         print("⚠️  ما في ملفات منقولة في آخر commit.")
-        print("    تأكد إنك عملت git pull وإن الـ commit فيه نقل ملفات.")
     else:
         print(f"📦 وجدت {len(moves)} ملف منقول:")
         for old, new in moves:
