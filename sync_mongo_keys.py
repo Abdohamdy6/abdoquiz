@@ -1,54 +1,50 @@
 """
 sync_mongo_keys.py
 ──────────────────
-يكتشف أوتوماتيك الملفات اللي اتنقلت في الـ repo
-ويحدّث مفاتيح MongoDB بدون ما يمسح أي بيانات.
+يقرأ الـ commit message ويحدّث مفاتيح MongoDB.
+
+طريقة الاستخدام:
+  لما تنقل ملف، اكتب في الـ commit message:
+  MOVE: questions/old_folder/file.json -> questions/new_folder/file.json
+
+  ممكن تنقل أكثر من ملف في نفس الـ commit:
+  MOVE: questions/folderA/file1.json -> questions/folderB/file1.json
+  MOVE: questions/folderA/file2.json -> questions/folderB/file2.json
 """
 
 import os
+import re
 import subprocess
 from pathlib import Path
 from pymongo import MongoClient
 
-# ══════════════════════════════════════════
-#  ⚙️  إعدادات
-# ══════════════════════════════════════════
 MONGO_URI       = os.environ.get("MONGO_URI")
 REPO_PATH       = Path(".")
 DB_NAME         = "hamdy_quiz_db"
 COLLECTION_NAME = "used_questions"
-QUESTIONS_DIR   = "questions"
-# ══════════════════════════════════════════
+
+if not MONGO_URI:
+    print("❌ MONGO_URL غير موجود في environment variables!")
+    exit(1)
 
 
-def get_renamed_files():
-    """يجيب الملفات اللي اتنقلت من آخر commit."""
-    try:
-        result = subprocess.run(
-            ["git", "diff", "--name-status", "HEAD~1", "HEAD"],
-            capture_output=True, text=True, cwd=REPO_PATH
-        )
-        lines = result.stdout.strip().splitlines()
-    except Exception as e:
-        print(f"❌ فشل git diff: {e}")
-        return []
+def get_moves_from_commit():
+    result = subprocess.run(
+        ["git", "log", "-1", "--format=%B"],
+        capture_output=True, text=True, cwd=REPO_PATH
+    )
+    message = result.stdout
+    print("=== Commit Message ===")
+    print(message)
+    print("=====================")
 
-    moves = []
-    for line in lines:
-        parts = line.split("\t")
-        # R = renamed/moved  →  R100\told_path\tnew_path
-        if parts[0].startswith("R") and len(parts) == 3:
-            old, new = parts[1], parts[2]
-            if old.startswith(QUESTIONS_DIR) and new.startswith(QUESTIONS_DIR):
-                moves.append((old, new))
-    return moves
+    # ابحث عن كل سطر فيه MOVE: old -> new
+    pattern = r"MOVE:\s*(.+?)\s*->\s*(.+)"
+    moves = re.findall(pattern, message)
+    return [(old.strip(), new.strip()) for old, new in moves]
 
 
 def update_mongo(moves):
-    if not MONGO_URI:
-        print("❌ MONGO_URI غير موجود في environment variables!")
-        exit(1)
-
     client = MongoClient(MONGO_URI)
     col    = client[DB_NAME][COLLECTION_NAME]
 
@@ -77,11 +73,11 @@ def update_mongo(moves):
 
 
 if __name__ == "__main__":
-    print("🔍 جاري البحث عن ملفات منقولة...")
-    moves = get_renamed_files()
+    print("🔍 جاري قراءة الـ commit message...")
+    moves = get_moves_from_commit()
 
     if not moves:
-        print("⚠️  ما في ملفات منقولة في آخر commit.")
+        print("⚠️  ما في MOVE في الـ commit message — تم التخطي.")
     else:
         print(f"📦 وجدت {len(moves)} ملف منقول:")
         for old, new in moves:
