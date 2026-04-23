@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 from pymongo import MongoClient
 
-MONGO_URI       = os.environ.get("MONGO_URL")
+MONGO_URI       = os.environ.get("MONGO_URI")
 REPO_PATH       = Path(".")
 DB_NAME         = "hamdy_quiz_db"
 COLLECTION_NAME = "used_questions"
