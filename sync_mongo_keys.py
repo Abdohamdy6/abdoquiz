@@ -1,7 +1,7 @@
 """
 sync_mongo_keys.py
 ──────────────────
-يكتشف الملفات اللي اتنقلت (rename/move) في آخر commit
+يكتشف أوتوماتيك الملفات اللي اتنقلت في الـ repo
 ويحدّث مفاتيح MongoDB بدون ما يمسح أي بيانات.
 """
 
@@ -10,64 +10,45 @@ import subprocess
 from pathlib import Path
 from pymongo import MongoClient
 
+# ══════════════════════════════════════════
+#  ⚙️  إعدادات
+# ══════════════════════════════════════════
 MONGO_URI       = os.environ.get("MONGO_URI")
 REPO_PATH       = Path(".")
 DB_NAME         = "hamdy_quiz_db"
 COLLECTION_NAME = "used_questions"
 QUESTIONS_DIR   = "questions"
-
-if not MONGO_URI:
-    print("❌ MONGO_URL غير موجود في environment variables!")
-    exit(1)
+# ══════════════════════════════════════════
 
 
-def get_moves():
-    result = subprocess.run(
-        ["git", "diff", "--name-status", "-M", "HEAD~1", "HEAD"],
-        capture_output=True, text=True, cwd=REPO_PATH
-    )
-    print("=== git diff output ===")
-    print(result.stdout)
-    print("=======================")
+def get_renamed_files():
+    """يجيب الملفات اللي اتنقلت من آخر commit."""
+    try:
+        result = subprocess.run(
+            ["git", "diff", "--name-status", "HEAD~1", "HEAD"],
+            capture_output=True, text=True, cwd=REPO_PATH
+        )
+        lines = result.stdout.strip().splitlines()
+    except Exception as e:
+        print(f"❌ فشل git diff: {e}")
+        return []
 
-    lines   = result.stdout.strip().splitlines()
-    moves   = []
-    deleted = {}
-    added   = {}
-
+    moves = []
     for line in lines:
-        parts  = line.split("\t")
-        status = parts[0]
-
-        # Rename مباشر (git اكتشفه بنفسه)
-        if status.startswith("R") and len(parts) == 3:
+        parts = line.split("\t")
+        # R = renamed/moved  →  R100\told_path\tnew_path
+        if parts[0].startswith("R") and len(parts) == 3:
             old, new = parts[1], parts[2]
             if old.startswith(QUESTIONS_DIR) and new.startswith(QUESTIONS_DIR):
                 moves.append((old, new))
-
-        # Delete
-        elif status == "D" and len(parts) == 2:
-            path = parts[1]
-            if path.startswith(QUESTIONS_DIR) and path.endswith(".json"):
-                deleted[Path(path).name] = path
-
-        # Add
-        elif status == "A" and len(parts) == 2:
-            path = parts[1]
-            if path.startswith(QUESTIONS_DIR) and path.endswith(".json"):
-                added[Path(path).name] = path
-
-    # طابق deleted مع added بنفس اسم الملف في مسار مختلف
-    for name, old_path in deleted.items():
-        if name in added:
-            new_path = added[name]
-            if old_path != new_path:
-                moves.append((old_path, new_path))
-
     return moves
 
 
 def update_mongo(moves):
+    if not MONGO_URI:
+        print("❌ MONGO_URI غير موجود في environment variables!")
+        exit(1)
+
     client = MongoClient(MONGO_URI)
     col    = client[DB_NAME][COLLECTION_NAME]
 
@@ -97,7 +78,7 @@ def update_mongo(moves):
 
 if __name__ == "__main__":
     print("🔍 جاري البحث عن ملفات منقولة...")
-    moves = get_moves()
+    moves = get_renamed_files()
 
     if not moves:
         print("⚠️  ما في ملفات منقولة في آخر commit.")
