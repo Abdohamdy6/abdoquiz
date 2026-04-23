@@ -13,7 +13,7 @@ from pymongo import MongoClient
 # ══════════════════════════════════════════
 #  ⚙️  إعدادات
 # ══════════════════════════════════════════
-MONGO_URI       = os.environ.get("MONGO_URL")
+MONGO_URI       = os.environ.get("MONGO_URI")
 REPO_PATH       = Path(".")
 DB_NAME         = "hamdy_quiz_db"
 COLLECTION_NAME = "used_questions"
