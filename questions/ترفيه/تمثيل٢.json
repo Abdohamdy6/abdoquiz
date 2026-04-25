@@ -1,0 +1,907 @@
+
+{
+  "category": "التمثيل 🌍 (الدول)",
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مصر",
+      "nationality": "🇪🇬",
+      "hint": "تمثيل بناء الأهرامات، المشية الفرعونية الشهيرة (اليدين للأمام والخلف)، أو شرب الشيشة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مصر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ancient+Egyptian+walk+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إيطاليا",
+      "nationality": "🇮🇹",
+      "hint": "التحدث بحركة اليد الإيطالية الشهيرة 🤌، وتمثيل أكل المكرونة الاسباجيتي أو مط شعر البيتزا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إيطاليا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Italian+hand+gesture"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اليابان",
+      "nationality": "🇯🇵",
+      "hint": "الانحناء الشديد لرد التحية، مصارعة السومو، أو الأكل بالعيدان الخشبية (Chopsticks)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اليابان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Japanese+bowing+culture"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "البرازيل",
+      "nationality": "🇧🇷",
+      "hint": "رقص السامبا السريع، أو تمثيل مهارات كرة القدم الخرافية (تنطيط الكرة على الرأس)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/البرازيل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Samba+dance+Brazil"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الولايات المتحدة",
+      "nationality": "🇺🇸",
+      "hint": "الوقوف مثل تمثال الحرية (رفع شعلة وكتاب)، أو ركوب الخيل ورمي حبل الكاوبوي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الولايات_المتحدة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Statue+of+liberty+pose"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الهند",
+      "nationality": "🇮🇳",
+      "hint": "رقص بوليود، تحريك الرقبة يميناً ويساراً بسرعة، وتحية (ناماستي) بضم اليدين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الهند",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bollywood+dance+neck+movement"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الصين",
+      "nationality": "🇨🇳",
+      "hint": "لعب الكونغ فو وحركات قتالية، تضييق العينين، أو تمثيل التنين الصيني في الاحتفالات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الصين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kung+fu+moves"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فرنسا",
+      "nationality": "🇫🇷",
+      "hint": "تمثيل شكل برج إيفل بيديك، رسام يمسك لوحة الألوان، أو أكل الكرواسون برقة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرنسا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eiffel+tower+hand+sign"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بريطانيا",
+      "nationality": "🇬🇧",
+      "hint": "شرب الشاي برقي (مع رفع الإصبع الصغير)، أو حرس الملك الذي لا يتحرك ولا يبتسم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/المملكة_المتحدة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Queen+guard+not+moving"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "السعودية",
+      "nationality": "🇸🇦",
+      "hint": "صب القهوة العربية وهز الفنجان، أو تمثيل الطواف حول الكعبة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السعودية",
+      "youtube_link": "https://www.youtube.com/results?search_query=صب+القهوة+العربية"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إسبانيا",
+      "nationality": "🇪🇸",
+      "hint": "مصارع الثيران الذي يمسك القماشة الحمراء ويتفادى الثور، أو رقص الفلامنكو",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إسبانيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Matador+bullfighting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "المكسيك",
+      "nationality": "🇲🇽",
+      "hint": "لبس قبعة السومبريرو الوهمية الواسعة، العزف على الجيتار، وأكل التاكو",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/المكسيك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mariachi+sombrero"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أستراليا",
+      "nationality": "🇦🇺",
+      "hint": "القفز عالياً مثل حيوان الكنغر، أو رمي أداة البوميرانج التي تعود إليك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أستراليا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kangaroo+jumping"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "روسيا",
+      "nationality": "🇷🇺",
+      "hint": "الارتجاف من البرد الشديد، رقصة الكازاتشوك (الجلوس والرفس بالقدمين)، أو دب عملاق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روسيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Russian+squat+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الإمارات",
+      "nationality": "🇦🇪",
+      "hint": "النظر لأعلى لبرج خليفة الشاهق، أو حمل صقر على يدك وتغطيته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الإمارات_العربية_المتحدة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Falconry+UAE"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الأرجنتين",
+      "nationality": "🇦🇷",
+      "hint": "احتفال ميسي بالنظر للسماء وإصبعيه لأعلى، أو رقصة التانجو الشهيرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الأرجنتين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tango+dance+Argentina"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تركيا",
+      "nationality": "🇹🇷",
+      "hint": "بائع الآيس كريم الذي يخدع المشتري بالعصا الطويلة، أو رش الملح مثل الشيف نصرت",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تركيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Turkish+ice+cream+trick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كوريا الجنوبية",
+      "nationality": "🇰🇷",
+      "hint": "عمل إشارة القلب الكوري بالإصبعين (السبابة والإبهام)، ورقصة جانجنام ستايل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كوريا_الجنوبية",
+      "youtube_link": "https://www.youtube.com/results?search_query=Korean+finger+heart"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كندا",
+      "nationality": "🇨🇦",
+      "hint": "لعب هوكي الجليد بالعصا، أو صب شراب القيقب (المابل سيرب) على البان كيك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Playing+ice+hockey"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فلسطين",
+      "nationality": "🇵🇸",
+      "hint": "لف الكوفية حول العنق، رمي الحجارة بالمقلاع، أو رقصة الدبكة بقوة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فلسطين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dabke+dance+Palestine"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سويسرا",
+      "nationality": "🇨🇭",
+      "hint": "التزلج على الجليد من أعلى الجبال، أو الإشارة إلى ساعة يد دقيقة وأكل الشوكولاتة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سويسرا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Skiing+down+mountain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "المغرب",
+      "nationality": "🇲🇦",
+      "hint": "رفع الإبريق عالياً جداً لصب الشاي المغربي (الأتاي) في الكأس وتكوين رغوة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/المغرب",
+      "youtube_link": "https://www.youtube.com/results?search_query=Moroccan+tea+pouring"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جنوب أفريقيا",
+      "nationality": "🇿🇦",
+      "hint": "استخدام منظار لرؤية حيوانات السفاري (الأسد والفيل)، أو رقصة واكا واكا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جنوب_أفريقيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Safari+binoculars"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اليونان",
+      "nationality": "🇬🇷",
+      "hint": "رمي وتحطيم الصحون على الأرض في الاحتفالات والأعراس (تقليد يوناني)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اليونان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Greek+plate+smashing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تايلاند",
+      "nationality": "🇹🇭",
+      "hint": "تحية (الواي) بضم اليدين والانحناء، أو الملاكمة التايلاندية (موياي تاي) وضرب الركبة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تايلاند",
+      "youtube_link": "https://www.youtube.com/results?search_query=Muay+thai+knee+strike"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كوبا",
+      "nationality": "🇨🇺",
+      "hint": "لف وتدخين السيجار الكوبي الضخم جداً، وقيادة السيارات الكلاسيكية القديمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كوبا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Smoking+cuban+cigar"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جامايكا",
+      "nationality": "🇯🇲",
+      "hint": "الركض السريع جداً، ثم الوقوف وعمل احتفال يوسين بولت الشهير (رمي السهم للسماء)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جامايكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Usain+bolt+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هولندا",
+      "nationality": "🇳🇱",
+      "hint": "ركوب الدراجة الهوائية في كل مكان، أو تمثيل طواحين الهواء بأذرعك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هولندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Windmill+arms+motion"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كينيا",
+      "nationality": "🇰🇪",
+      "hint": "الركض لمسافات طويلة (الماراثون)، أو قفز قبائل الماساي العالي جداً في مكانهم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كينيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Maasai+jumping+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سوريا",
+      "nationality": "🇸🇾",
+      "hint": "قص الشاورما من السيخ الدوار، أو رقص الدبكة الشامية ورمي المسبحة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سوريا",
+      "youtube_link": "https://www.youtube.com/results?search_query=قص+الشاورما"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لبنان",
+      "nationality": "🇱🇧",
+      "hint": "أكل التبولة بالخس، رقص الدبكة، والتحدث بغنج وإيماءات اليد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لبنان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dabke+Lebanon"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ألمانيا",
+      "nationality": "🇩🇪",
+      "hint": "الانضباط والصرامة الشديدة في المشي، أو قيادة سيارات سريعة جداً بدون فرامل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ألمانيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Autobahn+driving+fast"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الكويت",
+      "nationality": "🇰🇼",
+      "hint": "تمثيل أبراج الكويت (كرات فوق بعضها)، أو أداء مشهد كوميدي بأسلوب المسرح الكويتي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الكويت",
+      "youtube_link": "https://www.youtube.com/results?search_query=أبراج+الكويت"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "اليمن",
+      "nationality": "🇾🇪",
+      "hint": "إظهار الخنجر (الجنبية) على الخصر، أو تمثيل مضغ وتخزين القات في الخد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اليمن",
+      "youtube_link": "https://www.youtube.com/results?search_query=الجنبية+اليمنية"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "العراق",
+      "nationality": "🇮🇶",
+      "hint": "رقصة الجوبي، أو شوي سمك المسكوف بالطول على النار المفتوحة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/العراق",
+      "youtube_link": "https://www.youtube.com/results?search_query=سمك+مسكوف"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "السودان",
+      "nationality": "🇸🇩",
+      "hint": "الرقص بالعصا السودانية الشهيرة (العرضة)، وتمثيل ارتداء العمة الطويلة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السودان",
+      "youtube_link": "https://www.youtube.com/results?search_query=رقصة+بالعصا+السودان"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الجزائر",
+      "nationality": "🇩🇿",
+      "hint": "الهتاف ورفع 3 أصابع (وان تو ثري فيفا لالجيري)، أو غناء الراي وتأدية حركاته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الجزائر",
+      "youtube_link": "https://www.youtube.com/results?search_query=123+viva+l'algerie"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تونس",
+      "nationality": "🇹🇳",
+      "hint": "تمثيل نسر قرطاج (شعار المنتخب) بيديك، أو التألم من أكل الهريسة الحارة جداً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تونس",
+      "youtube_link": "https://www.youtube.com/results?search_query=نسر+قرطاج"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الأردن",
+      "nationality": "🇯🇴",
+      "hint": "صب القهوة السادة، أو أكل المنسف وتكوير الأرز باليد اليمنى فقط وإمالة الرأس للوراء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الأردن",
+      "youtube_link": "https://www.youtube.com/results?search_query=أكل+المنسف+باليد"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "عمان",
+      "nationality": "🇴🇲",
+      "hint": "إخراج الخنجر العماني المميز من الحزام، أو لف (المصر/العمامة) العمانية على الرأس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سلطنة_عمان",
+      "youtube_link": "https://www.youtube.com/results?search_query=الخنجر+العماني"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "قطر",
+      "nationality": "🇶🇦",
+      "hint": "لبس (البشت) العربي، ثم المشي بخطوات صغيرة لرفع كأس العالم (لقطة ميسي)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/قطر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Messi+lifting+world+cup+bisht"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كوريا الشمالية",
+      "nationality": "🇰🇵",
+      "hint": "المشي العسكري الصارم جداً (الخطوة الإوزية)، ثم التصفيق الإجباري والمبالغ فيه للزعيم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كوريا_الشمالية",
+      "youtube_link": "https://www.youtube.com/results?search_query=North+korea+military+march"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فيتنام",
+      "nationality": "🇻🇳",
+      "hint": "تمثيل لبس القبعة المخروطية الشهيرة (مثلثة)، والتخفي ببراعة في الغابات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فيتنام",
+      "youtube_link": "https://www.youtube.com/results?search_query=Vietnamese+conical+hat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كولومبيا",
+      "nationality": "🇨🇴",
+      "hint": "حصاد حبوب القهوة من الأشجار، أو تمثيل العصابات ومسلسلات بابلو إسكوبار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كولومبيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Colombia+coffee+harvest"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الفلبين",
+      "nationality": "🇵🇭",
+      "hint": "الملاكمة بسرعة وقوة مثل ماني باكياو، أو تمثيل رياح إعصار شديدة تقتلع الأشجار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الفلبين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Manny+Pacquiao+boxing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إندونيسيا",
+      "nationality": "🇮🇩",
+      "hint": "تمثيل بركان يثور وينفجر باليدين، أو زلزال قوي يهز الأرض",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إندونيسيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Volcano+eruption+pantomime"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "نيوزيلندا",
+      "nationality": "🇳🇿",
+      "hint": "رقصة الهاكا المرعبة للرجبي (ضرب الصدر والفخذين، وإخراج اللسان وفتح العينين بقوة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيوزيلندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Haka+dance+rugby"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "البرتغال",
+      "nationality": "🇵🇹",
+      "hint": "احتفال كريستيانو رونالدو (الدوران والقفز SIUUU)، أو بحار ينظر في تلسكوب قديم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/البرتغال",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cristiano+Ronaldo+Siuuu"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "السويد",
+      "nationality": "🇸🇪",
+      "hint": "محاولة تجميع أثاث (إيكيا) بصعوبة والنظر في الكتالوج، أو محاربي الفايكنج القدامى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السويد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Assembling+Ikea+furniture"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أيرلندا",
+      "nationality": "🇮🇪",
+      "hint": "رقص النقر الأيرلندي (Riverdance) تحريك الأقدام بسرعة جداً مع ثبات الجزء العلوي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جمهورية_أيرلندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Irish+tap+dance+riverdance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "النمسا",
+      "nationality": "🇦🇹",
+      "hint": "العزف على الكمان بطريقة كلاسيكية (موتسارت)، أو التزلج على جبال الألب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/النمسا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Playing+violin+Mozart"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بلجيكا",
+      "nationality": "🇧🇪",
+      "hint": "الاستمتاع الشديد بأكل الوافل الساخن أو تذوق الشوكولاتة البلجيكية الفاخرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بلجيكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eating+belgian+waffle"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تشيلي",
+      "nationality": "🇨🇱",
+      "hint": "تمثيل الدولة الطويلة جداً والنحيفة عن طريق مط الذراعين بالطول، ثم زلزال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تشيلي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chile+map+shape"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بيرو",
+      "nationality": "🇵🇪",
+      "hint": "تسلق جبال الأنديز العالية بصعوبة للتنفس، أو تمثيل حيوان اللاما الذي يبصق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيرو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Llama+spitting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماليزيا",
+      "nationality": "🇲🇾",
+      "hint": "تمثيل البرجين التوأم برفع اليدين عالياً بجوار بعضهما، أو غابات استوائية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ماليزيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Petronas+twin+towers"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سنغافورة",
+      "nationality": "🇸🇬",
+      "hint": "النظافة المفرطة (تمسيح كل شيء)، وتمثيل دفع غرامة كبيرة بسبب رمي العلكة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سنغافورة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chewing+gum+ban+Singapore"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إيران",
+      "nationality": "🇮🇷",
+      "hint": "غزل وحياكة السجاد الإيراني يدوياً بدقة شديدة، أو تربية قط فارسي ذو شعر كثيف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إيران",
+      "youtube_link": "https://www.youtube.com/results?search_query=Weaving+Persian+rug"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "باكستان",
+      "nationality": "🇵🇰",
+      "hint": "لعب رياضة الكريكت (ضرب الكرة بالمضرب العريض)، والحدود الاستعراضية مع الهند",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/باكستان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Playing+cricket"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أفغانستان",
+      "nationality": "🇦🇫",
+      "hint": "لف العمامة الكبيرة حول الرأس، والسير في جبال وعرة جداً وشديدة الانحدار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أفغانستان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Afghan+turban"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أوكرانيا",
+      "nationality": "🇺🇦",
+      "hint": "حصد مزارع القمح الشاسعة، وتمثيل أجواء الحرب واللجوء للمخابئ من القصف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أوكرانيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wheat+harvesting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فنلندا",
+      "nationality": "🇫🇮",
+      "hint": "الجلوس في الساونا والتعرق الشديد ثم القفز في ثلج بارد، أو سانتا كلوز يحمل هدايا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فنلندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Finnish+sauna+and+snow"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "النرويج",
+      "nationality": "🇳🇴",
+      "hint": "صيد سمك السلمون الكبير من النهر، أو التزلج والنظر للشفق القطبي في السماء المظلمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/النرويج",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fishing+salmon"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الدنمارك",
+      "nationality": "🇩🇰",
+      "hint": "الجلوس ولعب مكعبات الليجو (Lego) وتركيبها، والصراخ من الألم عند الدوس عليها",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الدنمارك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Playing+with+Lego+bricks"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "آيسلندا",
+      "nationality": "🇮🇸",
+      "hint": "التصفيق الإيقاعي الشهير لجمهورهم في اليورو (تصفيقة بطيئة مع صرخة HUH ثم تتسارع)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/آيسلندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Iceland+viking+clap"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بولندا",
+      "nationality": "🇵🇱",
+      "hint": "تسجيل هدف واحتفال ليفاندوفسكي (ضرب القبضتين أمام الصدر)، والشعور ببرد أوروبا الشرقية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بولندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lewandowski+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "صربيا",
+      "nationality": "🇷🇸",
+      "hint": "ضرب كرة التنس بقوة جداً (مثل ديوكوفيتش) والصراخ عند تسديد الإرسال، وطول القامة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/صربيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Novak+Djokovic+serve"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "الصومال",
+      "nationality": "🇸🇴",
+      "hint": "قراصنة البحر، النظر في منظار، توجيه سلاح وهمي، وخطف سفينة في المحيط",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الصومال",
+      "youtube_link": "https://www.youtube.com/results?search_query=Somali+pirates+look+at+me"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جيبوتي",
+      "nationality": "🇩🇯",
+      "hint": "الحرارة الشديدة جداً والتعرق، وتمثيل جنود وسفن عسكرية (أكبر قاعدة عسكرية بأفريقيا)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جيبوتي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hot+weather+sweating"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "موريتانيا",
+      "nationality": "🇲🇷",
+      "hint": "ركوب الجمل في الصحراء، ورفع وعاء كبير لشرب حليب النوق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/موريتانيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Drinking+camel+milk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ليبيا",
+      "nationality": "🇱🇾",
+      "hint": "ركوب الخيل والمقاومة في الصحراء (مثل عمر المختار واسد الصحراء)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ليبيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=عمر+المختار+أسد+الصحراء"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "البحرين",
+      "nationality": "🇧🇭",
+      "hint": "كتم النفس والغوص العميق جداً لفتح محارة واستخراج اللؤلؤ، أو قيادة سيارة فورمولا 1",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/البحرين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pearl+diving"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فنزويلا",
+      "nationality": "🇻🇪",
+      "hint": "حمل أكوام ضخمة من النقود لشراء شيء بسيط (التضخم)، أو التتويج بتاج ملكة جمال العالم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فنزويلا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Venezuela+hyperinflation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بوليفيا",
+      "nationality": "🇧🇴",
+      "hint": "المشي بصعوبة بالغة واللهاث لمحاولة التنفس بسبب الارتفاع الشاهق جداً عن سطح البحر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بوليفيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=High+altitude+breathing+difficulty"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "الإكوادور",
+      "nationality": "🇪🇨",
+      "hint": "رسم خط وهمي على الأرض (خط الاستواء) والوقوف بقدم في نصف الكرة الأرضية وقدم في النصف الآخر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الإكوادور",
+      "youtube_link": "https://www.youtube.com/results?search_query=Equator+line+Ecuador"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "الأوروجواي",
+      "nationality": "🇺🇾",
+      "hint": "تمثيل حمل كأس (المتة) وشربها باستمرار، أو عض كتف المدافع الخصم (لويس سواريز)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الأوروغواي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Drinking+mate+tea"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "باراجواي",
+      "nationality": "🇵🇾",
+      "hint": "تمثيل حارس مرمى يترك مرماه، ويركض ليسدد ضربة حرة مباشرة ويسجلها (خوسيه تشيلافيرت)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/باراغواي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chilavert+free+kick+goal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "نيجيريا",
+      "nationality": "🇳🇬",
+      "hint": "الرقص الأفريقي (أفروبيتس) بحركات سريعة ومرنة، أو تمثيل طيران النسور الخضراء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيجيريا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Afrobeats+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غانا",
+      "nationality": "🇬🇭",
+      "hint": "حمل تابوت وهمي على الكتف والرقص به بانسجام مع زملائك (ميم حاملي التابوت الشهير)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غانا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dancing+pallbearers+coffin+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "السنغال",
+      "nationality": "🇸🇳",
+      "hint": "الركض بسرعة بكرة القدم (ساديو ماني)، وصيد السمك بالشباك الكبيرة في البحر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السنغال",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sadio+Mane+skills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إثيوبيا",
+      "nationality": "🇪🇹",
+      "hint": "تحميص البن وشرب القهوة الإثيوبية، أو العدو بماراثون مسافات طويلة وعدم التعب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إثيوبيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ethiopian+coffee+ceremony"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مدغشقر",
+      "nationality": "🇲🇬",
+      "hint": "تمثيل حيوان الليمور الذي يرقص (شخصية الملك جوليان في الكارتون I like to move it)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مدغشقر",
+      "youtube_link": "https://www.youtube.com/results?search_query=King+Julien+lemur+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تنزانيا",
+      "nationality": "🇹🇿",
+      "hint": "تسلق جبل كليمنجارو بصعوبة والوصول للقمة المكسوة بالثلج وسط أفريقيا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تنزانيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Climbing+Mount+Kilimanjaro"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أوغندا",
+      "nationality": "🇺🇬",
+      "hint": "تمثيل غوريلا الجبال الضخمة تضرب على صدرها، أو منابع نهر النيل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أوغندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mountain+Gorilla+chest+beat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "زيمبابوي",
+      "nationality": "🇿🇼",
+      "hint": "شراء رغيف خبز بورقة نقدية قيمتها تريليون دولار، أو الوقوف أمام شلالات فيكتوريا الضخمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/زيمبابوي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Zimbabwe+trillion+dollar+note"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "رواندا",
+      "nationality": "🇷🇼",
+      "hint": "التنظيف الإجباري للشوارع (يوم أوموجاندا) حيث يكنس الجميع الشارع، وانضباط شديد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رواندا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Umuganda+cleaning+day+Rwanda"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بنجلاديش",
+      "nationality": "🇧🇩",
+      "hint": "المشي في فيضانات وأمطار غزيرة جداً والمياه للركبة، وسط زحام مروري شديد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بنغلاديش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bangladesh+flood+walking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سريلانكا",
+      "nationality": "🇱🇰",
+      "hint": "قطف أوراق الشاي (شاي سيلان) من المزارع الجبلية ووضعها في سلة على الظهر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سريلانكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Plucking+tea+leaves+Sri+Lanka"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "نيبال",
+      "nationality": "🇳🇵",
+      "hint": "تسلق جبل إيفرست، لبس ملابس ثلجية ثقيلة، استخدام فأس الجليد، ووضع علم على القمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيبال",
+      "youtube_link": "https://www.youtube.com/results?search_query=Climbing+Mount+Everest"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "منغوليا",
+      "nationality": "🇲🇳",
+      "hint": "ركوب الخيل بسرعة، ثم إفلات اللجام وسحب القوس والرماية بالأسهم أثناء الركوب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/منغوليا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mongolian+horseback+archery"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كازاخستان",
+      "nationality": "🇰🇿",
+      "hint": "ترويض نسر عملاق على الذراع، وإطلاقه للصيد في سهول خضراء واسعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كازاخستان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kazakh+eagle+hunter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أوزبكستان",
+      "nationality": "🇺🇿",
+      "hint": "السفر بجمال في طريق الحرير القديم، وبيع أقمشة ملونة، أو ارتداء قبعة التوبي المربعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أوزبكستان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Silk+road+trading"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جورجيا",
+      "nationality": "🇬🇪",
+      "hint": "أكل فطيرة (الخاشابوري) على شكل قارب وبها بيضة وجبن وتغميسها، ورقص القوقاز الحماسي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جورجيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eating+Khachapuri"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أرمينيا",
+      "nationality": "🇦🇲",
+      "hint": "رياضة رفع الأثقال وتكسير الأرقام القياسية بقوة مفرطة، وجبال القوقاز",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أرمينيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Armenian+weightlifting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أذربيجان",
+      "nationality": "🇦🇿",
+      "hint": "أرض النار (تمثيل نيران تخرج من الأرض لا تنطفئ)، أو لعب المصارعة الحرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أذربيجان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Yanar+Dag+fire+mountain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "المجر",
+      "nationality": "🇭🇺",
+      "hint": "الإمساك بمكعب روبيك (Rubik's cube) ومحاولة حله ولف ألوانه بسرعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/المجر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Solving+Rubik's+cube"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "رومانيا",
+      "nationality": "🇷🇴",
+      "hint": "تمثيل شخصية دراكولا (مصاص الدماء)، لف العباءة وإظهار الأنياب، القلعة المخيفة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رومانيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dracula+vampire+acting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بلغاريا",
+      "nationality": "🇧🇬",
+      "hint": "قطف الورود لصناعة أغلى العطور في العالم، والموافقة عندهم بهز الرأس يميناً ويساراً (عكسنا)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بلغاريا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bulgarian+nodding+yes+no"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كرواتيا",
+      "nationality": "🇭🇷",
+      "hint": "رسم مربعات الشطرنج (قميص المنتخب)، أو تمرير الكرة بوجه القدم الخارجي (مودريتش)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كرواتيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Luka+Modric+trivela+pass"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "البوسنة والهرسك",
+      "nationality": "🇧🇦",
+      "hint": "الوقوف على حافة جسر مرتفع (الجسر القديم بموستار) والقفز في النهر البارد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/البوسنة_والهرسك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mostar+bridge+diving"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "المالديف",
+      "nationality": "🇲🇻",
+      "hint": "الاستلقاء والاسترخاء التام على شاطئ وهمي، ثم الغوص لرؤية أسماك وشعاب مرجانية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/المالديف",
+      "youtube_link": "https://www.youtube.com/results?search_query=Maldives+snorkeling+relaxing"
+    }
+  ]
+}
+
