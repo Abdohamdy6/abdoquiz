@@ -1,0 +1,907 @@
+
+{
+  "category": "التمثيل ⏳ (شخصيات تاريخية)",
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ألبرت أينشتاين",
+      "nationality": "🧠",
+      "hint": "اللعب في شعرك لجعله منكوشاً جداً، ثم إخراج لسانك للكاميرا (صورته الشهيرة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ألبرت_أينشتاين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Einstein+tongue+out"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تشارلي تشابلن",
+      "nationality": "🎩",
+      "hint": "المشية المضحكة (مشية البطريق)، الاعتماد على عصا رفيعة، وتمثيل شارب صغير بإصبعين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تشارلي_تشابلن",
+      "youtube_link": "https://www.youtube.com/results?search_query=Charlie+Chaplin+walk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أدولف هتلر",
+      "nationality": "🇩🇪",
+      "hint": "وضع إصبعين كشارب صغير، الوقوف بصرامة، رفع الذراع الأيمن للأمام، والصراخ بغضب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أدولف_هتلر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Adolf+Hitler+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كليوباترا",
+      "nationality": "👑",
+      "hint": "رسم كحل فرعوني طويل للعين، الجلوس كملكة، ثم تمثيل ثعبان (الكوبرا) يلدغ ذراعك لتموت",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كليوباترا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cleopatra+snake+bite"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مايكل جاكسون",
+      "nationality": "🕺",
+      "hint": "مشية القمر (الرجوع للخلف بانسيابية)، الوقوف على أطراف الأصابع، ومسكة القبعة الشهيرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مايكل_جاكسون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Michael+Jackson+moonwalk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إسحاق نيوتن",
+      "nationality": "🍎",
+      "hint": "الجلوس باسترخاء تحت شجرة والتفكير، ثم تمثيل سقوط تفاحة على رأسك واكتشاف الجاذبية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إسحاق_نيوتن",
+      "youtube_link": "https://www.youtube.com/results?search_query=Isaac+Newton+apple+tree"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "توماس إديسون",
+      "nationality": "💡",
+      "hint": "التفكير العميق والتجربة، ثم ظهور فكرة فجأة وتمثيل إضاءة مصباح كهربائي فوق رأسك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/توماس_إديسون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Thomas+Edison+light+bulb"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "محمد علي كلاي",
+      "nationality": "🥊",
+      "hint": "لكمات سريعة جداً في الهواء، والتحرك بخفة (طِر كالفراشة والْدغ كالنحلة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/محمد_علي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Muhammad+Ali+footwork"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بروس لي",
+      "nationality": "🥋",
+      "hint": "مسح الأنف بالإبهام سريعاً، وحركات كونغ فو سريعة وصيحات قتالية صامتة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بروس_لي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bruce+Lee+nose+touch"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ليوناردو دا فينشي",
+      "nationality": "🎨",
+      "hint": "الإمساك بفرشاة رسم، وتمثيل رسم لوحة الموناليزا ثم تقليد ابتسامتها الغامضة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ليوناردو_دا_فينشي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Leonardo+da+Vinci+Mona+Lisa"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مارلين مونرو",
+      "nationality": "👗",
+      "hint": "الوقوف فوق فتحة تهوية، والإمساك بفستانك الوهمي الذي يطير من الهواء للأسفل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مارلين_مونرو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Marilyn+Monroe+flying+dress"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "نابليون بونابرت",
+      "nationality": "🇫🇷",
+      "hint": "رجل قصير، يضع يده اليمنى داخل معطفه (عند الصدر) ويقف بغرور كإمبراطور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نابليون_بونابرت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Napoleon+hand+in+coat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إلفيس بريسلي",
+      "nationality": "🎸",
+      "hint": "تسريح الشعر للخلف وتثبيته، العزف على الجيتار وهز الحوض بقوة أثناء الغناء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إلفيس_بريسلي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Elvis+Presley+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "يوليوس قيصر",
+      "nationality": "🌿",
+      "hint": "وضع إكليل الغار (ورق شجر) على الرأس، والتفاجؤ بالطعن في الظهر والنظر لصديقك (حتى أنت يا بروتس!)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/يوليوس_قيصر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Julius+Caesar+assassination"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أبراهام لينكولن",
+      "nationality": "🎩",
+      "hint": "تمثيل لحية طويلة بدون شارب، ولبس قبعة أسطوانية طويلة جداً، والجلوس بوقار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أبراهام_لينكون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Abraham+Lincoln+top+hat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "نيلسون مانديلا",
+      "nationality": "🇿🇦",
+      "hint": "البقاء خلف القضبان لفترة طويلة (27 عام)، ثم الخروج بابتسامة هادئة ورفع قبضة التحرر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيلسون_مانديلا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nelson+Mandela+release"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الأخوان رايت",
+      "nationality": "✈️",
+      "hint": "شخصان (أو تمثيل أنك اثنان) يصنعان جناحين، ثم النوم على البطن والتحليق كطائرة بدائية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الأخوان_رايت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wright+brothers+first+flight"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بتهوفن",
+      "nationality": "🎼",
+      "hint": "العزف على البيانو بانفعال شديد وحركة قوية، ثم الإشارة لأذنك بأنك لا تسمع شيئاً (فقدان السمع)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لودفيج_فان_بيتهوفن",
+      "youtube_link": "https://www.youtube.com/results?search_query=Beethoven+deaf+playing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "نيل أرمسترونغ",
+      "nationality": "👨‍🚀",
+      "hint": "المشي البطيء جداً (انعدام الجاذبية) كانك على سطح القمر، وغرس علم في الأرض",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيل_أرمسترونغ",
+      "youtube_link": "https://www.youtube.com/results?search_query=Neil+Armstrong+moon+walk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ستيف جوبز",
+      "nationality": "📱",
+      "hint": "ارتداء ياقة سوداء عالية، نظارة، والوقوف على مسرح وإخراج أول هاتف ذكي من جيبك للجمهور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ستيف_جوبز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Steve+Jobs+iPhone+presentation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بابلو بيكاسو",
+      "nationality": "🖼️",
+      "hint": "رسم أشكال هندسية غريبة (مكعبات) في الهواء، وتحديد العيون والأنف في أماكن غير صحيحة بالوجه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بابلو_بيكاسو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Picasso+cubism+painting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كريستوفر كولومبوس",
+      "nationality": "🔭",
+      "hint": "الوقوف في مقدمة سفينة، النظر في تلسكوب قديم، ثم الفرح الشديد باكتشاف يابسة جديدة (أمريكا)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كريستوفر_كولومبوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Christopher+Columbus+discovering+America"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ويليام شكسبير",
+      "nationality": "📜",
+      "hint": "الإمساك بجمجمة والنظر إليها بحزن وتفكير (أكون أو لا أكون)، وكتابة مسرحية بالريشة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/وليام_شكسبير",
+      "youtube_link": "https://www.youtube.com/results?search_query=Shakespeare+Hamlet+skull"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "غاندي",
+      "nationality": "🇮🇳",
+      "hint": "المشي ببطء مع عصا، ارتداء إزار بسيط، وضع نظارة مستديرة، والجلوس للغزل والمقاطعة السلمية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مهاتما_غاندي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mahatma+Gandhi+salt+march"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الإسكندر الأكبر",
+      "nationality": "⚔️",
+      "hint": "قائد شاب يمتطي حصانه الشهير (بوسيفالوس)، ويرفع سيفه للإشارة للهجوم وغزو العالم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الإسكندر_الأكبر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alexander+the+Great+charge"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جنكيز خان",
+      "nationality": "🐎",
+      "hint": "ركوب الخيل بعنف، سحب القوس والرماية أثناء الركوب، قائد مغولي مرعب بنظرات قاسية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جنكيز_خان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Genghis+Khan+horseback+archery"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الأميرة ديانا",
+      "nationality": "👑",
+      "hint": "الخجل والابتسامة الرقيقة وإمالة الرأس، التلويح الملكي للناس، ثم محاولة إخفاء وجهها من الكاميرات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديانا_أميرة_ويلز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Princess+Diana+smile+wave"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الأم تريزا",
+      "nationality": "🕊️",
+      "hint": "ارتداء غطاء رأس، الانحناء برقة وحمل الأطفال المرضى ومواساتهم بحب وحنان",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/الأم_تريزا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mother+Teresa+helping+poor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ماري كوري",
+      "nationality": "🧪",
+      "hint": "حمل أنبوب اختبار والتعجب من إضاءته في الظلام (اكتشاف الإشعاع)، ثم السعال والتعب من المرض",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ماري_كوري",
+      "youtube_link": "https://www.youtube.com/results?search_query=Marie+Curie+radium+glow"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جاليليو جاليلي",
+      "nationality": "🔭",
+      "hint": "اختراع التلسكوب والنظر للسماء، ثم رسم دائرة (دوران الأرض حول الشمس) رغم معارضة الجميع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غاليليو_غاليلي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Galileo+telescope"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "موتسارت",
+      "nationality": "🎹",
+      "hint": "تمثيل طفل صغير يلبس شعراً مستعاراً أبيض كلاسيكي، ويعزف البيانو بسرعة وعبقرية جنونية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فولفغانغ_أماديوس_موتسارت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mozart+playing+piano"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فينسنت فان جوخ",
+      "nationality": "🌻",
+      "hint": "الرسم بشغف وجنون (لوحة عباد الشمس)، ثم قطع جزء من الأذن بشفرة ووضع ضمادة حول الرأس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فينسنت_فان_غوخ",
+      "youtube_link": "https://www.youtube.com/results?search_query=Van+Gogh+ear+bandaged"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "والت ديزني",
+      "nationality": "🐭",
+      "hint": "تمثيل رسم فأر صغير، ثم وضع أذنين دائريتين كبيرتين فوق رأسك (ميكي ماوس)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/والت_ديزني",
+      "youtube_link": "https://www.youtube.com/results?search_query=Walt+Disney+drawing+Mickey"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مارتن لوثر كينغ",
+      "nationality": "🎤",
+      "hint": "الوقوف على منبر، والتأشير بيدك وإلقاء خطبة حماسية مؤثرة للجموع (لدي حلم)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مارتن_لوثر_كينغ_الابن",
+      "youtube_link": "https://www.youtube.com/results?search_query=Martin+Luther+King+I+have+a+dream"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "نيكولا تسلا",
+      "nationality": "⚡",
+      "hint": "الوقوف بين آلات ضخمة، وتمثيل خروج شرارات البرق والكهرباء من يديك (التيار المتردد)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيكولا_تسلا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nikola+Tesla+coil+electricity"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فيدل كاسترو",
+      "nationality": "🇨🇺",
+      "hint": "تمثيل لحية كثيفة، قبعة عسكرية، وتدخين سيجار كوبي طويل جداً أثناء إلقاء خطبة لعدة ساعات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فيدل_كاسترو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fidel+Castro+cigar+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تشي جيفارا",
+      "nationality": "✊",
+      "hint": "لبس قبعة البيريه وعليها نجمة، النظر للأفق بثورية، ورفع قبضة اليد للأعلى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تشي_جيفارا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Che+Guevara+iconic+pose"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "وينستون تشرشل",
+      "nationality": "🇬🇧",
+      "hint": "رجل سمين، يرفع علامة النصر (V) بالسبابة والوسطى للجمهور، مع تدخين سيجار غليظ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ونستون_تشرشل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Winston+Churchill+V+sign"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سيغموند فرويد",
+      "nationality": "🛋️",
+      "hint": "طبيب يجلس على كرسي، يدخن سيجاراً، ويستمع لمريض مستلقٍ على شيزلونج ويحلل أحلامه وطفولته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سيغموند_فرويد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sigmund+Freud+couch"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كارل ماركس",
+      "nationality": "📖",
+      "hint": "تمثيل لحية بيضاء كثيفة جداً وطويلة، وكتابة كتاب (رأس المال) وتحريض العمال على الثورة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كارل_ماركس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Karl+Marx+beard"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أرسطو",
+      "nationality": "🏛️",
+      "hint": "فيلسوف إغريقي يمشي ذهاباً وإياباً (المدرسة المشائية) ويفكر بعمق ويناقش تلاميذه حوله",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أرسطو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Aristotle+peripatetic+walking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سقراط",
+      "nationality": "☠️",
+      "hint": "الجدال والتفلسف في الساحة، ثم الحكم عليه، وشرب كأس السم (الشوكران) والموت بهدوء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سقراط",
+      "youtube_link": "https://www.youtube.com/results?search_query=Death+of+Socrates+poison"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أفلاطون",
+      "nationality": "📚",
+      "hint": "الوقوف وتوجيه إصبع السبابة للسماء (عالم المُثل)، وتمثيل أشخاص محبوسين في كهف وينظرون للظلال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أفلاطون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Plato+pointing+up+School+of+Athens"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "صلاح الدين الأيوبي",
+      "nationality": "🦅",
+      "hint": "قائد عربي يركب الخيل، يرفع السيف ليفتح القدس، ويتعامل برحمة مع الأسرى (الملك ريتشارد)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/صلاح_الدين_الأيوبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=صلاح+الدين+الأيوبي+فتح+القدس"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "عمر المختار",
+      "nationality": "🇱🇾",
+      "hint": "شيخ بنظارة دائرية يركب الخيل ويقاوم بشراسة في الصحراء، ثم يُقيد ويُشنق ولا يستسلم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/عمر_المختار",
+      "youtube_link": "https://www.youtube.com/results?search_query=عمر+المختار+أسد+الصحراء"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مالكوم إكس",
+      "nationality": "👓",
+      "hint": "لبس نظارة، التحدث بغضب وقوة للمطالبة بالحقوق، والتأشير بالسبابة بقوة في الهواء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مالكوم_إكس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Malcolm+X+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "هنري فورد",
+      "nationality": "🚗",
+      "hint": "الوقوف أمام خط سير، وتجميع أجزاء سيارة تمر من أمامك بانتظام وبسرعة (خط الإنتاج)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هنري_فورد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Henry+Ford+assembly+line"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تشارلز داروين",
+      "nationality": "🐒",
+      "hint": "النظر لقرد، ثم التفكير في التطور وتغير مناقير الطيور ورسم شجرة التطور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تشارلز_داروين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Charles+Darwin+evolution"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جان دارك",
+      "nationality": "⚔️",
+      "hint": "فتاة ترفع السيف عالياً وتقود الجيش الفرنسي، ثم يتم ربطها وحرقها على العمود",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جان_دارك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Joan+of+Arc+burning"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الملكة فيكتوريا",
+      "nationality": "👑",
+      "hint": "ملكة بريطانية عبوسة جداً (لا تضحك أبداً)، تلبس ملابس حداد سوداء وتجلس على العرش بوقار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فيكتوريا_ملكة_المملكة_المتحدة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Queen+Victoria+we+are+not+amused"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فرديناند ماجلان",
+      "nationality": "⛵",
+      "hint": "قيادة سفينة، الإمساك بخريطة، ورسم دائرة كاملة في الهواء (الدوران حول الأرض كروياً)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرناندو_ماجلان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Magellan+circumnavigation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ابن بطوطة",
+      "nationality": "🐪",
+      "hint": "ركوب الجمل، السفر لمسافات طويلة جداً، وكتابة رحلاته وما شاهده في كتاب كبير",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ابن_بطوطة",
+      "youtube_link": "https://www.youtube.com/results?search_query=ابن+بطوطة+الرحالة"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ابن سينا",
+      "nationality": "🩺",
+      "hint": "طبيب مسلم قديم، يمسك معصم المريض لجس النبض، ويكتب دواء في كتاب (القانون في الطب)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ابن_سينا",
+      "youtube_link": "https://www.youtube.com/results?search_query=ابن+سينا+الطب"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الخوارزمي",
+      "nationality": "🔢",
+      "hint": "كتابة أرقام ومعادلات رياضية (س+ص) وتمثيل اختراع واكتشاف رقم (الصفر) على السبورة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/محمد_بن_موسى_الخوارزمي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Al+Khwarizmi+algebra"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أرخميدس",
+      "nationality": "🛁",
+      "hint": "الجلوس في حوض الاستحمام، خروج الماء من الجوانب، ثم الركض عارياً صارخاً (يوريكا - وجدتها)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أرخميدس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Archimedes+eureka+bathtub"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فيثاغورس",
+      "nationality": "📐",
+      "hint": "رسم مثلث قائم الزاوية في الهواء، والتأشير على الضلع الأطول (الوتر) وشرح معادلته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فيثاغورس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pythagoras+theorem"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كونفوشيوس",
+      "nationality": "👲",
+      "hint": "حكيم صيني، يمسح على لحية طويلة جداً، يلقي حكماً على تلاميذه، وينحني باحترام شديد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كونفوشيوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Confucius+wisdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سبارتاكوس",
+      "nationality": "🛡️",
+      "hint": "عبد مصارع روماني، يكسر السلاسل من يديه بقوة، ويقود ثورة ويرفع سيفه ودرعه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سبارتاكوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Spartacus+gladiator+revolt"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الملكة إليزابيث الأولى",
+      "nationality": "👑",
+      "hint": "ملكة تلبس طوق عنق ضخم ومكشكش أبيض يخنق رقبتها، ووجهها مطلي ببودرة بيضاء كلياً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إليزابيث_الأولى_ملكة_إنجلترا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Queen+Elizabeth+I+ruff"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فرجينيا وولف",
+      "nationality": "✍️",
+      "hint": "كاتبة حزينة جداً ومكتئبة، تملأ جيوب معطفها بالحجارة الثقيلة وتمشي في النهر لتغرق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرجينيا_وولف",
+      "youtube_link": "https://www.youtube.com/results?search_query=Virginia+Woolf+river"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أجاثا كريستي",
+      "nationality": "🔎",
+      "hint": "كتابة روايات بوليسية، استخدام عدسة مكبرة للبحث عن دليل، وتمثيل شخص يتجرع السم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أجاثا_كريستي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Agatha+Christie+detective"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ألفريد هتشكوك",
+      "nationality": "🔪",
+      "hint": "مخرج سمين جداً، يمثل مشهد الرعب الشهير من فيلم (Psycho) بالطعن بالسكين خلف ستارة الحمام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ألفريد_هتشكوك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alfred+Hitchcock+psycho+shower"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مارك توين",
+      "nationality": "⛴️",
+      "hint": "شارب أبيض كثيف، تدخين بايب (غليون)، وقيادة قارب بخاري في النهر وتدوين قصص",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مارك_توين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mark+Twain+riverboat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ستيفن هوكينغ",
+      "nationality": "🦽",
+      "hint": "الجلوس على كرسي متحرك مائل للجانب، عدم الحركة، الكتابة بتحريك العين، والتحدث بصوت آلي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ستيفن_هوكينغ",
+      "youtube_link": "https://www.youtube.com/results?search_query=Stephen+Hawking+speaking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "آلان تورنغ",
+      "nationality": "💻",
+      "hint": "توصيل أسلاك آلة عملاقة لفك شفرة ألمانية (الإنيجما)، ثم الانتحار بأكل تفاحة مسمومة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/آلان_تورنغ",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alan+Turing+Enigma+machine"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بوب مارلي",
+      "nationality": "🇯🇲",
+      "hint": "شعر الراستا الطويل (الدريدلوكس)، العزف على الجيتار، هز الرأس بانسجام وابتسامة عريضة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بوب_مارلي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bob+Marley+singing+live"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "حمورابي",
+      "nationality": "📜",
+      "hint": "ملك بابلي، النحت على مسلة حجرية وكتابة قوانين، والإشارة لعينه ثم لعين آخر (العين بالعين)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/حمورابي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Code+of+Hammurabi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "نفرتيتي",
+      "nationality": "🫅",
+      "hint": "تمثيل لبس قبعة فرعونية طويلة أسطوانية، رسم كحل ممدود، وإبراز طول العنق بجمال وشموخ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نفرتيتي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nefertiti+bust"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "حتشبسوت",
+      "nationality": "🧔",
+      "hint": "ملكة فرعونية تضع لحية مستعارة على ذقنها لتشبه الرجال وتحكم، وتأمر ببناء المعابد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/حتشبسوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hatshepsut+beard"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "توت عنخ آمون",
+      "nationality": "⚰️",
+      "hint": "ملك شاب يموت مبكراً، يتم وضع قناعه الذهبي الشهير، ثم تمثيل خروج لعنة الفراعنة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/توت_عنخ_آمون",
+      "youtube_link": "https://www.youtube.com/results?search_query=King+Tut+mask"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "حنبعل",
+      "nationality": "🐘",
+      "hint": "قائد عسكري قرطاجي، يعبر الجبال المرتفعة (الألب) في الثلج وهو يركب الفيلة الضخمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/حنبعل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hannibal+crossing+the+Alps"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ريتشارد قلب الأسد",
+      "nationality": "🦁",
+      "hint": "ملك صليبي يلبس درعاً عليه علامة أسد، يقاتل بشراسة بالسيف، ويفاوض صلاح الدين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ريتشارد_الأول_ملك_إنجلترا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Richard+the+Lionheart"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ماري أنطوانيت",
+      "nationality": "🍰",
+      "hint": "ملكة فرنسية بفستان ضخم، تشير للفقراء بأن (يأكلوا الكيك/البسكويت)، ثم تُقطع رأسها بالمقصلة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ماري_أنطوانيت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Marie+Antoinette+let+them+eat+cake"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لويس الرابع عشر",
+      "nationality": "☀️",
+      "hint": "الملك الشمس، لبس كعب عالي، وشعر مستعار ضخم ومجعد جداً، والمشي بدلال وغرور ملوك فرنسا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لويس_الرابع_عشر",
+      "youtube_link": "https://www.youtube.com/results?search_query=King+Louis+XIV+wig"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "راسبوتين",
+      "nationality": "👁️",
+      "hint": "راهب روسي بنظرات مخيفة، لحية طويلة، يُطعن، ويُسم، ويُغرق ولكنه يستمر في المقاومة ولا يرحل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غريغوري_راسبوتين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rasputin+death"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فلاديمير لينين",
+      "nationality": "🚩",
+      "hint": "قائد روسي أصلع بسكسوكة، يرفع قبعته بيده، ويخطب بحماس شديد مشيراً للأمام للثورة الحمراء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فلاديمير_لينين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lenin+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جوزيف ستالين",
+      "nationality": "🇷🇺",
+      "hint": "شارب كثيف جداً، تدخين الغليون بهدوء مرعب، والإشارة بقلم لإصدار أوامر نفي وإعدام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/يوسف_ستالين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Joseph+Stalin+pipe"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بينيتو موسوليني",
+      "nationality": "🇮🇹",
+      "hint": "قائد فاشي أصلع، يخطب من الشرفة، ويرفع ذقنه عالياً جداً بغرور وتكبر، ووضع يديه على خصره",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بينيتو_موسوليني",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mussolini+speech+balcony"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فلورانس نايتنجيل",
+      "nationality": "🕯️",
+      "hint": "ممرضة (سيدة المصباح) تمشي ليلاً بمصباح مضيء وتتفقد الجرحى في المستشفيات بلطف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فلورنس_نايتينجيل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Florence+Nightingale+lamp"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هيلين كيلر",
+      "nationality": "👩‍🦯",
+      "hint": "عمياء وصماء، تتحسس وجوه الناس بيديها لتعرفهم، وتتعلم كلمة (ماء) بلمسه من الصنبور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هيلين_كيلر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Helen+Keller+water+pump"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جورج أورويل",
+      "nationality": "👁️",
+      "hint": "التلفت بخوف (الأخ الأكبر يراقبك 1984)، وتمثيل خنزير يمشي على قدمين (مزرعة الحيوانات)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جورج_أورويل",
+      "youtube_link": "https://www.youtube.com/results?search_query=George+Orwell+1984+Big+Brother"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إدغار آلان بو",
+      "nationality": "🐦‍⬛",
+      "hint": "كاتب كئيب بشارب، يجلس ليكتب، وهناك غراب وهمي يقف على كتفه يكرر كلمة (Nevermore)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إدغار_آلان_بو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Edgar+Allan+Poe+The+Raven"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جون رونالد تولكين",
+      "nationality": "💍",
+      "hint": "كتابة قصة، ثم النظر لخاتم سحري (سيد الخواتم)، وضعه في الإصبع، وتمثيل الاختفاء فجأة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جون_رونالد_رويل_تولكين",
+      "youtube_link": "https://www.youtube.com/results?search_query=JRR+Tolkien+Lord+of+the+Rings"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ابن خلدون",
+      "nationality": "📖",
+      "hint": "مؤسس علم الاجتماع، يكتب (المقدمة) ويراقب صعود وسقوط الدول بأطوارها المختلفة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ابن_خلدون",
+      "youtube_link": "https://www.youtube.com/results?search_query=ابن+خلدون+المقدمة"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "عباس بن فرناس",
+      "nationality": "🪽",
+      "hint": "صناعة أجنحة من الريش وإلصاقها بالذراعين، القفز من مكان عالٍ، ومحاولة الطيران ثم السقوط وتأذي الظهر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/عباس_بن_فرناس",
+      "youtube_link": "https://www.youtube.com/results?search_query=عباس+بن+فرناس+الطيران"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "الرازي",
+      "nationality": "🏥",
+      "hint": "طبيب يعلق قطع لحم في أماكن مختلفة وينتظر ليرى أيها يفسد أبطأ لاختيار أنظف مكان لبناء مستشفى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أبو_بكر_الرازي",
+      "youtube_link": "https://www.youtube.com/results?search_query=الرازي+بناء+المستشفى"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "طارق بن زياد",
+      "nationality": "🚢",
+      "hint": "قائد يعبر البحر، ثم يشعل النار في السفن خلفه، ويخطب في جنوده (البحر من ورائكم والعدو أمامكم)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طارق_بن_زياد",
+      "youtube_link": "https://www.youtube.com/results?search_query=طارق+بن+زياد+حرق+السفن"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هارون الرشيد",
+      "nationality": "🕌",
+      "hint": "خليفة عباسي، يلبس ملابس القتال ليغزو عاماً، ثم يلبس ملابس الإحرام ليحج عاماً، ويقرأ الكتب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هارون_الرشيد",
+      "youtube_link": "https://www.youtube.com/results?search_query=هارون+الرشيد+يغزو+عام+ويحج+عام"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سليمان القانوني",
+      "nationality": "👳",
+      "hint": "سلطان عثماني بعمامة بصليّة ضخمة، يكتب القوانين والتشريعات ويقود إمبراطورية واسعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سليمان_القانوني",
+      "youtube_link": "https://www.youtube.com/results?search_query=Suleiman+the+Magnificent"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "محمد الفاتح",
+      "nationality": "🏰",
+      "hint": "أمر الجنود بجر السفن الخشبية على الجذوع المدهونة بالزيت فوق الجبل لدخول البحر وفتح القسطنطينية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/محمد_الفاتح",
+      "youtube_link": "https://www.youtube.com/results?search_query=محمد+الفاتح+نقل+السفن"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تشين شي هوانغ",
+      "nationality": "🧱",
+      "hint": "الإمبراطور الصيني الأول، يأمر برص الطوب لبناء سور الصين العظيم، ونحت جيش التراكوتا الطيني",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تشين_شي_هوانغ",
+      "youtube_link": "https://www.youtube.com/results?search_query=Qin+Shi+Huang+Great+Wall"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مانسا موسا",
+      "nationality": "💰",
+      "hint": "ملك أفريقي غني جداً، يوزع قطع الذهب بكثرة يميناً ويساراً أثناء سيره للحج حتى أسقط قيمته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مانسا_موسى",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mansa+Musa+giving+gold"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فريدا كاهلو",
+      "nationality": "🌺",
+      "hint": "رسامة مكسيكية، ترسم حواجبها متصلة (حاجب واحد)، وترسم لوحاتها وهي نائمة في السرير بسبب حادث",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فريدا_كاهلو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Frida+Kahlo+unibrow+painting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بابلو إسكوبار",
+      "nationality": "💵",
+      "hint": "زعيم عصابة، بشارب كثيف، يقوم بربط رزم النقود بأستيك مطاطي، ويتحدث بهاتف فضائي ضخم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بابلو_إسكوبار",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pablo+Escobar+money"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "برام ستوكر",
+      "nationality": "🧛",
+      "hint": "كاتب يؤلف رواية دراكولا، ثم يمثل إظهار الأنياب الطويلة والاقتراب للعض على الرقبة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/برام_ستوكر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bram+Stoker+Dracula+fangs"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جاك السفاح",
+      "nationality": "🔪",
+      "hint": "لبس معطف طويل وقبعة سوداء، التخفي والمشي في ضباب لندن الكثيف، وإخراج سكين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جاك_السفاح",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jack+the+Ripper+London+fog"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جيمس كوك",
+      "nationality": "🗺️",
+      "hint": "قبطان ومستكشف إنجليزي، يقود سفينة، ينظر في المنظار والخريطة ويكتشف قارة أستراليا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جيمس_كوك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Captain+James+Cook+voyage"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إيفان الرهيب",
+      "nationality": "🇷🇺",
+      "hint": "قيصر روسي غاضب، يضرب ابنه بعصا معدنية حتى الموت في نوبة غضب، ثم يبكي ويندم بشدة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إيفان_الرابع",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ivan+the+Terrible+killing+his+son"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لويس باستير",
+      "nationality": "🥛",
+      "hint": "عالم كيمياء، يقوم بتسخين الحليب ثم تبريده سريعاً لقتل البكتيريا (عملية البسترة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لويس_باستير",
+      "youtube_link": "https://www.youtube.com/results?search_query=Louis+Pasteur+pasteurization"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هاري هوديني",
+      "nationality": "⛓️",
+      "hint": "ساحر شهير، يربط نفسه بالسلاسل والأقفال، ويدخل في صندوق ماء، ثم يكتم نفسه ويفكها ويهرب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هاري_هوديني",
+      "youtube_link": "https://www.youtube.com/results?search_query=Harry+Houdini+water+torture+cell"
+    }
+  ]
+}
+
