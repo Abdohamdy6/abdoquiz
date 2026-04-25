@@ -2363,6 +2363,132 @@ def get_match_detail(match_id):
         return jsonify({"error": "Invalid ID"}), 400
 
 
+# ==========================================
+# Route: Player Leaderboard
+# ==========================================
+@app.route("/api/leaderboard/players")
+def leaderboard_players():
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    matches = list(match_history_col.find(
+        {"user_id": user["_id"]},
+        {"players": 1, "winner": 1, "mvp_name": 1, "played_at": 1,
+         "team1_score": 1, "team2_score": 1}
+    ).sort("played_at", -1).limit(200))
+
+    player_stats = {}
+
+    for match in matches:
+        winner_key = match.get("winner", "")  # 'team1', 'team2', 'draw'
+        mvp_name   = match.get("mvp_name", "")
+        for p in match.get("players", []):
+            name = p.get("name", "").strip()
+            if not name:
+                continue
+            if name not in player_stats:
+                player_stats[name] = {
+                    "name":          name,
+                    "total_points":  0,
+                    "total_answers": 0,
+                    "total_matches": 0,
+                    "wins":          0,
+                    "mvp_count":     0,
+                    "best_game":     0,
+                }
+            s = player_stats[name]
+            s["total_matches"] += 1
+            s["total_points"]  += p.get("points", 0)
+            s["total_answers"] += p.get("answers", 0)
+            if p.get("points", 0) > s["best_game"]:
+                s["best_game"] = p["points"]
+            # فوز: تحقق إذا الفريق اللي فيه اللاعب هو الفائز
+            p_team = p.get("team", 0)
+            if (winner_key == "team1" and p_team == 1) or (winner_key == "team2" and p_team == 2):
+                s["wins"] += 1
+            if name == mvp_name:
+                s["mvp_count"] += 1
+
+    result = list(player_stats.values())
+    # ترتيب حسب إجمالي النقاط
+    result.sort(key=lambda x: (x["total_points"], x["total_answers"]), reverse=True)
+    for i, r in enumerate(result):
+        r["rank"] = i + 1
+        r["win_rate"] = round(r["wins"] / r["total_matches"] * 100) if r["total_matches"] else 0
+        r["avg_points"] = round(r["total_points"] / r["total_matches"]) if r["total_matches"] else 0
+    return jsonify(result)
+
+
+# ==========================================
+# Route: Team Leaderboard
+# ==========================================
+@app.route("/api/leaderboard/teams")
+def leaderboard_teams():
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    matches = list(match_history_col.find(
+        {"user_id": user["_id"]},
+        {"team1_name": 1, "team2_name": 1,
+         "team1_score": 1, "team2_score": 1,
+         "winner": 1, "played_at": 1}
+    ).sort("played_at", -1).limit(200))
+
+    team_stats = {}
+
+    def _upsert_team(name):
+        if name not in team_stats:
+            team_stats[name] = {
+                "name":          name,
+                "total_matches": 0,
+                "wins":          0,
+                "draws":         0,
+                "losses":        0,
+                "total_points":  0,
+                "highest_score": 0,
+                "total_conceded": 0,
+            }
+        return team_stats[name]
+
+    for match in matches:
+        t1 = match.get("team1_name", "الفريق الأول")
+        t2 = match.get("team2_name", "الفريق الثاني")
+        s1 = match.get("team1_score", 0)
+        s2 = match.get("team2_score", 0)
+        winner = match.get("winner", "draw")
+
+        st1 = _upsert_team(t1)
+        st2 = _upsert_team(t2)
+
+        st1["total_matches"] += 1
+        st2["total_matches"] += 1
+        st1["total_points"]  += s1
+        st2["total_points"]  += s2
+        st1["total_conceded"] += s2
+        st2["total_conceded"] += s1
+        if s1 > st1["highest_score"]: st1["highest_score"] = s1
+        if s2 > st2["highest_score"]: st2["highest_score"] = s2
+
+        if winner == "team1":
+            st1["wins"]   += 1
+            st2["losses"] += 1
+        elif winner == "team2":
+            st2["wins"]   += 1
+            st1["losses"] += 1
+        else:
+            st1["draws"] += 1
+            st2["draws"] += 1
+
+    result = list(team_stats.values())
+    result.sort(key=lambda x: (x["wins"], x["total_points"]), reverse=True)
+    for i, r in enumerate(result):
+        r["rank"] = i + 1
+        r["win_rate"]  = round(r["wins"] / r["total_matches"] * 100) if r["total_matches"] else 0
+        r["avg_score"] = round(r["total_points"] / r["total_matches"]) if r["total_matches"] else 0
+        r["avg_conceded"] = round(r["total_conceded"] / r["total_matches"]) if r["total_matches"] else 0
+    return jsonify(result)
 
 
 # ==========================================
