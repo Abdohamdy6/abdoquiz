@@ -2364,6 +2364,136 @@ def get_match_detail(match_id):
 
 
 # ==========================================
+# Player Aliases Collection
+# ==========================================
+player_aliases_col = db["player_aliases"]
+
+
+def _build_alias_map(user_id):
+    """
+    يرجع dict: raw_name → canonical_name
+    بناءً على groups المخزنة للمستخدم.
+    كل عضو في group يتحول لـ canonical.
+    """
+    doc = player_aliases_col.find_one({"user_id": user_id})
+    if not doc:
+        return {}
+    alias_map = {}
+    for grp in doc.get("groups", []):
+        canonical = grp.get("canonical", "").strip()
+        if not canonical:
+            continue
+        for member in grp.get("members", []):
+            m = member.strip()
+            if m and m != canonical:
+                alias_map[m] = canonical
+    return alias_map
+
+
+# ── GET aliases ────────────────────────────────────────────
+@app.route("/api/player-aliases")
+def get_player_aliases():
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    doc = player_aliases_col.find_one({"user_id": user["_id"]})
+    groups = doc.get("groups", []) if doc else []
+    return jsonify(groups)
+
+
+# ── Save / update a group ──────────────────────────────────
+@app.route("/api/player-aliases", methods=["POST"])
+def save_player_alias_group():
+    """
+    body: { canonical: "...", members: ["...", "..."], group_id: "..." (optional) }
+    لو group_id موجود → update، لو مش موجود → insert جديد
+    """
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    data = request.json or {}
+    canonical = data.get("canonical", "").strip()
+    members   = [m.strip() for m in data.get("members", []) if m.strip()]
+    group_id  = data.get("group_id", "").strip()
+
+    if not canonical:
+        return jsonify({"error": "الاسم الأساسي مطلوب"}), 400
+    if not members:
+        return jsonify({"error": "يجب إضافة اسم واحد على الأقل"}), 400
+
+    # تأكد إن الـ canonical موجود في الـ members
+    if canonical not in members:
+        members.insert(0, canonical)
+
+    doc = player_aliases_col.find_one({"user_id": user["_id"]})
+    groups = doc.get("groups", []) if doc else []
+
+    if group_id:
+        # update existing
+        found = False
+        for grp in groups:
+            if grp.get("id") == group_id:
+                grp["canonical"] = canonical
+                grp["members"]   = members
+                found = True
+                break
+        if not found:
+            return jsonify({"error": "المجموعة غير موجودة"}), 404
+    else:
+        # new group
+        new_grp = {
+            "id":        str(uuid.uuid4())[:8],
+            "canonical": canonical,
+            "members":   members,
+        }
+        groups.append(new_grp)
+
+    player_aliases_col.update_one(
+        {"user_id": user["_id"]},
+        {"$set": {"groups": groups}},
+        upsert=True
+    )
+    return jsonify({"success": True, "groups": groups})
+
+
+# ── Delete a group ─────────────────────────────────────────
+@app.route("/api/player-aliases/<group_id>", methods=["DELETE"])
+def delete_player_alias_group(group_id):
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    doc = player_aliases_col.find_one({"user_id": user["_id"]})
+    if not doc:
+        return jsonify({"error": "لا توجد بيانات"}), 404
+    groups = [g for g in doc.get("groups", []) if g.get("id") != group_id]
+    player_aliases_col.update_one(
+        {"user_id": user["_id"]},
+        {"$set": {"groups": groups}}
+    )
+    return jsonify({"success": True, "groups": groups})
+
+
+# ── All known raw player names (for the UI picker) ─────────
+@app.route("/api/leaderboard/known-players")
+def known_players():
+    """يرجع كل الأسماء الـ raw اللي اتسجلت في الماتشات"""
+    user = get_user_by_token()
+    if not user:
+        return jsonify({"error": "Unauthorized"}), 401
+    matches = list(match_history_col.find(
+        {"user_id": user["_id"]},
+        {"players": 1}
+    ).limit(200))
+    names_set = set()
+    for m in matches:
+        for p in m.get("players", []):
+            n = p.get("name", "").strip()
+            if n:
+                names_set.add(n)
+    return jsonify(sorted(names_set))
+
+
+# ==========================================
 # Route: Player Leaderboard
 # ==========================================
 @app.route("/api/leaderboard/players")
@@ -2371,6 +2501,9 @@ def leaderboard_players():
     user = get_user_by_token()
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
+
+    # بناء خريطة الأسماء المدموجة
+    alias_map = _build_alias_map(user["_id"])
 
     matches = list(match_history_col.find(
         {"user_id": user["_id"]},
@@ -2381,15 +2514,22 @@ def leaderboard_players():
     player_stats = {}
 
     for match in matches:
-        winner_key = match.get("winner", "")  # 'team1', 'team2', 'draw'
-        mvp_name   = match.get("mvp_name", "")
+        winner_key = match.get("winner", "")
+        mvp_raw    = match.get("mvp_name", "").strip()
+        # حوّل اسم الـ MVP للـ canonical لو موجود في الـ alias map
+        mvp_name   = alias_map.get(mvp_raw, mvp_raw)
+
         for p in match.get("players", []):
-            name = p.get("name", "").strip()
-            if not name:
+            raw_name = p.get("name", "").strip()
+            if not raw_name:
                 continue
+            # استبدل الاسم بالـ canonical لو موجود
+            name = alias_map.get(raw_name, raw_name)
+
             if name not in player_stats:
                 player_stats[name] = {
                     "name":          name,
+                    "aliases":       [],      # الأسماء المدموجة تحت نفس اللاعب
                     "total_points":  0,
                     "total_answers": 0,
                     "total_matches": 0,
@@ -2398,24 +2538,27 @@ def leaderboard_players():
                     "best_game":     0,
                 }
             s = player_stats[name]
+
+            # سجّل الأسماء الفرعية للعرض
+            if raw_name != name and raw_name not in s["aliases"]:
+                s["aliases"].append(raw_name)
+
             s["total_matches"] += 1
             s["total_points"]  += p.get("points", 0)
             s["total_answers"] += p.get("answers", 0)
             if p.get("points", 0) > s["best_game"]:
                 s["best_game"] = p["points"]
-            # فوز: تحقق إذا الفريق اللي فيه اللاعب هو الفائز
             p_team = p.get("team", 0)
             if (winner_key == "team1" and p_team == 1) or (winner_key == "team2" and p_team == 2):
                 s["wins"] += 1
-            if name == mvp_name:
+            if raw_name == mvp_raw or name == mvp_name:
                 s["mvp_count"] += 1
 
     result = list(player_stats.values())
-    # ترتيب حسب إجمالي النقاط
     result.sort(key=lambda x: (x["total_points"], x["total_answers"]), reverse=True)
     for i, r in enumerate(result):
         r["rank"] = i + 1
-        r["win_rate"] = round(r["wins"] / r["total_matches"] * 100) if r["total_matches"] else 0
+        r["win_rate"]   = round(r["wins"] / r["total_matches"] * 100) if r["total_matches"] else 0
         r["avg_points"] = round(r["total_points"] / r["total_matches"]) if r["total_matches"] else 0
     return jsonify(result)
 
