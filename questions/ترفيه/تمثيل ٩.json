@@ -1,0 +1,907 @@
+
+{
+  "category": "التمثيل ⚽ (أساطير ونجوم)",
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رونالدينيو",
+      "nationality": "🇧🇷",
+      "hint": "الرقص بالكرة والابتسامة الساحرة دائماً، وعلامة اليد (شاكا)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رونالدينيو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ronaldinho+shaka+celebration+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رونالدو الظاهرة (R9)",
+      "nationality": "🇧🇷",
+      "hint": "قصة شعر 2002 الغريبة جداً (المثلث الأمامي)، واحتفال هز الإصبع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رونالدو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ronaldo+R9+finger+wag+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "زين الدين زيدان",
+      "nationality": "🇫🇷",
+      "hint": "نطحة ماتيراتزي الشهيرة في نهائي كأس العالم 2006",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/زين_الدين_زيدان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Zidane+headbutt+Materazzi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "دييغو مارادونا",
+      "nationality": "🇦🇷",
+      "hint": "هدف (يد الرب) ضد إنجلترا، أو الرقص أثناء الإحماء بالكرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/دييغو_مارادونا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Maradona+hand+of+god+warm+up"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بيليه",
+      "nationality": "🇧🇷",
+      "hint": "احتفال القفز ولكم الهواء بيده بسعادة غامرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيليه",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pele+punching+air+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تيري هنري",
+      "nationality": "🇫🇷",
+      "hint": "الانزلاق على الركبتين بجوار راية الكورنر والتوقف بثبات تام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تييري_هنري",
+      "youtube_link": "https://www.youtube.com/results?search_query=Thierry+Henry+knee+slide+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كاكا",
+      "nationality": "🇧🇷",
+      "hint": "رفع السبابتين والنظر للسماء شكرًا لله بعد كل هدف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ريكاردو_كاكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kaka+pointing+to+sky+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فرانشيسكو توتي",
+      "nationality": "🇮🇹",
+      "hint": "وضع إصبع الإبهام في الفم (كالأطفال) عند الاحتفال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرانشيسكو_توتي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Totti+thumb+sucking+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "روبرتو كارلوس",
+      "nationality": "🇧🇷",
+      "hint": "الخطوات الصغيرة السريعة للخلف قبل تسديد الفاول المدمر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روبرتو_كارلوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Roberto+Carlos+free+kick+run+up"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ستيفن جيرارد",
+      "nationality": "🇬🇧",
+      "hint": "تقبيل الكاميرا بقوة بعد التسجيل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ستيفن_جيرارد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Steven+Gerrard+kissing+camera"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ديدييه دروغبا",
+      "nationality": "🇨🇮",
+      "hint": "الانزلاق على الركبتين وتحريك الذراعين كأنه يجدف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديدييه_دروغبا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Didier+Drogba+knee+slide+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "صامويل إيتو",
+      "nationality": "🇨🇲",
+      "hint": "وضع يده على ظهره والمشي كالعجوز (ردًا على جوزيه مورينيو)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/صامويل_إيتو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Samuel+Etoo+old+man+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إيكر كاسياس",
+      "nationality": "🇪🇸",
+      "hint": "رفع كأس العالم، وتقبيل المذيعة (زوجته سارا) على الهواء مباشرة فرحاً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إيكر_كاسياس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Iker+Casillas+kiss+Sara+Carbonero"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كارليس بويول",
+      "nationality": "🇪🇸",
+      "hint": "شعر كيرلي طويل، اللعب بقتالية، وخلع شارة القيادة وتقبيلها",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كارليس_بويول",
+      "youtube_link": "https://www.youtube.com/results?search_query=Puyol+kissing+captain+armband"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ديفيد بيكهام",
+      "nationality": "🇬🇧",
+      "hint": "الوقفة الشهيرة والمائلة بشكل كبير قبل تسديد الفاولات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديفيد_بيكهام",
+      "youtube_link": "https://www.youtube.com/results?search_query=David+Beckham+free+kick+pose"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بوكايو ساكا",
+      "nationality": "🇬🇧",
+      "hint": "وضع اليدين على الأذنين، والابتسام، والعرج قليلاً بعد الالتحامات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بوكايو_ساكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bukayo+Saka+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فيل فودين",
+      "nationality": "🇬🇧",
+      "hint": "احتفال القناص (الرماية بالسهم)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فيل_فودين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Phil+Foden+sniper+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رودري",
+      "nationality": "🇪🇸",
+      "hint": "إدخال القميص في الشورت بدقة، وتسديدة صاروخية في نهائي دوري الأبطال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رودري",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rodri+goal+champions+league+final"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لامين يامال",
+      "nationality": "🇪🇸",
+      "hint": "عمل رقم 304 بأصابع اليدين، لاعب صغير السن يضع تقويم أسنان",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لامين_يامال",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lamine+Yamal+304+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فرناندو توريس",
+      "nationality": "🇪🇸",
+      "hint": "(النينو) الشعر الأشقر والانزلاق على الركبتين بعد تخطي الحارس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرناندو_توريس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fernando+Torres+knee+slide+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ديفيد فيا",
+      "nationality": "🇪🇸",
+      "hint": "احتفال (مصارع الثيران) بحركة تمرير القماش الوهمي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/دافيد_فيا",
+      "youtube_link": "https://www.youtube.com/results?search_query=David+Villa+bullfighter+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ويسلي سنايدر",
+      "nationality": "🇳🇱",
+      "hint": "لمس الرأس الأصلع والتسديد الصاروخي بكلتا القدمين بنفس الكفاءة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ويسلي_سنايدر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wesley+Sneijder+goals+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "روبن فان بيرسي",
+      "nationality": "🇳🇱",
+      "hint": "هدف الرأسية الطائر (الهولندي الطائر) ضد إسبانيا في كأس العالم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روبين_فان_بيرسي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Van+Persie+flying+header+vs+Spain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كارلوس تيفيز",
+      "nationality": "🇦🇷",
+      "hint": "احتفال خلع القميص والتلويح به بقوة فوق رأسه (الأباتشي)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كارلوس_تيفيز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Carlos+Tevez+shirt+swing+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "باستيان شفاينشتايغر",
+      "nationality": "🇩🇪",
+      "hint": "اللعب بوجه مجروح ينزف في نهائي كأس العالم وقتاله كالمحارب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/باستيان_شفاينشتايغر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Schweinsteiger+bloody+face+world+cup+final"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ميروسلاف كلوزه",
+      "nationality": "🇩🇪",
+      "hint": "الشقلبة الأمامية في الهواء بعد كل هدف يسجله (الهداف التاريخي للمونديال)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ميروسلاف_كلوزه",
+      "youtube_link": "https://www.youtube.com/results?search_query=Miroslav+Klose+front+flip+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أندريا بيرلو",
+      "nationality": "🇮🇹",
+      "hint": "دقن خفيفة وشعر طويل، وتسديد ركلة جزاء (بانينكا) بهدوء تام وأناقة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أندريا_بيرلو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Andrea+Pirlo+panenka+penalty"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بيتر كراوتش",
+      "nationality": "🇬🇧",
+      "hint": "رقصة الروبوت الشهيرة والقامة الطويلة والنحيفة جداً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيتر_كراوتش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Peter+Crouch+robot+dance+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بول سكولز",
+      "nationality": "🇬🇧",
+      "hint": "تسديدة (فولي) صاروخية من خارج المنطقة دون أي احتفال صاخب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بول_سكولز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Paul+Scholes+volley+goals"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فرانك لامبارد",
+      "nationality": "🇬🇧",
+      "hint": "الوصول متأخراً لمنطقة الجزاء، التسجيل ثم الإشارة للسماء بالسبابتين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرانك_لامبارد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Frank+Lampard+pointing+to+sky"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "غابرييل باتيستوتا",
+      "nationality": "🇦🇷",
+      "hint": "احتفال إطلاق النار بالرشاش الآلي (باتي جول)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غابرييل_باتيستوتا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Batistuta+machine+gun+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رود خوليت",
+      "nationality": "🇳🇱",
+      "hint": "شعر الراستا الكثيف، والقامة الطويلة، ولعب كرة القدم الشاملة (هولندا وميلان)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رود_خوليت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ruud+Gullit+dreadlocks+goals"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إريك كانتونا",
+      "nationality": "🇫🇷",
+      "hint": "رفع ياقة القميص والوقوف بشموخ وغرور شديد والنظر للجمهور بعد التسجيل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إريك_كانتونا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eric+Cantona+collar+up+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "رينيه هيغيتا",
+      "nationality": "🇨🇴",
+      "hint": "حارس مرمى، التصدي للكرة بصدة (العقرب) الشهيرة في ويمبلي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رينيه_هيغيتا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rene+Higuita+scorpion+kick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كارلوس فالديراما",
+      "nationality": "🇨🇴",
+      "hint": "شعر أشقر ضخم ومميز جداً (أفرو)، وصانع ألعاب كولومبي هادئ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كارلوس_فالديراما",
+      "youtube_link": "https://www.youtube.com/results?search_query=Carlos+Valderrama+blonde+afro"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "خوسيه لويس تشيلافيرت",
+      "nationality": "🇵🇾",
+      "hint": "حارس مرمى باراغواياني يتقدم دائماً لتسديد الركلات الحرة وضربات الجزاء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/خوسيه_لويس_تشيلافيرت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chilavert+free+kick+goals"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "روجيه ميلا",
+      "nationality": "🇨🇲",
+      "hint": "الرقص الإفريقي الشهير (الماكوسا) عند راية الركنية في كأس العالم 90",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روجيه_ميلا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Roger+Milla+dance+corner+flag"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بيبيتو",
+      "nationality": "🇧🇷",
+      "hint": "احتفال (أرجحة الطفل) الشهير مع زملائه في كأس العالم 94",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيبيتو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bebeto+baby+rocking+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إدغار ديفيدز",
+      "nationality": "🇳🇱",
+      "hint": "ارتداء نظارات برتقالية/سوداء طبية أثناء اللعب، وشعر راستا مقاتل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إدغار_ديفيدز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Edgar+Davids+goggles+skills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كلارنس سيدورف",
+      "nationality": "🇳🇱",
+      "hint": "عضلات فخذ ضخمة جداً والإشارة إليها عند التسديد بقوة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كلارنس_سيدورف",
+      "youtube_link": "https://www.youtube.com/results?search_query=Clarence+Seedorf+massive+thighs"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماركو فان باستن",
+      "nationality": "🇳🇱",
+      "hint": "تسديدة (فولي) خرافية من زاوية شبه مستحيلة (نهائي يورو 88)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ماركو_فان_باستن",
+      "youtube_link": "https://www.youtube.com/results?search_query=Van+Basten+goal+1988"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دينيس بيركامب",
+      "nationality": "🇳🇱",
+      "hint": "الخوف من الطيران (لا يركب طائرات أبداً)، وترويض الكرة بسحر وأناقة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/دينيس_بيركامب",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dennis+Bergkamp+fear+of+flying+control"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أوليفر كان",
+      "nationality": "🇩🇪",
+      "hint": "حارس غاضب يصرخ ويهز زملاءه المدافعين بقوة وعنف (وجه الغوريلا/الأسد)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أوليفر_كان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Oliver+Kahn+angry+shouting+teammates"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فابيو كانافارو",
+      "nationality": "🇮🇹",
+      "hint": "قلب دفاع إيطالي قصير القامة لكنه يطير في الهواء، ويرفع كأس العالم 2006",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فابيو_كانافارو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fabio+Cannavaro+lifting+world+cup"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أليساندرو ديل بييرو",
+      "nationality": "🇮🇹",
+      "hint": "إخراج اللسان بسعادة بعد تسجيل الأهداف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أليساندرو_ديل_بييرو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Del+Piero+tongue+out+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "روبرتو باجيو",
+      "nationality": "🇮🇹",
+      "hint": "قصة (ذيل الحصان الإلهي)، والنظر للأرض بحسرة بعد تضييع ركلة جزاء نهائي 94",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روبرتو_باجيو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Roberto+Baggio+missed+penalty+1994"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "باولو مالديني",
+      "nationality": "🇮🇹",
+      "hint": "انزلاق أنيق جداً (تاكلينج) لا يخطئ الكرة أبداً، واللعب برقم 3 طوال حياته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/باولو_مالديني",
+      "youtube_link": "https://www.youtube.com/results?search_query=Paolo+Maldini+elegant+tackles"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جينارو غاتوزو",
+      "nationality": "🇮🇹",
+      "hint": "اللعب بعنف شديد، الركض كالمجنون، والصراخ المستمر في الخصم (الكلب الشرس)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جينارو_غاتوزو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gattuso+angry+fights+tackles"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "خافيير زانيتي",
+      "nationality": "🇦🇷",
+      "hint": "الركض بدون توقف (الجرار)، وقصة شعر لا تتحرك أبدًا رغم المجهود",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/خافيير_زانيتي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Javier+Zanetti+tractor+runs+hair"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "خوان رومان ريكيلمي",
+      "nationality": "🇦🇷",
+      "hint": "احتفال وضع اليدين خلف الأذنين للاستماع للجمهور (توبو جيجيو)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/خوان_رومان_ريكيلمي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Riquelme+topo+gigio+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دييغو فورلان",
+      "nationality": "🇺🇾",
+      "hint": "خلع القميص بصعوبة، وتسديدات بكرة (الجابولاني) التي ترقص في الهواء (مونديال 2010)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/دييغو_فورلان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Diego+Forlan+jabulani+goals+2010"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "لويس فيغو",
+      "nationality": "🇵🇹",
+      "hint": "الذهاب لتنفيذ ركنية ليتفاجأ برميهم (رأس خنزير) عليه (كلاسيكو الخيانة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لويس_فيغو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Luis+Figo+pig+head+corner"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "روي كوستا",
+      "nationality": "🇵🇹",
+      "hint": "المايسترو، جوارب منخفضة بدون واقي وتمريرات حريرية تخترق الدفاع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روي_كوستا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rui+Costa+elegant+passes+assists"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ديكو",
+      "nationality": "🇵🇹",
+      "hint": "مايسترو قصير يبطئ اللعب تماماً ثم يمرر تمريرة قاتلة، ولعب لبرشلونة وتشيلسي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Deco+magic+skills+passes"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "نيمانيا فيديتش",
+      "nationality": "🇷🇸",
+      "hint": "القفز ووضع رأسه في أماكن خطيرة لا يضع فيها المهاجمون أقدامهم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/نيمانيا_فيديتش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nemanja+Vidic+brave+tackles+head"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ريو فرديناند",
+      "nationality": "🇬🇧",
+      "hint": "قلب دفاع أنيق جداً في التمرير، ورفع الشورت قليلاً أثناء اللعب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ريو_فرديناند",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rio+Ferdinand+elegant+defending"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "باتريس إيفرا",
+      "nationality": "🇫🇷",
+      "hint": "تقبيل دجاجة نية، والضحك بجنون، وقول جملته الشهيرة (I love this game)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/باتريس_إيفرا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Patrice+Evra+I+love+this+game+chicken"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "روي كين",
+      "nationality": "🇮🇪",
+      "hint": "نظرة مرعبة، تدخلات كاسرة للعظام، والصراخ في النفق قبل المباراة (مع فييرا)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روي_كين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Roy+Keane+tunnel+fight+Patrick+Vieira"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "باتريك فييرا",
+      "nationality": "🇫🇷",
+      "hint": "قائد أرسنال الطويل يضع (فيكس) على صدره للتنفس، ويتعارك مع روي كين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/باتريك_فييرا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Patrick+Vieira+vicks+vaporub"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كلود ماكيليلي",
+      "nationality": "🇫🇷",
+      "hint": "قصير، يقطع الكرات بابتسامة وبناء دور ومركز تكتيكي كامل باسمه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كلود_ماكيليلي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Claude+Makelele+role+tackles"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مايكل بالاك",
+      "nationality": "🇩🇪",
+      "hint": "الركض وراء الحكم (أوفريبو) في مباراة تشيلسي وبرشلونة والصراخ في وجهه بغضب جنوني",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مايكل_بالاك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Michael+Ballack+screaming+at+referee+Ovrebo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فيليب لام",
+      "nationality": "🇩🇪",
+      "hint": "كابتن قصير جداً يرفع كأس العالم 2014، وينزلق بدقة شديدة لقطع الكرة دون أخطاء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فيليب_لام",
+      "youtube_link": "https://www.youtube.com/results?search_query=Philipp+Lahm+perfect+tackles"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تشابي ألونسو",
+      "nationality": "🇪🇸",
+      "hint": "التمرير الطويل الدقيق جداً بضرب الكرة، وحالياً يقف كمدرب ببدلة أنيقة وهدوء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تشابي_ألونسو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Xabi+Alonso+long+passes"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سيسك فابريغاس",
+      "nationality": "🇪🇸",
+      "hint": "رمي شريحة بيتزا على السير أليكس فيرجسون في النفق، وتمريرات حاسمة بالكعب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سيسك_فابريغاس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cesc+Fabregas+pizza+gate"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "غوتي",
+      "nationality": "🇪🇸",
+      "hint": "شعر أشقر طويل، يمرر تمريرة سحرية بالكعب (باك هيل) لبنزيما دون النظر إليه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غوتي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Guti+backheel+assist+Benzema"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أوبافيمي مارتينز",
+      "nationality": "🇳🇬",
+      "hint": "القيام بالشقلبة الخلفية 5 مرات متتالية بسرعة خرافية بعد التسجيل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أوبافيمي_مارتينز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Obafemi+Martins+backflips+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كواوتيموك بلانكو",
+      "nationality": "🇲🇽",
+      "hint": "حصر الكرة بين قدميه والقفز بها (قفزة الأرنب) للهروب من المدافعين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كواوتيموك_بلانكو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cuauhtemoc+Blanco+bunny+hop+trick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "خورخي كامبوس",
+      "nationality": "🇲🇽",
+      "hint": "حارس مرمى قصير جداً يرتدي قمصان واسعة جداً وبألوان فسفورية وفاقعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/خورخي_كامبوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jorge+Campos+colorful+goalkeeper+kits"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تاريبو وست",
+      "nationality": "🇳🇬",
+      "hint": "مدافع نيجيري يصنع ضفائر وقرون شعر صغيرة وغريبة جداً باللون الأخضر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تاريبو_وست",
+      "youtube_link": "https://www.youtube.com/results?search_query=Taribo+West+green+hair"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أليكسي لالاس",
+      "nationality": "🇺🇸",
+      "hint": "مدافع أمريكي بشعر أحمر طويل و(سكسوكة) طويلة، يعزف الجيتار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أليكسي_لالاس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alexi+Lalas+guitar+hair"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هيديتوشي ناكاتا",
+      "nationality": "🇯🇵",
+      "hint": "أسطورة ياباني، يصبغ شعره بالبرتقالي، ويلعب بأناقة، وأيقونة الموضة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هيديتوشي_ناكاتا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hidetoshi+Nakata+orange+hair+skills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "علي دائي",
+      "nationality": "🇮🇷",
+      "hint": "أسطورة إيرانية، يمتلك شارب، وكان الهداف التاريخي للمنتخبات بتسجيل أهداف كثيرة بالرأس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/علي_دائي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ali+Daei+goals+headers"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سامي الجابر",
+      "nationality": "🇸🇦",
+      "hint": "أسطورة سعودية، احتفال الإشارة بيديه للجمهور، وسجل في مونديال 2006 في آخر أيامه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سامي_الجابر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sami+Al+Jaber+world+cup+goals"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سعيد العويران",
+      "nationality": "🇸🇦",
+      "hint": "الركض من المرمى للمرمى متخطياً نص لاعبي بلجيكا لتسجيل هدف مونديال 94",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سعيد_العويران",
+      "youtube_link": "https://www.youtube.com/results?search_query=Saeed+Al+Owairan+goal+vs+Belgium+1994"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ماجد عبد الله",
+      "nationality": "🇸🇦",
+      "hint": "ارتقاء خرافي في الهواء لتسجيل الرأسيات (بيليه العرب)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ماجد_عبد_الله",
+      "youtube_link": "https://www.youtube.com/results?search_query=Majed+Abdullah+goals+headers"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "عصام الحضري",
+      "nationality": "🇪🇬",
+      "hint": "الجلوس والرقص فوق العارضة بعد التتويج، وأكل البطيخ في التدريبات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/عصام_الحضري",
+      "youtube_link": "https://www.youtube.com/results?search_query=Essam+El+Hadary+dancing+on+crossbar"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "محمد أبو تريكة",
+      "nationality": "🇪🇬",
+      "hint": "احتفال الطيارة، والكشف عن قميص داخلي (تعاطفاً مع غزة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/محمد_أبو_تريكة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Aboutrika+sympathize+with+gaza"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "شيكابالا",
+      "nationality": "🇪🇬",
+      "hint": "الدخول للعمق من اليمين والتسديد باليسرى في المقص، والرقص مع الجمهور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/شيكابالا",
+      "youtube_link": "https://www.youtube.com/results?search_query=شيكابالا+هدف+من+اليمين+لليسار"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "وائل جمعة",
+      "nationality": "🇪🇬",
+      "hint": "مدافع أصلع صلب (الصخرة) يلتحم بقوة وعنف لتدمير المهاجمين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/وائل_جمعة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wael+Gomaa+the+rock+tackles"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "حسام حسن",
+      "nationality": "🇪🇬",
+      "hint": "خلع القميص والجري بغضب وحماس شديد جداً (العميد)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/حسام_حسن",
+      "youtube_link": "https://www.youtube.com/results?search_query=حسام+حسن+احتفال"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ياسر القحطاني",
+      "nationality": "🇸🇦",
+      "hint": "احتفال (القناص) الشهير بسحب القوس وإطلاق السهم الخيالي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ياسر_القحطاني",
+      "youtube_link": "https://www.youtube.com/results?search_query=Yasser+Al+Qahtani+sniper+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "عمر عبد الرحمن (عموري)",
+      "nationality": "🇦🇪",
+      "hint": "شعر كيرلي ضخم جداً وتمريرات سحرية بالقدم اليسرى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/عمر_عبد_الرحمن_(لاعب_كرة_قدم)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Omar+Abdulrahman+Amoory+skills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "علي الحبسي",
+      "nationality": "🇴🇲",
+      "hint": "حارس عماني عملاق يتصدى لركلات الجزاء في الدوري الإنجليزي بابتسامة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/علي_الحبسي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ali+Al+Habsi+saves+premier+league"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "يونس محمود",
+      "nationality": "🇮🇶",
+      "hint": "(السفاح)، تقبيل كأس آسيا 2007، وركلة جزاء بانينكا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/يونس_محمود",
+      "youtube_link": "https://www.youtube.com/results?search_query=Younis+Mahmoud+asian+cup+goal+panenka"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إسماعيل مطر",
+      "nationality": "🇦🇪",
+      "hint": "تسجيل هدف حاسم في خليجي 18 والانهيار في البكاء فرحاً (أسطورة الإمارات)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إسماعيل_مطر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ismail+Matar+gulf+cup+goal+crying"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إيمانويل إيبوي",
+      "nationality": "🇨🇮",
+      "hint": "التظاهر بفهم تعليمات مدرب كوريا الشمالية في المونديال، والضحك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إيمانويل_إيبوي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Emmanuel+Eboue+listening+to+korean+coach"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كولو توريه",
+      "nationality": "🇨🇮",
+      "hint": "الانزلاق العنيف وضرب (أرسين فينجر) بالخطأ في أول تدريب له مع أرسنال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/كولو_توريه",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kolo+Toure+tackles+Arsene+Wenger"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "توماس غرافيسن",
+      "nationality": "🇩🇰",
+      "hint": "لاعب أصلع مجنون، ركض عنيف ومضحك، والتدخل بقوة في زملائه بتدريبات الريال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/توماس_غرافسن",
+      "youtube_link": "https://www.youtube.com/results?search_query=Thomas+Gravesen+mad+dog+Real+Madrid"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "علي ديا",
+      "nationality": "🇸🇳",
+      "hint": "اللاعب المخادع، ادعاء أنه ابن عم جورج ويا، ونزوله كبديل في البريميرليج ثم خروجه فوراً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ali_Dia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ali+Dia+fake+footballer+Southampton"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أديبايو أكينفينوا",
+      "nationality": "🇬🇧",
+      "hint": "أضخم لاعب في العالم (The Beast)، استعراض العضلات ورفع الأثقال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أديبايو_أكينفينوا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Akinfenwa+the+beast+goals+strength"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بيتر شمايكل",
+      "nationality": "🇩🇰",
+      "hint": "حارس عملاق، فرد اليدين والقدمين كالطائر (قفزة النجمة) للتصدي، والصراخ المستمر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيتر_شمايكل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Peter+Schmeichel+star+jump+save"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "يرزي دوديك",
+      "nationality": "🇵🇱",
+      "hint": "الرقص كالمجنون (أرجل الاسباجيتي) في ركلات ترجيح نهائي 2005 لإرباك الخصم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/يرزي_دوديك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jerzy+Dudek+spaghetti+legs+istanbul"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بروس جروبيلار",
+      "nationality": "🇿🇼",
+      "hint": "حارس ليفربول القديم بشنب، واهتزاز الأقدام (كالرجل السكران) لتشتيت مسدد الركلة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بروس_غروبيلار",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bruce+Grobbelaar+wobbly+legs+penalty"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فاوستينو أسبريا",
+      "nationality": "🇨🇴",
+      "hint": "لاعب كولومبي مجنون، واحتفال الشقلبة الجانبية (العجلة) بطريقة بهلوانية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فاوستينو_أسبريا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Faustino+Asprilla+cartwheel+celebration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "خوليو كروز",
+      "nationality": "🇦🇷",
+      "hint": "مهاجم طويل جداً في الإنتر، ينزل دائماً كبديل ويسجل فوراً (الحدائقي / El Jardinero)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/خوليو_ريكاردو_كروز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Julio+Cruz+el+jardinero+Inter+goals"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ألفارو ريكوبا",
+      "nationality": "🇺🇾",
+      "hint": "(إل تشينو)، التسجيل من ركلة ركنية مباشرة بقدم يسرى سحرية وهو يلعب بكسل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ألفارو_ريكوبا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alvaro+Recoba+corner+kick+goals+left+foot"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "خوان سيباستيان فيرون",
+      "nationality": "🇦🇷",
+      "hint": "أصلع بـ (سكسوكة)، وضع شريط أسود صغير تحت الركبة، وتمريرات طولية ساحرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/خوان_سيباستيان_فيرون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Juan+Sebastian+Veron+long+passes+skills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "والتر صامويل",
+      "nationality": "🇦🇷",
+      "hint": "(الجدار) تدخلات قوية جداً لكسر المهاجمين بعبوس دائم في إنتر ميلان",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/والتر_صامويل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Walter+Samuel+the+wall+tackles+inter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دييغو ميليتو",
+      "nationality": "🇦🇷",
+      "hint": "(الأمير) تسجيل هدفين في نهائي الأبطال 2010 والركض للإشارة للجمهور بحماس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/دييغو_ميليتو",
+      "youtube_link": "https://www.youtube.com/results?search_query=Diego+Milito+goals+champions+league+final+2010"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "رونالد كومان",
+      "nationality": "🇳🇱",
+      "hint": "مدافع هولندي أشقر وسمين، يسدد كرات ثابتة صاروخية تحطم الحائط البشري (نهائي 92)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رونالد_كومان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ronald+Koeman+free+kicks+power+barcelona"
+    }
+  ]
+}
+
