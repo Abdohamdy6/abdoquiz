@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🎨 ارسم!</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; touch-action:none; }
+  body {
+    font-family:'Cairo',sans-serif;
+    background:#0a0a0f;
+    color:#e8e8f0;
+    height:100dvh;
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    user-select:none;
+  }
+
+  /* ── TOP BAR ── */
+  #top-bar {
+    background:linear-gradient(135deg,#12121a,#1a1a26);
+    border-bottom:2px solid rgba(108,99,255,.4);
+    padding:10px 14px 8px;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    flex-shrink:0; z-index:10;
+    box-shadow:0 4px 20px rgba(108,99,255,.2);
+  }
+  #word-label {
+    font-size:11px; color:#7a7a9a; letter-spacing:2px;
+    text-transform:uppercase; font-weight:700;
+  }
+  #word-display {
+    font-size:26px; font-weight:900; color:#6c63ff;
+    text-shadow:0 0 20px rgba(108,99,255,.6);
+    letter-spacing:1px; text-align:center;
+    line-height:1.2;
+  }
+  #hint-display {
+    font-size:12px; color:#7a7a9a; text-align:center;
+  }
+
+  /* ── CANVAS AREA ── */
+  #canvas-wrap {
+    flex:1; position:relative; overflow:hidden; background:#1a1a1a;
+  }
+  #draw-canvas {
+    display:block; width:100%; height:100%;
+    cursor:crosshair;
+    touch-action:none;
+  }
+
+  /* ── TOOLBAR ── */
+  #toolbar {
+    background:#12121a;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:8px 12px;
+    display:flex; flex-direction:column; gap:8px;
+    flex-shrink:0;
+  }
+  .tool-row { display:flex; align-items:center; justify-content:center; gap:8px; }
+
+  /* Colors */
+  .color-swatch {
+    width:30px; height:30px; border-radius:50%;
+    border:2px solid transparent; cursor:pointer;
+    transition:transform .15s, border-color .15s;
+    flex-shrink:0;
+  }
+  .color-swatch.active { border-color:#fff; transform:scale(1.25); }
+
+  /* Brush size */
+  .brush-btn {
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+    border-radius:8px; color:#e8e8f0; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    width:36px; height:36px; font-size:11px; font-weight:700;
+    transition:background .15s, border-color .15s;
+  }
+  .brush-btn.active { background:rgba(108,99,255,.35); border-color:#6c63ff; }
+  .brush-preview { width:100%; height:100%; border-radius:50%; background:#fff; }
+
+  /* Action buttons */
+  #btn-undo {
+    background:rgba(255,107,157,.12); border:1px solid rgba(255,107,157,.3);
+    border-radius:10px; color:#ff6b9d; cursor:pointer;
+    padding:6px 14px; font-family:'Cairo'; font-weight:700; font-size:13px;
+    transition:background .15s;
+    flex:1; max-width:100px;
+  }
+  #btn-undo:hover { background:rgba(255,107,157,.25); }
+
+  #btn-clear {
+    background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.3);
+    border-radius:10px; color:#ef4444; cursor:pointer;
+    padding:6px 14px; font-family:'Cairo'; font-weight:700; font-size:13px;
+    transition:background .15s;
+    flex:1; max-width:100px;
+  }
+  #btn-clear:hover { background:rgba(239,68,68,.25); }
+
+  #stroke-status {
+    font-size:10px; color:#7a7a9a; text-align:center; min-height:14px;
+  }
+
+  /* Eraser btn */
+  #btn-eraser {
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    border-radius:10px; color:#e8e8f0; cursor:pointer;
+    padding:6px 12px; font-family:'Cairo'; font-weight:700; font-size:13px;
+    transition:background .15s;
+  }
+  #btn-eraser.active { background:rgba(255,215,0,.2); border-color:#ffd700; color:#ffd700; }
+
+  /* Error / loading */
+  #error-screen {
+    display:none; position:fixed; inset:0; background:#0a0a0f;
+    flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:30px; text-align:center;
+  }
+  #error-screen.shown { display:flex; }
+  #error-screen h2 { font-size:40px; }
+  #error-screen p { color:#7a7a9a; font-size:15px; line-height:1.6; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="top-bar">
+  <div id="word-label">ارسم هذا الشيء 🎨</div>
+  <div id="word-display">...</div>
+  <div id="hint-display"></div>
+</div>
+
+<div id="canvas-wrap">
+  <canvas id="draw-canvas"></canvas>
+</div>
+
+<div id="toolbar">
+  <!-- Colors row -->
+  <div class="tool-row" id="color-row">
+    <div class="color-swatch active" data-color="#ffffff" style="background:#ffffff"></div>
+    <div class="color-swatch" data-color="#ffd700" style="background:#ffd700"></div>
+    <div class="color-swatch" data-color="#ff6b9d" style="background:#ff6b9d"></div>
+    <div class="color-swatch" data-color="#ef4444" style="background:#ef4444"></div>
+    <div class="color-swatch" data-color="#4f8ef7" style="background:#4f8ef7"></div>
+    <div class="color-swatch" data-color="#00d4aa" style="background:#00d4aa"></div>
+    <div class="color-swatch" data-color="#a855f7" style="background:#a855f7"></div>
+    <div class="color-swatch" data-color="#f97316" style="background:#f97316"></div>
+  </div>
+
+  <!-- Brush sizes + eraser row -->
+  <div class="tool-row">
+    <button class="brush-btn active" data-size="3" title="رفيع"><div class="brush-preview" style="width:3px;height:3px;"></div></button>
+    <button class="brush-btn" data-size="6" title="متوسط"><div class="brush-preview" style="width:6px;height:6px;"></div></button>
+    <button class="brush-btn" data-size="12" title="سميك"><div class="brush-preview" style="width:12px;height:12px;"></div></button>
+    <button class="brush-btn" data-size="22" title="ضخم"><div class="brush-preview" style="width:18px;height:18px;"></div></button>
+    <div style="width:1px; height:28px; background:rgba(255,255,255,.15); margin:0 4px;"></div>
+    <button id="btn-eraser">🧹 ممحاة</button>
+    <button id="btn-undo">↩ تراجع</button>
+    <button id="btn-clear">🗑 مسح</button>
+  </div>
+
+  <div id="stroke-status">جاهز للرسم ✏️</div>
+</div>
+
+<!-- Error screen -->
+<div id="error-screen">
+  <h2>⚠️</h2>
+  <p id="error-msg">حدث خطأ في تحميل الصفحة</p>
+</div>
+
+<script>
+// ── Parse URL params ──────────────────────────────────────────
+const params = new URLSearchParams(location.search);
+const roomId = params.get('r') || '';
+const b64    = params.get('d') || '';
+
+function showError(msg) {
+  document.getElementById('error-screen').classList.add('shown');
+  document.getElementById('error-msg').textContent = msg;
+}
+
+if (!roomId || !b64) {
+  showError('رابط غير صحيح — امسح الـ QR كود من الشاشة الرئيسية مجدداً');
+} else {
+  let payload = {};
+  try {
+    payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
+  } catch(e) {
+    showError('خطأ في قراءة بيانات السؤال');
+  }
+
+  document.getElementById('word-display').textContent = payload.word || payload.name || '—';
+  if (payload.hint) document.getElementById('hint-display').textContent = '💡 ' + payload.hint;
+}
+
+// ── Canvas setup ──────────────────────────────────────────────
+const canvas  = document.getElementById('draw-canvas');
+const wrap    = document.getElementById('canvas-wrap');
+const ctx     = canvas.getContext('2d');
+
+function resizeCanvas() {
+  const W = wrap.clientWidth;
+  const H = wrap.clientHeight;
+  // Save current drawing
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  canvas.width  = W;
+  canvas.height = H;
+  // Restore background
+  ctx.fillStyle = '#1a1a1a';
+  ctx.fillRect(0, 0, W, H);
+  try { ctx.putImageData(img, 0, 0); } catch(e) {}
+  // Set line defaults
+  ctx.lineCap   = 'round';
+  ctx.lineJoin  = 'round';
+}
+
+resizeCanvas();
+window.addEventListener('resize', () => { setTimeout(resizeCanvas, 100); });
+
+// ── Tool state ────────────────────────────────────────────────
+let currentColor  = '#ffffff';
+let currentSize   = 3;
+let isEraser      = false;
+let isDrawing     = false;
+let currentPoints = [];   // points of current stroke
+let allStrokes    = [];   // local stroke history for undo
+let sentCount     = 0;    // how many strokes sent to server
+
+// ── Color swatches ────────────────────────────────────────────
+document.querySelectorAll('.color-swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+    currentColor = sw.dataset.color;
+    isEraser = false;
+    document.getElementById('btn-eraser').classList.remove('active');
+  });
+});
+
+// ── Brush size buttons ────────────────────────────────────────
+document.querySelectorAll('.brush-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.brush-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSize = parseInt(btn.dataset.size);
+  });
+});
+
+// ── Eraser ────────────────────────────────────────────────────
+document.getElementById('btn-eraser').addEventListener('click', function() {
+  isEraser = !isEraser;
+  this.classList.toggle('active', isEraser);
+});
+
+// ── Clear ─────────────────────────────────────────────────────
+document.getElementById('btn-clear').addEventListener('click', async () => {
+  ctx.fillStyle = '#1a1a1a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  allStrokes = [];
+  // Send a special "clear" stroke
+  await sendStroke({ type: 'clear' });
+});
+
+// ── Undo ──────────────────────────────────────────────────────
+document.getElementById('btn-undo').addEventListener('click', async () => {
+  if (allStrokes.length === 0) return;
+  allStrokes.pop();
+  // Redraw all
+  ctx.fillStyle = '#1a1a1a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  allStrokes.forEach(s => replayStroke(s, canvas.width, canvas.height));
+  // Send undo instruction
+  await sendStroke({ type: 'undo', total: allStrokes.length });
+});
+
+function replayStroke(s, W, H) {
+  if (!s.pts || s.pts.length < 2) return;
+  ctx.beginPath();
+  ctx.strokeStyle = s.c;
+  ctx.lineWidth   = s.w;
+  ctx.lineCap     = 'round';
+  ctx.lineJoin    = 'round';
+  ctx.moveTo(s.pts[0][0] * W, s.pts[0][1] * H);
+  for (let i = 1; i < s.pts.length; i++) {
+    ctx.lineTo(s.pts[i][0] * W, s.pts[i][1] * H);
+  }
+  ctx.stroke();
+}
+
+// ── Draw events ───────────────────────────────────────────────
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  if (e.touches) {
+    return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+  }
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+function startDraw(e) {
+  e.preventDefault();
+  isDrawing = true;
+  currentPoints = [];
+  const p = getPos(e);
+  currentPoints.push([p.x / canvas.width, p.y / canvas.height]);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+  ctx.strokeStyle = isEraser ? '#1a1a1a' : currentColor;
+  ctx.lineWidth   = isEraser ? currentSize * 3 : currentSize;
+  ctx.lineCap     = 'round';
+  ctx.lineJoin    = 'round';
+}
+
+function moveDraw(e) {
+  if (!isDrawing) return;
+  e.preventDefault();
+  const p = getPos(e);
+  currentPoints.push([p.x / canvas.width, p.y / canvas.height]);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+}
+
+async function endDraw(e) {
+  if (!isDrawing) return;
+  isDrawing = false;
+  if (currentPoints.length < 2) return;
+
+  const stroke = {
+    pts: currentPoints,
+    c:   isEraser ? '__erase__' : currentColor,
+    w:   isEraser ? currentSize * 3 : currentSize,
+    type: 'path'
+  };
+  allStrokes.push(stroke);
+  await sendStroke(stroke);
+}
+
+canvas.addEventListener('pointerdown',  startDraw, { passive: false });
+canvas.addEventListener('pointermove',  moveDraw,  { passive: false });
+canvas.addEventListener('pointerup',    endDraw,   { passive: false });
+canvas.addEventListener('pointerleave', endDraw,   { passive: false });
+canvas.addEventListener('pointercancel',endDraw,   { passive: false });
+
+// ── Send stroke to server ─────────────────────────────────────
+const statusEl = document.getElementById('stroke-status');
+let sendQueue  = [];
+let isSending  = false;
+
+async function sendStroke(stroke) {
+  if (!roomId) return;
+  sendQueue.push(stroke);
+  if (isSending) return;
+  isSending = true;
+  while (sendQueue.length > 0) {
+    const s = sendQueue.shift();
+    try {
+      const res = await fetch(`/api/draw/stroke/${roomId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stroke: s })
+      });
+      if (res.ok) {
+        sentCount++;
+        statusEl.textContent = `✅ تم إرسال ${sentCount} خط${sentCount > 1 ? 'وط' : ''}`;
+      } else {
+        statusEl.textContent = '⚠️ خطأ في الإرسال';
+      }
+    } catch(err) {
+      statusEl.textContent = '📵 مش متصل بالإنترنت';
+    }
+  }
+  isSending = false;
+}
+
+// ── Initial canvas fill ───────────────────────────────────────
+ctx.fillStyle = '#1a1a1a';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+</script>
+</body>
+</html>
