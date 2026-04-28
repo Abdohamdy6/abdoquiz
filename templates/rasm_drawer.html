@@ -4,124 +4,256 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>🎨 ارسم!</title>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; touch-action:none; }
-  body {
-    font-family:'Cairo',sans-serif;
-    background:#0a0a0f;
-    color:#e8e8f0;
-    height:100dvh;
-    display:flex; flex-direction:column;
-    overflow:hidden;
-    user-select:none;
-  }
-
-  /* ── TOP BAR ── */
-  #top-bar {
-    background:linear-gradient(135deg,#12121a,#1a1a26);
-    border-bottom:2px solid rgba(108,99,255,.4);
-    padding:10px 14px 8px;
-    display:flex; flex-direction:column; align-items:center; gap:4px;
-    flex-shrink:0; z-index:10;
-    box-shadow:0 4px 20px rgba(108,99,255,.2);
-  }
-  #word-label {
-    font-size:11px; color:#7a7a9a; letter-spacing:2px;
-    text-transform:uppercase; font-weight:700;
-  }
-  #word-display {
-    font-size:26px; font-weight:900; color:#6c63ff;
-    text-shadow:0 0 20px rgba(108,99,255,.6);
-    letter-spacing:1px; text-align:center;
-    line-height:1.2;
-  }
-  #hint-display {
-    font-size:12px; color:#7a7a9a; text-align:center;
-  }
-
-  /* ── CANVAS AREA ── */
-  #canvas-wrap {
-    flex:1; position:relative; overflow:hidden; background:#1a1a1a;
-  }
-  #draw-canvas {
-    display:block; width:100%; height:100%;
-    cursor:crosshair;
-    touch-action:none;
-  }
-
-  /* ── TOOLBAR ── */
-  #toolbar {
-    background:#12121a;
-    border-top:1px solid rgba(255,255,255,.08);
-    padding:8px 12px;
-    display:flex; flex-direction:column; gap:8px;
-    flex-shrink:0;
-  }
-  .tool-row { display:flex; align-items:center; justify-content:center; gap:8px; }
-
-  /* Colors */
-  .color-swatch {
-    width:30px; height:30px; border-radius:50%;
-    border:2px solid transparent; cursor:pointer;
-    transition:transform .15s, border-color .15s;
-    flex-shrink:0;
-  }
-  .color-swatch.active { border-color:#fff; transform:scale(1.25); }
-
-  /* Brush size */
-  .brush-btn {
-    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
-    border-radius:8px; color:#e8e8f0; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    width:36px; height:36px; font-size:11px; font-weight:700;
-    transition:background .15s, border-color .15s;
-  }
-  .brush-btn.active { background:rgba(108,99,255,.35); border-color:#6c63ff; }
-  .brush-preview { width:100%; height:100%; border-radius:50%; background:#fff; }
-
-  /* Action buttons */
-  #btn-undo {
-    background:rgba(255,107,157,.12); border:1px solid rgba(255,107,157,.3);
-    border-radius:10px; color:#ff6b9d; cursor:pointer;
-    padding:6px 14px; font-family:'Cairo'; font-weight:700; font-size:13px;
-    transition:background .15s;
-    flex:1; max-width:100px;
-  }
-  #btn-undo:hover { background:rgba(255,107,157,.25); }
-
-  #btn-clear {
-    background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.3);
-    border-radius:10px; color:#ef4444; cursor:pointer;
-    padding:6px 14px; font-family:'Cairo'; font-weight:700; font-size:13px;
-    transition:background .15s;
-    flex:1; max-width:100px;
-  }
-  #btn-clear:hover { background:rgba(239,68,68,.25); }
-
-  #stroke-status {
-    font-size:10px; color:#7a7a9a; text-align:center; min-height:14px;
-  }
-
-  /* Eraser btn */
-  #btn-eraser {
-    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
-    border-radius:10px; color:#e8e8f0; cursor:pointer;
-    padding:6px 12px; font-family:'Cairo'; font-weight:700; font-size:13px;
-    transition:background .15s;
-  }
-  #btn-eraser.active { background:rgba(255,215,0,.2); border-color:#ffd700; color:#ffd700; }
-
-  /* Error / loading */
-  #error-screen {
-    display:none; position:fixed; inset:0; background:#0a0a0f;
-    flex-direction:column; align-items:center; justify-content:center;
-    gap:16px; padding:30px; text-align:center;
-  }
-  #error-screen.shown { display:flex; }
-  #error-screen h2 { font-size:40px; }
-  #error-screen p { color:#7a7a9a; font-size:15px; line-height:1.6; }
-</style>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; touch-action:none; }
+:root {
+  --purple:#6c63ff; --pink:#ff6b9d; --red:#ef4444;
+  --bg:#0a0a0f; --surface:#12121a; --surface2:#1a1a26;
+  --border:rgba(108,99,255,.35); --text:#e8e8f0; --muted:#7a7a9a;
+}
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--bg); color:var(--text);
+  height:100dvh; display:flex; flex-direction:column;
+  overflow:hidden; user-select:none;
+}
+
+/* ── TOP BAR ── */
+#top-bar {
+  background:linear-gradient(135deg,var(--surface),var(--surface2));
+  border-bottom:2px solid var(--border);
+  padding:10px 14px 8px;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  flex-shrink:0; z-index:10;
+  box-shadow:0 4px 24px rgba(108,99,255,.25);
+}
+#word-label { font-size:10px; color:var(--muted); letter-spacing:2.5px; text-transform:uppercase; font-weight:700; }
+#word-display {
+  font-size:26px; font-weight:900; color:var(--purple);
+  text-shadow:0 0 24px rgba(108,99,255,.7); letter-spacing:1px; text-align:center;
+}
+#hint-display { font-size:12px; color:var(--muted); }
+
+/* ── CANVAS ── */
+#canvas-wrap { flex:1; position:relative; overflow:hidden; background:#ffffff; }
+#draw-canvas { display:block; width:100%; height:100%; touch-action:none; }
+
+/* ── TOOLBAR ── */
+#toolbar {
+  background:var(--surface);
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:8px 10px 10px;
+  display:flex; flex-direction:column; gap:7px;
+  flex-shrink:0;
+}
+.tool-row { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
+
+/* Quick color swatches */
+.color-swatch {
+  width:28px; height:28px; border-radius:50%;
+  border:2.5px solid transparent; cursor:pointer;
+  transition:transform .15s, border-color .15s, box-shadow .15s;
+  flex-shrink:0; position:relative;
+}
+.color-swatch.active {
+  border-color:#fff;
+  transform:scale(1.28);
+  box-shadow:0 0 10px rgba(255,255,255,.4);
+}
+.color-swatch:hover { transform:scale(1.15); }
+.color-swatch.active:hover { transform:scale(1.28); }
+
+/* Rainbow picker button */
+#btn-color-picker {
+  width:32px; height:32px; border-radius:50%;
+  border:2.5px solid rgba(255,255,255,.3);
+  background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);
+  cursor:pointer; flex-shrink:0;
+  transition:transform .15s, border-color .15s, box-shadow .15s;
+  position:relative;
+  box-shadow:0 0 8px rgba(255,255,255,.2);
+}
+#btn-color-picker::after {
+  content:'＋'; position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:900; color:#fff;
+  text-shadow:0 1px 3px #000;
+  line-height:28px; text-align:center;
+}
+#btn-color-picker:hover, #btn-color-picker.active {
+  transform:scale(1.2);
+  border-color:#fff;
+  box-shadow:0 0 16px rgba(255,255,255,.5);
+}
+
+/* Color picker panel */
+#color-panel {
+  position:fixed; bottom:0; left:0; right:0;
+  background:linear-gradient(180deg,#16162a,#0e0e1c);
+  border-top:2px solid var(--border);
+  border-radius:20px 20px 0 0;
+  padding:16px 16px 24px;
+  z-index:100;
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 -8px 40px rgba(0,0,0,.6);
+}
+#color-panel.open { transform:translateY(0); }
+
+#color-panel-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px;
+}
+#color-panel-header h3 { font-size:14px; font-weight:700; color:var(--purple); }
+#btn-panel-close {
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+  border-radius:8px; color:var(--text); cursor:pointer;
+  width:30px; height:30px; font-size:14px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* Hue wheel area */
+#wheel-wrap {
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  margin-bottom:14px;
+}
+#hue-wheel {
+  width:140px; height:140px; border-radius:50%;
+  background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);
+  cursor:crosshair; position:relative; flex-shrink:0;
+  box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+#hue-wheel::after {
+  content:''; position:absolute; inset:20px; border-radius:50%;
+  background:radial-gradient(circle, white, transparent 70%);
+  pointer-events:none;
+}
+#hue-dot {
+  position:absolute; width:14px; height:14px; border-radius:50%;
+  border:2px solid #fff; box-shadow:0 0 4px #000;
+  transform:translate(-50%,-50%);
+  pointer-events:none; top:50%; left:50%;
+  transition:none;
+}
+
+/* Lightness + Saturation sliders */
+#sliders-col { display:flex; flex-direction:column; gap:10px; flex:1; }
+.slider-wrap { display:flex; flex-direction:column; gap:4px; }
+.slider-label { font-size:10px; color:var(--muted); letter-spacing:1px; font-weight:700; }
+input[type=range].fancy {
+  -webkit-appearance:none; appearance:none;
+  height:8px; border-radius:99px; outline:none; cursor:pointer;
+  background:var(--track-bg, #333);
+  width:100%;
+}
+input[type=range].fancy::-webkit-slider-thumb {
+  -webkit-appearance:none; width:18px; height:18px; border-radius:50%;
+  background:#fff; border:2px solid rgba(0,0,0,.3);
+  box-shadow:0 1px 4px rgba(0,0,0,.5);
+  cursor:pointer;
+}
+#lightness-slider { --track-bg: linear-gradient(to right, #000, #fff); }
+#saturation-slider { --track-bg: linear-gradient(to right, gray, var(--sat-end, red)); }
+
+/* Color preview + hex input */
+#color-preview-row {
+  display:flex; align-items:center; gap:10px; margin-bottom:12px;
+}
+#color-preview {
+  width:48px; height:48px; border-radius:12px;
+  border:2px solid rgba(255,255,255,.2);
+  flex-shrink:0;
+  box-shadow:0 2px 12px rgba(0,0,0,.4);
+}
+#hex-input {
+  flex:1; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15); border-radius:8px;
+  color:var(--text); font-family:'Cairo'; font-size:14px;
+  padding:8px 12px; outline:none; letter-spacing:1px;
+}
+#hex-input:focus { border-color:var(--purple); }
+#btn-apply-color {
+  background:var(--purple); border:none; border-radius:10px;
+  color:#fff; font-family:'Cairo'; font-weight:700; font-size:13px;
+  padding:8px 16px; cursor:pointer;
+  transition:opacity .15s;
+}
+#btn-apply-color:hover { opacity:.85; }
+
+/* Preset palette in panel */
+#preset-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, 28px);
+  gap:6px; justify-content:center;
+}
+.preset-dot {
+  width:28px; height:28px; border-radius:50%;
+  border:2px solid transparent; cursor:pointer;
+  transition:transform .12s, border-color .12s;
+}
+.preset-dot:hover { transform:scale(1.2); border-color:rgba(255,255,255,.6); }
+
+/* Brush btns */
+.brush-btn {
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13);
+  border-radius:9px; color:var(--text); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  width:34px; height:34px; transition:background .15s, border-color .15s;
+}
+.brush-btn.active { background:rgba(108,99,255,.35); border-color:var(--purple); }
+.brush-dot { border-radius:50%; background:#fff; }
+
+/* Action buttons shared */
+.action-btn {
+  border-radius:10px; cursor:pointer; padding:6px 12px;
+  font-family:'Cairo'; font-weight:700; font-size:13px;
+  transition:background .15s, transform .1s; border:1px solid;
+  white-space:nowrap;
+}
+.action-btn:active { transform:scale(.96); }
+
+#btn-fill   { background:rgba(0,212,170,.12); border-color:rgba(0,212,170,.35); color:#00d4aa; }
+#btn-fill.active { background:rgba(0,212,170,.3); border-color:#00d4aa; }
+#btn-eraser { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.18); color:var(--text); }
+#btn-eraser.active { background:rgba(255,215,0,.2); border-color:#ffd700; color:#ffd700; }
+#btn-undo   { background:rgba(255,107,157,.1); border-color:rgba(255,107,157,.3); color:var(--pink); }
+#btn-clear  { background:rgba(239,68,68,.1);   border-color:rgba(239,68,68,.3);   color:var(--red); }
+
+/* Divider */
+.vdiv { width:1px; height:26px; background:rgba(255,255,255,.12); margin:0 2px; }
+
+#stroke-status { font-size:10px; color:var(--muted); text-align:center; min-height:14px; }
+
+/* Fill progress overlay */
+#fill-toast {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:rgba(0,212,170,.15); border:1px solid rgba(0,212,170,.4);
+  border-radius:20px; padding:6px 16px; font-size:12px; color:#00d4aa;
+  font-weight:700; pointer-events:none;
+  opacity:0; transition:opacity .25s, transform .25s;
+  z-index:200;
+}
+#fill-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* Error */
+#error-screen {
+  display:none; position:fixed; inset:0; background:var(--bg);
+  flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; padding:30px; text-align:center;
+}
+#error-screen.shown { display:flex; }
+#error-screen h2 { font-size:40px; }
+#error-screen p { color:var(--muted); font-size:15px; line-height:1.6; }
+
+/* Overlay close backdrop */
+#panel-backdrop {
+  position:fixed; inset:0; z-index:99;
+  background:rgba(0,0,0,.5);
+  opacity:0; pointer-events:none;
+  transition:opacity .3s;
+}
+#panel-backdrop.open { opacity:1; pointer-events:all; }
+</style>
 </head>
 <body>
 
@@ -136,41 +268,85 @@
 </div>
 
 <div id="toolbar">
-  <!-- Colors row -->
+  <!-- Row 1: quick colors + rainbow picker -->
   <div class="tool-row" id="color-row">
-    <div class="color-swatch active" data-color="#ffffff" style="background:#ffffff"></div>
-    <div class="color-swatch" data-color="#ffd700" style="background:#ffd700"></div>
-    <div class="color-swatch" data-color="#ff6b9d" style="background:#ff6b9d"></div>
-    <div class="color-swatch" data-color="#ef4444" style="background:#ef4444"></div>
-    <div class="color-swatch" data-color="#4f8ef7" style="background:#4f8ef7"></div>
-    <div class="color-swatch" data-color="#00d4aa" style="background:#00d4aa"></div>
-    <div class="color-swatch" data-color="#a855f7" style="background:#a855f7"></div>
-    <div class="color-swatch" data-color="#f97316" style="background:#f97316"></div>
+    <!-- Quick swatches (8 always visible) -->
+    <div class="color-swatch" data-color="#ffffff" style="background:#ffffff; border-color:#aaa;"></div>
+    <div class="color-swatch active" data-color="#000000" style="background:#000000"></div>
+    <div class="color-swatch" data-color="#b8860b" style="background:#b8860b"></div>
+    <div class="color-swatch" data-color="#c2185b" style="background:#c2185b"></div>
+    <div class="color-swatch" data-color="#b71c1c" style="background:#b71c1c"></div>
+    <div class="color-swatch" data-color="#1565c0" style="background:#1565c0"></div>
+    <div class="color-swatch" data-color="#1b5e20" style="background:#1b5e20"></div>
+    <div class="color-swatch" data-color="#6a1b9a" style="background:#6a1b9a"></div>
+    <div class="color-swatch" data-color="#e65100" style="background:#e65100"></div>
+    <div class="vdiv"></div>
+    <!-- Rainbow picker -->
+    <div id="btn-color-picker" title="لوحة الألوان الكاملة"></div>
   </div>
 
-  <!-- Brush sizes + eraser row -->
+  <!-- Row 2: brush + tools -->
   <div class="tool-row">
-    <button class="brush-btn active" data-size="3" title="رفيع"><div class="brush-preview" style="width:3px;height:3px;"></div></button>
-    <button class="brush-btn" data-size="6" title="متوسط"><div class="brush-preview" style="width:6px;height:6px;"></div></button>
-    <button class="brush-btn" data-size="12" title="سميك"><div class="brush-preview" style="width:12px;height:12px;"></div></button>
-    <button class="brush-btn" data-size="22" title="ضخم"><div class="brush-preview" style="width:18px;height:18px;"></div></button>
-    <div style="width:1px; height:28px; background:rgba(255,255,255,.15); margin:0 4px;"></div>
-    <button id="btn-eraser">🧹 ممحاة</button>
-    <button id="btn-undo">↩ تراجع</button>
-    <button id="btn-clear">🗑 مسح</button>
+    <button class="brush-btn active" data-size="3"><div class="brush-dot" style="width:3px;height:3px;"></div></button>
+    <button class="brush-btn" data-size="6"><div class="brush-dot" style="width:6px;height:6px;"></div></button>
+    <button class="brush-btn" data-size="12"><div class="brush-dot" style="width:12px;height:12px;"></div></button>
+    <button class="brush-btn" data-size="22"><div class="brush-dot" style="width:18px;height:18px;"></div></button>
+    <div class="vdiv"></div>
+    <button class="action-btn" id="btn-fill">🪣 تعبئة</button>
+    <button class="action-btn" id="btn-eraser">🧹 ممحاة</button>
+    <button class="action-btn" id="btn-undo">↩ تراجع</button>
+    <button class="action-btn" id="btn-clear">🗑 مسح</button>
   </div>
 
   <div id="stroke-status">جاهز للرسم ✏️</div>
 </div>
 
-<!-- Error screen -->
+<!-- Color panel backdrop -->
+<div id="panel-backdrop"></div>
+
+<!-- Full color picker panel -->
+<div id="color-panel">
+  <div id="color-panel-header">
+    <h3>🎨 لوحة الألوان</h3>
+    <button id="btn-panel-close">✕</button>
+  </div>
+
+  <div id="color-preview-row">
+    <div id="color-preview"></div>
+    <input type="text" id="hex-input" placeholder="#ffffff" maxlength="7" spellcheck="false">
+    <button id="btn-apply-color">تطبيق ✓</button>
+  </div>
+
+  <div id="wheel-wrap">
+    <div id="hue-wheel">
+      <div id="hue-dot"></div>
+    </div>
+    <div id="sliders-col">
+      <div class="slider-wrap">
+        <div class="slider-label">السطوع</div>
+        <input type="range" class="fancy" id="lightness-slider" min="0" max="100" value="50">
+      </div>
+      <div class="slider-wrap">
+        <div class="slider-label">التشبع</div>
+        <input type="range" class="fancy" id="saturation-slider" min="0" max="100" value="100">
+      </div>
+    </div>
+  </div>
+
+  <div id="preset-grid"></div>
+</div>
+
+<!-- Fill toast -->
+<div id="fill-toast">يتم التعبئة... 🪣</div>
+
+<!-- Error -->
 <div id="error-screen">
   <h2>⚠️</h2>
   <p id="error-msg">حدث خطأ في تحميل الصفحة</p>
 </div>
 
 <script>
-// ── Parse URL params ──────────────────────────────────────────
+// ─── URL PARAMS ───────────────────────────────────────────────
 const params = new URLSearchParams(location.search);
 const roomId = params.get('r') || '';
 const b64    = params.get('d') || '';
@@ -180,152 +356,210 @@ function showError(msg) {
   document.getElementById('error-msg').textContent = msg;
 }
 
-if (!roomId || !b64) {
-  showError('رابط غير صحيح — امسح الـ QR كود من الشاشة الرئيسية مجدداً');
-} else {
+if (b64) {
   let payload = {};
-  try {
-    payload = JSON.parse(decodeURIComponent(escape(atob(b64))));
-  } catch(e) {
-    showError('خطأ في قراءة بيانات السؤال');
-  }
-
+  try { payload = JSON.parse(decodeURIComponent(escape(atob(b64)))); } catch(e) {}
   document.getElementById('word-display').textContent = payload.word || payload.name || '—';
   if (payload.hint) document.getElementById('hint-display').textContent = '💡 ' + payload.hint;
+} else {
+  document.getElementById('word-display').textContent = 'ارسم بحرية 🎉';
 }
 
-// ── Canvas setup ──────────────────────────────────────────────
-const canvas  = document.getElementById('draw-canvas');
-const wrap    = document.getElementById('canvas-wrap');
-const ctx     = canvas.getContext('2d');
+// ─── CANVAS ───────────────────────────────────────────────────
+const canvas = document.getElementById('draw-canvas');
+const wrap   = document.getElementById('canvas-wrap');
+const ctx    = canvas.getContext('2d', { willReadFrequently: true });
 
 function resizeCanvas() {
-  const W = wrap.clientWidth;
-  const H = wrap.clientHeight;
-  // Save current drawing
+  const W = wrap.clientWidth, H = wrap.clientHeight;
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  canvas.width  = W;
-  canvas.height = H;
-  // Restore background
-  ctx.fillStyle = '#1a1a1a';
-  ctx.fillRect(0, 0, W, H);
-  try { ctx.putImageData(img, 0, 0); } catch(e) {}
-  // Set line defaults
-  ctx.lineCap   = 'round';
-  ctx.lineJoin  = 'round';
+  canvas.width = W; canvas.height = H;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,W,H);
+  try { ctx.putImageData(img,0,0); } catch(e) {}
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+}
+resizeCanvas();
+window.addEventListener('resize', () => setTimeout(resizeCanvas, 100));
+
+// ─── STATE ────────────────────────────────────────────────────
+let currentColor = '#000000';
+let currentSize  = 3;
+let tool         = 'pen'; // 'pen' | 'eraser' | 'fill'
+let isDrawing    = false;
+let allStrokes   = [];
+let currentPoints= [];
+let snapPending  = false;
+let isSending    = false;
+let needsResend  = false;
+let sentCount    = 0;
+
+const statusEl   = document.getElementById('stroke-status');
+
+// ─── TOOL HELPERS ─────────────────────────────────────────────
+function setActiveTool(t) {
+  tool = t;
+  document.getElementById('btn-eraser').classList.toggle('active', t === 'eraser');
+  document.getElementById('btn-fill').classList.toggle('active', t === 'fill');
+  canvas.style.cursor = t === 'fill' ? 'cell' : 'crosshair';
 }
 
-resizeCanvas();
-window.addEventListener('resize', () => { setTimeout(resizeCanvas, 100); });
-
-// ── Tool state ────────────────────────────────────────────────
-let currentColor  = '#ffffff';
-let currentSize   = 3;
-let isEraser      = false;
-let isDrawing     = false;
-let allStrokes    = [];   // للـ undo المحلي
-let snapTimer     = null; // requestAnimationFrame handle
-let snapPending   = false;
-let sentCount     = 0;
-
-// ── Color swatches ────────────────────────────────────────────
-document.querySelectorAll('.color-swatch').forEach(sw => {
-  sw.addEventListener('click', () => {
-    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
-    sw.classList.add('active');
-    currentColor = sw.dataset.color;
-    isEraser = false;
-    document.getElementById('btn-eraser').classList.remove('active');
+// ─── QUICK SWATCHES ───────────────────────────────────────────
+function selectColor(hex) {
+  currentColor = hex;
+  setActiveTool('pen');
+  updateColorPreview(hex);
+  // highlight matching swatch if any
+  document.querySelectorAll('.color-swatch').forEach(s => {
+    s.classList.toggle('active', s.dataset.color.toLowerCase() === hex.toLowerCase());
   });
+}
+
+document.querySelectorAll('.color-swatch').forEach(sw => {
+  sw.addEventListener('click', () => selectColor(sw.dataset.color));
 });
 
-// ── Brush size buttons ────────────────────────────────────────
+// ─── BRUSH BUTTONS ───────────────────────────────────────────
 document.querySelectorAll('.brush-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.brush-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentSize = parseInt(btn.dataset.size);
+    if (tool === 'fill') setActiveTool('pen');
   });
 });
 
-// ── Eraser ────────────────────────────────────────────────────
-document.getElementById('btn-eraser').addEventListener('click', function() {
-  isEraser = !isEraser;
-  this.classList.toggle('active', isEraser);
+// ─── ERASER / FILL ───────────────────────────────────────────
+document.getElementById('btn-eraser').addEventListener('click', () => {
+  setActiveTool(tool === 'eraser' ? 'pen' : 'eraser');
+});
+document.getElementById('btn-fill').addEventListener('click', () => {
+  setActiveTool(tool === 'fill' ? 'pen' : 'fill');
 });
 
-// ── Clear ─────────────────────────────────────────────────────
+// ─── CLEAR ───────────────────────────────────────────────────
 document.getElementById('btn-clear').addEventListener('click', () => {
-  ctx.fillStyle = '#1a1a1a';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
   allStrokes = [];
   sendSnapshot();
 });
 
-// ── Undo ──────────────────────────────────────────────────────
+// ─── UNDO ────────────────────────────────────────────────────
 document.getElementById('btn-undo').addEventListener('click', () => {
-  if (allStrokes.length === 0) return;
+  if (!allStrokes.length) return;
   allStrokes.pop();
-  ctx.fillStyle = '#1a1a1a';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
   allStrokes.forEach(s => replayStroke(s));
   sendSnapshot();
 });
 
 function replayStroke(s) {
+  if (s.type === 'fill') {
+    floodFill(Math.round(s.x * canvas.width), Math.round(s.y * canvas.height), s.c, true);
+    return;
+  }
   if (!s.pts || s.pts.length < 2) return;
   const W = canvas.width, H = canvas.height;
   ctx.beginPath();
-  ctx.strokeStyle = s.c;
-  ctx.lineWidth   = s.w;
-  ctx.lineCap     = 'round';
-  ctx.lineJoin    = 'round';
-  ctx.moveTo(s.pts[0][0] * W, s.pts[0][1] * H);
-  for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0] * W, s.pts[i][1] * H);
+  ctx.strokeStyle = s.c; ctx.lineWidth = s.w;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.moveTo(s.pts[0][0]*W, s.pts[0][1]*H);
+  for (let i=1; i<s.pts.length; i++) ctx.lineTo(s.pts[i][0]*W, s.pts[i][1]*H);
   ctx.stroke();
 }
 
-// ── Draw events ───────────────────────────────────────────────
-function getPos(e) {
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = canvas.width  / rect.width;
-  const scaleY = canvas.height / rect.height;
-  if (e.touches) return {
-    x: (e.touches[0].clientX - rect.left) * scaleX,
-    y: (e.touches[0].clientY - rect.top)  * scaleY
-  };
-  return {
-    x: (e.clientX - rect.left) * scaleX,
-    y: (e.clientY - rect.top)  * scaleY
-  };
+// ─── FLOOD FILL ───────────────────────────────────────────────
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return [r,g,b,255];
+}
+function colorMatch(data, idx, target, tolerance=32) {
+  return Math.abs(data[idx]-target[0]) < tolerance &&
+         Math.abs(data[idx+1]-target[1]) < tolerance &&
+         Math.abs(data[idx+2]-target[2]) < tolerance;
 }
 
-let currentPoints = [];
+function floodFill(startX, startY, fillHex, silent=false) {
+  const W = canvas.width, H = canvas.height;
+  const imgData = ctx.getImageData(0,0,W,H);
+  const data = imgData.data;
+  const fill = hexToRgb(fillHex);
+  const sIdx = (startY*W + startX)*4;
+  const target = [data[sIdx], data[sIdx+1], data[sIdx+2], data[sIdx+3]];
+
+  // don't fill if same color
+  if (colorMatch(data, sIdx, fill, 10)) return;
+
+  const stack = [startX + startY*W];
+  const visited = new Uint8Array(W*H);
+
+  while (stack.length) {
+    const pos = stack.pop();
+    const x = pos % W, y = (pos/W)|0;
+    const idx = pos*4;
+    if (visited[pos] || !colorMatch(data, idx, target)) continue;
+    visited[pos] = 1;
+    data[idx]   = fill[0];
+    data[idx+1] = fill[1];
+    data[idx+2] = fill[2];
+    data[idx+3] = 255;
+    if (x > 0)   stack.push(pos-1);
+    if (x < W-1) stack.push(pos+1);
+    if (y > 0)   stack.push(pos-W);
+    if (y < H-1) stack.push(pos+W);
+  }
+  ctx.putImageData(imgData,0,0);
+  if (!silent) {
+    allStrokes.push({ type:'fill', x:startX/W, y:startY/H, c:fillHex });
+    showFillToast();
+    sendSnapshot();
+  }
+}
+
+function showFillToast() {
+  const t = document.getElementById('fill-toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+// ─── DRAW EVENTS ─────────────────────────────────────────────
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const sx = canvas.width/rect.width, sy = canvas.height/rect.height;
+  if (e.touches) return {
+    x: (e.touches[0].clientX - rect.left)*sx,
+    y: (e.touches[0].clientY - rect.top)*sy
+  };
+  return { x:(e.clientX-rect.left)*sx, y:(e.clientY-rect.top)*sy };
+}
 
 function startDraw(e) {
   e.preventDefault();
+  if (tool === 'fill') {
+    const p = getPos(e);
+    floodFill(Math.round(p.x), Math.round(p.y), currentColor);
+    return;
+  }
   isDrawing = true;
   currentPoints = [];
   const p = getPos(e);
-  currentPoints.push([p.x / canvas.width, p.y / canvas.height]);
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
-  ctx.strokeStyle = isEraser ? '#1a1a1a' : currentColor;
-  ctx.lineWidth   = isEraser ? currentSize * 3 : currentSize;
-  ctx.lineCap     = 'round';
-  ctx.lineJoin    = 'round';
+  currentPoints.push([p.x/canvas.width, p.y/canvas.height]);
+  ctx.beginPath(); ctx.moveTo(p.x, p.y);
+  ctx.strokeStyle = tool==='eraser' ? '#ffffff' : currentColor;
+  ctx.lineWidth   = tool==='eraser' ? currentSize*3 : currentSize;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 }
 
 function moveDraw(e) {
-  if (!isDrawing) return;
+  if (!isDrawing || tool==='fill') return;
   e.preventDefault();
   const p = getPos(e);
-  currentPoints.push([p.x / canvas.width, p.y / canvas.height]);
-  ctx.lineTo(p.x, p.y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
-  // schedule snapshot on next animation frame (max ~60fps, مش أكتر)
+  currentPoints.push([p.x/canvas.width, p.y/canvas.height]);
+  ctx.lineTo(p.x, p.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(p.x, p.y);
   scheduleSnapshot();
 }
 
@@ -334,76 +568,236 @@ function endDraw(e) {
   isDrawing = false;
   if (currentPoints.length >= 2) {
     allStrokes.push({
-      pts: [...currentPoints],
-      c:   isEraser ? '#1a1a1a' : currentColor,
-      w:   isEraser ? currentSize * 3 : currentSize
+      pts:[...currentPoints],
+      c: tool==='eraser' ? '#ffffff' : currentColor,
+      w: tool==='eraser' ? currentSize*3 : currentSize
     });
   }
   currentPoints = [];
-  sendSnapshot(); // snapshot فوري لما الخطة تخلص
+  sendSnapshot();
 }
 
-canvas.addEventListener('pointerdown',  startDraw, { passive: false });
-canvas.addEventListener('pointermove',  moveDraw,  { passive: false });
-canvas.addEventListener('pointerup',    endDraw,   { passive: false });
-canvas.addEventListener('pointerleave', endDraw,   { passive: false });
-canvas.addEventListener('pointercancel',endDraw,   { passive: false });
+canvas.addEventListener('pointerdown',  startDraw, {passive:false});
+canvas.addEventListener('pointermove',  moveDraw,  {passive:false});
+canvas.addEventListener('pointerup',    endDraw,   {passive:false});
+canvas.addEventListener('pointerleave', endDraw,   {passive:false});
+canvas.addEventListener('pointercancel',endDraw,   {passive:false});
 
-// ── Snapshot: بعت صورة الـ canvas كلها ───────────────────────
-const statusEl = document.getElementById('stroke-status');
-let isSending  = false;
-let needsResend = false;
-
+// ─── SNAPSHOT ────────────────────────────────────────────────
 function scheduleSnapshot() {
   if (snapPending) return;
   snapPending = true;
-  requestAnimationFrame(() => {
-    snapPending = false;
-    sendSnapshot();
-  });
+  requestAnimationFrame(() => { snapPending=false; sendSnapshot(); });
 }
 
 async function sendSnapshot() {
   if (!roomId) return;
-
-  // اعمل نسخة مصغرة للإرسال (max 480px عرض)
-  const maxW = 480;
-  const scale = Math.min(1, maxW / canvas.width);
-  const tw = Math.round(canvas.width  * scale);
-  const th = Math.round(canvas.height * scale);
-
-  const tmp = document.createElement('canvas');
-  tmp.width  = tw;
-  tmp.height = th;
-  tmp.getContext('2d').drawImage(canvas, 0, 0, tw, th);
-  const snap = tmp.toDataURL('image/jpeg', 0.5);
-
-  if (isSending) { needsResend = true; return; }
-  isSending = true;
-  needsResend = false;
+  const maxW=480, scale=Math.min(1,maxW/canvas.width);
+  const tw=Math.round(canvas.width*scale), th=Math.round(canvas.height*scale);
+  const tmp=document.createElement('canvas'); tmp.width=tw; tmp.height=th;
+  tmp.getContext('2d').drawImage(canvas,0,0,tw,th);
+  const snap=tmp.toDataURL('image/jpeg',.5);
+  if (isSending) { needsResend=true; return; }
+  isSending=true; needsResend=false;
   try {
-    const res = await fetch(`/api/draw/snapshot/${roomId}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ snap })
+    const res=await fetch(`/api/draw/snapshot/${roomId}`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({snap})
     });
-    if (res.ok) {
-      sentCount++;
-      statusEl.textContent = `✅ مزامنة ${sentCount}`;
-    } else {
-      statusEl.textContent = '⚠️ خطأ في الإرسال';
-    }
-  } catch(err) {
-    statusEl.textContent = '📵 مش متصل بالإنترنت';
-  }
-  isSending = false;
-  if (needsResend) sendSnapshot(); // لو جه طلب جديد أثناء الإرسال
+    sentCount++;
+    statusEl.textContent = res.ok ? `✅ مزامنة ${sentCount}` : '⚠️ خطأ في الإرسال';
+  } catch { statusEl.textContent='📵 مش متصل بالإنترنت'; }
+  isSending=false;
+  if (needsResend) sendSnapshot();
 }
 
-// ── Initial canvas fill ───────────────────────────────────────
-ctx.fillStyle = '#1a1a1a';
+// ─── COLOR PANEL ─────────────────────────────────────────────
+const colorPanel   = document.getElementById('color-panel');
+const backdrop     = document.getElementById('panel-backdrop');
+const hueWheel     = document.getElementById('hue-wheel');
+const hueDot       = document.getElementById('hue-dot');
+const colorPreview = document.getElementById('color-preview');
+const hexInput     = document.getElementById('hex-input');
+const lSlider      = document.getElementById('lightness-slider');
+const sSlider      = document.getElementById('saturation-slider');
 
+let panelHSL = { h:0, s:100, l:50 };
+
+function openPanel() {
+  colorPanel.classList.add('open');
+  backdrop.classList.add('open');
+  syncPanelFromColor(currentColor);
+}
+function closePanel() {
+  colorPanel.classList.remove('open');
+  backdrop.classList.remove('open');
+}
+
+document.getElementById('btn-color-picker').addEventListener('click', openPanel);
+document.getElementById('btn-panel-close').addEventListener('click', closePanel);
+backdrop.addEventListener('click', closePanel);
+
+document.getElementById('btn-apply-color').addEventListener('click', () => {
+  const hex = hexInput.value.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+    applyPanelColor(hex);
+    closePanel();
+  }
+});
+
+hexInput.addEventListener('input', () => {
+  const v = hexInput.value.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+    colorPreview.style.background = v;
+    syncPanelFromColor(v);
+  }
+});
+
+// HSL <-> RGB helpers
+function hslToHex(h,s,l) {
+  s/=100; l/=100;
+  const a = s*Math.min(l,1-l);
+  const f = n => { const k=(n+h/30)%12; const c=l-a*Math.max(Math.min(k-3,9-k,1),-1); return Math.round(255*c).toString(16).padStart(2,'0'); };
+  return '#'+f(0)+f(8)+f(4);
+}
+function hexToHsl(hex) {
+  let r=parseInt(hex.slice(1,3),16)/255;
+  let g=parseInt(hex.slice(3,5),16)/255;
+  let b=parseInt(hex.slice(5,7),16)/255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+  let h,s,l=(mx+mn)/2;
+  if (mx===mn) { h=s=0; } else {
+    const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn);
+    switch(mx) {
+      case r: h=((g-b)/d+(g<b?6:0))/6; break;
+      case g: h=((b-r)/d+2)/6; break;
+      default: h=((r-g)/d+4)/6;
+    }
+  }
+  return { h:Math.round(h*360), s:Math.round(s*100), l:Math.round(l*100) };
+}
+
+function updateColorPreview(hex) {
+  colorPreview.style.background = hex;
+  hexInput.value = hex;
+}
+
+function syncPanelFromColor(hex) {
+  const hsl = hexToHsl(hex);
+  panelHSL = hsl;
+  lSlider.value = hsl.l;
+  sSlider.value = hsl.s;
+  updateSliderTracks();
+  placeHueDot(hsl.h);
+  updateColorPreview(hex);
+}
+
+function buildPanelColor() {
+  return hslToHex(panelHSL.h, panelHSL.s, panelHSL.l);
+}
+
+function applyPanelColor(hex) {
+  selectColor(hex);
+  // add as first quick swatch if not already there
+  const swatches = [...document.querySelectorAll('.color-swatch')];
+  const exists = swatches.some(s => s.dataset.color.toLowerCase() === hex.toLowerCase());
+  if (!exists) {
+    // replace last swatch temporarily? No, just highlight rainbow btn
+    document.getElementById('btn-color-picker').style.border = `2.5px solid ${hex}`;
+    setTimeout(() => document.getElementById('btn-color-picker').style.border='', 2000);
+  }
+  statusEl.textContent = `🎨 لون جديد: ${hex}`;
+}
+
+// Hue wheel interaction
+function placeHueDot(h) {
+  const r = hueWheel.offsetWidth/2 - 12;
+  const angle = (h-90)*Math.PI/180;
+  const cx = hueWheel.offsetWidth/2, cy = hueWheel.offsetHeight/2;
+  hueDot.style.left = (cx + r*Math.cos(angle)) + 'px';
+  hueDot.style.top  = (cy + r*Math.sin(angle)) + 'px';
+  hueDot.style.background = hslToHex(h, 100, 50);
+}
+
+function wheelEventToHue(e) {
+  const rect = hueWheel.getBoundingClientRect();
+  const cx = rect.width/2, cy = rect.height/2;
+  const px = (e.touches?e.touches[0].clientX:e.clientX) - rect.left - cx;
+  const py = (e.touches?e.touches[0].clientY:e.clientY) - rect.top  - cy;
+  let angle = Math.atan2(py,px)*180/Math.PI + 90;
+  if (angle < 0) angle += 360;
+  return Math.round(angle);
+}
+
+let isDraggingWheel = false;
+hueWheel.addEventListener('pointerdown', e => {
+  isDraggingWheel = true;
+  panelHSL.h = wheelEventToHue(e);
+  placeHueDot(panelHSL.h);
+  const hex = buildPanelColor();
+  updateColorPreview(hex);
+  updateSliderTracks();
+  hueWheel.setPointerCapture(e.pointerId);
+});
+hueWheel.addEventListener('pointermove', e => {
+  if (!isDraggingWheel) return;
+  panelHSL.h = wheelEventToHue(e);
+  placeHueDot(panelHSL.h);
+  const hex = buildPanelColor();
+  updateColorPreview(hex);
+  updateSliderTracks();
+});
+hueWheel.addEventListener('pointerup', () => isDraggingWheel = false);
+
+// Sliders
+function updateSliderTracks() {
+  const endColor = hslToHex(panelHSL.h,100,50);
+  sSlider.style.setProperty('--sat-end', endColor);
+  lSlider.style.background = `linear-gradient(to right, #000, ${hslToHex(panelHSL.h,panelHSL.s,50)}, #fff)`;
+}
+
+lSlider.addEventListener('input', () => {
+  panelHSL.l = parseInt(lSlider.value);
+  const hex = buildPanelColor();
+  updateColorPreview(hex);
+});
+sSlider.addEventListener('input', () => {
+  panelHSL.s = parseInt(sSlider.value);
+  const hex = buildPanelColor();
+  updateColorPreview(hex);
+  updateSliderTracks();
+});
+
+// Preset palette (extended set)
+const PRESETS = [
+  '#ff0000','#ff4500','#ff6b00','#ffa500','#ffd700','#ffff00',
+  '#aaff00','#00ff00','#00ff88','#00ffcc','#00ffff','#00ccff',
+  '#0088ff','#0044ff','#4400ff','#8800ff','#cc00ff','#ff00cc',
+  '#ff0088','#ff0044','#ffffff','#d0d0d0','#a0a0a0','#707070',
+  '#404040','#202020','#000000','#8b4513','#c68642','#f4a460',
+  '#ffe4b5','#ffdab9','#ffb6c1','#ff69b4','#dc143c','#b22222',
+  '#228b22','#006400','#2e8b57','#20b2aa','#008080','#4682b4',
+  '#1e90ff','#191970','#9400d3','#8a2be2','#9932cc','#e75480',
+];
+
+const presetGrid = document.getElementById('preset-grid');
+PRESETS.forEach(hex => {
+  const dot = document.createElement('div');
+  dot.className = 'preset-dot';
+  dot.style.background = hex;
+  dot.title = hex;
+  dot.addEventListener('click', () => {
+    applyPanelColor(hex);
+    syncPanelFromColor(hex);
+  });
+  presetGrid.appendChild(dot);
+});
+
+// ─── INIT ────────────────────────────────────────────────────
+ctx.fillStyle = '#ffffff';
 ctx.fillRect(0, 0, canvas.width, canvas.height);
+updateColorPreview(currentColor);
+syncPanelFromColor(currentColor);
 </script>
 </body>
 </html>
