@@ -15,13 +15,13 @@ jobs:
         with:
           fetch-depth: 0 # عشان يشوف التاريخ القديم للكوميتات
 
-      - name: Revert 60dde0d
+      - name: Revert d390644
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           
           # الأمر ده هيعمل "عكس" اللي حصل في الكوميت ده بالظبط
           # لو كان مسح ملفات، هيرجعها تاني
-          git revert 60dde0d --no-edit
+          git revert d390644 --no-edit
           
           git push
