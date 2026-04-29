@@ -3,25 +3,25 @@
   "questions": [
     {
     "type": "race_guesser",
-    "points": 600,
+    "points": 200,
     "question": "خمّن الأصل الجغرافي لهذا العرق",
     "race_slot": 0
   },
   {
     "type": "race_guesser",
-    "points": 600,
+    "points": 200,
     "question": "خمّن الأصل الجغرافي لهذا العرق",
     "race_slot": 1
   },
   {
     "type": "race_guesser",
-    "points": 600,
+    "points": 400,
     "question": "خمّن الأصل الجغرافي لهذا العرق",
     "race_slot": 2
   },
   {
     "type": "race_guesser",
-    "points": 600,
+    "points": 400,
     "question": "خمّن الأصل الجغرافي لهذا العرق",
     "race_slot": 3
   },
