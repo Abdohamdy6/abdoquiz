@@ -1,8 +1,41 @@
-[
-  {"type":"race_guesser","points":600,"question":"خمّن الأصل الجغرافي لهذا العرق","race_slot":0},
-  {"type":"race_guesser","points":600,"question":"خمّن الأصل الجغرافي لهذا العرق","race_slot":1},
-  {"type":"race_guesser","points":600,"question":"خمّن الأصل الجغرافي لهذا العرق","race_slot":2},
-  {"type":"race_guesser","points":600,"question":"خمّن الأصل الجغرافي لهذا العرق","race_slot":3},
-  {"type":"race_guesser","points":600,"question":"خمّن الأصل الجغرافي لهذا العرق","race_slot":4},
-  {"type":"race_guesser","points":600,"question":"خمّن الأصل الجغرافي لهذا العرق","race_slot":5}
-]
+{
+  "category": "EthenoGusser",
+  "questions": [
+    {
+    "type": "race_guesser",
+    "points": 600,
+    "question": "خمّن الأصل الجغرافي لهذا العرق",
+    "race_slot": 0
+  },
+  {
+    "type": "race_guesser",
+    "points": 600,
+    "question": "خمّن الأصل الجغرافي لهذا العرق",
+    "race_slot": 1
+  },
+  {
+    "type": "race_guesser",
+    "points": 600,
+    "question": "خمّن الأصل الجغرافي لهذا العرق",
+    "race_slot": 2
+  },
+  {
+    "type": "race_guesser",
+    "points": 600,
+    "question": "خمّن الأصل الجغرافي لهذا العرق",
+    "race_slot": 3
+  },
+  {
+    "type": "race_guesser",
+    "points": 600,
+    "question": "خمّن الأصل الجغرافي لهذا العرق",
+    "race_slot": 4
+  },
+  {
+    "type": "race_guesser",
+    "points": 600,
+    "question": "خمّن الأصل الجغرافي لهذا العرق",
+    "race_slot": 5
+  }
+  ]
+}
