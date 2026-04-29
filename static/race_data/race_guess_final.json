@@ -1,0 +1,1162 @@
+[
+    {
+        "name": "Strandlooper",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433979/ethen/strandlooperm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433807/ethen/strandlooperf.jpg"
+    },
+    {
+        "name": "Khoid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433755/ethen/khoidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433940/ethen/khoidf.jpg"
+    },
+    {
+        "name": "Sandawe",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433693/ethen/sandawem.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433652/ethen/sandawef.jpg"
+    },
+    {
+        "name": "Sanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433750/ethen/sanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433756/ethen/sanidf.jpg"
+    },
+    {
+        "name": "Kalaharid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433917/ethen/kalaharidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433655/ethen/kalaharidf.jpg"
+    },
+    {
+        "name": "Karroid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433945/ethen/karroidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433855/ethen/karroidf.jpg"
+    },
+    {
+        "name": "Katangid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433751/ethen/katangidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433862/ethen/katangidf.jpg"
+    },
+    {
+        "name": "Hadza",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433874/ethen/hadzam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433939/ethen/hadzaf.jpg"
+    },
+    {
+        "name": "Bantuid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433883/ethen/bantuidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433828/ethen/bantuidf.jpg"
+    },
+    {
+        "name": "North Bantuid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433660/ethen/northbantuidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433676/ethen/northbantuidf.jpg"
+    },
+    {
+        "name": "Central Bantuid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433842/ethen/centralbantuidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433678/ethen/centralbantuidf.jpg"
+    },
+    {
+        "name": "Chopi-Tswana",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433914/ethen/chopitswanam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433816/ethen/chopitswanaf.jpg"
+    },
+    {
+        "name": "South Bantuid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433941/ethen/southbantuidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433632/ethen/southbantuidf.jpg"
+    },
+    {
+        "name": "Fengu-Pondo",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433817/ethen/fengupondom.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433907/ethen/fengupondof.jpg"
+    },
+    {
+        "name": "Xhosaid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433645/ethen/xhosaidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433795/ethen/xhosaidf.jpg"
+    },
+    {
+        "name": "Malagasid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433910/ethen/malagasidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433974/ethen/malagasidf.jpg"
+    },
+    {
+        "name": "Bambutid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433890/ethen/bambutidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433729/ethen/bambutidf.jpg"
+    },
+    {
+        "name": "East Bambutid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433734/ethen/eastbambutidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433637/ethen/eastbambutidf.jpg"
+    },
+    {
+        "name": "West Bambutid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433649/ethen/westbambutidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433785/ethen/westbambutidf.jpg"
+    },
+    {
+        "name": "Twa-Cwa",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433871/ethen/twacwam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433958/ethen/twacwaf.jpg"
+    },
+    {
+        "name": "Congolid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433902/ethen/congolidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433750/ethen/congolidf.jpg"
+    },
+    {
+        "name": "Mountain Dama",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433943/ethen/mountaindamam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433972/ethen/mountaindamaf.jpg"
+    },
+    {
+        "name": "Congolesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433721/ethen/congolesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433661/ethen/congolesidf.jpg"
+    },
+    {
+        "name": "Mundu Mangbeto",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433735/ethen/mundumangbetom.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433801/ethen/mundumangbetof.jpg"
+    },
+    {
+        "name": "West Congolesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433926/ethen/westcongolesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433631/ethen/westcongolesidf.jpg"
+    },
+    {
+        "name": "Guineo Camerunian",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433812/ethen/guineocamerunianm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433702/ethen/guineocamerunianf.jpg"
+    },
+    {
+        "name": "Guinesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433849/ethen/guinesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433884/ethen/guinesidf.jpg"
+    },
+    {
+        "name": "Sudano Guinesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433698/ethen/sudanoguinesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433704/ethen/sudanoguinesidf.jpg"
+    },
+    {
+        "name": "Equatorial Sudanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433687/ethen/equatorialsudanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433775/ethen/equatorialsudanidf.jpg"
+    },
+    {
+        "name": "Casamance",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433802/ethen/casamancem.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433818/ethen/casamancef.jpg"
+    },
+    {
+        "name": "Sudanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433922/ethen/sudanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433744/ethen/sudanidf.jpg"
+    },
+    {
+        "name": "East Sudanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433779/ethen/eastsudanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433826/ethen/eastsudanidf.jpg"
+    },
+    {
+        "name": "Bobo",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433839/ethen/bobom.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433754/ethen/bobof.jpg"
+    },
+    {
+        "name": "Senegalid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433783/ethen/senegalidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433679/ethen/senegalidf.jpg"
+    },
+    {
+        "name": "Middle Nile",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433786/ethen/middlenilem.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433842/ethen/middlenilef.jpg"
+    },
+    {
+        "name": "Fezzanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433929/ethen/fezzanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433856/ethen/fezzanidf.jpg"
+    },
+    {
+        "name": "Shari",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433889/ethen/sharim.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433875/ethen/sharif.jpg"
+    },
+    {
+        "name": "Nilotid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433778/ethen/nilotidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433938/ethen/nilotidf.jpg"
+    },
+    {
+        "name": "Pre Nilotid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433893/ethen/prenilotidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433783/ethen/prenilotidf.jpg"
+    },
+    {
+        "name": "Dinkaid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433781/ethen/dinkaidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433777/ethen/dinkaidf.jpg"
+    },
+    {
+        "name": "Shillukid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433870/ethen/shillukidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433855/ethen/shillukidf.jpg"
+    },
+    {
+        "name": "South Nilotid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433931/ethen/southnilotidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433672/ethen/southnilotidf.jpg"
+    },
+    {
+        "name": "Nilo Hamitic",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433982/ethen/nilohamiticm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433745/ethen/nilohamiticf.jpg"
+    },
+    {
+        "name": "Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433924/ethen/ethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433864/ethen/ethiopidf.jpg"
+    },
+    {
+        "name": "Proto Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433807/ethen/protoethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433869/ethen/protoethiopidf.jpg"
+    },
+    {
+        "name": "Omotic",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433896/ethen/omoticm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433981/ethen/omoticf.jpg"
+    },
+    {
+        "name": "East Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433814/ethen/eastethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433700/ethen/eastethiopidf.jpg"
+    },
+    {
+        "name": "North Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433963/ethen/northethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433870/ethen/northethiopidf.jpg"
+    },
+    {
+        "name": "South Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433970/ethen/southethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433709/ethen/southethiopidf.jpg"
+    },
+    {
+        "name": "Maasai",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433732/ethen/maasaim.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433872/ethen/maasaif.jpg"
+    },
+    {
+        "name": "Central Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433849/ethen/centralethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433701/ethen/centralethiopidf.jpg"
+    },
+    {
+        "name": "Saharan Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433796/ethen/saharanethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433789/ethen/saharanethiopidf.jpg"
+    },
+    {
+        "name": "West Ethiopid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433670/ethen/westethiopidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433646/ethen/westethiopidf.jpg"
+    },
+    {
+        "name": "Danakil",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433747/ethen/danakilm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433685/ethen/danakilf.jpg"
+    },
+    {
+        "name": "Moorish",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433857/ethen/moorishm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433746/ethen/moorishf.jpg"
+    },
+    {
+        "name": "Siwa",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433705/ethen/siwam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433964/ethen/siwaf.jpg"
+    },
+    {
+        "name": "Orientalid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433923/ethen/orientalidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433976/ethen/orientalidf.jpg"
+    },
+    {
+        "name": "Arabid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433811/ethen/arabidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433867/ethen/arabidf.jpg"
+    },
+    {
+        "name": "Iranid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433816/ethen/iranidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433899/ethen/iranidf.jpg"
+    },
+    {
+        "name": "Libyid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433829/ethen/libyidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433788/ethen/libyidf.jpg"
+    },
+    {
+        "name": "Targid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433935/ethen/targidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433836/ethen/targidf.jpg"
+    },
+    {
+        "name": "Egyptid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433887/ethen/egyptidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433790/ethen/egyptidf.jpg"
+    },
+    {
+        "name": "Transcaspian",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433828/ethen/transcaspianm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433717/ethen/transcaspianf.jpg"
+    },
+    {
+        "name": "Yemenid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433773/ethen/yemenidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433698/ethen/yemenidf.jpg"
+    },
+    {
+        "name": "Assyroid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433845/ethen/assyroidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433644/ethen/assyroidf.jpg"
+    },
+    {
+        "name": "Indo Iranid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433970/ethen/indoiranidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433662/ethen/indoiranidf.jpg"
+    },
+    {
+        "name": "Indid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433960/ethen/indidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433743/ethen/indidf.jpg"
+    },
+    {
+        "name": "Gracile Indid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433634/ethen/gracileindidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433759/ethen/gracileindidf.jpg"
+    },
+    {
+        "name": "Mountain Indid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433812/ethen/mountainindidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433757/ethen/mountainindidf.jpg"
+    },
+    {
+        "name": "Sinhalesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433928/ethen/sinhalesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433967/ethen/sinhalesidf.jpg"
+    },
+    {
+        "name": "Keralid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433886/ethen/keralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433953/ethen/keralidf.jpg"
+    },
+    {
+        "name": "North Indid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433834/ethen/northindidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433691/ethen/northindidf.jpg"
+    },
+    {
+        "name": "Toda",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433817/ethen/todam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433826/ethen/todaf.jpg"
+    },
+    {
+        "name": "Indo Brachid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433813/ethen/indobrachidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433782/ethen/indobrachidf.jpg"
+    },
+    {
+        "name": "Central Brachid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433854/ethen/centralbrachidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433798/ethen/centralbrachidf.jpg"
+    },
+    {
+        "name": "East Brachid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433792/ethen/eastbrachidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433859/ethen/eastbrachidf.jpg"
+    },
+    {
+        "name": "Indo Nordic",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433865/ethen/indonordicm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433635/ethen/indonordicf.jpg"
+    },
+    {
+        "name": "Tibetid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433916/ethen/tibetidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433799/ethen/tibetidf.jpg"
+    },
+    {
+        "name": "Malabarese",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433966/ethen/malabaresem.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433657/ethen/malabaresef.jpg"
+    },
+    {
+        "name": "Indo Melanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433980/ethen/indomelanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433712/ethen/indomelanidf.jpg"
+    },
+    {
+        "name": "Karnatid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433643/ethen/karnatidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433912/ethen/karnatidf.jpg"
+    },
+    {
+        "name": "Kolid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433866/ethen/kolidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433752/ethen/kolidf.jpg"
+    },
+    {
+        "name": "Paleo Sardinian",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433800/ethen/paleosardinianm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433738/ethen/paleosardinianf.jpg"
+    },
+    {
+        "name": "Canarid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433910/ethen/canaridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433746/ethen/canaridf.jpg"
+    },
+    {
+        "name": "Berberid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433956/ethen/berberidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433843/ethen/berberidf.jpg"
+    },
+    {
+        "name": "Eurafricanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433960/ethen/eurafricanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433739/ethen/eurafricanidf.jpg"
+    },
+    {
+        "name": "Proto Iranid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433985/ethen/protoiranidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433888/ethen/protoiranidf.jpg"
+    },
+    {
+        "name": "Trans Mediterranid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433713/ethen/transmediterranidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433726/ethen/transmediterranidf.jpg"
+    },
+    {
+        "name": "Gracile Mediterranid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433830/ethen/gracilemediterranidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433748/ethen/gracilemediterranidf.jpg"
+    },
+    {
+        "name": "Pontid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433918/ethen/pontidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433649/ethen/pontidf.jpg"
+    },
+    {
+        "name": "North Pontid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433927/ethen/northpontidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433913/ethen/northpontidf.jpg"
+    },
+    {
+        "name": "Paleo Atlantid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433938/ethen/paleoatlantidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433952/ethen/paleoatlantidf.jpg"
+    },
+    {
+        "name": "North Atlantid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433718/ethen/northatlantidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433798/ethen/northatlantidf.jpg"
+    },
+    {
+        "name": "Proto Nordid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433637/ethen/protonordidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433894/ethen/protonordidf.jpg"
+    },
+    {
+        "name": "Aisto Nordid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433906/ethen/aistonordidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433883/ethen/aistonordidf.jpg"
+    },
+    {
+        "name": "Hallstatt",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433768/ethen/hallstattm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433711/ethen/hallstattf.jpg"
+    },
+    {
+        "name": "Anglo-Saxon",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433658/ethen/anglosaxonm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433689/ethen/anglosaxonf.jpg"
+    },
+    {
+        "name": "Dalofaelid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433825/ethen/dalofaelidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433740/ethen/dalofaelidf.jpg"
+    },
+    {
+        "name": "Fenno Nordid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433881/ethen/fennonordidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433730/ethen/fennonordidf.jpg"
+    },
+    {
+        "name": "Borreby",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433981/ethen/borrebym.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433973/ethen/borrebyf.jpg"
+    },
+    {
+        "name": "Tavastid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433719/ethen/tavastidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433708/ethen/tavastidf.jpg"
+    },
+    {
+        "name": "Savolaxid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433811/ethen/savolaxidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433962/ethen/savolaxidf.jpg"
+    },
+    {
+        "name": "Neo Danubian",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433721/ethen/neodanubianm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433794/ethen/neodanubianf.jpg"
+    },
+    {
+        "name": "Pre Slavic",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433789/ethen/preslavicm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433801/ethen/preslavicf.jpg"
+    },
+    {
+        "name": "Volgid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433742/ethen/volgidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433724/ethen/volgidf.jpg"
+    },
+    {
+        "name": "Ladogan",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433752/ethen/ladoganm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433838/ethen/ladoganf.jpg"
+    },
+    {
+        "name": "Lappid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433728/ethen/lappidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433901/ethen/lappidf.jpg"
+    },
+    {
+        "name": "Scando Lappid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433971/ethen/scandolappidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433670/ethen/scandolappidf.jpg"
+    },
+    {
+        "name": "North Lappid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433877/ethen/northlappidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433692/ethen/northlappidf.jpg"
+    },
+    {
+        "name": "Alpinid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433861/ethen/alpinidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433770/ethen/alpinidf.jpg"
+    },
+    {
+        "name": "West Alpinid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433771/ethen/westalpinidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433696/ethen/westalpinidf.jpg"
+    },
+    {
+        "name": "Strandid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433754/ethen/strandidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433955/ethen/strandidf.jpg"
+    },
+    {
+        "name": "East Alpinid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433821/ethen/eastalpinidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433732/ethen/eastalpinidf.jpg"
+    },
+    {
+        "name": "Gorid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433933/ethen/goridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433784/ethen/goridf.jpg"
+    },
+    {
+        "name": "African Alpinoid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433837/ethen/africanalpinoidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433709/ethen/africanalpinoidf.jpg"
+    },
+    {
+        "name": "Baskid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433716/ethen/baskidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433685/ethen/baskidf.jpg"
+    },
+    {
+        "name": "Dinarid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433735/ethen/dinaridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433663/ethen/dinaridf.jpg"
+    },
+    {
+        "name": "Norid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433686/ethen/noridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433638/ethen/noridf.jpg"
+    },
+    {
+        "name": "Litorid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433905/ethen/litoridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433872/ethen/litoridf.jpg"
+    },
+    {
+        "name": "Mtebid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433897/ethen/mtebidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433908/ethen/mtebidf.jpg"
+    },
+    {
+        "name": "Carpathid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433917/ethen/carpathidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433703/ethen/carpathidf.jpg"
+    },
+    {
+        "name": "Armenoid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433633/ethen/armenoidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433954/ethen/armenoidf.jpg"
+    },
+    {
+        "name": "Armenid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433819/ethen/armenidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433658/ethen/armenidf.jpg"
+    },
+    {
+        "name": "Anatolid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433697/ethen/anatolidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433722/ethen/anatolidf.jpg"
+    },
+    {
+        "name": "Turanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433823/ethen/turanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433911/ethen/turanidf.jpg"
+    },
+    {
+        "name": "East Pamirid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433682/ethen/eastpamiridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433634/ethen/eastpamiridf.jpg"
+    },
+    {
+        "name": "Central Pamirid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433665/ethen/centralpamiridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433944/ethen/centralpamiridf.jpg"
+    },
+    {
+        "name": "Plains Pamirid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433770/ethen/plainspamiridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433846/ethen/plainspamiridf.jpg"
+    },
+    {
+        "name": "Andronovo-Turanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433772/ethen/andronovoturanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433961/ethen/andronovoturanidf.jpg"
+    },
+    {
+        "name": "Veddid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433823/ethen/veddidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433936/ethen/veddidf.jpg"
+    },
+    {
+        "name": "Malid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433959/ethen/malidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433948/ethen/malidf.jpg"
+    },
+    {
+        "name": "Vedda",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433651/ethen/veddam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433941/ethen/veddaf.jpg"
+    },
+    {
+        "name": "North Gondid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433897/ethen/northgondidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433793/ethen/northgondidf.jpg"
+    },
+    {
+        "name": "South Gondid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433937/ethen/southgondidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433667/ethen/southgondidf.jpg"
+    },
+    {
+        "name": "Toalid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433805/ethen/toalidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433680/ethen/toalidf.jpg"
+    },
+    {
+        "name": "Senoid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433668/ethen/senoidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433744/ethen/senoidf.jpg"
+    },
+    {
+        "name": "Arabian Veddoid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433705/ethen/arabianveddoidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433837/ethen/arabianveddoidf.jpg"
+    },
+    {
+        "name": "Khmerid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433638/ethen/khmeridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433672/ethen/khmeridf.jpg"
+    },
+    {
+        "name": "Negritid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433835/ethen/negritidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433677/ethen/negritidf.jpg"
+    },
+    {
+        "name": "North Andamanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433892/ethen/northandamanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433758/ethen/northandamanidf.jpg"
+    },
+    {
+        "name": "South Andamanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433762/ethen/southandamanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433681/ethen/southandamanidf.jpg"
+    },
+    {
+        "name": "Aetid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433853/ethen/aetidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433969/ethen/aetidf.jpg"
+    },
+    {
+        "name": "Semangid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433934/ethen/semangidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433766/ethen/semangidf.jpg"
+    },
+    {
+        "name": "Jahai Semangid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433677/ethen/jahaisemangidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433768/ethen/jahaisemangidf.jpg"
+    },
+    {
+        "name": "Australid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433759/ethen/australidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433868/ethen/australidf.jpg"
+    },
+    {
+        "name": "Barrinean",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433824/ethen/barrineanm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433804/ethen/barrineanf.jpg"
+    },
+    {
+        "name": "North Australid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433804/ethen/northaustralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433946/ethen/northaustralidf.jpg"
+    },
+    {
+        "name": "Desert Australid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433723/ethen/desertaustralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433808/ethen/desertaustralidf.jpg"
+    },
+    {
+        "name": "South Australid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433891/ethen/southaustralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433877/ethen/southaustralidf.jpg"
+    },
+    {
+        "name": "Tasmanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433832/ethen/tasmanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433724/ethen/tasmanidf.jpg"
+    },
+    {
+        "name": "Melanesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433635/ethen/melanesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433840/ethen/melanesidf.jpg"
+    },
+    {
+        "name": "Paleo Melanesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433740/ethen/paleomelanesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433957/ethen/paleomelanesidf.jpg"
+    },
+    {
+        "name": "Insular Melanesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433932/ethen/insularmelanesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433844/ethen/insularmelanesidf.jpg"
+    },
+    {
+        "name": "Neo Melanesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433914/ethen/neomelanesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433666/ethen/neomelanesidf.jpg"
+    },
+    {
+        "name": "Mountain Melanesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433784/ethen/mountainmelanesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433791/ethen/mountainmelanesidf.jpg"
+    },
+    {
+        "name": "Tapirid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433779/ethen/tapiridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433947/ethen/tapiridf.jpg"
+    },
+    {
+        "name": "Bukaid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433809/ethen/bukaidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433736/ethen/bukaidf.jpg"
+    },
+    {
+        "name": "Brachio Melanesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433974/ethen/brachiomelanesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433653/ethen/brachiomelanesidf.jpg"
+    },
+    {
+        "name": "Fijid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433947/ethen/fijidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433630/ethen/fijidf.jpg"
+    },
+    {
+        "name": "Polynesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433949/ethen/polynesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433888/ethen/polynesidf.jpg"
+    },
+    {
+        "name": "South Polynesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433781/ethen/southpolynesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433967/ethen/southpolynesidf.jpg"
+    },
+    {
+        "name": "Nesiotid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433985/ethen/nesiotidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433978/ethen/nesiotidf.jpg"
+    },
+    {
+        "name": "Micronesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433899/ethen/micronesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433879/ethen/micronesidf.jpg"
+    },
+    {
+        "name": "Robust Polynesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433683/ethen/robustpolynesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433694/ethen/robustpolynesidf.jpg"
+    },
+    {
+        "name": "Ainuid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433769/ethen/aoshimam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433641/ethen/aoshimaf.jpg"
+    },
+    {
+        "name": "Aoshima",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433769/ethen/aoshimam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433641/ethen/aoshimaf.jpg"
+    },
+    {
+        "name": "Chikuzen",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433957/ethen/chikuzenm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433925/ethen/chikuzenf.jpg"
+    },
+    {
+        "name": "Ishikawa",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433950/ethen/ishikawam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433885/ethen/ishikawaf.jpg"
+    },
+    {
+        "name": "Palaungid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433835/ethen/palaungidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433880/ethen/palaungidf.jpg"
+    },
+    {
+        "name": "South Palaungid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433690/ethen/southpalaungidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433765/ethen/southpalaungidf.jpg"
+    },
+    {
+        "name": "East Palaungid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433857/ethen/eastpalaungidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433668/ethen/eastpalaungidf.jpg"
+    },
+    {
+        "name": "Proto Malayid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433844/ethen/protomalayidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433901/ethen/protomalayidf.jpg"
+    },
+    {
+        "name": "Dayakid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433986/ethen/dayakidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433915/ethen/dayakidf.jpg"
+    },
+    {
+        "name": "Kachinid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433905/ethen/kachinidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433758/ethen/kachinidf.jpg"
+    },
+    {
+        "name": "Shanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433879/ethen/shanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433850/ethen/shanidf.jpg"
+    },
+    {
+        "name": "East Shanid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433822/ethen/eastshanidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433873/ethen/eastshanidf.jpg"
+    },
+    {
+        "name": "Deutero Malayid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433820/ethen/deuteromalayidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433795/ethen/deuteromalayidf.jpg"
+    },
+    {
+        "name": "Satsuma",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433761/ethen/satsumam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433731/ethen/satsumaf.jpg"
+    },
+    {
+        "name": "Sinid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433711/ethen/sinidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433728/ethen/sinidf.jpg"
+    },
+    {
+        "name": "Huanghoid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433669/ethen/huanghoidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433659/ethen/huanghoidf.jpg"
+    },
+    {
+        "name": "Manchu-Korean",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433664/ethen/manchukoreanm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433642/ethen/manchukoreanf.jpg"
+    },
+    {
+        "name": "Changkiangid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433900/ethen/changkiangidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433675/ethen/changkiangidf.jpg"
+    },
+    {
+        "name": "Chukiangid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433717/ethen/chukiangidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433733/ethen/chukiangidf.jpg"
+    },
+    {
+        "name": "Tonkinesid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433863/ethen/tonkinesidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433656/ethen/tonkinesidf.jpg"
+    },
+    {
+        "name": "Annamid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433691/ethen/annamidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433643/ethen/annamidf.jpg"
+    },
+    {
+        "name": "Kham",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433726/ethen/khamm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433827/ethen/khamf.jpg"
+    },
+    {
+        "name": "Choshiu",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433636/ethen/choshium.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433701/ethen/choshiuf.jpg"
+    },
+    {
+        "name": "Yakonin",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433803/ethen/yakoninm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433971/ethen/yakoninf.jpg"
+    },
+    {
+        "name": "Tungid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433934/ethen/tungidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433833/ethen/tungidf.jpg"
+    },
+    {
+        "name": "Gobid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433962/ethen/gobidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433878/ethen/gobidf.jpg"
+    },
+    {
+        "name": "Baykal",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433723/ethen/baykalm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433791/ethen/baykalf.jpg"
+    },
+    {
+        "name": "Amur-Sakhalin",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433725/ethen/amursakhalinm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433876/ethen/amursakhalinf.jpg"
+    },
+    {
+        "name": "Katanga",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433777/ethen/katangam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433707/ethen/katangaf.jpg"
+    },
+    {
+        "name": "Mountain Aralid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433646/ethen/mountainaralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433780/ethen/mountainaralidf.jpg"
+    },
+    {
+        "name": "Aralid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433654/ethen/aralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433639/ethen/aralidf.jpg"
+    },
+    {
+        "name": "Sibirid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433761/ethen/sibiridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433821/ethen/sibiridf.jpg"
+    },
+    {
+        "name": "Uralid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433907/ethen/uralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433802/ethen/uralidf.jpg"
+    },
+    {
+        "name": "Yenisey",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433714/ethen/yeniseym.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433904/ethen/yeniseyf.jpg"
+    },
+    {
+        "name": "Samoyedic",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433943/ethen/samoyedicm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433814/ethen/samoyedicf.jpg"
+    },
+    {
+        "name": "Chukchid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433664/ethen/chukchidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433699/ethen/chukchidf.jpg"
+    },
+    {
+        "name": "Inuid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433749/ethen/inuidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433918/ethen/inuidf.jpg"
+    },
+    {
+        "name": "Bering Sea",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433895/ethen/beringseam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433919/ethen/beringseaf.jpg"
+    },
+    {
+        "name": "Pacifid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433659/ethen/pacifidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433679/ethen/pacifidf.jpg"
+    },
+    {
+        "name": "California Pacifid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433715/ethen/californiapacifidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433929/ethen/californiapacifidf.jpg"
+    },
+    {
+        "name": "Athabaskid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433912/ethen/athabaskidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433688/ethen/athabaskidf.jpg"
+    },
+    {
+        "name": "Arizonid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433767/ethen/arizonidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433656/ethen/arizonidf.jpg"
+    },
+    {
+        "name": "Silvid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433859/ethen/silvidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433968/ethen/silvidf.jpg"
+    },
+    {
+        "name": "Planid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433676/ethen/planidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433847/ethen/planidf.jpg"
+    },
+    {
+        "name": "Appalacid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433847/ethen/appalacidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433975/ethen/appalacidf.jpg"
+    },
+    {
+        "name": "Margid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433793/ethen/margidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433951/ethen/margidf.jpg"
+    },
+    {
+        "name": "Mexicid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433765/ethen/mexicidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433950/ethen/mexicidf.jpg"
+    },
+    {
+        "name": "Sonorid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433928/ethen/sonoridm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433959/ethen/sonoridf.jpg"
+    },
+    {
+        "name": "Californid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433839/ethen/californidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433674/ethen/californidf.jpg"
+    },
+    {
+        "name": "Centralid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433852/ethen/centralidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433882/ethen/centralidf.jpg"
+    },
+    {
+        "name": "Isthmid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433692/ethen/isthmidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433640/ethen/isthmidf.jpg"
+    },
+    {
+        "name": "Maya",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433737/ethen/mayam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433787/ethen/mayaf.jpg"
+    },
+    {
+        "name": "Pueblid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433920/ethen/pueblidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433762/ethen/pueblidf.jpg"
+    },
+    {
+        "name": "Amazonid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433815/ethen/amazonidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433845/ethen/amazonidf.jpg"
+    },
+    {
+        "name": "North Amazonid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433930/ethen/northamazonidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433696/ethen/northamazonidf.jpg"
+    },
+    {
+        "name": "South Amazonid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433903/ethen/southamazonidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433648/ethen/southamazonidf.jpg"
+    },
+    {
+        "name": "West Amazonid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433661/ethen/westamazonidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433895/ethen/westamazonidf.jpg"
+    },
+    {
+        "name": "Lagoa Santa",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433788/ethen/lagoasantam.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433869/ethen/lagoasantaf.jpg"
+    },
+    {
+        "name": "South Fuegid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433923/ethen/southfuegidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433891/ethen/southfuegidf.jpg"
+    },
+    {
+        "name": "Huarpid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433831/ethen/huarpidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433774/ethen/huarpidf.jpg"
+    },
+    {
+        "name": "Botocudo",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433810/ethen/botocudom.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433840/ethen/botocudof.jpg"
+    },
+    {
+        "name": "Patagonid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433848/ethen/patagonidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433964/ethen/patagonidf.jpg"
+    },
+    {
+        "name": "Bororo",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433650/ethen/bororom.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433940/ethen/bororof.jpg"
+    },
+    {
+        "name": "Pampid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433666/ethen/pampidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433903/ethen/pampidf.jpg"
+    },
+    {
+        "name": "Andid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433674/ethen/andidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433983/ethen/andidf.jpg"
+    },
+    {
+        "name": "North Andid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433978/ethen/northandidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433689/ethen/northandidf.jpg"
+    },
+    {
+        "name": "Central Andid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433763/ethen/centralandidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433727/ethen/centralandidf.jpg"
+    },
+    {
+        "name": "South Andid",
+        "male_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433861/ethen/southandidm.jpg",
+        "female_image_url": "https://res.cloudinary.com/dorellxj8/image/upload/v1777433681/ethen/southandidf.jpg"
+    }
+]
