@@ -1,0 +1,545 @@
+{
+  "category": "التمثيل 🎭 (أمثال شعبية مصرية)",
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اللي يتلسع من الشوربة ينفخ في الزبادي",
+      "nationality": "🥣",
+      "hint": "تمثيل شرب شيء ساخن جداً واللسع منه، ثم الإمساك بعلبة زبادي خيالية والنفخ فيها بخوف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy1"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "القرد في عين أمه غزال",
+      "nationality": "🐒",
+      "hint": "تمثيل حركات القرد، ثم تمثيل أم تحتضنه بحب، ثم الإشارة لقرون الغزال فوق الرأس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy2"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ضربني وبكى وسبقني واشتكى",
+      "nationality": "😭",
+      "hint": "لكم شخص خيالي، ثم البكاء بصوت عالٍ، والركض سريعاً لتمثيل تقديم شكوى لضابط",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy3"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "عصفور في اليد ولا عشرة على الشجرة",
+      "nationality": "🐦",
+      "hint": "الإمساك بشيء صغير في كف اليد وتقبيله، ثم الإشارة لشجرة عالية ورفض ما عليها",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy4"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الباب اللي يجيلك منه الريح سده واستريح",
+      "nationality": "🚪",
+      "hint": "الارتجاف من هواء شديد قادم من باب، ثم دفعه بقوة لإغلاقه، والجلوس بارتياح",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy5"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "يا جبل ما يهزك ريح",
+      "nationality": "⛰️",
+      "hint": "الوقوف بشموخ وصلابة كالجبل، وتمثيل هواء شديد يعصف بك ولكنك لا تتحرك إنشاً واحداً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy6"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اقلب القدرة على فمها تطلع البنت لأمها",
+      "nationality": "🏺",
+      "hint": "الإمساك بوعاء (قدرة) خيالي وقلبه رأساً على عقب، ثم الإشارة لفتاة وأمها أنهما نسخة واحدة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy7"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "من حفر حفرة لأخيه وقع فيها",
+      "nationality": "🕳️",
+      "hint": "استخدام فأس للحفر بجهد، ثم المشي بخبث، والسقوط فجأة في نفس الحفرة والصراخ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy8"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اللي بيته من إزاز ميحدفش الناس بالطوب",
+      "nationality": "🧱",
+      "hint": "رسم منزل زجاجي في الهواء، ثم التقاط حجر ورميه، لتجد حجراً يكسر منزلك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Forensic+pathologist+autopsy9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "رجعت حليمة لعادتها القديمة",
+      "nationality": "🔄",
+      "hint": "التظاهر بترك عادة سيئة (كقضم الأظافر)، ثم النسيان والعودة لفعلها مرة أخرى بغباء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed0"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اللي معاه قرش محيره يجيب حمام ويطيره",
+      "nationality": "💸",
+      "hint": "إخراج أموال كثيرة من الجيب بحيرة، ثم شراء طيور وفتح القفص لتطير في الهواء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed1"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "يخلق من الشبه أربعين",
+      "nationality": "👥",
+      "hint": "النظر لشخص بصدمة، ثم الإشارة له، والعد على الأصابع حتى رقم أربعين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed2"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "القرعة بتتباهى بشعر بنت أختها",
+      "nationality": "👩‍🦲",
+      "hint": "الإشارة لرأسك الأصلع، ثم سحب فتاة خيالية بجوارك والتباهي بشعرها الطويل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed3"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "يا خبر بفلوس بكرة يبقى ببلاش",
+      "nationality": "🗞️",
+      "hint": "دفع أموال كثيرة لشراء جريدة أو خبر، ثم الإشارة لليوم التالي ورمي الأموال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed4"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "اللي ما يعرفش يقول عدس",
+      "nationality": "🍲",
+      "hint": "هز الكتفين بعدم المعرفة، ثم تمثيل غرف طبق من العدس الساخن وأكله",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed5"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "امسك الخشب",
+      "nationality": "🪵",
+      "hint": "النظر لشيء جميل بإعجاب، ثم الخوف من الحسد، والبحث عن أي شيء خشبي للمسه بسرعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed6"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "طباخ السم بيدوقه",
+      "nationality": "☠️",
+      "hint": "التقليب في قدر كبير، وضع زجاجة سم فيه، ثم أخذ ملعقة لتذوقه والسقوط مختنقاً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed7"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الطيور على أشكالها تقع",
+      "nationality": "🦅",
+      "hint": "التحليق كطائر في السماء، ثم النظر لأسفل ورؤية طائر يشبهك بالضبط والهبوط بجواره",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed8"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ابن الوز عوام",
+      "nationality": "🦆",
+      "hint": "تمثيل بطة أو وزة كبيرة تسبح في الماء، ثم وزة صغيرة جداً تقلدها وتسبح بمهارة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+making+hospital+bed9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الغالي ثمنه فيه",
+      "nationality": "💎",
+      "hint": "شراء شيء ودفع أموال طائلة بصدمة، ثم استخدامه لتكتشف أنه ممتاز ومريح جداً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking0"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جه يكحلها عماها",
+      "nationality": "👁️",
+      "hint": "محاولة وضع الكحل في عين شخص خيالي بلطف، ثم فقأ عينه بالخطأ وإصابته بالعمى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking1"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ديل الكلب عمره ما يتعدل",
+      "nationality": "🐕",
+      "hint": "الإمساك بذيل كلب خيالي متعرج، ومحاولة فرده بقوة، لكنه يعود ليلتوي مرة أخرى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking2"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "المية تكدب الغطاس",
+      "nationality": "🏊",
+      "hint": "شخص يتباهى بعضلاته وقدرته، ثم يقفز في الماء فيبدأ في الغرق والصراخ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking3"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "في التأني السلامة وفي العجلة الندامة",
+      "nationality": "🐢",
+      "hint": "المشي ببطء شديد وحذر والوصول بسلام، ثم الركض بسرعة جنونية والاصطدام بحائط",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking4"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "اللي اختشوا ماتوا",
+      "nationality": "🫣",
+      "hint": "تغطية الوجه باليدين من الخجل الشديد، ثم السقوط على الأرض كالميت",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking5"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مراية الحب عامية",
+      "nationality": "🪞",
+      "hint": "النظر في مرآة ورؤية قلب كبير، ثم المشي كالأعمى والتخبط في الجدران",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking6"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "يا واخد القرد على ماله يروح المال ويفضل القرد على حاله",
+      "nationality": "🐵",
+      "hint": "الزواج من قرد يمسك رزم أموال، ثم تتبخر الأموال، وتجلس تبكي بجوار القرد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking7"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "عريس في الغفلة",
+      "nationality": "🤵",
+      "hint": "النوم بعمق (غفلة)، ثم الاستيقاظ فجأة لتجد نفسك ترتدي بدلة عريس وتُزف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking8"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بعد ما شاب ودوه الكتاب",
+      "nationality": "👴",
+      "hint": "رجل عجوز جداً يمسك ظهره ويتوكأ على عصا، ثم يحمل حقيبة مدرسية ويذهب للكُتاب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Heimlich+maneuver+choking9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دخول الحمام مش زي خروجه",
+      "nationality": "🛁",
+      "hint": "فتح باب والدخول بسعادة، ثم محاولة الخروج لتجد حارساً يطالبك بأموال كثيرة لتخرج",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity0"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "اللي على رأسه بطحة يحسس عليها",
+      "nationality": "🤕",
+      "hint": "الوقوف بين الناس، وعندما يتحدث أحدهم، تتحسس رأسك بخوف لتتأكد أن لا أحد يرى إصابتك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity1"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "باب النجار مخلع",
+      "nationality": "🪚",
+      "hint": "العمل بالمنشار والشاكوش بمهارة لصنع أثاث، ثم العودة لمنزلك لتجد بابه يسقط عليك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity2"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "داري على شمعتك تقيد",
+      "nationality": "🕯️",
+      "hint": "إشعال شمعة صغيرة، ثم إحاطتها بيديك وجسدك بخوف شديد لحمايتها من هواء الحسد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity3"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "قليل البخت يلاقي العضم في الكرشة",
+      "nationality": "🍖",
+      "hint": "أكل طعام طري جداً (كرشة)، ثم الصراخ من الألم لأن أسنانك انكسرت بسبب عظمة مخفية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity4"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "اللي ملوش كبير يشتريله كبير",
+      "nationality": "👑",
+      "hint": "الوقوع في مشكلة والتعرض للضرب، ثم الذهاب للسوق ودفع أموال لرجل ضخم ليحميك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity5"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الغايب حجته معاه",
+      "nationality": "🤷",
+      "hint": "البحث عن شخص غير موجود، والانتظار طويلاً، ثم الإشارة لالتماس العذر له",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity6"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تيتي تيتي زي ما رحتي زي ما جيتي",
+      "nationality": "🚶",
+      "hint": "المشي لمسافة طويلة بتعب للبحث عن شيء، ثم العودة خالي الوفدين وبنفس خطوات الذهاب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity7"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "زي القطط بسبع أرواح",
+      "nationality": "🐈",
+      "hint": "التعرض لحادث أو ضربة مميتة والموت، ثم الاستيقاظ والوقوف فوراً وكأن شيئاً لم يكن (7 مرات)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity8"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "يدي الحلق للي بلا ودان",
+      "nationality": "👂",
+      "hint": "تقديم حلق ذهبي جميل كهدية لشخص، لتكتشف أنه لا يملك آذاناً ليرتديه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill+cavity9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كل فولة وليها كيال",
+      "nationality": "🥜",
+      "hint": "الإمساك بحبة فول، ثم البحث عن شخص محدد بميزان ليزنها ويأخذها",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage0"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أسمع كلامك أصدقك أشوف أمورك أستعجب",
+      "nationality": "🗣️",
+      "hint": "الاستماع لشخص يهز رأسه بالموافقة، ثم النظر لأفعاله وضرب كف بكف من الصدمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage1"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "المتعوس متعوس ولو علقوا على بابه فانوس",
+      "nationality": "🏮",
+      "hint": "شخص حزين ومكتئب دائماً، يتم تعليق زينة وفانوس مضيء فوق رأسه، فيظل يبكي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage2"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "اللي تحسبه موسى يطلع فرعون",
+      "nationality": "👑",
+      "hint": "التعامل مع شخص كأنه نبي طيب ومسالم، ثم يخلع القناع ليظهر كفرعون ظالم وقاسٍ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage3"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جيت أدعي عليه لقيت الحيطة مايلة عليه",
+      "nationality": "🧱",
+      "hint": "رفع اليدين للدعاء على شخص ظلمك، لتتفاجأ بأن حائطاً كبيراً يسقط عليه ويسحقه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage4"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سكتنا له دخل بحماره",
+      "nationality": "🫏",
+      "hint": "التغاضي عن شخص يخطو داخل منزلك، ليتجرأ ويدخل وهو يركب حماراً للداخل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage5"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "يعمل من الحبة قبة",
+      "nationality": "🕌",
+      "hint": "الإمساك بحبة صغيرة جداً من الأرض، وتكبيرها بيدك لتصبح قبة مسجد ضخمة، والصراخ بهلع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage6"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كأنك يا أبو زيد ما غزيت",
+      "nationality": "⚔️",
+      "hint": "محارب يعود من معركة طاحنة متعباً، ليكتشف أنه لم يحقق أي شيء وأنه يقاتل الهواء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage7"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "موت يا حمار",
+      "nationality": "☠️",
+      "hint": "الإشارة لشيء سيستغرق وقتاً طويلاً جداً جداً لدرجة أن الحمار سيموت قبل أن يتحقق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage8"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "عشمتني بالحلق خرمت أنا وداني",
+      "nationality": "👂",
+      "hint": "شخص يعدك بحلق ذهبي، فتقوم بثقب أذنك بحماس، ثم يهرب وتترك أنت بأذن مثقوبة بلا حلق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wrapping+ankle+with+bandage9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "قالوا للحرامي احلف قال جالك الفرج",
+      "nationality": "🥷",
+      "hint": "لص يُقبض عليه، يطلبون منه أن يقسم على المصحف، فيبتسم بسعادة ويقسم كذباً فوراً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick0"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "نقول ثور يقولوا احلبوه",
+      "nationality": "🐂",
+      "hint": "الإشارة لثور بقرون، وشخص غبي يحاول حلب الثور في دلو رغم أنه ذكر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick1"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "اللي ميعرفش يقول عدس",
+      "nationality": "🍲",
+      "hint": "النظر لشيء ثمين وعدم تقدير قيمته، والتعامل معه كأنه طبق عدس رخيص",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick2"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لا بيرحم ولا بيسيب رحمة ربنا تنزل",
+      "nationality": "🌧️",
+      "hint": "ضرب شخص بقسوة، وعندما يحاول شخص آخر إعطاءه مظلة تحميه من المطر، يمنعه بشراسة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick3"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جه يكحلها عماها",
+      "nationality": "👀",
+      "hint": "محاولة إصلاح شيء دقيق بعناية، ثم تدميره بالكامل بطريقة غبية والمشي بحرج",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick4"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "زي اللي رقصوا على السلم",
+      "nationality": "🪜",
+      "hint": "الرقص في منتصف سلم، والنظر للأعلى (لم يروه) والنظر للأسفل (لم يروه) والبقاء محتاراً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick5"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "عتاب الندل اجتنابه",
+      "nationality": "🚶",
+      "hint": "رؤية شخص خائن، ومحاولة الحديث معه، ثم التوقف، وإعطائه ظهرك والمشي بعيداً بهدوء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick6"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "علمناهم الشحاتة سبقونا على الأبواب",
+      "nationality": "🤲",
+      "hint": "تعليم شخص كيف يمد يده للتسول، ليركض هو ويسبقك ويأخذ كل الأموال من الباب قبلك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick7"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ابن المجنونة راماني بالطوبة",
+      "nationality": "🪨",
+      "hint": "تلقي ضربة بحجر على رأسك، والتلفت لتجد طفلاً يضحك، فتضرب كف بكف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick8"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بصلة المحب خروف",
+      "nationality": "🧅",
+      "hint": "تلقي بصلة كهدية من شخص تحبه، واحتضانها والتهامها وكأنها فخذ خروف مشوي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+blood+sugar+finger+prick9"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ديك في إيده ولا عشرة على الشجرة",
+      "nationality": "🐓",
+      "hint": "تقليد صوت الديك وحمله في اليد، والرفض التام للنظر للطيور التي تحلق فوق الشجرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مثل_شعبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Motion+sickness+seasickness0"
+    }
+  ]
+}
