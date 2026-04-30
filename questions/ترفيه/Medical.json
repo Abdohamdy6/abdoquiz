@@ -1,0 +1,1626 @@
+
+{
+  "category": "التمثيل 🩺 (Medical)",
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Cough",
+      "nationality": "🗣️",
+      "hint": "السعال المتكرر ووضع اليد على الفم والانزعاج",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cough",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cough+symptom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Sneeze",
+      "nationality": "🤧",
+      "hint": "أخذ نفس عميق ثم إرجاع الرأس للخلف والعطس بقوة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sneeze",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sneeze+reflex"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Fever",
+      "nationality": "🤒",
+      "hint": "الارتجاف ووضع ظهر اليد على الجبهة لقياس الحرارة والشعور بالإعياء",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Fever",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fever+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Itch",
+      "nationality": "🐜",
+      "hint": "الهرش المستمر والمزعج في الذراعين والبطن وأجزاء الجسم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Itch",
+      "youtube_link": "https://www.youtube.com/results?search_query=Itch+skin"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Headache",
+      "nationality": "🤕",
+      "hint": "الإمساك بجانبي الرأس وتدليكهما وإغلاق العينين من الألم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Headache",
+      "youtube_link": "https://www.youtube.com/results?search_query=Headache+types"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Stethoscope",
+      "nationality": "🩺",
+      "hint": "وضع سماعة خيالية في الأذنين وفحص صدر شخص آخر والاستماع لقلبه",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Stethoscope",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+stethoscope"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Syringe",
+      "nationality": "💉",
+      "hint": "سحب الدواء، النقر على السرنجة، إخراج الهواء، ثم حقن المريض",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Syringe",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+syringe"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Pulse",
+      "nationality": "⌚",
+      "hint": "وضع إصبعين (السبابة والوسطى) على معصم اليد الأخرى والنظر في الساعة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pulse",
+      "youtube_link": "https://www.youtube.com/results?search_query=Checking+radial+pulse"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Thermometer",
+      "nationality": "🌡️",
+      "hint": "رج الترمومتر ووضعه تحت اللسان، الانتظار، ثم إخراجه لقرائته",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Medical_thermometer",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+thermometer"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Crutch",
+      "nationality": "🩼",
+      "hint": "وضع عكازين خياليين تحت الإبطين والمشي بصعوبة مع رفع قدم واحدة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Crutch",
+      "youtube_link": "https://www.youtube.com/results?search_query=Walking+with+crutches"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Wheelchair",
+      "nationality": "🦽",
+      "hint": "الجلوس وتحريك عجلات كرسي متحرك خيالي بيديك للأمام والخلف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Wheelchair",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+wheelchair"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Pill",
+      "nationality": "💊",
+      "hint": "إخراج حبة دواء من الشريط، وضعها في الفم، وشرب كوب ماء لبلعها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tablet_(pharmacy)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Swallowing+pill"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Cast",
+      "nationality": "🩹",
+      "hint": "حمل ذراعك باليد الأخرى كأنها مجبسة وثقيلة جداً ولا تستطيع ثنيها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Orthopedic_cast",
+      "youtube_link": "https://www.youtube.com/results?search_query=Arm+cast"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Bandage",
+      "nationality": "🤕",
+      "hint": "لف شريط طبي خيالي حول رأسك أو ذراعك المصابة وتثبيته",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bandage",
+      "youtube_link": "https://www.youtube.com/results?search_query=Applying+bandage"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Vomit",
+      "nationality": "🤮",
+      "hint": "الانحناء للأمام، الإمساك بالبطن، وتمثيل التقيؤ بقوة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vomiting",
+      "youtube_link": "https://www.youtube.com/results?search_query=Vomiting+reflex"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Shiver",
+      "nationality": "🥶",
+      "hint": "ضم الذراعين والارتعاش العنيف واصطكاك الأسنان من البرد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shivering",
+      "youtube_link": "https://www.youtube.com/results?search_query=Shivering+fever"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Limp",
+      "nationality": "🚶",
+      "hint": "العرج أثناء المشي وعدم القدرة على التحميل على إحدى القدمين",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Limping",
+      "youtube_link": "https://www.youtube.com/results?search_query=Limping+gait"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Faint",
+      "nationality": "😵",
+      "hint": "الشعور بالدوار، الترنح، ثم السقوط ببطء على الأرض وفقدان الوعي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Syncope_(medicine)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fainting+syncope"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Bleed",
+      "nationality": "🩸",
+      "hint": "تمثيل خروج دم من الأنف (الرعاف) أو الذراع ومحاولة كتمه بقوة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bleeding",
+      "youtube_link": "https://www.youtube.com/results?search_query=Stopping+bleeding"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Choke",
+      "nationality": "🫢",
+      "hint": "الإمساك بالرقبة بكلتا اليدين (العلامة العالمية للاختناق) ومحاولة التقاط الأنفاس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Choking",
+      "youtube_link": "https://www.youtube.com/results?search_query=Choking+sign"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Snore",
+      "nationality": "😴",
+      "hint": "إغلاق العينين كأنك نائم وإصدار أصوات شخير عالية ومزعجة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Snoring",
+      "youtube_link": "https://www.youtube.com/results?search_query=Snoring"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Hiccup",
+      "nationality": "🫢",
+      "hint": "الزغطة المتكررة المفاجئة ومحاولة كتم الأنفاس أو شرب ماء لإيقافها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hiccup",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hiccups"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Rash",
+      "nationality": "🔴",
+      "hint": "النظر إلى ذراعك بتعجب لوجود طفح جلدي والهرش فيه برفق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rash",
+      "youtube_link": "https://www.youtube.com/results?search_query=Skin+rash"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Bruise",
+      "nationality": "🟪",
+      "hint": "لمس منطقة في ذراعك والتأوه من الألم لتوضيح وجود كدمة زرقاء",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bruise",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bruise+contusion"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Burn",
+      "nationality": "🔥",
+      "hint": "لمس سطح ساخن جداً وسحب يدك بسرعة مع النفخ عليها من ألم الحرق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Burn",
+      "youtube_link": "https://www.youtube.com/results?search_query=Burn+injury"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Scalpel",
+      "nationality": "🔪",
+      "hint": "الإمساك بمشرط جراحي وعمل قطع دقيق وهادئ في الجلد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Scalpel",
+      "youtube_link": "https://www.youtube.com/results?search_query=Surgical+scalpel"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Tweezers",
+      "nationality": "🥢",
+      "hint": "الإمساك بملقط صغير لالتقاط شوكة دقيقة من الإصبع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tweezers",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+tweezers"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Scissors",
+      "nationality": "✂️",
+      "hint": "الإمساك بمقص جراحي وقص الخيوط الجراحية أو الشاش",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Surgical_scissors",
+      "youtube_link": "https://www.youtube.com/results?search_query=Surgical+scissors"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Gloves",
+      "nationality": "🧤",
+      "hint": "إدخال اليدين بصعوبة في قفازات مطاطية ضيقة وشدها من المعصم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Medical_glove",
+      "youtube_link": "https://www.youtube.com/results?search_query=Putting+on+surgical+gloves"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Mask",
+      "nationality": "😷",
+      "hint": "وضع الكمامة على الوجه، ربط الأستيك خلف الأذن، والضغط على مشبك الأنف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Surgical_mask",
+      "youtube_link": "https://www.youtube.com/results?search_query=Wearing+surgical+mask"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Scale",
+      "nationality": "⚖️",
+      "hint": "الوقوف على الميزان بثبات، النظر لأسفل، وإبداء الصدمة من الوزن",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Weighing_scale",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+weighing+scale"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Dizzy",
+      "nationality": "💫",
+      "hint": "الترنح يميناً ويساراً ووضع اليد على الرأس والشعور بأن الدنيا تدور",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dizziness",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dizziness"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Nausea",
+      "nationality": "🤢",
+      "hint": "وضع اليد على المعدة والفم والشعور بالغثيان ومحاولة كتم القيء",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nausea",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nausea+feeling"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Pain",
+      "nationality": "😫",
+      "hint": "الالتواء والتأوه والصراخ من ألم شديد يضرب جزءاً من جسدك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pain",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pain+expression"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Cry",
+      "nationality": "😭",
+      "hint": "البكاء بشدة ومسح الدموع كالطفل المريض الذي يخاف من الحقنة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Crying",
+      "youtube_link": "https://www.youtube.com/results?search_query=Crying+patient"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Blind",
+      "nationality": "🦯",
+      "hint": "إغلاق العينين تماماً وتلمس الطريق أمامك بعصا أو بيديك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Visual_impairment",
+      "youtube_link": "https://www.youtube.com/results?search_query=Blindness"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Deaf",
+      "nationality": "🧏",
+      "hint": "الإشارة إلى الأذن ثم هز الرأس بعدم السماع وطلب التحدث بلغة الإشارة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hearing_loss",
+      "youtube_link": "https://www.youtube.com/results?search_query=Deafness+sign_language"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Pregnant",
+      "nationality": "🤰",
+      "hint": "دفع البطن للأمام والمشي بصعوبة مع وضع اليد على أسفل الظهر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pregnancy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pregnant+walking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Baby",
+      "nationality": "👶",
+      "hint": "تمثيل حمل طفل رضيع بين ذراعيك وهزه بلطف لينام",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Infant",
+      "youtube_link": "https://www.youtube.com/results?search_query=Holding+baby"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Doctor",
+      "nationality": "👨‍⚕️",
+      "hint": "تقمص دور الطبيب: وضع سماعة، فحص مريض، ثم كتابة روشتة بوقار",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Physician",
+      "youtube_link": "https://www.youtube.com/results?search_query=Doctor+examining+patient"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Nurse",
+      "nationality": "👩‍⚕️",
+      "hint": "تمثيل مهام الممرضة: قياس الضغط، ضبط محلول وريدي، وترتيب السرير",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nurse",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nurse+duties"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Surgeon",
+      "nationality": "🧑‍⚕️",
+      "hint": "غسل اليدين والذراعين لفترة طويلة، رفعهما لأعلى لتجنب التلوث، وطلب المشرط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Surgeon",
+      "youtube_link": "https://www.youtube.com/results?search_query=Surgeon+scrubbing+in"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Dentist",
+      "nationality": "🦷",
+      "hint": "النظر داخل فم المريض، الإمساك بالشنيور الطبي، والتركيز في حفر الأسنان",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dentist",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dentist+working"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Patient",
+      "nationality": "🛌",
+      "hint": "الاستلقاء على السرير، الشعور بالمرض والضعف، وطلب المساعدة أو الدواء",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Patient",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sick+patient"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Walker",
+      "nationality": "🦼",
+      "hint": "المشي ببطء شديد مع دفع إطار معدني خيالي (مشاية كبار السن) أمامك خطوة بخطوة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Walker_(mobility)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+medical+walker"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Stretcher",
+      "nationality": "🛏️",
+      "hint": "الإمساك بطرفي نقالة إسعاف خيالية وحملها مع زميل لك لنقل مريض",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Stretcher",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ambulance+stretcher"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Cotton",
+      "nationality": "☁️",
+      "hint": "أخذ قطعة صغيرة من القطن الطبي ومسح الدم من على الجرح برفق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cotton_wool",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cotton+medical+use"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Gauze",
+      "nationality": "🕸️",
+      "hint": "فرد قطعة مربعة من الشاش الطبي ووضعها على الجرح للضغط عليه",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gauze",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+gauze"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Tape",
+      "nationality": "🩹",
+      "hint": "سحب اللاصق الطبي، قطعه بأسنانك أو المقص، وتثبيت الشاش به",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Surgical_tape",
+      "youtube_link": "https://www.youtube.com/results?search_query=Surgical+tape"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Ointment",
+      "nationality": "🧴",
+      "hint": "عصر أنبوبة الدواء، أخذ كمية من المرهم، ودهنها بحركة دائرية على الجلد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ointment",
+      "youtube_link": "https://www.youtube.com/results?search_query=Applying+ointment"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Eyedrops",
+      "nationality": "💧",
+      "hint": "إرجاع الرأس للخلف، فتح العين السفلية بإصبع، وتقطير الدواء والرمش",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Eye_drop",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+eye+drops"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Gargle",
+      "nationality": "🚰",
+      "hint": "أخذ رشفة من سائل مطهر، إرجاع الرأس للخلف، وعمل صوت الغرغرة في الحلق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gargling",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gargling"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Swab",
+      "nationality": "🧪",
+      "hint": "إدخال عود مسحة (Swab) طويل في الأنف أو الحلق وتدويره لأخذ عينة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cotton_swab",
+      "youtube_link": "https://www.youtube.com/results?search_query=Taking+medical+swab"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Drill",
+      "nationality": "🪛",
+      "hint": "استخدام شنيور طبي للأسنان أو العظام وإصدار صوت الأزيز المزعج",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dental_drill",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+drill"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Braces",
+      "nationality": "😬",
+      "hint": "الإشارة إلى الأسنان، وتمثيل ألم شد أسلاك تقويم الأسنان",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dental_braces",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dental+braces+tightening"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Burp",
+      "nationality": "🗣️",
+      "hint": "التجشؤ بصوت مسموع وخروج غازات من المعدة مع وضع اليد على الفم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Burping",
+      "youtube_link": "https://www.youtube.com/results?search_query=Burping+reflex"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Chew",
+      "nationality": "🍔",
+      "hint": "تحريك الفكين بوضوح لمضغ الطعام كجزء من عملية الهضم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chewing",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chewing+food"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Swallow",
+      "nationality": "🤤",
+      "hint": "بلع الطعام مع إظهار حركة واضحة في الحنجرة (تفاحة آدم)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Swallowing",
+      "youtube_link": "https://www.youtube.com/results?search_query=Swallowing+mechanism"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Breathe",
+      "nationality": "🌬️",
+      "hint": "أخذ شهيق وزفير عميقين ومسموعين بشكل إيقاعي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Breathing",
+      "youtube_link": "https://www.youtube.com/results?search_query=Deep+breathing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "Blink",
+      "nationality": "👁️",
+      "hint": "الرمش بالعينين بسرعة وبشكل متكرر كفعل منعكس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Blinking",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eye+blinking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Tachycardia",
+      "nationality": "💓",
+      "hint": "وضع اليد على القلب وتمثيل أنه ينبض بسرعة جنونية وغير طبيعية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tachycardia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tachycardia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Bradycardia",
+      "nationality": "🐢",
+      "hint": "وضع اليد على القلب وتمثيل نبضات بطيئة جداً ومتباعدة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bradycardia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bradycardia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Seizure",
+      "nationality": "🫨",
+      "hint": "السقوط على الأرض والتشنج والارتعاش العنيف في كل أجزاء الجسم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Seizure",
+      "youtube_link": "https://www.youtube.com/results?search_query=Seizure+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Tremor",
+      "nationality": "🫨",
+      "hint": "مد اليدين للأمام وتمثيل رعشة مستمرة في الأصابع كمرض باركنسون",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tremor",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hand+tremor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Spasm",
+      "nationality": "⚡",
+      "hint": "تقلص وتشنج مفاجئ في الذراع وعدم القدرة على فرده مع الألم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Spasm",
+      "youtube_link": "https://www.youtube.com/results?search_query=Muscle+spasm"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Cramp",
+      "nationality": "🦵",
+      "hint": "الإمساك بعضلة الساق (السمانة) فجأة والصراخ من الشد العضلي العنيف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cramp",
+      "youtube_link": "https://www.youtube.com/results?search_query=Leg+muscle+cramp"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Asthma",
+      "nationality": "🌬️",
+      "hint": "صعوبة بالغة في التنفس وسماع صوت تزييق (Wheezing) وطلب بخاخ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Asthma",
+      "youtube_link": "https://www.youtube.com/results?search_query=Asthma+attack"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Inhaler",
+      "nationality": "💨",
+      "hint": "رج البخاخ الطبي، وضعه في الفم، الضغط عليه مع أخذ نفس عميق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Metered-dose_inhaler",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+asthma+inhaler"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Otoscope",
+      "nationality": "🔦",
+      "hint": "إمساك منظار الأذن المضيء، وإدخاله بتركيز داخل أذن المريض والنظر بعين واحدة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Otoscope",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+otoscope"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Tourniquet",
+      "nationality": "🎗️",
+      "hint": "ربط شريط مطاطي بقوة حول الذراع لإبراز الأوردة قبل سحب الدم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tourniquet",
+      "youtube_link": "https://www.youtube.com/results?search_query=Applying+tourniquet"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Cannula",
+      "nationality": "💧",
+      "hint": "إدخال إبرة الكانيولا في الوريد وتثبيتها باللاصق لتوصيل المحلول",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cannula",
+      "youtube_link": "https://www.youtube.com/results?search_query=IV+cannula+insertion"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Catheter",
+      "nationality": "🚰",
+      "hint": "إدخال أنبوب القسطرة البولية الطويل ببطء وانزعاج المريض",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Urinary_catheterization",
+      "youtube_link": "https://www.youtube.com/results?search_query=Urinary+catheter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Intubation",
+      "nationality": "🫁",
+      "hint": "رفع رأس المريض وإدخال أنبوب تنفس طويل في حنجرته لتوصيله بجهاز التنفس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tracheal_intubation",
+      "youtube_link": "https://www.youtube.com/results?search_query=Endotracheal+intubation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Defibrillator",
+      "nationality": "⚡",
+      "hint": "فرك صاعقين ببعضهما، الصراخ 'Clear!'، ثم صعق صدر المريض ليهتز بقوة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Defibrillation",
+      "youtube_link": "https://www.youtube.com/results?search_query=Using+defibrillator"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Ultrasound",
+      "nationality": "🖥️",
+      "hint": "وضع جل بارد على البطن وتحريك السونار الدائري ومراقبة الشاشة بتركيز",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Medical_ultrasound",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ultrasound+examination"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Radiology",
+      "nationality": "🩻",
+      "hint": "رفع فيلم أشعة أسود في الضوء وتأمله لاكتشاف الكسر في العظام",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Radiography",
+      "youtube_link": "https://www.youtube.com/results?search_query=Reading+Xray"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "MRI",
+      "nationality": "🧲",
+      "hint": "النوم بثبات تام كأنك داخل أنبوب ضيق يصدر أصوات طقطقة ورنين عالية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Magnetic_resonance_imaging",
+      "youtube_link": "https://www.youtube.com/results?search_query=MRI+scan+sounds"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Suture",
+      "nationality": "🪡",
+      "hint": "استخدام ملقط وإبرة لغرز الخيط الجراحي في الجلد وعقده لإغلاق الجرح",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Surgical_suture",
+      "youtube_link": "https://www.youtube.com/results?search_query=Suturing+techniques"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Biopsy",
+      "nationality": "🔬",
+      "hint": "استخدام أداة أو إبرة غليظة لقطع وأخذ عينة نسيج صغيرة من ورم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Biopsy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Biopsy+procedure"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Palpation",
+      "nationality": "🖐️",
+      "hint": "الضغط بأطراف الأصابع على بطن المريض للتحسس والتشخيص",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Palpation",
+      "youtube_link": "https://www.youtube.com/results?search_query=Abdominal+palpation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Percussion",
+      "nationality": "🥁",
+      "hint": "وضع إصبع على البطن أو الصدر والطرق عليه بالإصبع الآخر لسماع الصوت",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Percussion_(medicine)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+percussion"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Auscultation",
+      "nationality": "🩺",
+      "hint": "استخدام السماعة للاستماع لصوت القلب أو الرئة في نقاط مختلفة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Auscultation",
+      "youtube_link": "https://www.youtube.com/results?search_query=Auscultation+exam"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Speculum",
+      "nationality": "🦆",
+      "hint": "استخدام منظار معدني (يشبه البطة) لفتح تجويف وتثبيته للفحص",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Speculum_(medical)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+speculum"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Forceps",
+      "nationality": "🗜️",
+      "hint": "استخدام الجفت الجراحي للإمساك بقوة بشيء كالنسيج أو الجنين أثناء الولادة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Forceps",
+      "youtube_link": "https://www.youtube.com/results?search_query=Surgical+forceps"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Retractor",
+      "nationality": "🪝",
+      "hint": "وضع أداة معدنية وسحب حواف الجرح المفتوح يميناً ويساراً لتوسيع مجال الرؤية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Retractor_(medical)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Surgical+retractor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Splint",
+      "nationality": "🪵",
+      "hint": "ربط جبيرة خشبية أو صلبة حول الذراع المكسورة لمنع حركتها كإسعاف أولي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Splint_(medicine)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Applying+splint"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Jaundice",
+      "nationality": "🟡",
+      "hint": "الإشارة لعينيك وجلدك وتمثيل أن لونهم أصبح أصفر بسبب الكبد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jaundice",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jaundice+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Pallor",
+      "nationality": "👻",
+      "hint": "الإشارة لوجهك كأنه شاحب كالشبث وبلا دم من الخوف أو الأنيميا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pallor",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pallor+anemia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Drooling",
+      "nationality": "🤤",
+      "hint": "تمثيل سيلان اللعاب من زاوية الفم وعدم القدرة على التحكم فيه",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Drooling",
+      "youtube_link": "https://www.youtube.com/results?search_query=Drooling+symptom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Dysphagia",
+      "nationality": "🍔",
+      "hint": "محاولة بلع الطعام والشعور بألم ووقوفه في المريء (صعوبة البلع)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dysphagia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dysphagia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Dyspnea",
+      "nationality": "😮‍💨",
+      "hint": "النهجان الشديد ومحاولة التقاط الأنفاس بصعوبة (ضيق التنفس)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shortness_of_breath",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dyspnea"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Orthopnea",
+      "nationality": "🛏️",
+      "hint": "الاختناق عند النوم مسطحاً والارتياح والقدرة على التنفس عند الجلوس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Orthopnea",
+      "youtube_link": "https://www.youtube.com/results?search_query=Orthopnea"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Insomnia",
+      "nationality": "🦉",
+      "hint": "التقلب في السرير وفتح العينين طوال الليل وعدم القدرة على النوم (الأرق)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Insomnia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Insomnia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Somnambulism",
+      "nationality": "🚶",
+      "hint": "المشي مغمض العينين وذراعيك ممدودتان إلى الأمام (المشي أثناء النوم)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sleepwalking",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sleepwalking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Hallucination",
+      "nationality": "🧚",
+      "hint": "رؤية أشياء وحشرات خيالية في الهواء ومحاولة الإمساك بها أو الهرب منها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hallucination",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hallucinations"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Paranoia",
+      "nationality": "👀",
+      "hint": "التلفت حولك بخوف والشك في كل من يقترب منك وتوقع المؤامرات",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Paranoia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Paranoia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Amnesia",
+      "nationality": "🤷",
+      "hint": "ضرب الرأس والنسيان التام وسؤال 'من أنا؟ أين أنا؟'",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Amnesia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Amnesia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Aphasia",
+      "nationality": "🤐",
+      "hint": "محاولة الكلام بقوة ولكن تخرج أصوات غير مفهومة (الحبسة الكلامية)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Aphasia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Aphasia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Ataxia",
+      "nationality": "🥴",
+      "hint": "المشي بخطوات واسعة ومترنحة كفاقد التوازن تماماً بسبب المخيخ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ataxia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ataxia+gait"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Vertigo",
+      "nationality": "🌀",
+      "hint": "الشعور بأن الغرفة تدور بك ومحاولة التمسك بالحائط لكي لا تسقط (دوار حركي)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vertigo",
+      "youtube_link": "https://www.youtube.com/results?search_query=Vertigo+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Tinnitus",
+      "nationality": "🔔",
+      "hint": "سد الأذنين بشدة والانزعاج من صوت طنين أو صفير مستمر لا يتوقف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tinnitus",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tinnitus"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Pruritus",
+      "nationality": "🐜",
+      "hint": "حكة جنونية ومستمرة في جميع أنحاء الجسم تجعلك تقفز",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Itch",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pruritus"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Alopecia",
+      "nationality": "🧑‍🦲",
+      "hint": "الإشارة إلى تساقط الشعر وفراغات أو صلع في الرأس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hair_loss",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alopecia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Edema",
+      "nationality": "🎈",
+      "hint": "الضغط بإصبعك على ساقك وتمثيل أن الحفرة لا تختفي (Pitting edema)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Edema",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pitting+edema"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Ascites",
+      "nationality": "🫃",
+      "hint": "تمثيل كبر حجم البطن جداً (استسقاء) والطبطبة عليها كالطبلة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ascites",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ascites"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Hernia",
+      "nationality": "🎈",
+      "hint": "السعال ثم ظهور بروز مفاجئ ومؤلم في منطقة البطن (فتق)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hernia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hernia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Ulcer",
+      "nationality": "🌋",
+      "hint": "الشعور بحرقان وألم شديد في المعدة كالنار خاصة بعد الأكل",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Peptic_ulcer_disease",
+      "youtube_link": "https://www.youtube.com/results?search_query=Stomach+ulcer+pain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Tumor",
+      "nationality": "🪨",
+      "hint": "تحسس كتلة غريبة وصلبة تحت الجلد في الذراع والخوف من وجودها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tumor",
+      "youtube_link": "https://www.youtube.com/results?search_query=Palpating+tumor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "CPR",
+      "nationality": "❤️‍🩹",
+      "hint": "تشبيك اليدين والضغط بقوة وبسرعة على صدر المريض لإنعاش قلبه",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation",
+      "youtube_link": "https://www.youtube.com/results?search_query=CPR+compressions"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Placebo",
+      "nationality": "🍬",
+      "hint": "إعطاء المريض حبة سكر خيالية والغمز للجمهور بأنها علاج وهمي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Placebo",
+      "youtube_link": "https://www.youtube.com/results?search_query=Placebo+effect"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Quarantine",
+      "nationality": "🚧",
+      "hint": "عزل نفسك في مساحة مغلقة ورفض اقتراب أي شخص منك بحزم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Quarantine",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+quarantine"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Autopsy",
+      "nationality": "💀",
+      "hint": "فتح جثة بمشرط وتسجيل ملاحظات سبب الوفاة في جهاز تسجيل ببرود",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Autopsy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+autopsy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Coma",
+      "nationality": "🛌",
+      "hint": "النوم العميق التام كالجثة وعدم الاستجابة للقرص أو الصوت العالي (غيبوبة)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Coma",
+      "youtube_link": "https://www.youtube.com/results?search_query=Coma+patient"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Amputation",
+      "nationality": "🪚",
+      "hint": "استخدام منشار جراحي لقطع طرف مصاب بالغرغرينا وبتره",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Amputation",
+      "youtube_link": "https://www.youtube.com/results?search_query=Amputation+surgery"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Prosthesis",
+      "nationality": "🦿",
+      "hint": "تركيب طرف صناعي معدني للساق والمشي عليه بصلابة كالروبوت",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Prosthesis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Walking+with+prosthesis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Microcephaly",
+      "nationality": "🤏",
+      "hint": "رسم دائرة صغيرة جداً حول رأسك للإشارة إلى صغر حجم الجمجمة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Microcephaly",
+      "youtube_link": "https://www.youtube.com/results?search_query=Microcephaly"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Hydrocephalus",
+      "nationality": "💧",
+      "hint": "رسم دائرة ضخمة حول رأسك للإشارة إلى تضخمه بسبب السوائل",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hydrocephalus",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hydrocephalus"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Strabismus",
+      "nationality": "🤪",
+      "hint": "محاولة جعل إحدى عينيك تنحرف للداخل أو الخارج لتمثيل الحول",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Strabismus",
+      "youtube_link": "https://www.youtube.com/results?search_query=Strabismus"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Ptosis",
+      "nationality": "😌",
+      "hint": "تدلي جفن عين واحدة فقط وعدم القدرة على فتحه بالكامل مع فتح العين الأخرى",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ptosis_(eyelid)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ptosis+eye"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "Cyanosis",
+      "nationality": "🥶",
+      "hint": "الإشارة للشفتين والأطراف بأن لونهم أصبح أزرق بسبب نقص الأكسجين والاختناق",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cyanosis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cyanosis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Appendicitis",
+      "nationality": "💥",
+      "hint": "الضغط على أسفل يمين البطن (McBurney) والقفز والصرخة عند رفع يدك فجأة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Appendicitis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Appendicitis+rebound+tenderness"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Meningitis",
+      "nationality": "🧠",
+      "hint": "صداع، حمى، وتيبس في الرقبة وعدم القدرة على لمس صدرك بذقنك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Meningitis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Meningitis+neck+stiffness"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Stroke",
+      "nationality": "⚡",
+      "hint": "سقوط وتدلي نصف الوجه (Facial droop) وشلل في ذراع وساق مع صعوبة بالكلام",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Stroke",
+      "youtube_link": "https://www.youtube.com/results?search_query=Stroke+symptoms+FAST"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Arrhythmia",
+      "nationality": "〰️",
+      "hint": "الإشارة للقلب بأنه ينبض بشكل غير منتظم ومضطرب تماماً، أحياناً سريع وأحياناً يتوقف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Arrhythmia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Arrhythmia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Hemorrhage",
+      "nationality": "⛲",
+      "hint": "خروج الدم النافور بغزارة شديدة ومحاولة إيقافه بالضغط عليه بكل قوتك وتتوتر",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bleeding",
+      "youtube_link": "https://www.youtube.com/results?search_query=Arterial+hemorrhage"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Thrombosis",
+      "nationality": "🩸",
+      "hint": "تمثيل جلطة دموية تسد الوريد وتوقف سريان الدم في الساق وتورمها (DVT)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Thrombosis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Deep+vein+thrombosis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Aneurysm",
+      "nationality": "🎈",
+      "hint": "تمثيل وعاء دموي في الرأس ينتفخ تدريجياً كالبالون ويكاد ينفجر ثم يسبب ألما فظيعا",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Aneurysm",
+      "youtube_link": "https://www.youtube.com/results?search_query=Brain+aneurysm"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Ischemia",
+      "nationality": "📉",
+      "hint": "ألم عاصر في عضلة القلب كذبحة صدرية بسبب المجهود ونقص تروية الدم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ischemia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cardiac+ischemia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Hypoxia",
+      "nationality": "🫁",
+      "hint": "الاختناق التدريجي والزُرقة وفقدان التركيز بسبب عدم كفاية الأكسجين (كما في المرتفعات)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hypoxia_(medical)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hypoxia+effects"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Asphyxia",
+      "nationality": "😵",
+      "hint": "الاختناق التام، القبض على الرقبة بقوة وعدم القدرة على إدخال أي هواء للرئتين إطلاقاً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Asphyxia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Asphyxiation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Anaphylaxis",
+      "nationality": "🐝",
+      "hint": "التعرض للسعة نحلة، ثم تورم الوجه، الحكة، والاختناق السريع (صدمة حساسية)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Anaphylaxis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Anaphylactic+shock"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Sepsis",
+      "nationality": "🦠",
+      "hint": "تسمم الدم: جرح ملتهب ثم رعشة شديدة بالجسد كله، وهبوط حاد مفاجئ في الضغط",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sepsis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sepsis+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Shock",
+      "nationality": "📉",
+      "hint": "صدمة (Shock)، هبوط حاد في الدورة الدموية، التعرق البارد، وفقدان الوعي السريع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shock_(circulatory)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Medical+shock"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Tetanus",
+      "nationality": "😬",
+      "hint": "كزاز: تصلب شديد في فك الأسنان (Lockjaw)، ابتسامة غريبة، وتقوس الظهر للخلف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tetanus",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tetanus+lockjaw"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Rabies",
+      "nationality": "🐕",
+      "hint": "عضة كلب، ثم سعار، الخوف الشديد من شرب كوب ماء والتشنج عند رؤيته (Hydrophobia)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rabies",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rabies+hydrophobia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Malaria",
+      "nationality": "🦟",
+      "hint": "لدغة بعوضة، ثم دورات من البرد الشديد والارتعاش تليها حمى وعرق غزير",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Malaria",
+      "youtube_link": "https://www.youtube.com/results?search_query=Malaria+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Cholera",
+      "nationality": "🚽",
+      "hint": "إسهال مائي شديد جداً ومستمر (Rice water stool) يسبب جفافاً سريعاً وضعفاً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cholera",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cholera+symptoms"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Tuberculosis",
+      "nationality": "🗣️",
+      "hint": "سل: كحة مزمنة مع هزال وضعف، ونزف دم من الفم بعد الكحة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tuberculosis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tuberculosis+cough"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Pneumonia",
+      "nationality": "🫁",
+      "hint": "التهاب رئوي: كحة، حمى، وألم حاد كالوخز في الصدر كلما أخذت نفساً عميقاً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pneumonia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pneumonia+breathing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Cirrhosis",
+      "nationality": "🍷",
+      "hint": "تليف الكبد: كبر حجم البطن (استسقاء) مع اصفرار العينين والجلد (الصفراء)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cirrhosis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Liver+cirrhosis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Nephritis",
+      "nationality": "🫘",
+      "hint": "التهاب الكلى: الإمساك بجانبي الظهر من الخلف والتأوه بقوة، مع وجود دم بالبول",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nephritis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kidney+pain+flank"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Pancreatitis",
+      "nationality": "🗡️",
+      "hint": "ألم شديد جداً في منتصف البطن العلوية يسمع ويخترق حتى الظهر كالطعنة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pancreatitis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pancreatitis+pain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Gastritis",
+      "nationality": "🔥",
+      "hint": "التهاب وحموضة المعدة، الشعور بنار مشتعلة في رأس المعدة والإمساك بها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gastritis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gastritis+pain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Arthritis",
+      "nationality": "🦴",
+      "hint": "التهاب المفاصل: تيبس وألم في مفاصل الأصابع والركبة وصعوبة بالغة في ثنيها صباحاً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Arthritis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Arthritis+hands"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Osteoporosis",
+      "nationality": "🦴",
+      "hint": "هشاشة العظام: انحناء الظهر بشدة والمشي كعجوز، ثم كسر عظمة من سقطة بسيطة جداً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Osteoporosis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Osteoporosis+posture"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Fracture",
+      "nationality": "⚡",
+      "hint": "كسر عظمة في الذراع، سماع صوت طقطقتها، والشعور بألم قاتل مع تدليها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bone_fracture",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bone+fracture"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Dislocation",
+      "nationality": "🦾",
+      "hint": "خلع مفصل الكتف وتدلي الذراع الميتة، ثم قيام طبيب بسحبها ولفها لردها مكانها (طقطقة)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Joint_dislocation",
+      "youtube_link": "https://www.youtube.com/results?search_query=Shoulder+dislocation"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Sprain",
+      "nationality": "🦶",
+      "hint": "التواء الكاحل فجأة أثناء المشي والقفز على قدم واحدة من الألم الشديد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sprain",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ankle+sprain"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Laceration",
+      "nationality": "🔪",
+      "hint": "تمثيل إصابة بآلة حادة أدت إلى جرح متهتك وعميق وغير منتظم الحواف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Laceration",
+      "youtube_link": "https://www.youtube.com/results?search_query=Laceration"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Dialysis",
+      "nationality": "🩸",
+      "hint": "غسيل كلوي: الاستلقاء مرهقاً وتوصيل إبرتين سميكتين في ذراعك بجهاز ضخم ينقي الدم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dialysis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hemodialysis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Chemotherapy",
+      "nationality": "🧪",
+      "hint": "أخذ محلول كيماوي وريدي، ثم تساقط الشعر بغزارة والشعور بغثيان وضعف",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chemotherapy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chemotherapy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Endoscopy",
+      "nationality": "🐍",
+      "hint": "إدخال منظار طويل وسميك من الفم للمعدة مع الشعور بالاختناق والتهوع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Endoscopy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Upper+endoscopy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Colonoscopy",
+      "nationality": "🍑",
+      "hint": "النوم على الجانب وضم الركبتين للصدر استعداداً لإدخال منظار القولون",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Colonoscopy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Colonoscopy+position"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Laparoscopy",
+      "nationality": "🎮",
+      "hint": "منظار بطن: إدخال أدوات دقيقة في البطن والنظر في شاشة عالية كأنك تلعب فيديو جيم",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Laparoscopy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Laparoscopic+surgery"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Craniotomy",
+      "nationality": "🧠",
+      "hint": "استخدام شنيور جراحي لفتح جزء من الجمجمة وإجراء جراحة دقيقة بالمخ",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Craniotomy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Craniotomy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Tracheostomy",
+      "nationality": "🫁",
+      "hint": "عمل شق جراحي سريع في الرقبة لإدخال أنبوب لمساعدة مريض مختنق على التنفس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tracheotomy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tracheostomy+procedure"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Mastectomy",
+      "nationality": "✂️",
+      "hint": "عملية جراحية لاستئصال الثدي بالكامل بسبب الأورام",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mastectomy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mastectomy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Appendectomy",
+      "nationality": "✂️",
+      "hint": "جراحة سريعة لفتح أسفل يمين البطن واستئصال الزائدة الدودية الملتهبة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Appendectomy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Appendectomy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Tonsillectomy",
+      "nationality": "👅",
+      "hint": "فتح الفم واسعاً جداً، استخدام أدوات لاستئصال اللوزتين، وأكل أيس كريم بعدها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tonsillectomy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tonsillectomy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Vasectomy",
+      "nationality": "✂️",
+      "hint": "عملية جراحية بسيطة لقطع القناة الدافقة (وسيلة منع حمل للرجال)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vasectomy",
+      "youtube_link": "https://www.youtube.com/results?search_query=Vasectomy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Circumcision",
+      "nationality": "✂️",
+      "hint": "عملية ختان تجرى للمولود الذكر الجديد",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Circumcision",
+      "youtube_link": "https://www.youtube.com/results?search_query=Circumcision"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Embalming",
+      "nationality": "⚰️",
+      "hint": "تحنيط: تفريغ دم الجثة تماماً وحقنها بمواد كيميائية حافظة في المشرحة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Embalming",
+      "youtube_link": "https://www.youtube.com/results?search_query=Embalming+process"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Torticollis",
+      "nationality": "🦢",
+      "hint": "ميل الرقبة وتيبسها في اتجاه واحد بقوة (صعر) وعدم القدرة على لفها للجهة الأخرى",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Torticollis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Torticollis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Gynecomastia",
+      "nationality": "🍒",
+      "hint": "تثدي الرجال: الإشارة بخجل إلى تضخم غدد الثدي عند رجل والمحاولة لإخفائه",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gynecomastia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gynecomastia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Hirsutism",
+      "nationality": "🧔",
+      "hint": "شعرانية: نمو شعر كثيف كذقن الرجال عند الإناث ومحاولة إزالته",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hirsutism",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hirsutism"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Goiter",
+      "nationality": "🐸",
+      "hint": "تضخم واضح جداً في الغدة الدرقية أسفل الرقبة والبلع بصعوبة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Goitre",
+      "youtube_link": "https://www.youtube.com/results?search_query=Goiter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Exophthalmos",
+      "nationality": "😳",
+      "hint": "جحوظ العينين وبروزها للأمام بشكل مخيف (علامة لزيادة نشاط الغدة الدرقية)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Exophthalmos",
+      "youtube_link": "https://www.youtube.com/results?search_query=Exophthalmos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Clubbing",
+      "nationality": "🏏",
+      "hint": "تعجر ونفخ أطراف الأصابع والأظافر كالمضرب، وضم سبابتين معاً لملاحظتها (Schamroth window)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nail_clubbing",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nail+clubbing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Hemiplegia",
+      "nationality": "🧍",
+      "hint": "شلل نصفي طولي: شلل في ذراع وساق في نفس الجانب وجرهما أثناء المشي بصعوبة",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hemiparesis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hemiplegia+gait"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Paraplegia",
+      "nationality": "🦽",
+      "hint": "شلل النصف السفلي من الجسم بالكامل واستخدام الذراعين فقط لدفع كرسي متحرك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Paraplegia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Paraplegia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Quadriplegia",
+      "nationality": "🛏️",
+      "hint": "شلل رباعي تام في الأطراف الأربعة والرقود التام وعدم تحريك سوى الرأس",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tetraplegia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Quadriplegia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Nystagmus",
+      "nationality": "↔️",
+      "hint": "اهتزاز ورأرأة بؤبؤ العين يميناً ويساراً بسرعة دون توقف وبشكل لا إرادي",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nystagmus",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nystagmus+eye"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Photophobia",
+      "nationality": "🧛",
+      "hint": "الانزعاج الشديد والألم من الضوء وتغطية العينين فور رؤية ضوء ساطع",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Photophobia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Photophobia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Claustrophobia",
+      "nationality": "📦",
+      "hint": "الذعر والخوف والاختناق عند التواجد في مكان مغلق أو ضيق كالمصعد (فوبيا الأماكن المغلقة)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Claustrophobia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Claustrophobia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Acrophobia",
+      "nationality": "🏔️",
+      "hint": "النظر لأسفل من مكان مرتفع والارتعاش من الخوف والدوار (فوبيا المرتفعات)",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Acrophobia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Acrophobia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Hemophilia",
+      "nationality": "🩸",
+      "hint": "مرض سيولة الدم: نزف الدم المستمر من جرح أو كدمة صغيرة جداً وعدم توقفه أبداً",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Haemophilia",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hemophilia"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Vitiligo",
+      "nationality": "🦓",
+      "hint": "بهاق: الإشارة لظهور بقع بيضاء تماماً خالية من الصبغة في جلد يدك أو وجهك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vitiligo",
+      "youtube_link": "https://www.youtube.com/results?search_query=Vitiligo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Psoriasis",
+      "nationality": "❄️",
+      "hint": "صدفية: الإشارة لقشور فضية وحمراء خشنة على الكوع والركبة والهرش فيها",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Psoriasis",
+      "youtube_link": "https://www.youtube.com/results?search_query=Psoriasis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Cataract",
+      "nationality": "🌫️",
+      "hint": "المياه البيضاء: عتامة عدسة العين ومحاولة الرؤية كأن هناك ضباب أو سحابة أمام عينك",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cataract",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cataract+vision"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "Glaucoma",
+      "nationality": "👁️",
+      "hint": "المياه الزرقاء: ارتفاع ضغط العين، والإشارة لألم في العين وفقدان الرؤية الطرفية",
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Glaucoma",
+      "youtube_link": "https://www.youtube.com/results?search_query=Glaucoma+tunnel+vision"
+    }
+  ]
+}
