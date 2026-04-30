@@ -1,0 +1,1627 @@
+
+{
+  "category": "التمثيل 📺 (شخصيات المسلسلات)",
+  "questions": [
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جون سنو (Game of Thrones)",
+      "nationality": "🐺",
+      "hint": "ارتداء معطف فرو ثقيل، سحب السيف، والربت على رأس ذئب عملاق وهمي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جون_سنو_(شخصية)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jon+Snow+sword+fight"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "دينيريس تارجاريان (Game of Thrones)",
+      "nationality": "🐉",
+      "hint": "تدليل تنين وهمي، المشي وسط النار دون احتراق، وإعطاء أوامر (دراكاريس)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/دنيرس_تارغارين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Daenerys+Dracarys"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تيريون لانستر (Game of Thrones)",
+      "nationality": "🍷",
+      "hint": "المشي بخطوات قصيرة، وصب كأس من النبيذ وشربه باستمرار أثناء التحدث بذكاء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تيريون_لانستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tyrion+Lannister+drinking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سيرسي لانستر (Game of Thrones)",
+      "nationality": "👑",
+      "hint": "النظر بتعالي وغرور شديدين، شرب النبيذ ببرود، والابتسامة الماكرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سيرسي_لانستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cersei+Lannister+smirk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جوفري براثيون (Game of Thrones)",
+      "nationality": "☠️",
+      "hint": "التصرف كملك مراهق ومستفز، الاختناق الشديد، والإمساك بالرقبة وسقوط الكأس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جوفري_براثيون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Joffrey+choking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ملك الليل / Night King (Game of Thrones)",
+      "nationality": "❄️",
+      "hint": "الوقوف ببرود كالثلج، رفع الذراعين ببطء شديد لإيقاظ الموتى حولك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ملك_الليل",
+      "youtube_link": "https://www.youtube.com/results?search_query=Night+King+raising+dead"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هودور (Game of Thrones)",
+      "nationality": "🚪",
+      "hint": "حمل شخص وهمي على ظهرك، وتكرار كلمة واحدة (هودور)، ومحاولة إغلاق باب بقوة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hold+the+door+Hodor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كال دروغو (Game of Thrones)",
+      "nationality": "🐎",
+      "hint": "الصراخ بلغة غريبة، التصرف كهمجي قوي، وركوب حصان خيالي بقوة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Khal+Drogo+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "والتر وايت (Breaking Bad)",
+      "nationality": "🧪",
+      "hint": "السعال بشدة، ارتداء قبعة سوداء خيالية (هايزنبرغ)، وتمثيل طبخ المواد الكيميائية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/والتر_وايت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Walter+White+I+am+the+danger"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جيسي بينكمان (Breaking Bad)",
+      "nationality": "💊",
+      "hint": "ارتداء ملابس واسعة، البكاء، والاحتفال بحركة اليد الشهيرة والتلفظ بكلمته المعتادة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جيسي_بينكمان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jesse+Pinkman+yeah+science"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سول غودمان (Breaking Bad)",
+      "nationality": "⚖️",
+      "hint": "توجيه الأصابع كالمسدسات، تعديل بدلة ملونة، والتحدث بسرعة لإقناع القاضي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سول_غودمان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Saul+Goodman+pointing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "غوستافو فرينغ (Breaking Bad)",
+      "nationality": "🍗",
+      "hint": "تعديل رابطة العنق بمثالية تامة رغم تضرر وجهك، والتعامل ببرود تام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غاس_فرينغ",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gus+Fring+tie+adjust"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هيكتور سالامانكا (Breaking Bad)",
+      "nationality": "🛎️",
+      "hint": "الجلوس على كرسي متحرك، والتنفس بصعوبة، وقرع جرس طاولة وهمي بإصبع واحد بعصبية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هيكتور_سالامانكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hector+Salamanca+bell"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هانك شريدر (Breaking Bad)",
+      "nationality": "🪨",
+      "hint": "جمع الصخور وتفحصها (معادن!)، والتصرف كضابط مكافحة مخدرات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانك_شريدر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hank+Schrader+minerals"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "توكو سالامانكا (Breaking Bad)",
+      "nationality": "💥",
+      "hint": "استنشاق شيء بقوة، ثم الصراخ بجنون (Tight, tight, tight!) وضرب الطاولة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/توكو_سالامانكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tuco+tight+tight+tight"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مايك إيرمنتروت (Breaking Bad)",
+      "nationality": "👴",
+      "hint": "النظر بملل وبرود شديد، فرك العينين، وتوجيه سلاح بصمت تام بدون انفعال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مايك_إيرمنتروت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mike+Ehrmantraut+sighing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كيم ويكسلر (Better Call Saul)",
+      "nationality": "👱‍♀️",
+      "hint": "ربط الشعر على شكل ذيل حصان مجعد، والعمل بهوس على ملفات القضايا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/من_الأفضل_الاتصال_بسول",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kim+Wexler+ponytail"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تشاك مكغيل (Better Call Saul)",
+      "nationality": "💡",
+      "hint": "الخوف الشديد من الأجهزة الكهربائية، والتلفف ببطانية قصديرية (فويل) للحماية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/من_الأفضل_الاتصال_بسول",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chuck+McGill+space+blanket"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لالو سالامانكا (Better Call Saul)",
+      "nationality": "🌮",
+      "hint": "الابتسام بمكر، الطبخ في المطبخ، والقفز فجأة من مكان عالٍ بخفة مرعبة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لالو_سالامانكا",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lalo+Salamanca+cooking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إليوت ألدرسون (Mr. Robot)",
+      "nationality": "💻",
+      "hint": "لبس سويت شيرت أسود وتغطية الرأس، الكتابة بجنون على لابتوب، والنظر بريبة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Elliot+Alderson+hacking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مستر روبوت (Mr. Robot)",
+      "nationality": "🧥",
+      "hint": "ارتداء قبعة ونظارة، وتوجيه الأوامر بغضب لشخص آخر داخل رأسك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mr+Robot+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أوتريد (The Last Kingdom)",
+      "nationality": "⚔️",
+      "hint": "سحب السيف من الظهر، والحديث بثقة عن أن (القدر هو الكل - Destiny is All)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Uhtred+destiny+is+all"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "الملك ألفريد (The Last Kingdom)",
+      "nationality": "👑",
+      "hint": "السعال المرضي، الجلوس على العرش بضعف، والتفكير بذكاء وحكمة دينية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=King+Alfred+Last+Kingdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "دكستر مورغان (Dexter)",
+      "nationality": "🔪",
+      "hint": "تجهيز غرفة ببلاستيك شفاف، حقن شخص في رقبته، وأخذ عينة دم في شريحة زجاجية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dexter+kill+room"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ديبرا مورغان (Dexter)",
+      "nationality": "👮‍♀️",
+      "hint": "ضابطة شرطة، البكاء والانهيار بسهولة، والسب والشتم باستمرار عند الغضب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Debra+Morgan+cursing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "دوكس (Dexter)",
+      "nationality": "👀",
+      "hint": "الظهور فجأة من خلف الباب، التحديق بغضب، وقول مقولته الشهيرة (Surprise M*therf***er)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Doakes+surprise"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هانيبال ليكتر (Hannibal)",
+      "nationality": "🥩",
+      "hint": "الشم بعمق للتعرف على عطر من أمامك، وتمثيل طبخ لحوم البشر بأناقة كشيف فرنسي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hannibal+cooking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ويل غراهام (Hannibal)",
+      "nationality": "🧠",
+      "hint": "تخيل مسرح الجريمة، إغلاق العينين، وتخيل ماساحة دموية تمر ليعرف كيف تمت الجريمة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Will+Graham+this+is+my+design"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بابلو إسكوبار (Narcos)",
+      "nationality": "🇨🇴",
+      "hint": "تعديل السروال للأعلى، الوقوف وحيداً بحزن، وإعطاء خيار (بلاتا أو بلومو / فضة أم رصاص)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pablo+Escobar+plata+o+plomo"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "خافيير بينيا (Narcos)",
+      "nationality": "🕵️",
+      "hint": "عميل مكافحة مخدرات، التدخين بشراهة، والتفكير بحيرة أثناء مطاردة الكارتل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Javier+Pena+smoking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ستيف مورفي (Narcos)",
+      "nationality": "📸",
+      "hint": "التقاط صور بكاميرا فوتوغرافية للجثث، والعمل كشريك لبينيا في كولومبيا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Steve+Murphy+Narcos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جاك شيبارد (Lost)",
+      "nationality": "🌴",
+      "hint": "اللهاث والركض في الغابة، والصراخ (يجب أن نعود! We have to go back!)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جاك_شيبارد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jack+We+have+to+go+back"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جون لوك (Lost)",
+      "nationality": "🍊",
+      "hint": "وضع قشرة برتقالة في فمه كابتسامة مخيفة، والنظر للبوصلة، والوقوف بعد شلل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جون_لوك_(لوست)",
+      "youtube_link": "https://www.youtube.com/results?search_query=John+Locke+orange+smile"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سوير (Lost)",
+      "nationality": "👓",
+      "hint": "لبس نظارة طبية لقراءة كتاب على الشاطئ، وإعطاء ألقاب ساخرة للجميع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جيمس_فورد_(لوست)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sawyer+reading+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هيرلي (Lost)",
+      "nationality": "🔢",
+      "hint": "شخص سمين، الذعر الشديد، وكتابة أرقام ملعونة (4, 8, 15, 16, 23, 42) بهوس",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هيوغو_رايس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hurley+numbers+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "سعيد جراح (Lost)",
+      "nationality": "📻",
+      "hint": "إصلاح أجهزة لاسلكية بتركيز، والتحقيق بعنف لانتزاع المعلومات من الأسرى",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سعيد_جراح",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sayid+Jarrah+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "توماس شيلبي (Peaky Blinders)",
+      "nationality": "🚬",
+      "hint": "ارتداء قبعة مسطحة، تدخين سيجارة، مسح شفرة حلاقة فيها، والمشي بغرور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/توماس_شيلبي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tommy+Shelby+walking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "آرثر شيلبي (Peaky Blinders)",
+      "nationality": "🥃",
+      "hint": "فرد الذراعين والصراخ بغضب (بأمر من بيكي بلايندرز)، والقتال بوحشية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Arthur+Shelby+by+order"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "بولي غراي (Peaky Blinders)",
+      "nationality": "🔮",
+      "hint": "التدخين ببطء، النظر بقسوة وثقة تامة، والحديث كعرافة غجرية تقرأ الفنجان",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Aunt+Polly+Peaky+Blinders"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ألفي سولومونز (Peaky Blinders)",
+      "nationality": "🥖",
+      "hint": "المشي بعكاز، التحدث بحركات يد واسعة، لحية كثيفة، وصناعة الخبز",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alfie+Solomons+talking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "مايكل سكوفيلد (Prison Break)",
+      "nationality": "⛓️",
+      "hint": "خلع القميص لإظهار وشوم تغطي الجسم كله، والتدقيق في تفاصيلها لمعرفة خطة الهروب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/مايكل_سكوفيلد",
+      "youtube_link": "https://www.youtube.com/results?search_query=Michael+Scofield+tattoos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "لينكولن بوروز (Prison Break)",
+      "nationality": "💪",
+      "hint": "لكم شخص بقوة، كسر الأشياء، والتصرف كأخ أكبر مفتول العضلات ينتظر الإعدام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لينكولن_بوروز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lincoln+Burrows+fight"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "تي باغ (Prison Break)",
+      "nationality": "👖",
+      "hint": "إخراج جيب البنطال للخارج، والمشي بعرج، ولعق الشفاه بطريقة مقززة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/تي-باغ",
+      "youtube_link": "https://www.youtube.com/results?search_query=T-Bag+pocket"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "فرناندو سوكري (Prison Break)",
+      "nationality": "❤️",
+      "hint": "التحدث باللغة الإسبانية بانفعال (بابي!)، والبكاء حزناً على حبيبته ماريكروز",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/فرناندو_سوكري",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fernando+Sucre+Maricruz"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ألكساندر ماهون (Prison Break)",
+      "nationality": "💊",
+      "hint": "التوتر الشديد، تناول حبوب الأعصاب، والتحقيق بذكاء حاد للإمساك بالهاربين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ألكساندر_ماهون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alex+Mahone+pills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إيرين ييغر (Attack on Titan)",
+      "nationality": "🩸",
+      "hint": "عض اليد بقوة شديدة حتى تنزف للتحول إلى عملاق ضخم والصراخ",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إرين_ييغر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eren+biting+hand"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ليفاي أكرمان (Attack on Titan)",
+      "nationality": "🧹",
+      "hint": "التنظيف بهوس بعصا المكنسة، ثم الإمساك بسيفين للخلف والقفز لقتل العمالقة ببرود",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ليفاي_أكرمان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Levi+cleaning"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ميكاسا أكرمان (Attack on Titan)",
+      "nationality": "🧣",
+      "hint": "لف وشاح أحمر حول الرقبة، والركض بسرعة فائقة لحماية إيرين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ميكاسا_أكرمان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mikasa+scarf"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "أرمين أرليرت (Attack on Titan)",
+      "nationality": "📚",
+      "hint": "الخوف والبكاء، ثم وضع خطة عبقرية لإنقاذ الجميع، وتحية القلب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أرمين_أرليرت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Armin+salute"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "إروين سميث (Attack on Titan)",
+      "nationality": "🏇",
+      "hint": "الصراخ بأعلى صوت (Shinzou Sasageyo!) أثناء الركض بالحصان رغم بتر ذراعه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إروين_سميث",
+      "youtube_link": "https://www.youtube.com/results?search_query=Erwin+Smith+charge"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "هانجي زوي (Attack on Titan)",
+      "nationality": "👓",
+      "hint": "تعديل نظارات كبيرة، والضحك بهوس وجنون عند رؤية أي عملاق ومحاولة دراسته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانجي_زوي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Hange+Zoe+crazy"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "راينر براون (Attack on Titan)",
+      "nationality": "🛡️",
+      "hint": "الانهيار النفسي، الشعور بتأنيب الضمير، والتحول للعملاق المدرع بصلابة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/راينر_براون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Reiner+Braun+reveal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "زيك ييغر (Attack on Titan)",
+      "nationality": "🐵",
+      "hint": "تعديل النظارة، الصراخ للتحول للعملاق القرد، ورمي الحجارة بقوة كلاعب بيسبول",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/زيك_ييغر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Zeke+throwing+rocks"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "غريغوري هاوس (House MD)",
+      "nationality": "🦯",
+      "hint": "العرج والمشي بعصا، ابتلاع الحبوب المسكنة (فيكودين)، وإهانة المرضى بالسخرية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غريغوري_هاوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dr+House+limping+cane"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "جيمس ويلسون (House MD)",
+      "nationality": "🧑‍⚕️",
+      "hint": "طبيب الأورام، التصرف بصبر شديد مع هاوس، وإعطائه نصائح رغم السخرية منه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جيمس_ويلسون",
+      "youtube_link": "https://www.youtube.com/results?search_query=House+and+Wilson"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "ليزا كادي (House MD)",
+      "nationality": "📋",
+      "hint": "مديرة المستشفى، المشي بالكعب العالي، توبيخ هاوس باستمرار ومنعه من تجاوز القوانين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ليزا_كادي",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cuddy+yelling+at+House"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "شون مورفي (The Good Doctor)",
+      "nationality": "🧩",
+      "hint": "شبك اليدين أمام الصدر، عدم التواصل البصري، ورؤية تشريح خيالي في الهواء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Shaun+Murphy+visualizing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "آرون غلاسمان (The Good Doctor)",
+      "nationality": "👨‍🦳",
+      "hint": "رئيس المستشفى العجوز، مسح النظارات، والتعامل كأب روحي وحامي لشون",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dr+Glassman+and+Shaun"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "كلير براون (The Good Doctor)",
+      "nationality": "👩🏾‍⚕️",
+      "hint": "طبيبة متعاطفة جداً، البكاء مع المرضى، والتفكير بهدوء لحل المشاكل المعقدة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Claire+Browne+The+Good+Doctor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 200,
+      "player_name": "نيل ميلينديز (The Good Doctor)",
+      "nationality": "🩺",
+      "hint": "جراح مغرور قليلاً، إظهار وشم غزال على صدره، وتوجيه المتدربين بحزم في العمليات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dr+Melendez+surgery"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "آريا ستارك (Game of Thrones)",
+      "nationality": "🗡️",
+      "hint": "القتال بسيف رفيع (إبرة)، وتغيير وجوهها كقاتلة مأجورة، والطعن ببراعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/آريا_ستارك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Arya+Stark+knife+drop"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جيمي لانستر (Game of Thrones)",
+      "nationality": "✋",
+      "hint": "المبارزة بيد واحدة، والنظر لليد الأخرى المقطوعة والمصنوعة من الذهب الخالص",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جيمي_لانستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jaime+Lannister+golden+hand"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "نيد ستارك (Game of Thrones)",
+      "nationality": "🐺",
+      "hint": "الركوع، الإمساك بسيف ضخم جداً لتنفيذ حكم الإعدام، والقول: الشتاء قادم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ند_ستارك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ned+Stark+Winter+is+coming"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سانسا ستارك (Game of Thrones)",
+      "nationality": "👗",
+      "hint": "الجلوس بأناقة كأميرة، خياطة الملابس بتركيز، ثم التحول لسيدة صارمة وباردة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سانسا_ستارك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sansa+Stark+Queen+in+the+North"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بران ستارك (Game of Thrones)",
+      "nationality": "👁️",
+      "hint": "الجلوس على كرسي متحرك، وقلب العينين للأبيض التام للرؤية عبر الغربان",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بران_ستارك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bran+Stark+warging"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "رامزي بولتون (Game of Thrones)",
+      "nationality": "🔪",
+      "hint": "الابتسام بسادية، وسلخ جلد شخص وهمي، وإطلاق الكلاب الجائعة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/رامزي_بولتون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ramsay+Bolton+sausage"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ساندور كليغان / الكلب (Game of Thrones)",
+      "nationality": "🍗",
+      "hint": "تغطية نصف الوجه كأنه محروق، أكل الدجاج بشراهة، والتذمر والشتم باستمرار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ساندور_كليغان",
+      "youtube_link": "https://www.youtube.com/results?search_query=The+Hound+eating+chicken"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "غريغور كليغان / الجبل (Game of Thrones)",
+      "nationality": "⛰️",
+      "hint": "الوقوف كعملاق لا يتحدث، والضغط على جمجمة شخص بإبهاميك حتى تنفجر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/غريغور_كليغان",
+      "youtube_link": "https://www.youtube.com/results?search_query=The+Mountain+vs+Viper"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بريان التارثية (Game of Thrones)",
+      "nationality": "🛡️",
+      "hint": "امرأة فارسة وطويلة جداً، الانحناء للقسم بالولاء لحماية شخص، والقتال بشرف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بريان_التارثية",
+      "youtube_link": "https://www.youtube.com/results?search_query=Brienne+of+Tarth+knighted"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تورموند (Game of Thrones)",
+      "nationality": "🧔",
+      "hint": "رجل همجي بلحية حمراء، النظر لامرأة (بريان) بعشق مضحك، وشرب حليب العمالقة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tormund+looking+at+Brienne"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بيتر بايليش / الخنصر (Game of Thrones)",
+      "nationality": "🤫",
+      "hint": "الوقوف في الزاوية، فرك الأصابع بمكر، والهمس بالفتن لتدمير العائلات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيتر_بايليش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Littlefinger+chaos+is+a+ladder"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فاريس (Game of Thrones)",
+      "nationality": "🕷️",
+      "hint": "إخفاء اليدين داخل أكمام واسعة، المشي بهدوء تام، والاستماع لـ (العصافير الصغيرة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lord+Varys+little+birds"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سكايلر وايت (Breaking Bad)",
+      "nationality": "💰",
+      "hint": "النظر بغضب وخوف لزوجك، وغسل الأموال في مغسلة السيارات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/سكايلر_وايت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Skyler+White+money+pile"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماري شريدر (Breaking Bad)",
+      "nationality": "🟪",
+      "hint": "لبس كل شيء باللون البنفسجي، وسرقة الأشياء من المتاجر بمرض السرقة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Marie+Schrader+stealing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "والتر جونيور (Breaking Bad)",
+      "nationality": "🥞",
+      "hint": "المشي بعكازين ببطء، وتناول الإفطار (البانكيك) في كل مشهد تقريباً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Walt+Jr+breakfast"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "التوأم سالامانكا (Breaking Bad)",
+      "nationality": "🪓",
+      "hint": "توأمان يلبسان بدلات لامعة، الزحف على الأرض معاً، والإمساك بفأس لامعة بصمت",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Salamanca+twins+crawling"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "هاوارد هاملين (Better Call Saul)",
+      "nationality": "👔",
+      "hint": "تعديل بدلة أنيقة جداً، الابتسام ببرود كاذب، وقول (ناماستي) والتنفس بعمق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/من_الأفضل_الاتصال_بسول",
+      "youtube_link": "https://www.youtube.com/results?search_query=Howard+Hamlin+namaste"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ناتشو فارغا (Better Call Saul)",
+      "nationality": "💊",
+      "hint": "استبدال حبوب دواء في السر بخفة يد، والعمل تحت ضغط عصبي بين الكارتل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/من_الأفضل_الاتصال_بسول",
+      "youtube_link": "https://www.youtube.com/results?search_query=Nacho+Varga+pills"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "دارلين ألدرسون (Mr. Robot)",
+      "nationality": "👓",
+      "hint": "لبس نظارات بشكل قلب، التدخين بشراهة، واختراق الأنظمة بسرعة كهاكر محترفة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Darlene+Alderson+hacking"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تيريل ويليك (Mr. Robot)",
+      "nationality": "👔",
+      "hint": "لبس قفازات بلاستيكية وضرب متسرد لتفريغ غضبه، والتصرف بجنون عظمة كمدير تنفيذي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tyrell+Wellick+beating"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "وايت روز (Mr. Robot)",
+      "nationality": "⏱️",
+      "hint": "النظر لساعة اليد بهوس شديد، وقطع الحديث فجأة لأن (وقتك انتهى)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Whiterose+time"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بريدا (The Last Kingdom)",
+      "nationality": "🪓",
+      "hint": "امرأة فايكنغ محاربة، الصراخ بغضب، وكراهية السكسونيين وحمل فأس قتالية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Brida+The+Last+Kingdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الأب بيوكا (The Last Kingdom)",
+      "nationality": "✝️",
+      "hint": "قسيس يحمل صليباً، يضرب الفايكنغ بالعصا، ويصرخ باسم (أوتريد!) للتهدئة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Father+Beocca+fighting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فينان (The Last Kingdom)",
+      "nationality": "☘️",
+      "hint": "الركض بخفة وسرعة في المعركة، والضحك وإلقاء النكات الأيرلندية لتخفيف التوتر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Finan+The+Last+Kingdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "هاري مورغان (Dexter)",
+      "nationality": "👻",
+      "hint": "الظهور كشبح/خيال، توجيه دكستر للقواعد (قانون هاري)، والنهي عن قتل الأبرياء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Harry+Morgan+code"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ريتا بينيت (Dexter)",
+      "nationality": "🛁",
+      "hint": "التعامل بلطف شديد ومبالغ فيه كأم، وتمثيل التواجد في حوض استحمام مليء بالدم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rita+Dexter+bathtub"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "آرثر ميتشل / Trinity Killer (Dexter)",
+      "nationality": "🔨",
+      "hint": "التمثيل بكونك رجل عجوز طيب، ثم ضرب شخص بمطرقة صغيرة، والبناء للمنظمات الخيرية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Trinity+Killer+Dexter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماسوكا (Dexter)",
+      "nationality": "🔬",
+      "hint": "فحص مسرح الجريمة، الضحك بقهقهة غريبة ومستفزة، وإلقاء نكات غير لائقة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Masuka+laugh"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جاك كراوفورد (Hannibal)",
+      "nationality": "🗣️",
+      "hint": "الصراخ في موقع الجريمة، إصدار الأوامر كمدير في FBI، وتناول عشاء مع هانيبال بشك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jack+Crawford+Hannibal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ألانا بلوم (Hannibal)",
+      "nationality": "👩‍⚕️",
+      "hint": "المشي بعكاز في المواسم الأخيرة، وارتداء بدلات رسمية، والتحليل النفسي للمجرمين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alana+Bloom+Hannibal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماسون فيرجير (Hannibal)",
+      "nationality": "🔪",
+      "hint": "تمثيل قطع وجهك بالسكين وإطعام الكلاب، والضحك كالمجنون بكرسي متحرك",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mason+Verger+face"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "غوستافو غافيريا (Narcos)",
+      "nationality": "👓",
+      "hint": "الرجل الثاني في الكارتل، ارتداء نظارة، والتخطيط للتهريب بهدوء كابن عم بابلو",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gustavo+Gaviria+Narcos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "الكولونيل كاريو (Narcos)",
+      "nationality": "🚁",
+      "hint": "ضابط كولومبي عنيف جداً، رمي المجرمين من المروحية (الهليكوبتر) لانتزاع الاعترافات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Colonel+Carrillo+helicopter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "باتشو هيريرا (Narcos)",
+      "nationality": "🕺",
+      "hint": "زعيم كارتل كالي، الرقص بهدوء وأناقة في ملهى قبل تنفيذ مجزرة دموية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Pacho+Herrera+dance"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "فيليكس غالاردو (Narcos: Mexico)",
+      "nationality": "🇲🇽",
+      "hint": "رئيس عصابة المكسيك، يبدو نحيفاً وذكياً، يرتدي بدلات، ويوزع الكوكايين بهدوء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس:_المكسيك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Felix+Gallardo+Narcos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ديزموند هيوم (Lost)",
+      "nationality": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "hint": "الضغط على زر كل 108 دقيقة، ومناداة الجميع بكلمة (Brotha / أخي)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Desmond+Hume+see+you+in+another+life"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بين لاينوس (Lost)",
+      "nationality": "👀",
+      "hint": "توسيع العينين، الابتسام بخبث شديد، والكذب المستمر وتلقي الضرب من الجميع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بين_لاينوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ben+Linus+getting+beat+up"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "تشارلي بيس (Lost)",
+      "nationality": "🎸",
+      "hint": "عزف جيتار، إدمان المخدرات، وكتابة (ليس قارب بيني) على راحة يده قبل الغرق",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Charlie+Pace+not+Pennys+boat"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جولييت بيرك (Lost)",
+      "nationality": "💣",
+      "hint": "طبيبة هادئة، تبتسم ببرود، وفي النهاية تضرب قنبلة نووية بصخرة لتفجيرها",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Juliet+Burke+bomb"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "صن كوون (Lost)",
+      "nationality": "🇰🇷",
+      "hint": "الادعاء بعدم معرفة اللغة الإنجليزية، وزراعة نباتات في الجزيرة بهدوء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sun+Kwon+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جين كوون (Lost)",
+      "nationality": "🐟",
+      "hint": "التحدث بالكورية بغضب، واصطياد الأسماك للناجين، وإعطاء أسماك لهيرلي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jin+Lost+fishing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جون شيلبي (Peaky Blinders)",
+      "nationality": "🔫",
+      "hint": "وضع عود أسنان في الفم، وحمل سلاح آلي والقتال بتهور وابتسامة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=John+Shelby+toothpick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "المفتش كامبل (Peaky Blinders)",
+      "nationality": "🦯",
+      "hint": "شرطي بعصا، التحدث بلهجة أيرلندية حادة، والتعامل بحقد شديد مع تومي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Inspector+Campbell+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "لوكا تشانغريتا (Peaky Blinders)",
+      "nationality": "🤌",
+      "hint": "مضغ عود أسنان، التحدث بلكنة إيطالية، والإشارة باليد الإيطالية الشهيرة للتهديد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Luca+Changretta+toothpick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "براد بيليك (Prison Break)",
+      "nationality": "👮",
+      "hint": "حارس سجن شرس، التباهي بالقوة، ثم البكاء والتذلل عندما أصبح سجيناً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Brad+Bellick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "سارا تانكريدي (Prison Break)",
+      "nationality": "💉",
+      "hint": "طبيبة السجن، تترك باب العيادة مفتوحاً، وتتعرض للاختطاف"،
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sara+Tancredi+door"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "بول كيليرمان (Prison Break)",
+      "nationality": "🕶️",
+      "hint": "عميل سري يلبس نظارة سوداء، ينفذ اغتيالات ببرود، ويشرب الماء بكثرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Paul+Kellerman"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جون أبروزي (Prison Break)",
+      "nationality": "✂️",
+      "hint": "زعيم مافيا في السجن، قطع أصابع قدم تي باغ بالمقص، والمطالبة بطائرة للهروب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=John+Abruzzi"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "آني ليونهارت (Attack on Titan)",
+      "nationality": "🧊",
+      "hint": "محاربة هادئة، التحول للعملاقة الأنثى بحركة ملاكمة، وتجميد نفسها في كريستال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/آني_ليونهارت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Annie+Leonhart+crystal"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ساشا بلوز (Attack on Titan)",
+      "nationality": "🥔",
+      "hint": "الركض وأكل بطاطس مسلوقة بنهم في الطابور العسكري، واستخدام القوس والسهم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ساشا_بلوز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sasha+potato+girl"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "جان كيرشتاين (Attack on Titan)",
+      "nationality": "🐴",
+      "hint": "إظهار الغرور، التشاجر الدائم مع إيرين، والتصرف كقائد بعد التردد (صاحب وجه الحصان)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/جان_كيرشتاين",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jean+Kirstein"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "كيني أكرمان (Attack on Titan)",
+      "nationality": "🔫",
+      "hint": "لبس قبعة رعاة البقر، استخدام مسدسات للطيران بالمناورة بدلاً من السيوف",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هجوم_العمالقة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kenny+Ackerman+bang"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "إيريك فورمان (House MD)",
+      "nationality": "🧠",
+      "hint": "طبيب أعصاب، لبس نظارة، وطي الذراعين والاعتراض الدائم على طرق هاوس المجنونة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/إيريك_فورمان",
+      "youtube_link": "https://www.youtube.com/results?search_query=Eric+Foreman+House"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أليسون كاميرون (House MD)",
+      "nationality": "🥺",
+      "hint": "طبيبة متعاطفة جداً، البكاء من أجل المرضى، والتمسك الشديد بالأخلاقيات",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/أليسون_كاميرون",
+      "youtube_link": "https://www.youtube.com/results?search_query=Allison+Cameron+House"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "روبرت تشيس (House MD)",
+      "nationality": "🇦🇺",
+      "hint": "طبيب أسترالي وسيم بشعر طويل قليلاً، يوافق هاوس دائماً لتجنب المشاكل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/روبرت_تشيس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Robert+Chase+House"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ثيرتين / رقم 13 (House MD)",
+      "nationality": "🧬",
+      "hint": "طبيبة غامضة، ترتجف يدها بسبب مرض هنتنغتون، وتتصرف بتهور",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هاوس_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Thirteen+House+MD"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "مورغان ريزنيك (The Good Doctor)",
+      "nationality": "👠",
+      "hint": "طبيبة تنافسية جداً ومغرورة، والشكوى من ألم المفاصل في يديها أثناء الجراحة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Morgan+Reznick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "ماركوس أندروز (The Good Doctor)",
+      "nationality": "🕴️",
+      "hint": "رئيس قسم الجراحة، يقف بوقار وبرود، ويتحدث ببطء وثقة لفرض سيطرته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Marcus+Andrews"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أودري ليم (The Good Doctor)",
+      "nationality": "🏍️",
+      "hint": "طبيبة جراحة تركب دراجة نارية، تتعرض لشلل لاحقاً وتستخدم كرسي متحرك بحيوية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Audrey+Lim"
+    },
+    {
+      "type": "tamtheel",
+      "points": 400,
+      "player_name": "أليكس بارك (The Good Doctor)",
+      "nationality": "👮",
+      "hint": "طبيب جراح يتصرف كشرطي (مهنته السابقة)، يحقق مع المرضى ويشك في كلامهم",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Alex+Park+Good+Doctor"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ميليساندرا / المرأة الحمراء (Game of Thrones)",
+      "nationality": "🔥",
+      "hint": "لبس فستان أحمر، خلع قلادة لتتحول لعجوز، والنظر في النار لمعرفة المستقبل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Melisandre+necklace"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أولينا تايريل (Game of Thrones)",
+      "nationality": "🥀",
+      "hint": "عجوز تلبس غطاء رأس، تشرب السم بشجاعة، وتقول (أخبري سيرسي، أريدها أن تعرف أنه أنا)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Olenna+Tyrell+tell+Cersei"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سامويل تارلي (Game of Thrones)",
+      "nationality": "📖",
+      "hint": "الخوف والارتجاف في المعركة، ثم قراءة الكتب بهوس في مكتبة ضخمة للعثور على حل",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Samwell+Tarly+reading"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جورا مورمونت (Game of Thrones)",
+      "nationality": "🐻",
+      "hint": "النظر بحب من طرف واحد لملكة، وإخفاء ذراعه المصابة بمرض (التحجر الرمادي)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jorah+Mormont+greyscale"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مارغري تايريل (Game of Thrones)",
+      "nationality": "🌹",
+      "hint": "الابتسام بلطف مصطنع، التلاعب بالملك الشاب، والهلع قبل انفجار المعبد الأخضر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Margaery+Tyrell+explosion"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غراي وورم / الدودة الرمادية (Game of Thrones)",
+      "nationality": "🛡️",
+      "hint": "الوقوف بصلابة تامة كتمثال بلا مشاعر، حمل رمح ودرع، وقتل الأسرى ببرود",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Grey+Worm+fighting"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ستانيس براثيون (Game of Thrones)",
+      "nationality": "🗡️",
+      "hint": "العبوس الدائم، صرير الأسنان، واستلال سيف يشتعل بالنار، والتضحية بطفلته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Stannis+Baratheon+sword"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تايوين لانستر (Game of Thrones)",
+      "nationality": "🦁",
+      "hint": "الجلوس بوقار، سلخ غزال بتركيز أثناء التحدث، والتعرض للقتل بالنشاب في الحمام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Tywin+Lannister+skinning+deer"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تود ألكويست (Breaking Bad)",
+      "nationality": "🕷️",
+      "hint": "الابتسام ببراءة ثم إطلاق النار على طفل، والاحتفاظ بعنكبوت في وعاء زجاجي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Todd+Breaking+Bad+spider"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بادجر (Breaking Bad)",
+      "nationality": "🚁",
+      "hint": "لبس قبعة صغيرة، الضحك ببلاهة، والدوران كالهليكوبتر أثناء شرح فكرة للشرطة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Badger+helicopter+Breaking+Bad"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سكيني بيت (Breaking Bad)",
+      "nationality": "🎹",
+      "hint": "لبس قبعة شتوية، وعزف بيانو كلاسيكي ببراعة شديدة تفاجئ الجميع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Skinny+Pete+piano"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هيويل بابينو (Breaking Bad)",
+      "nationality": "🛏️",
+      "hint": "رجل ضخم جداً، النوم والتدحرج فوق كومة هائلة من الأموال (دولارات) بسعادة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Huell+sleeping+on+money"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غيل بوتيكر (Breaking Bad)",
+      "nationality": "☕",
+      "hint": "صنع قهوة معقدة بأنابيب اختبار، والغناء بحماس غريب في شقته وحيداً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gale+Boetticher+singing"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "جين مارغوليس (Breaking Bad)",
+      "nationality": "🖤",
+      "hint": "رسم رسومات مظلمة، والاختناق والوفاة أثناء النوم على الظهر",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/اختلال_ضال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Jane+choking+Breaking+Bad"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كليف ماين (Better Call Saul)",
+      "nationality": "🎸",
+      "hint": "رجل أعمال عجوز يعزف الجيتار في مكتبه، وينزعج بشدة من صوت مزمار جيمي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/من_الأفضل_الاتصال_بسول",
+      "youtube_link": "https://www.youtube.com/results?search_query=Cliff+Main+guitar"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أنجيلا موس (Mr. Robot)",
+      "nationality": "🎧",
+      "hint": "وضع سماعات وتكرار عبارات تحفيزية (Affirmations)، ثم التصرف ببرود تام",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Angela+Moss+affirmations"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دومينيك دي بييرو (Mr. Robot)",
+      "nationality": "🍭",
+      "hint": "مصاصة في الفم، والتحدث لجهاز (أليكسا) في المنزل وحيدة ليلًا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Dominique+Alexa"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فرناندو فيرا (Mr. Robot)",
+      "nationality": "🗡️",
+      "hint": "رئيس عصابة مهووس، يتحدث بفلسفة غريبة عن الكون، ويلوح بالسكين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Fernando+Vera"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ليون (Mr. Robot)",
+      "nationality": "📺",
+      "hint": "التحدث بلا توقف عن مسلسل (Seinfeld) في السجن، ثم طعن المساجين بخفة حركية للنينجا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Leon+Seinfeld"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فيليب برايس (Mr. Robot)",
+      "nationality": "🌎",
+      "hint": "الوقوف في أعلى ناطحة سحاب، والقول بهدوء (أنا أقوى رجل في الغرفة)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/السيد_روبوت",
+      "youtube_link": "https://www.youtube.com/results?search_query=Phillip+Price+most+powerful"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إيثلفليد (The Last Kingdom)",
+      "nationality": "👸",
+      "hint": "أميرة محاربة، تقود جيش مرسيا، وتحمل سيفاً وتصرخ للقتال دفاعاً عن بلادها",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Aethelflaed+battle"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أوسفيرث (The Last Kingdom)",
+      "nationality": "✝️",
+      "hint": "راهب شاب (الابن غير الشرعي)، يرتعش في المعركة ويحمل سيفاً صغيراً (Baby Monk)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Osferth+Baby+Monk"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سيتريك (The Last Kingdom)",
+      "nationality": "🗡️",
+      "hint": "فايكنغ يعمل كجاسوس، التسلل بهدوء، ومحاربة الأعداء بخفة وبولاء لأوتريد",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Sihtric+The+Last+Kingdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هاستين (The Last Kingdom)",
+      "nationality": "🏃",
+      "hint": "فايكنغ مكار، يبتسم بخبث، ودائماً يهرب من المعركة في اللحظة الأخيرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Haesten+The+Last+Kingdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غوثرم (The Last Kingdom)",
+      "nationality": "✝️",
+      "hint": "زعيم فايكنغ، ينظر بدهشة للصلبان، ثم يتعمد في الماء ليصبح مسيحياً (أثيلستان)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Guthrum+baptism"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أوبا (The Last Kingdom)",
+      "nationality": "🪓",
+      "hint": "فايكنغ مجنون وعنيف، يصرخ ويتحدث للآلهة أثناء القتال، ويقاتل بوحشية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ذا_لاست_كينغدوم",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ubba+The+Last+Kingdom"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "باتيستا (Dexter)",
+      "nationality": "👒",
+      "hint": "لبس قبعة فيدورا، التحدث بودية ولهجة إسبانية (socio)، والتصرف كصديق مخلص",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Angel+Batista"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لاغويرتا (Dexter)",
+      "nationality": "📋",
+      "hint": "رئيسة شرطة، المغازلة الخفيفة في العمل، والسياسة المستمرة للإطاحة بالمنافسين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Maria+LaGuerta"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "برايان موزر / Ice Truck Killer (Dexter)",
+      "nationality": "🧊",
+      "hint": "قطع أطراف خيالية، تجميدها، وتزيين الأظافر بألوان زاهية ووضعها في الثلج",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ice+Truck+Killer"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لومين بيرس (Dexter)",
+      "nationality": "🔪",
+      "hint": "الخوف والذعر في البداية، ثم مساعدة دكستر في التغليف بالبلاستيك وطعن المجرمين",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ديكستر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lumen+Dexter"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فريدريك تشيلتون (Hannibal)",
+      "nationality": "🦯",
+      "hint": "مدير مصحة، المشي بعكاز بعد فقدان أعضاء، والتعرض للضرب والتشويه باستمرار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Frederick+Chilton"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أبيغيل هوبز (Hannibal)",
+      "nationality": "🦌",
+      "hint": "الخوف، الإمساك بالرقبة ومحاولة وقف النزيف، والعمل كـ(الابنة) بين ويل وهانيبال",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Abigail+Hobbs"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بيديليا دو مورييه (Hannibal)",
+      "nationality": "🍽️",
+      "hint": "طبيبة نفسية لهانيبال، تجلس بهدوء تام، وتأكل ساقها المشوية ببرود على المائدة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bedelia+eating+leg"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فرانسيس دولارايد / التنين الأحمر (Hannibal)",
+      "nationality": "🐉",
+      "hint": "التلويح بذراعين كالأجنحة، عض لوحة فنية، واستعراض عضلات الظهر المرعبة في المرآة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هانيبال_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Francis+Dolarhyde+Red+Dragon"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "تشيبي سانتاكروز (Narcos)",
+      "nationality": "💈",
+      "hint": "دخول صالون حلاقة، والضحك والمزاح ثم إطلاق النار على الجميع والخروج",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Chepe+Santacruz+barbershop"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غيلبرتو رودريغيز (Narcos)",
+      "nationality": "♟️",
+      "hint": "زعيم كالي (لاعب الشطرنج)، الاختباء في خزانة أرضية أثناء مداهمة الشرطة والتنفس بصعوبة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gilberto+Rodriguez+hide"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ميغيل رودريغيز (Narcos)",
+      "nationality": "💼",
+      "hint": "إدارة الحسابات، الاختباء داخل جدار الحمام وحفر الجدار حوله أثناء تفتيش الشرطة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Miguel+Rodriguez+wall"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أمادو كاريو / سيد السماوات (Narcos)",
+      "nationality": "🛩️",
+      "hint": "النظر للسماء، قيادة طائرة خيالية مليئة بالكوكايين، والوفاة أثناء عملية تجميل للوجه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Amado+Carrillo+Lord+of+the+Skies"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "رافا كارو كينتيرو (Narcos)",
+      "nationality": "🌱",
+      "hint": "زراعة نبتة سحرية بدون بذور في الصحراء المكسيكية، والاحتفال بجنون مع السلاح",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس:_المكسيك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Rafa+Caro+Quintero+Narcos"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دون نيتو (Narcos)",
+      "nationality": "🎧",
+      "hint": "رجل عجوز، وضع سماعات أذن والاستماع للموسيقى بصوت عالٍ وسط إطلاق النار للهروب من الواقع",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس:_المكسيك",
+      "youtube_link": "https://www.youtube.com/results?search_query=Don+Neto+headphones"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "إل تشابو (Narcos)",
+      "nationality": "⛏️",
+      "hint": "رجل قصير، يحفر نفقاً طويلاً تحت الأرض للهروب من السجن والزحف به",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/ناركوس",
+      "youtube_link": "https://www.youtube.com/results?search_query=El+Chapo+tunnel+escape"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كلير ليتلتون (Lost)",
+      "nationality": "👶",
+      "hint": "حمل طفل رضيع (آرون)، والصراخ الهستيري للبحث عنه (أين طفلي؟!)",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Claire+my+baby+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "مستر إيكو (Lost)",
+      "nationality": "🦯",
+      "hint": "حمل عصا خشبية ضخمة (عصا يسوع)، والنظر بجدية تامة، ومواجهة وحش الدخان",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Mr+Eko+Jesus+stick"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ريتشارد ألبيرت (Lost)",
+      "nationality": "⏳",
+      "hint": "رسم كحل كثيف حول العينين، والتصرف برقي، وعدم الكبر في السن أبداً",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Richard+Alpert+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "شانون روثرفورد (Lost)",
+      "nationality": "💅",
+      "hint": "الجلوس على الشاطئ لتسمير البشرة، الصراخ بالفرنسية، والربو",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Shannon+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بون كارلايل (Lost)",
+      "nationality": "🛩️",
+      "hint": "تسلق شجرة عالية للوصول إلى طائرة معلقة، واستخدام جهاز لاسلكي قبل السقوط",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Boone+airplane+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دانيال فاراداي (Lost)",
+      "nationality": "📓",
+      "hint": "التحدث بصوت خافت ومتردد، وتدوين ملاحظات في دفتر عن السفر عبر الزمن",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Daniel+Faraday+Lost"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "آدا شيلبي (Peaky Blinders)",
+      "nationality": "✊",
+      "hint": "رفع القبضة دعماً للشيوعية، ورفض أموال العائلة في البداية والتحدث بتعالي",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Ada+Shelby"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أبيراما غولد (Peaky Blinders)",
+      "nationality": "🎩",
+      "hint": "لبس قبعة واسعة وطعن الأعداء بخنجر طويل بوحشية للانتقام لابنه",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Aberama+Gold"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "أوزوالد موزلي (Peaky Blinders)",
+      "nationality": "⚡",
+      "hint": "إلقاء خطاب سياسي فاشي بقوة وحماس، ورفع الذراع للتحية الديكتاتورية",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيكي_بلايندرز",
+      "youtube_link": "https://www.youtube.com/results?search_query=Oswald+Mosley+speech"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "سي-نوت (Prison Break)",
+      "nationality": "💵",
+      "hint": "توفير أي شيء داخل السجن مقابل المال، والقفز في القطار للهرب لرؤية ابنته",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=C-Note+Prison+Break"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "غريتشن مورغان (Prison Break)",
+      "nationality": "🔪",
+      "hint": "امرأة شرسة، تقطع رأس شخص وتضعه في صندوق (خدعة)، وتتحمل التعذيب",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=Gretchen+Morgan+Prison+Break"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "الجنرال كرانتز (Prison Break)",
+      "nationality": "🤫",
+      "hint": "الزعيم الأصلع للشركة، كتابة الأوامر على ورق بدلاً من الكلام خوفاً من التنصت",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/لعبة_العروش",
+      "youtube_link": "https://www.youtube.com/results?search_query=General+Krantz"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "بيرتولدت هوفر (Attack on Titan)",
+      "nationality": "💥",
+      "hint": "التحول للعملاق الضخم جداً (60 متراً)، وإصدار بخار حارق لدفع الأعداء",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/بيرتولدت_هوفر",
+      "youtube_link": "https://www.youtube.com/results?search_query=Bertholdt+Colossal+Titan"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "هيستوريا رايس (Attack on Titan)",
+      "nationality": "👑",
+      "hint": "تحطيم حقنة التحول لعملاق على الأرض بقوة، وتتويج نفسها ملكة على الأسوار",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هيستوريا_رايس",
+      "youtube_link": "https://www.youtube.com/results?search_query=Historia+breaks+syringe"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "دوت بيكسيس (Attack on Titan)",
+      "nationality": "🍶",
+      "hint": "قائد أصلع عجوز، يشرب الخمر دائماً من زجاجة صغيرة، ويعطي أوامر هادئة للجنود",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هجوم_العمالقة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Commander+Pixis"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "فلوخ فورستر (Attack on Titan)",
+      "nationality": "🦅",
+      "hint": "الهوس بإيرين كإله، إطلاق النار بوحشية بابتسامة مخيفة من أجل إمبراطورية إليديا",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هجوم_العمالقة",
+      "youtube_link": "https://www.youtube.com/results?search_query=Floch+Attack+on+Titan"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "كريس تاوب (House MD)",
+      "nationality": "🤥",
+      "hint": "طبيب تجميل قصير، الكذب المستمر على زوجته، وتحمل إهانات هاوس المستمرة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هاوس_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Taub+House"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "لورانس كوتنر (House MD)",
+      "nationality": "⚡",
+      "hint": "استخدام جهاز الصدمات الكهربائية ووضع المريض في بركة ماء فيصعق نفسه بالغلط",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/هاوس_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Kutner+defibrillator"
+    },
+    {
+      "type": "tamtheel",
+      "points": 600,
+      "player_name": "ليا ديلالو (The Good Doctor)",
+      "nationality": "🎮",
+      "hint": "إصلاح السيارات، لعب ألعاب الفيديو، ومحاولة تعليم شون كيفية القيادة والتمتع بالحياة",
+      "wikipedia_link": "https://ar.wikipedia.org/wiki/طبيب_جيد_(مسلسل)",
+      "youtube_link": "https://www.youtube.com/results?search_query=Lea+and+Shaun+driving"
+    }
+  ]
+}
+
