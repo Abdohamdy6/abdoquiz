@@ -1,0 +1,4890 @@
+[
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.7897,
+    "lon": -122.3972,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946256/cityguesser/UtcZHutaI4g_300.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.7897,
+    "lon": -122.3972,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946255/cityguesser/K92ipWWn2Hs_1.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.79366,
+    "lon": -122.403014,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946253/cityguesser/ymuN7-3MklE_0.mp4"
+  },
+  {
+    "city_name": "Sausalito",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.8199,
+    "lon": -122.4783,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946340/cityguesser/zd6BYcjNMYw_303.mp4"
+  },
+  {
+    "city_name": "New York City",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.6892,
+    "lon": -74.0445,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946259/cityguesser/YcjA-aig2Rk_29.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.762256,
+    "lon": -122.435177,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946256/cityguesser/U5I0o2JTtug_77.mp4"
+  },
+  {
+    "city_name": "St. Louis",
+    "admin1": "Missouri",
+    "country_code": "US",
+    "lat": 38.6247,
+    "lon": -90.1848,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946270/cityguesser/I8YGf7d7GsA_56.mp4"
+  },
+  {
+    "city_name": "Toronto",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 43.6426,
+    "lon": -79.3871,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946278/cityguesser/fgbFdV7yL_o_7.mp4"
+  },
+  {
+    "city_name": "Marina del Rey",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.984763,
+    "lon": -118.471835,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946282/cityguesser/Fhg8tvyJbAo_39.mp4"
+  },
+  {
+    "city_name": "Santa Monica",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.011281,
+    "lon": -118.495102,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946283/cityguesser/7NpUMxETJa8_268.mp4"
+  },
+  {
+    "city_name": "Boston",
+    "admin1": "Massachusetts",
+    "country_code": "US",
+    "lat": 42.357113,
+    "lon": -71.071741,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946397/cityguesser/JB0A8Me8EKk_1.mp4"
+  },
+  {
+    "city_name": "Pimmit Hills",
+    "admin1": "Virginia",
+    "country_code": "US",
+    "lat": 38.916527,
+    "lon": -77.201024,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946290/cityguesser/ww-LFK1-GRg_2.mp4"
+  },
+  {
+    "city_name": "Portland",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.521962,
+    "lon": -122.678228,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946300/cityguesser/AXgg0GSp2oE_30.mp4"
+  },
+  {
+    "city_name": "Gresham",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.4997,
+    "lon": -122.431,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946304/cityguesser/2sXWZaGG7RM_10.mp4"
+  },
+  {
+    "city_name": "Silverton",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.0051,
+    "lon": -122.7831,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946306/cityguesser/ZovWiY9xJME_18.mp4"
+  },
+  {
+    "city_name": "Salem",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 44.938753,
+    "lon": -123.038275,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946311/cityguesser/mUfVm5IQXBw_30.mp4"
+  },
+  {
+    "city_name": "McMinnville",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.210015,
+    "lon": -123.197393,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946321/cityguesser/3AL8Egrtyz4_40.mp4"
+  },
+  {
+    "city_name": "Newberg",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.300316,
+    "lon": -122.976765,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946325/cityguesser/GkypZ2RMNMc_20.mp4"
+  },
+  {
+    "city_name": "Sherwood",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.356076,
+    "lon": -122.840742,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946328/cityguesser/Nj5caHcD-_E_20.mp4"
+  },
+  {
+    "city_name": "Tualatin",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.382163,
+    "lon": -122.761511,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946444/cityguesser/jCcyiF2Uxl4_20.mp4"
+  },
+  {
+    "city_name": "Portland",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.519733,
+    "lon": -122.678061,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946342/cityguesser/pWD_6BlMWLA_20.mp4"
+  },
+  {
+    "city_name": "San Jose",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.335711,
+    "lon": -121.886309,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946346/cityguesser/RIQ35VH6Dh0_15.mp4"
+  },
+  {
+    "city_name": "Sacramento",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 38.5766,
+    "lon": -121.4932,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946462/cityguesser/oW2fFqhhM74_13.mp4"
+  },
+  {
+    "city_name": "Jackson",
+    "admin1": "Wyoming",
+    "country_code": "US",
+    "lat": 43.4799,
+    "lon": -110.7624,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946360/cityguesser/GjIkrB4lpc8_13.mp4"
+  },
+  {
+    "city_name": "Dallas",
+    "admin1": "Texas",
+    "country_code": "US",
+    "lat": 32.785386,
+    "lon": -96.799413,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946364/cityguesser/0XQauZHzVx4_45.mp4"
+  },
+  {
+    "city_name": "San Antonio",
+    "admin1": "Texas",
+    "country_code": "US",
+    "lat": 29.424709,
+    "lon": -98.488525,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946366/cityguesser/c0GlCjZbVzk_42.mp4"
+  },
+  {
+    "city_name": "New York City",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.730209,
+    "lon": -73.992533,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946378/cityguesser/iNUoL1K-VY4_12.mp4"
+  },
+  {
+    "city_name": "Miami",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 25.776288,
+    "lon": -80.187334,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946387/cityguesser/NDED6BcBr-s_21.mp4"
+  },
+  {
+    "city_name": "Inwood",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.6413,
+    "lon": -73.7781,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946387/cityguesser/VRmh2gGeBiE_37.mp4"
+  },
+  {
+    "city_name": "Rosemont",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 41.9742,
+    "lon": -87.9073,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946399/cityguesser/rpR463QSL_I_9.mp4"
+  },
+  {
+    "city_name": "College Park",
+    "admin1": "Georgia",
+    "country_code": "US",
+    "lat": 33.6407,
+    "lon": -84.4277,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949522/cityguesser/3N0oVxBrGuU_1.mp4"
+  },
+  {
+    "city_name": "Paradise",
+    "admin1": "Nevada",
+    "country_code": "US",
+    "lat": 36.1147,
+    "lon": -115.1728,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946409/cityguesser/3WLRRAJdpnE_21.mp4"
+  },
+  {
+    "city_name": "Paradise",
+    "admin1": "Nevada",
+    "country_code": "US",
+    "lat": 36.1147,
+    "lon": -115.1728,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946410/cityguesser/8fRVUzNEOrM_25.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.769912,
+    "lon": -122.447572,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946417/cityguesser/hamFV1rwJxo_244.mp4"
+  },
+  {
+    "city_name": "Reno",
+    "admin1": "Nevada",
+    "country_code": "US",
+    "lat": 39.531867,
+    "lon": -119.815336,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946419/cityguesser/HZAiu2B9yA0_60.mp4"
+  },
+  {
+    "city_name": "Portland",
+    "admin1": "Maine",
+    "country_code": "US",
+    "lat": 43.658001,
+    "lon": -70.257072,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946429/cityguesser/uLUriQM4NN0_10.mp4"
+  },
+  {
+    "city_name": "Montpelier",
+    "admin1": "Vermont",
+    "country_code": "US",
+    "lat": 44.260289,
+    "lon": -72.576222,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946430/cityguesser/Ze94WzmmFY0_4.mp4"
+  },
+  {
+    "city_name": "Portland",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.521734,
+    "lon": -122.692957,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946437/cityguesser/TEQCi6LU-4g_21.mp4"
+  },
+  {
+    "city_name": "Portland",
+    "admin1": "Oregon",
+    "country_code": "US",
+    "lat": 45.531077,
+    "lon": -122.653685,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946442/cityguesser/B84UXGFVl6E_30.mp4"
+  },
+  {
+    "city_name": "Seattle",
+    "admin1": "Washington",
+    "country_code": "US",
+    "lat": 47.609711,
+    "lon": -122.34097,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946674/cityguesser/N6KWvkqVgEI_71.mp4"
+  },
+  {
+    "city_name": "Jacksonville Beach",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 30.282061,
+    "lon": -81.389363,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946451/cityguesser/4qX4xZS6Wj0_9.mp4"
+  },
+  {
+    "city_name": "Louisville",
+    "admin1": "Kentucky",
+    "country_code": "US",
+    "lat": 38.2532,
+    "lon": -85.7538,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946456/cityguesser/VBXXBnpO4TM_24.mp4"
+  },
+  {
+    "city_name": "Grand Rapids",
+    "admin1": "Michigan",
+    "country_code": "US",
+    "lat": 42.955692,
+    "lon": -85.67261,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946460/cityguesser/SsymLcBMi3s_60.mp4"
+  },
+  {
+    "city_name": "Chicago",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 41.894996,
+    "lon": -87.624357,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946466/cityguesser/vsiGQpDbbz8_17.mp4"
+  },
+  {
+    "city_name": "Honolulu",
+    "admin1": "Hawaii",
+    "country_code": "US",
+    "lat": 21.313024,
+    "lon": -157.861629,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946471/cityguesser/tTUwmi0olXI_20.mp4"
+  },
+  {
+    "city_name": "Honolulu",
+    "admin1": "Hawaii",
+    "country_code": "US",
+    "lat": 21.276675,
+    "lon": -157.826222,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946479/cityguesser/Jf3MrsUej98_28.mp4"
+  },
+  {
+    "city_name": "Anchorage",
+    "admin1": "Alaska",
+    "country_code": "US",
+    "lat": 61.219515,
+    "lon": -149.891288,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946484/cityguesser/181Tfbzs84k_9.mp4"
+  },
+  {
+    "city_name": "Juneau",
+    "admin1": "Alaska",
+    "country_code": "US",
+    "lat": 58.300543,
+    "lon": -134.405572,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946484/cityguesser/gR7TsoSbaXk_34.mp4"
+  },
+  {
+    "city_name": "Ketchikan",
+    "admin1": "Alaska",
+    "country_code": "US",
+    "lat": 55.34118,
+    "lon": -131.646621,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946487/cityguesser/yHCpq9ls_As_60.mp4"
+  },
+  {
+    "city_name": "Carlsbad",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.154567,
+    "lon": -117.350423,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946492/cityguesser/Md7UC97MbNA_60.mp4"
+  },
+  {
+    "city_name": "Palm Springs",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.819365,
+    "lon": -116.546696,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946499/cityguesser/Uey_mvR3kSI_13.mp4"
+  },
+  {
+    "city_name": "Seal Beach",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.754739,
+    "lon": -118.121942,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946508/cityguesser/iWvr7ySTjvY_95.mp4"
+  },
+  {
+    "city_name": "Huntington Beach",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.659799,
+    "lon": -117.999351,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946506/cityguesser/f4gCduK2lH8_14.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.795937,
+    "lon": -122.407711,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946510/cityguesser/Vc5PnKohfas_15.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.808,
+    "lon": -122.4177,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949525/cityguesser/oN2WYWHoul0_15.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.7879,
+    "lon": -122.4075,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946520/cityguesser/zt4sWtdOthU_20.mp4"
+  },
+  {
+    "city_name": "San Diego",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 32.747586,
+    "lon": -117.160499,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946527/cityguesser/hHA47enXuQc_16.mp4"
+  },
+  {
+    "city_name": "Westhaven-Moonstone",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 41.2132,
+    "lon": -124.0046,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946534/cityguesser/rny9bLHRN4Y_19.mp4"
+  },
+  {
+    "city_name": "Omaha",
+    "admin1": "Nebraska",
+    "country_code": "US",
+    "lat": 41.258151,
+    "lon": -95.93255,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946529/cityguesser/1o5dfinDZS4_1.mp4"
+  },
+  {
+    "city_name": "Omaha",
+    "admin1": "Nebraska",
+    "country_code": "US",
+    "lat": 41.255361,
+    "lon": -95.932964,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946540/cityguesser/vWD8H8iXBXE_4.mp4"
+  },
+  {
+    "city_name": "Manhattan",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.793684,
+    "lon": -73.958085,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946543/cityguesser/7JsOhtl_zG4_60.mp4"
+  },
+  {
+    "city_name": "Bensonhurst",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.614048,
+    "lon": -73.981412,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946551/cityguesser/AAd6JwWNfvo_20.mp4"
+  },
+  {
+    "city_name": "New York City",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.725035,
+    "lon": -73.999375,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946551/cityguesser/4WcMFwU6EpE_12.mp4"
+  },
+  {
+    "city_name": "Manhattan",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.783598,
+    "lon": -73.947645,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949526/cityguesser/q30k45IlYVQ_231.mp4"
+  },
+  {
+    "city_name": "Richmond",
+    "admin1": "Virginia",
+    "country_code": "US",
+    "lat": 37.540323,
+    "lon": -77.43292,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946560/cityguesser/_D5ljSxYC6o_10.mp4"
+  },
+  {
+    "city_name": "Albuquerque",
+    "admin1": "New Mexico",
+    "country_code": "US",
+    "lat": 35.09072,
+    "lon": -106.660374,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946568/cityguesser/g3ZySpbllTQ_5.mp4"
+  },
+  {
+    "city_name": "Nashville",
+    "admin1": "Tennessee",
+    "country_code": "US",
+    "lat": 36.160739,
+    "lon": -86.777807,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946572/cityguesser/gJ66mod4ouY_1.mp4"
+  },
+  {
+    "city_name": "Charlotte",
+    "admin1": "North Carolina",
+    "country_code": "US",
+    "lat": 35.22913,
+    "lon": -80.839371,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946676/cityguesser/PZYPYZWfNg4_3.mp4"
+  },
+  {
+    "city_name": "Charlotte",
+    "admin1": "North Carolina",
+    "country_code": "US",
+    "lat": 35.225655,
+    "lon": -80.845213,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946583/cityguesser/F5HZQ6P_YsQ_72.mp4"
+  },
+  {
+    "city_name": "Kansas City",
+    "admin1": "Missouri",
+    "country_code": "US",
+    "lat": 39.09976,
+    "lon": -94.577968,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946590/cityguesser/qeM7cxGLg8Y_19.mp4"
+  },
+  {
+    "city_name": "Memphis",
+    "admin1": "Tennessee",
+    "country_code": "US",
+    "lat": 35.139683,
+    "lon": -90.052123,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946622/cityguesser/IygYryXJ0MI_35.mp4"
+  },
+  {
+    "city_name": "El Paso",
+    "admin1": "Texas",
+    "country_code": "US",
+    "lat": 31.760667,
+    "lon": -106.491447,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946603/cityguesser/IYfzyG88xMY_100.mp4"
+  },
+  {
+    "city_name": "Raleigh",
+    "admin1": "North Carolina",
+    "country_code": "US",
+    "lat": 35.776918,
+    "lon": -78.638255,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946613/cityguesser/OD7meugDRjY_12.mp4"
+  },
+  {
+    "city_name": "West Raleigh",
+    "admin1": "North Carolina",
+    "country_code": "US",
+    "lat": 35.770581,
+    "lon": -78.72298,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946625/cityguesser/Qsz5m1nl4jM_1202.mp4"
+  },
+  {
+    "city_name": "Menlo Park",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.443515,
+    "lon": -122.169681,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946634/cityguesser/I7OHMNjWfqw_15.mp4"
+  },
+  {
+    "city_name": "Mountain View",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.421882,
+    "lon": -122.083764,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946644/cityguesser/TN6yafK9u7Q_20.mp4"
+  },
+  {
+    "city_name": "Minneapolis",
+    "admin1": "Minnesota",
+    "country_code": "US",
+    "lat": 44.986719,
+    "lon": -93.275413,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946650/cityguesser/UQ7rxNfdmkw_10.mp4"
+  },
+  {
+    "city_name": "New Orleans",
+    "admin1": "Louisiana",
+    "country_code": "US",
+    "lat": 29.954086,
+    "lon": -90.069718,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946656/cityguesser/GYBeBWkqZ0M_30.mp4"
+  },
+  {
+    "city_name": "Anaheim",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.809653,
+    "lon": -117.918978,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946665/cityguesser/djJ4N-Y7hZc_2.mp4"
+  },
+  {
+    "city_name": "Jackson",
+    "admin1": "Mississippi",
+    "country_code": "US",
+    "lat": 32.300558,
+    "lon": -90.191024,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946874/cityguesser/d1p4Y4N6dYo_5.mp4"
+  },
+  {
+    "city_name": "Stanford",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.427309,
+    "lon": -122.171013,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946678/cityguesser/4-cwk3DZP3w_261.mp4"
+  },
+  {
+    "city_name": "Provincetown",
+    "admin1": "Massachusetts",
+    "country_code": "US",
+    "lat": 42.051562,
+    "lon": -70.185555,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946687/cityguesser/74fvGvcqUhs_11.mp4"
+  },
+  {
+    "city_name": "Saint Petersburg",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 27.766268,
+    "lon": -82.63177,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946695/cityguesser/q2uaQww6T3w_30.mp4"
+  },
+  {
+    "city_name": "Apex",
+    "admin1": "North Carolina",
+    "country_code": "US",
+    "lat": 35.746619,
+    "lon": -78.809957,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946702/cityguesser/eb2_uTiIJ7c_40.mp4"
+  },
+  {
+    "city_name": "West Raleigh",
+    "admin1": "North Carolina",
+    "country_code": "US",
+    "lat": 35.794894,
+    "lon": -78.699363,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946699/cityguesser/PGYJvzFtn0M_1.mp4"
+  },
+  {
+    "city_name": "Philadelphia",
+    "admin1": "Pennsylvania",
+    "country_code": "US",
+    "lat": 39.950349,
+    "lon": -75.191782,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946709/cityguesser/RSa1s-grI9A_9.mp4"
+  },
+  {
+    "city_name": "Panguitch",
+    "admin1": "Utah",
+    "country_code": "US",
+    "lat": 37.604379,
+    "lon": -112.156528,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949533/cityguesser/R7lirHnNy84_10.mp4"
+  },
+  {
+    "city_name": "Little Rock",
+    "admin1": "Arkansas",
+    "country_code": "US",
+    "lat": 34.748948,
+    "lon": -92.276347,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946755/cityguesser/jGPm3l9qkJQ_1.mp4"
+  },
+  {
+    "city_name": "East Palo Alto",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.459888,
+    "lon": -122.106177,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946733/cityguesser/kYbesfOO4bE_10.mp4"
+  },
+  {
+    "city_name": "Mountain View",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.390001,
+    "lon": -122.081569,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946729/cityguesser/mz97fPJfFvM_8.mp4"
+  },
+  {
+    "city_name": "Clearwater",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 27.965646,
+    "lon": -82.797204,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946751/cityguesser/EYp8AcMxrTA_50.mp4"
+  },
+  {
+    "city_name": "Philadelphia",
+    "admin1": "Pennsylvania",
+    "country_code": "US",
+    "lat": 39.953611,
+    "lon": -75.157286,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946754/cityguesser/M2Xqdk_gA8w_12.mp4"
+  },
+  {
+    "city_name": "Pineville",
+    "admin1": "West Virginia",
+    "country_code": "US",
+    "lat": 37.582312,
+    "lon": -81.537124,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946772/cityguesser/rfxNHhOYze8_3.mp4"
+  },
+  {
+    "city_name": "Beckley",
+    "admin1": "West Virginia",
+    "country_code": "US",
+    "lat": 37.775448,
+    "lon": -81.192638,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946774/cityguesser/nWQ8QlLrb3U_1.mp4"
+  },
+  {
+    "city_name": "Morgantown",
+    "admin1": "West Virginia",
+    "country_code": "US",
+    "lat": 39.631791,
+    "lon": -79.956654,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946776/cityguesser/sZ42BwugrRU_93.mp4"
+  },
+  {
+    "city_name": "Oakland",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.810765,
+    "lon": -122.262454,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946786/cityguesser/lrdvh-DfBW0_20.mp4"
+  },
+  {
+    "city_name": "Provincetown",
+    "admin1": "Massachusetts",
+    "country_code": "US",
+    "lat": 42.051953,
+    "lon": -70.185578,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946793/cityguesser/14JALDJKYko_70.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.78805,
+    "lon": -122.406703,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946802/cityguesser/N1cI697GXt0_2.mp4"
+  },
+  {
+    "city_name": "San Diego",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 32.70771,
+    "lon": -117.160113,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946796/cityguesser/x5_Pr0p-0tI_1.mp4"
+  },
+  {
+    "city_name": "Westwood, Los Angeles",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.072204,
+    "lon": -118.442648,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946808/cityguesser/Z0F6NcfcRdU_1970.mp4"
+  },
+  {
+    "city_name": "West Hollywood",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.096517,
+    "lon": -118.370397,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949537/cityguesser/qYnt1-HaMLA_566.mp4"
+  },
+  {
+    "city_name": "Miami Beach",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 25.776611,
+    "lon": -80.131476,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946818/cityguesser/2aZa16I7rJw_190.mp4"
+  },
+  {
+    "city_name": "Hyannis",
+    "admin1": "Massachusetts",
+    "country_code": "US",
+    "lat": 41.653019,
+    "lon": -70.283395,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946823/cityguesser/MBwFE9pEmpU_24.mp4"
+  },
+  {
+    "city_name": "Chicago",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 41.896744,
+    "lon": -87.625422,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946829/cityguesser/u5BIx6tOzxs_20.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.792167,
+    "lon": -122.41079,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946841/cityguesser/0fVVkJtr3aI_141.mp4"
+  },
+  {
+    "city_name": "Salt Lake City",
+    "admin1": "Utah",
+    "country_code": "US",
+    "lat": 40.767236,
+    "lon": -111.891175,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946846/cityguesser/nv5LDZAzXJE_115.mp4"
+  },
+  {
+    "city_name": "Seattle",
+    "admin1": "Washington",
+    "country_code": "US",
+    "lat": 47.612323,
+    "lon": -122.322524,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946850/cityguesser/e6eAIV49Ol8_111.mp4"
+  },
+  {
+    "city_name": "Stamford",
+    "admin1": "Connecticut",
+    "country_code": "US",
+    "lat": 41.046951,
+    "lon": -73.542029,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946859/cityguesser/QGXT_8-FwqU_50.mp4"
+  },
+  {
+    "city_name": "Westwood",
+    "admin1": "Kansas",
+    "country_code": "US",
+    "lat": 39.043106,
+    "lon": -94.588221,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946869/cityguesser/H9JHVl_OSe8_68.mp4"
+  },
+  {
+    "city_name": "Bluewell",
+    "admin1": "West Virginia",
+    "country_code": "US",
+    "lat": 37.305092,
+    "lon": -81.340478,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946869/cityguesser/1-e8QG8M47Y_0.mp4"
+  },
+  {
+    "city_name": "Abingdon",
+    "admin1": "Virginia",
+    "country_code": "US",
+    "lat": 36.707862,
+    "lon": -81.983026,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946881/cityguesser/JSclLtD0kwM_174.mp4"
+  },
+  {
+    "city_name": "Detroit",
+    "admin1": "Michigan",
+    "country_code": "US",
+    "lat": 42.335025,
+    "lon": -83.049505,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946889/cityguesser/f0NSR-w7zjU_791.mp4"
+  },
+  {
+    "city_name": "North Atlanta",
+    "admin1": "Georgia",
+    "country_code": "US",
+    "lat": 33.845429,
+    "lon": -84.361295,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947428/cityguesser/M1OLVGJQcyc_634.mp4"
+  },
+  {
+    "city_name": "Atlanta",
+    "admin1": "Georgia",
+    "country_code": "US",
+    "lat": 33.792914,
+    "lon": -84.396863,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946896/cityguesser/6WZ7gkaF7hQ_505.mp4"
+  },
+  {
+    "city_name": "Los Angeles",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.060214,
+    "lon": -118.239398,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946901/cityguesser/x5KoxKXQQA4_191.mp4"
+  },
+  {
+    "city_name": "Crystal Lake",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 42.242115,
+    "lon": -88.318185,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946911/cityguesser/Yf8J53G0M3Y_135.mp4"
+  },
+  {
+    "city_name": "Woodstock",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 42.31423,
+    "lon": -88.4473,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946918/cityguesser/8GgqAoxlYkY_16.mp4"
+  },
+  {
+    "city_name": "Tampa",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 27.960281,
+    "lon": -82.445477,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946923/cityguesser/t-5WL1ktTL4_94.mp4"
+  },
+  {
+    "city_name": "Miami Beach",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 25.780044,
+    "lon": -80.130723,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946934/cityguesser/Gzc4sEpnu1o_499.mp4"
+  },
+  {
+    "city_name": "Seattle",
+    "admin1": "Washington",
+    "country_code": "US",
+    "lat": 47.607422,
+    "lon": -122.342123,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946939/cityguesser/8l8yjGTd5UE_130.mp4"
+  },
+  {
+    "city_name": "Broad Ripple",
+    "admin1": "Indiana",
+    "country_code": "US",
+    "lat": 39.869671,
+    "lon": -86.142443,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946941/cityguesser/aFBZ6UceO6c_131.mp4"
+  },
+  {
+    "city_name": "Nashville",
+    "admin1": "Tennessee",
+    "country_code": "US",
+    "lat": 36.15094,
+    "lon": -86.796596,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946946/cityguesser/riN9nX5QCWc_167.mp4"
+  },
+  {
+    "city_name": "Perry",
+    "admin1": "Georgia",
+    "country_code": "US",
+    "lat": 32.458239,
+    "lon": -83.73373,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946960/cityguesser/Bzgg3O7quKw_577.mp4"
+  },
+  {
+    "city_name": "San Diego",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 32.725387,
+    "lon": -117.169077,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946961/cityguesser/D69_mEXboZs_303.mp4"
+  },
+  {
+    "city_name": "Beverly Hills",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.070142,
+    "lon": -118.40374,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946964/cityguesser/qG2J8pdjr8c_58.mp4"
+  },
+  {
+    "city_name": "Al Jizah",
+    "admin1": "Al Jizah",
+    "country_code": "EG",
+    "lat": 29.9792,
+    "lon": 31.1342,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947185/cityguesser/GtdW4dGUA0w_168.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.5007,
+    "lon": -0.1246,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946983/cityguesser/aBOsIVU9mms_824.mp4"
+  },
+  {
+    "city_name": "Paris",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.8606,
+    "lon": 2.3376,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946982/cityguesser/9hDEJK-zzUk_22.mp4"
+  },
+  {
+    "city_name": "Chicago",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 41.8827,
+    "lon": -87.6233,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777946984/cityguesser/gXY64MidsdE_8.mp4"
+  },
+  {
+    "city_name": "Fira",
+    "admin1": "South Aegean",
+    "country_code": "GR",
+    "lat": 36.426893,
+    "lon": 25.428029,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947005/cityguesser/fP0GLP6xKKk_1123.mp4"
+  },
+  {
+    "city_name": "Chichen-Itza",
+    "admin1": "Yucatan",
+    "country_code": "MX",
+    "lat": 20.6843,
+    "lon": -88.5678,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947007/cityguesser/2mgyttfGvwY_24.mp4"
+  },
+  {
+    "city_name": "Vatican City",
+    "admin1": "",
+    "country_code": "VA",
+    "lat": 41.899226,
+    "lon": 12.476743,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947006/cityguesser/tsnk3ruKUsY_1.mp4"
+  },
+  {
+    "city_name": "Riomaggiore",
+    "admin1": "Liguria",
+    "country_code": "IT",
+    "lat": 44.107375,
+    "lon": 9.725481,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947029/cityguesser/yB5HFvXchfM_545.mp4"
+  },
+  {
+    "city_name": "Tiergarten Bezirk",
+    "admin1": "Berlin",
+    "country_code": "DE",
+    "lat": 52.5163,
+    "lon": 13.3777,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947026/cityguesser/CP5Q5JG2jU8_15.mp4"
+  },
+  {
+    "city_name": "Bohai",
+    "admin1": "Beijing",
+    "country_code": "CN",
+    "lat": 40.4319,
+    "lon": 116.5704,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947037/cityguesser/WXIfF7TN1QQ_120.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.659784,
+    "lon": 139.744055,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947039/cityguesser/4WnO4IzHQrE_1290.mp4"
+  },
+  {
+    "city_name": "Brasilia",
+    "admin1": "Federal District",
+    "country_code": "BR",
+    "lat": -15.7983,
+    "lon": -47.8755,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947047/cityguesser/386mNqfWMnA_0.mp4"
+  },
+  {
+    "city_name": "Chicago",
+    "admin1": "Illinois",
+    "country_code": "US",
+    "lat": 41.8789,
+    "lon": -87.6359,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947063/cityguesser/6t8AF1B2jpU_130.mp4"
+  },
+  {
+    "city_name": "Rome",
+    "admin1": "Latium",
+    "country_code": "IT",
+    "lat": 41.9009,
+    "lon": 12.4833,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947061/cityguesser/KDGg6OHNkbs_363.mp4"
+  },
+  {
+    "city_name": "Vatican City",
+    "admin1": "",
+    "country_code": "VA",
+    "lat": 41.9022,
+    "lon": 12.4539,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947071/cityguesser/2M7Avt39oF4_5.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.659477,
+    "lon": 139.7005,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947167/cityguesser/_dWyKj7I9JM_16.mp4"
+  },
+  {
+    "city_name": "Borough of Queens",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.7464,
+    "lon": -73.8451,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947086/cityguesser/xgyd8l7GHvE_1434.mp4"
+  },
+  {
+    "city_name": "Custer",
+    "admin1": "South Dakota",
+    "country_code": "US",
+    "lat": 43.8791,
+    "lon": -103.4591,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949536/cityguesser/SQSSF15gJcw_50.mp4"
+  },
+  {
+    "city_name": "Washington, D.C.",
+    "admin1": "Washington, D.C.",
+    "country_code": "US",
+    "lat": 38.8977,
+    "lon": -77.0365,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947108/cityguesser/iOs4hOsee7Y_1.mp4"
+  },
+  {
+    "city_name": "Washington, D.C.",
+    "admin1": "Washington, D.C.",
+    "country_code": "US",
+    "lat": 38.889838,
+    "lon": -77.011728,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947131/cityguesser/NjsioVyB6Z8_2754.mp4"
+  },
+  {
+    "city_name": "Montreal",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 45.502633,
+    "lon": -73.570384,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947154/cityguesser/sXPjAjir0jw_40.mp4"
+  },
+  {
+    "city_name": "Toronto",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 43.656037,
+    "lon": -79.382201,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947178/cityguesser/4jnyy3G3WIA_42.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.284179,
+    "lon": -123.115472,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947192/cityguesser/olMr5JeJK5U_10.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.277715,
+    "lon": -123.117467,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947200/cityguesser/30oX9ZNj598_150.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.284702,
+    "lon": -123.124944,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947207/cityguesser/sMR8_58AKpE_100.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.273411,
+    "lon": -123.113484,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947217/cityguesser/yxE80teWF6Y_26.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.28093,
+    "lon": -123.119142,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947221/cityguesser/qTX17aDA0-w_110.mp4"
+  },
+  {
+    "city_name": "Victoria",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 48.41486,
+    "lon": -123.365276,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947228/cityguesser/29kP4uqeFPc_114.mp4"
+  },
+  {
+    "city_name": "Burnaby",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.326796,
+    "lon": -122.949175,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947237/cityguesser/fjBy03Obnt8_112.mp4"
+  },
+  {
+    "city_name": "Montreal",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 45.495502,
+    "lon": -73.57738,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947244/cityguesser/vwavVE93Xc4_18.mp4"
+  },
+  {
+    "city_name": "Winnipeg",
+    "admin1": "Manitoba",
+    "country_code": "CA",
+    "lat": 49.893994,
+    "lon": -97.143049,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947252/cityguesser/QhYZ21kKEZ8_14.mp4"
+  },
+  {
+    "city_name": "Winnipeg",
+    "admin1": "Manitoba",
+    "country_code": "CA",
+    "lat": 49.894929,
+    "lon": -97.145052,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947258/cityguesser/Y8Z7WHFZAN0_35.mp4"
+  },
+  {
+    "city_name": "Winnipeg",
+    "admin1": "Manitoba",
+    "country_code": "CA",
+    "lat": 49.88229,
+    "lon": -97.154382,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947266/cityguesser/tDkvbCpr1so_10.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.506362,
+    "lon": -0.142305,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947275/cityguesser/_Dbm3l-bp_g_8.mp4"
+  },
+  {
+    "city_name": "Centralniy",
+    "admin1": "St.-Petersburg",
+    "country_code": "RU",
+    "lat": 59.9318,
+    "lon": 30.3527,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947281/cityguesser/PBLFHJhc6ZY_100.mp4"
+  },
+  {
+    "city_name": "Dorogomilovo",
+    "admin1": "Moskovskaya",
+    "country_code": "RU",
+    "lat": 55.748565,
+    "lon": 37.588368,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947292/cityguesser/aSyipwo0BzA_15.mp4"
+  },
+  {
+    "city_name": "Centralniy",
+    "admin1": "St.-Petersburg",
+    "country_code": "RU",
+    "lat": 59.924145,
+    "lon": 30.383505,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947299/cityguesser/j1ziJ2aHdxI_28.mp4"
+  },
+  {
+    "city_name": "Moscow",
+    "admin1": "Moscow",
+    "country_code": "RU",
+    "lat": 55.7539,
+    "lon": 37.6208,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947303/cityguesser/CxXjIv7rDig_40.mp4"
+  },
+  {
+    "city_name": "Kaliningrad",
+    "admin1": "Kaliningrad",
+    "country_code": "RU",
+    "lat": 54.720099,
+    "lon": 20.50166,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947315/cityguesser/DYStlL3c-8o_22.mp4"
+  },
+  {
+    "city_name": "Kaliningrad",
+    "admin1": "Kaliningrad",
+    "country_code": "RU",
+    "lat": 54.719881,
+    "lon": 20.502897,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947318/cityguesser/jb16zvCeTWc_65.mp4"
+  },
+  {
+    "city_name": "Vladivostok",
+    "admin1": "Primorskiy",
+    "country_code": "RU",
+    "lat": 43.120132,
+    "lon": 131.885674,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947320/cityguesser/L9scS-zQDBY_24.mp4"
+  },
+  {
+    "city_name": "Novi Sad",
+    "admin1": "Autonomna Pokrajina Vojvodina",
+    "country_code": "RS",
+    "lat": 45.2671,
+    "lon": 19.8335,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947327/cityguesser/996_ylB-hEQ_16.mp4"
+  },
+  {
+    "city_name": "Moscow",
+    "admin1": "Moscow",
+    "country_code": "RU",
+    "lat": 55.75744,
+    "lon": 37.622938,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947335/cityguesser/j9XeBcaR5I8_14.mp4"
+  },
+  {
+    "city_name": "Novosibirsk",
+    "admin1": "Novosibirsk",
+    "country_code": "RU",
+    "lat": 54.98024,
+    "lon": 82.90188,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947341/cityguesser/qaEfELDAW5c_30.mp4"
+  },
+  {
+    "city_name": "Saint Petersburg",
+    "admin1": "St.-Petersburg",
+    "country_code": "RU",
+    "lat": 59.935075,
+    "lon": 30.325247,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947343/cityguesser/UNIus5K5drA_52.mp4"
+  },
+  {
+    "city_name": "Novosibirsk",
+    "admin1": "Novosibirsk",
+    "country_code": "RU",
+    "lat": 54.9833,
+    "lon": 82.8964,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947348/cityguesser/IDIWc6CR7OU_40.mp4"
+  },
+  {
+    "city_name": "Chita",
+    "admin1": "Transbaikal Territory",
+    "country_code": "RU",
+    "lat": 52.037908,
+    "lon": 113.491912,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947358/cityguesser/iIeNQ6xzBIU_35.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.970802,
+    "lon": -43.186546,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947367/cityguesser/Nqk9oAHv-NE_47.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.952301,
+    "lon": -43.186975,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947364/cityguesser/RRBi1Qcn-JA_1.mp4"
+  },
+  {
+    "city_name": "Sao Paulo",
+    "admin1": "Sao Paulo",
+    "country_code": "BR",
+    "lat": -23.574827,
+    "lon": -46.688067,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947370/cityguesser/kTAWZS1CdXQ_14.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.982456,
+    "lon": -43.193644,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947382/cityguesser/kDJruOu5gtU_300.mp4"
+  },
+  {
+    "city_name": "Sao Paulo",
+    "admin1": "Sao Paulo",
+    "country_code": "BR",
+    "lat": -23.567702,
+    "lon": -46.669417,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947384/cityguesser/x5Trk4PsXr0_9.mp4"
+  },
+  {
+    "city_name": "Puerto Iguazu",
+    "admin1": "Misiones",
+    "country_code": "AR",
+    "lat": -25.69232,
+    "lon": -54.43467,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947390/cityguesser/7VOHFV9Pl9M_30.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.949465,
+    "lon": -43.15641,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947401/cityguesser/aE6BBlB4r_Y_5.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.91555,
+    "lon": -43.1797,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947405/cityguesser/45hEgiWEE9U_740.mp4"
+  },
+  {
+    "city_name": "Brasilia",
+    "admin1": "Federal District",
+    "country_code": "BR",
+    "lat": -15.801817,
+    "lon": -47.894947,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947407/cityguesser/8nPL9YBWV0o_9.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.95063,
+    "lon": -43.164284,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947422/cityguesser/_ikmrMAHb5A_2.mp4"
+  },
+  {
+    "city_name": "Lauro de Freitas",
+    "admin1": "Bahia",
+    "country_code": "BR",
+    "lat": -12.956503,
+    "lon": -38.387074,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947418/cityguesser/8uke7MX6YIs_1.mp4"
+  },
+  {
+    "city_name": "Curitiba",
+    "admin1": "Parana",
+    "country_code": "BR",
+    "lat": -25.428485,
+    "lon": -49.265903,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947427/cityguesser/1w5eAshOono_20.mp4"
+  },
+  {
+    "city_name": "Curitiba",
+    "admin1": "Parana",
+    "country_code": "BR",
+    "lat": -25.427975,
+    "lon": -49.272233,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947427/cityguesser/zSHq0rF0sz8_31.mp4"
+  },
+  {
+    "city_name": "Haberfield",
+    "admin1": "New South Wales",
+    "country_code": "AU",
+    "lat": -33.883488,
+    "lon": 151.2045,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947438/cityguesser/iif1sA9jhXY_50.mp4"
+  },
+  {
+    "city_name": "Sydney",
+    "admin1": "New South Wales",
+    "country_code": "AU",
+    "lat": -33.858257,
+    "lon": 151.208399,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947444/cityguesser/HKJirwJbD7M_8.mp4"
+  },
+  {
+    "city_name": "Sydney",
+    "admin1": "New South Wales",
+    "country_code": "AU",
+    "lat": -33.873535,
+    "lon": 151.21159,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947449/cityguesser/-et8xSXaru0_670.mp4"
+  },
+  {
+    "city_name": "Docklands",
+    "admin1": "Victoria",
+    "country_code": "AU",
+    "lat": -37.817135,
+    "lon": 144.952985,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947453/cityguesser/o_VHQ5K3TIc_7.mp4"
+  },
+  {
+    "city_name": "Southbank",
+    "admin1": "Victoria",
+    "country_code": "AU",
+    "lat": -37.818785,
+    "lon": 144.968144,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947452/cityguesser/g0pqnDcHB1I_4.mp4"
+  },
+  {
+    "city_name": "Melbourne",
+    "admin1": "Victoria",
+    "country_code": "AU",
+    "lat": -37.81155,
+    "lon": 144.968515,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947460/cityguesser/ds_ohFc1B_o_20.mp4"
+  },
+  {
+    "city_name": "Melbourne",
+    "admin1": "Victoria",
+    "country_code": "AU",
+    "lat": -37.810296,
+    "lon": 144.962819,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947465/cityguesser/gL_1uyPm3Ss_32.mp4"
+  },
+  {
+    "city_name": "West Melbourne",
+    "admin1": "Victoria",
+    "country_code": "AU",
+    "lat": -37.808067,
+    "lon": 144.956749,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947469/cityguesser/0kxamr4yuuA_1.mp4"
+  },
+  {
+    "city_name": "South Brisbane",
+    "admin1": "Queensland",
+    "country_code": "AU",
+    "lat": -27.476276,
+    "lon": 153.014262,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947471/cityguesser/vCo9SZHc2gA_22.mp4"
+  },
+  {
+    "city_name": "East Perth",
+    "admin1": "Western Australia",
+    "country_code": "AU",
+    "lat": -31.951902,
+    "lon": 115.876272,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947474/cityguesser/tR3nebf674k_3.mp4"
+  },
+  {
+    "city_name": "Hammond Park",
+    "admin1": "Western Australia",
+    "country_code": "AU",
+    "lat": -32.168358,
+    "lon": 115.86228,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947480/cityguesser/Gt-GtC3cZek_2.mp4"
+  },
+  {
+    "city_name": "Rossmoyne",
+    "admin1": "Western Australia",
+    "country_code": "AU",
+    "lat": -32.03813,
+    "lon": 115.86828,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947487/cityguesser/SQnjX0CPEuA_550.mp4"
+  },
+  {
+    "city_name": "Sandy Bay",
+    "admin1": "Tasmania",
+    "country_code": "AU",
+    "lat": -42.895138,
+    "lon": 147.333299,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947493/cityguesser/F8Jp4NgRuNM_35.mp4"
+  },
+  {
+    "city_name": "Mar del Plata",
+    "admin1": "Buenos Aires",
+    "country_code": "AR",
+    "lat": -37.990525,
+    "lon": -57.546139,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947497/cityguesser/MZi63CeHqzY_57.mp4"
+  },
+  {
+    "city_name": "Colegiales",
+    "admin1": "Buenos Aires F.D.",
+    "country_code": "AR",
+    "lat": -34.562153,
+    "lon": -58.456777,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947494/cityguesser/SaDjNMF7hzo_32.mp4"
+  },
+  {
+    "city_name": "Rosario",
+    "admin1": "Santa Fe",
+    "country_code": "AR",
+    "lat": -32.938178,
+    "lon": -60.636563,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947501/cityguesser/3jmfPf_lSvw_23.mp4"
+  },
+  {
+    "city_name": "Rosario",
+    "admin1": "Santa Fe",
+    "country_code": "AR",
+    "lat": -32.930519,
+    "lon": -60.649546,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947508/cityguesser/4FToKQQvBto_17.mp4"
+  },
+  {
+    "city_name": "Mar del Plata",
+    "admin1": "Buenos Aires",
+    "country_code": "AR",
+    "lat": -37.989788,
+    "lon": -57.547701,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947516/cityguesser/SrQfVrgthp4_51.mp4"
+  },
+  {
+    "city_name": "Salta",
+    "admin1": "Salta",
+    "country_code": "AR",
+    "lat": -24.789926,
+    "lon": -65.408988,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947515/cityguesser/JvbzmkR5t90_102.mp4"
+  },
+  {
+    "city_name": "San Miguel de Allende",
+    "admin1": "Guanajuato",
+    "country_code": "MX",
+    "lat": 20.913841,
+    "lon": -100.743784,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947518/cityguesser/nJiDPoJX6aA_398.mp4"
+  },
+  {
+    "city_name": "Santa Fe",
+    "admin1": "New Mexico",
+    "country_code": "US",
+    "lat": 35.687421,
+    "lon": -105.938518,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947521/cityguesser/kXtWSjg098I_17.mp4"
+  },
+  {
+    "city_name": "Mendoza",
+    "admin1": "Mendoza",
+    "country_code": "AR",
+    "lat": -32.872814,
+    "lon": -68.827629,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947529/cityguesser/tWnqrdjaTk4_170.mp4"
+  },
+  {
+    "city_name": "Neuilly-sur-Seine",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.859676,
+    "lon": 2.292323,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947535/cityguesser/Ut84Anle7Pc_11.mp4"
+  },
+  {
+    "city_name": "Levallois-Perret",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.860736,
+    "lon": 2.296017,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947537/cityguesser/Huf3QpHTSyk_21.mp4"
+  },
+  {
+    "city_name": "Paris",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.866286,
+    "lon": 2.318601,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947544/cityguesser/3SS4iXpMVfk_29.mp4"
+  },
+  {
+    "city_name": "Paris",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.848691,
+    "lon": 2.348276,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947544/cityguesser/_dRjY9gMcxE_23.mp4"
+  },
+  {
+    "city_name": "Cannes",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.553832,
+    "lon": 7.020194,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947554/cityguesser/xEangf-PZ4Q_15.mp4"
+  },
+  {
+    "city_name": "Cannes",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.548235,
+    "lon": 7.028576,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947557/cityguesser/cIX92xMXhaE_35.mp4"
+  },
+  {
+    "city_name": "Nice",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.694543,
+    "lon": 7.263876,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947556/cityguesser/TEs1YGWfrqA_12.mp4"
+  },
+  {
+    "city_name": "Nice",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.695885,
+    "lon": 7.265239,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947569/cityguesser/uN821ZtlYMo_29.mp4"
+  },
+  {
+    "city_name": "Nice",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.69563,
+    "lon": 7.274916,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947567/cityguesser/gehm5IhtHtk_36.mp4"
+  },
+  {
+    "city_name": "Lyon",
+    "admin1": "Rhone-Alpes",
+    "country_code": "FR",
+    "lat": 45.759459,
+    "lon": 4.82866,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947574/cityguesser/l9srE3GavW4_1.mp4"
+  },
+  {
+    "city_name": "Bordeaux",
+    "admin1": "Aquitaine",
+    "country_code": "FR",
+    "lat": 44.835319,
+    "lon": -0.57136,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947576/cityguesser/BLtiVbpVEn0_10.mp4"
+  },
+  {
+    "city_name": "Toulouse",
+    "admin1": "Midi-Pyrenees",
+    "country_code": "FR",
+    "lat": 43.602906,
+    "lon": 1.441646,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947578/cityguesser/hA8Ke2upJqA_51.mp4"
+  },
+  {
+    "city_name": "Nantes",
+    "admin1": "Pays de la Loire",
+    "country_code": "FR",
+    "lat": 47.212571,
+    "lon": -1.546158,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947585/cityguesser/arSCDQUFa0s_1.mp4"
+  },
+  {
+    "city_name": "Avignon",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.949414,
+    "lon": 4.808819,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947595/cityguesser/Y1QPjQ2I2uY_19.mp4"
+  },
+  {
+    "city_name": "Dijon",
+    "admin1": "Bourgogne",
+    "country_code": "FR",
+    "lat": 47.322894,
+    "lon": 5.026628,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947597/cityguesser/8SW_nFrfg-I_56.mp4"
+  },
+  {
+    "city_name": "Karol Bagh",
+    "admin1": "NCT",
+    "country_code": "IN",
+    "lat": 28.661702,
+    "lon": 77.181,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947598/cityguesser/ldWLai0BtmE_11.mp4"
+  },
+  {
+    "city_name": "Varanasi",
+    "admin1": "Uttar Pradesh",
+    "country_code": "IN",
+    "lat": 25.315217,
+    "lon": 82.998796,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947599/cityguesser/0MiA-5upvEA_3.mp4"
+  },
+  {
+    "city_name": "Varanasi",
+    "admin1": "Uttar Pradesh",
+    "country_code": "IN",
+    "lat": 25.315217,
+    "lon": 82.998796,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947605/cityguesser/PUrlmfnysZ8_1.mp4"
+  },
+  {
+    "city_name": "Varanasi",
+    "admin1": "Uttar Pradesh",
+    "country_code": "IN",
+    "lat": 25.315974,
+    "lon": 83.019205,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947614/cityguesser/XRU9omrRV64_1.mp4"
+  },
+  {
+    "city_name": "Baranagar",
+    "admin1": "West Bengal",
+    "country_code": "IN",
+    "lat": 22.630153,
+    "lon": 88.385631,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947621/cityguesser/VxetycIW22A_5.mp4"
+  },
+  {
+    "city_name": "Uran",
+    "admin1": "Maharashtra",
+    "country_code": "IN",
+    "lat": 18.936454,
+    "lon": 72.835822,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947621/cityguesser/APynX3LRinY_27.mp4"
+  },
+  {
+    "city_name": "Uran",
+    "admin1": "Maharashtra",
+    "country_code": "IN",
+    "lat": 18.913594,
+    "lon": 72.82332,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947618/cityguesser/BD_nlE9uiDE_1.mp4"
+  },
+  {
+    "city_name": "Uran",
+    "admin1": "Maharashtra",
+    "country_code": "IN",
+    "lat": 18.92255,
+    "lon": 72.834467,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947628/cityguesser/KzbVYTr04eQ_4.mp4"
+  },
+  {
+    "city_name": "Orchha",
+    "admin1": "Uttar Pradesh",
+    "country_code": "IN",
+    "lat": 25.354131,
+    "lon": 78.639282,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947636/cityguesser/10xER_E1kek_5.mp4"
+  },
+  {
+    "city_name": "Orchha",
+    "admin1": "Uttar Pradesh",
+    "country_code": "IN",
+    "lat": 25.349826,
+    "lon": 78.640344,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947638/cityguesser/dJOnsOy3j9I_2.mp4"
+  },
+  {
+    "city_name": "Amritsar",
+    "admin1": "Punjab",
+    "country_code": "IN",
+    "lat": 31.630677,
+    "lon": 74.875434,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947645/cityguesser/JqruO5UEkrI_5.mp4"
+  },
+  {
+    "city_name": "Manali",
+    "admin1": "Himachal Pradesh",
+    "country_code": "IN",
+    "lat": 32.247916,
+    "lon": 77.189258,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947646/cityguesser/17IajJTlFEU_5.mp4"
+  },
+  {
+    "city_name": "Manali",
+    "admin1": "Himachal Pradesh",
+    "country_code": "IN",
+    "lat": 32.220349,
+    "lon": 77.198614,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947648/cityguesser/eE3x-ZgaU3s_2.mp4"
+  },
+  {
+    "city_name": "Karol Bagh",
+    "admin1": "NCT",
+    "country_code": "IN",
+    "lat": 28.655919,
+    "lon": 77.204416,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947656/cityguesser/QsyoLAWWQ9Q_2.mp4"
+  },
+  {
+    "city_name": "Hongkou",
+    "admin1": "Shanghai Shi",
+    "country_code": "CN",
+    "lat": 31.240285,
+    "lon": 121.490588,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947658/cityguesser/2uQ58Xwx1V4_14.mp4"
+  },
+  {
+    "city_name": "Pudong",
+    "admin1": "Shanghai Shi",
+    "country_code": "CN",
+    "lat": 31.205121,
+    "lon": 121.506303,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947668/cityguesser/82WxDwYB9aE_14.mp4"
+  },
+  {
+    "city_name": "Shanghai",
+    "admin1": "Shanghai Shi",
+    "country_code": "CN",
+    "lat": 31.223192,
+    "lon": 121.444977,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947670/cityguesser/O3Q0Frnxonw_8.mp4"
+  },
+  {
+    "city_name": "Yangjiaping",
+    "admin1": "Chongqing Shi",
+    "country_code": "CN",
+    "lat": 29.538451,
+    "lon": 106.514611,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947671/cityguesser/5LArhIB_rVM_1.mp4"
+  },
+  {
+    "city_name": "Yangjiaping",
+    "admin1": "Chongqing Shi",
+    "country_code": "CN",
+    "lat": 29.537535,
+    "lon": 106.507147,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947676/cityguesser/BZ95vp8zCoA_1.mp4"
+  },
+  {
+    "city_name": "Jingshan",
+    "admin1": "Beijing",
+    "country_code": "CN",
+    "lat": 39.915932,
+    "lon": 116.411145,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947683/cityguesser/bpY4aDOK-0E_19.mp4"
+  },
+  {
+    "city_name": "Loufeng",
+    "admin1": "Jiangsu Sheng",
+    "country_code": "CN",
+    "lat": 31.274222,
+    "lon": 120.637781,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947689/cityguesser/U3069EeP8Ms_3.mp4"
+  },
+  {
+    "city_name": "Chong'ansi",
+    "admin1": "Jiangsu Sheng",
+    "country_code": "CN",
+    "lat": 31.576486,
+    "lon": 120.299125,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947693/cityguesser/HzPHcK2dZ3Y_18.mp4"
+  },
+  {
+    "city_name": "Nanchansi",
+    "admin1": "Jiangsu Sheng",
+    "country_code": "CN",
+    "lat": 31.543299,
+    "lon": 120.30485,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947691/cityguesser/z1WC2_K1Bd8_2.mp4"
+  },
+  {
+    "city_name": "Binhu",
+    "admin1": "Jiangsu Sheng",
+    "country_code": "CN",
+    "lat": 32.021647,
+    "lon": 118.772922,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947702/cityguesser/NpiP5Wu7Rsc_2.mp4"
+  },
+  {
+    "city_name": "Shizishan",
+    "admin1": "Hubei",
+    "country_code": "CN",
+    "lat": 30.531136,
+    "lon": 114.324987,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947704/cityguesser/c8KFNAwlim0_15.mp4"
+  },
+  {
+    "city_name": "Guanshan",
+    "admin1": "Hubei",
+    "country_code": "CN",
+    "lat": 30.539285,
+    "lon": 114.354233,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947712/cityguesser/zHh_ezLp7_E_5.mp4"
+  },
+  {
+    "city_name": "Shizishan",
+    "admin1": "Hubei",
+    "country_code": "CN",
+    "lat": 30.519551,
+    "lon": 114.340924,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947715/cityguesser/3kI4ja3-oXM_5.mp4"
+  },
+  {
+    "city_name": "Shenzhen",
+    "admin1": "Guangdong",
+    "country_code": "CN",
+    "lat": 22.544191,
+    "lon": 114.086719,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947714/cityguesser/0xC77KW2vW8_3.mp4"
+  },
+  {
+    "city_name": "Zhenjiang",
+    "admin1": "Jiangsu Sheng",
+    "country_code": "CN",
+    "lat": 32.202342,
+    "lon": 119.444744,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947722/cityguesser/RUS16cEgeNQ_2.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.659111,
+    "lon": 139.700394,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947729/cityguesser/6qGiXY1SB68_19.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.698048,
+    "lon": 139.707406,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947733/cityguesser/vHr4qSQ-5XU_20.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.698619,
+    "lon": 139.772663,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947740/cityguesser/2PqkuJMbHaw_49.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.669152,
+    "lon": 139.69632,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947737/cityguesser/MKcBBVimth0_1312.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.695583,
+    "lon": 139.702698,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947741/cityguesser/Et7O5-CzJZg_30.mp4"
+  },
+  {
+    "city_name": "Tokyo",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.692659,
+    "lon": 139.699582,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947749/cityguesser/wa12902YOnc_13.mp4"
+  },
+  {
+    "city_name": "Osaka-shi",
+    "admin1": "Osaka",
+    "country_code": "JP",
+    "lat": 34.662975,
+    "lon": 135.502283,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947757/cityguesser/vA9GWzLLmxg_5.mp4"
+  },
+  {
+    "city_name": "Suita",
+    "admin1": "Osaka",
+    "country_code": "JP",
+    "lat": 34.733561,
+    "lon": 135.500193,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947763/cityguesser/VYVKQ2OIzh0_1.mp4"
+  },
+  {
+    "city_name": "Kyoto",
+    "admin1": "Kyoto",
+    "country_code": "JP",
+    "lat": 34.995893,
+    "lon": 135.781507,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947762/cityguesser/rAeN7TdGq4o_9.mp4"
+  },
+  {
+    "city_name": "Kawagoe",
+    "admin1": "Saitama",
+    "country_code": "JP",
+    "lat": 35.906912,
+    "lon": 139.482416,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947765/cityguesser/re-wjNxH4Jw_295.mp4"
+  },
+  {
+    "city_name": "Nagoya-shi",
+    "admin1": "Aichi",
+    "country_code": "JP",
+    "lat": 35.170512,
+    "lon": 136.880456,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947773/cityguesser/e1J6DYeJFas_8.mp4"
+  },
+  {
+    "city_name": "Nagasaki-shi",
+    "admin1": "Nagasaki",
+    "country_code": "JP",
+    "lat": 32.746753,
+    "lon": 129.879483,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947780/cityguesser/LA4_2H_qBp4_8.mp4"
+  },
+  {
+    "city_name": "Hiroshima-shi",
+    "admin1": "Hiroshima",
+    "country_code": "JP",
+    "lat": 34.395828,
+    "lon": 132.453814,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947784/cityguesser/9UMn6CVizOw_7.mp4"
+  },
+  {
+    "city_name": "Sapporo",
+    "admin1": "Hokkaido",
+    "country_code": "JP",
+    "lat": 43.055377,
+    "lon": 141.353386,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947787/cityguesser/xFPEt9omvrU_48.mp4"
+  },
+  {
+    "city_name": "Klaeng",
+    "admin1": "Rayong",
+    "country_code": "TH",
+    "lat": 12.782044,
+    "lon": 101.647166,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947786/cityguesser/DxP8fc2XYb4_35.mp4"
+  },
+  {
+    "city_name": "Kuala Lumpur",
+    "admin1": "Kuala Lumpur",
+    "country_code": "MY",
+    "lat": 3.14427,
+    "lon": 101.706213,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947793/cityguesser/3qIzs9PQLxk_14.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.516207,
+    "lon": -0.133839,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947800/cityguesser/NyLF8nHIquM_31.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.520321,
+    "lon": -0.134084,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947808/cityguesser/w7CTOkNWemc_19.mp4"
+  },
+  {
+    "city_name": "City of London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.505579,
+    "lon": -0.075326,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947809/cityguesser/N77GSxYd2jM_60.mp4"
+  },
+  {
+    "city_name": "Bayswater",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.516134,
+    "lon": -0.174605,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947810/cityguesser/xYNCfN3TLBs_37.mp4"
+  },
+  {
+    "city_name": "Tiergarten Bezirk",
+    "admin1": "Berlin",
+    "country_code": "DE",
+    "lat": 52.516253,
+    "lon": 13.377159,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947816/cityguesser/zca688Ecwpk_313.mp4"
+  },
+  {
+    "city_name": "Munich",
+    "admin1": "Bavaria",
+    "country_code": "DE",
+    "lat": 48.139252,
+    "lon": 11.566118,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947821/cityguesser/mlS89Cd176M_21.mp4"
+  },
+  {
+    "city_name": "Munich",
+    "admin1": "Bavaria",
+    "country_code": "DE",
+    "lat": 48.14293,
+    "lon": 11.58,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947829/cityguesser/gXIWNZFq-H0_1.mp4"
+  },
+  {
+    "city_name": "Munich",
+    "admin1": "Bavaria",
+    "country_code": "DE",
+    "lat": 48.137642,
+    "lon": 11.579796,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947832/cityguesser/BTAJP0aDud0_84.mp4"
+  },
+  {
+    "city_name": "Brugge",
+    "admin1": "Flanders",
+    "country_code": "BE",
+    "lat": 51.205785,
+    "lon": 3.221424,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947833/cityguesser/liQQ6NHZsXQ_30.mp4"
+  },
+  {
+    "city_name": "Stockholm",
+    "admin1": "Stockholm",
+    "country_code": "SE",
+    "lat": 59.332366,
+    "lon": 18.064477,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947838/cityguesser/Jr9x-RB4E1U_16.mp4"
+  },
+  {
+    "city_name": "Stari Grad",
+    "admin1": "Central Serbia",
+    "country_code": "RS",
+    "lat": 44.817726,
+    "lon": 20.456989,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947843/cityguesser/WmKNcI4atpA_5.mp4"
+  },
+  {
+    "city_name": "Helsinki",
+    "admin1": "Uusimaa",
+    "country_code": "FI",
+    "lat": 60.167679,
+    "lon": 24.943039,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947855/cityguesser/y9NZL6CmUyc_7.mp4"
+  },
+  {
+    "city_name": "Tallinn",
+    "admin1": "Harju",
+    "country_code": "EE",
+    "lat": 59.436811,
+    "lon": 24.742718,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947856/cityguesser/rOhHgHm2dFc_5.mp4"
+  },
+  {
+    "city_name": "Tartu",
+    "admin1": "Tartu",
+    "country_code": "EE",
+    "lat": 58.380283,
+    "lon": 26.723508,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947854/cityguesser/_3t_BI97Z2s_1.mp4"
+  },
+  {
+    "city_name": "Ciutat Vella",
+    "admin1": "Catalonia",
+    "country_code": "ES",
+    "lat": 41.373965,
+    "lon": 2.176127,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947859/cityguesser/h_nTvenH1Gs_5.mp4"
+  },
+  {
+    "city_name": "Madrid",
+    "admin1": "Madrid",
+    "country_code": "ES",
+    "lat": 40.414264,
+    "lon": -3.703374,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947865/cityguesser/6-mxZGFvBpo_20.mp4"
+  },
+  {
+    "city_name": "Salisbury",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.068701,
+    "lon": -1.797369,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947881/cityguesser/LhODRz8W2vI_13.mp4"
+  },
+  {
+    "city_name": "Eindhoven",
+    "admin1": "North Brabant",
+    "country_code": "NL",
+    "lat": 51.440773,
+    "lon": 5.475545,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947876/cityguesser/NwNmbb1viic_9.mp4"
+  },
+  {
+    "city_name": "Sofia",
+    "admin1": "Sofia-Capital",
+    "country_code": "BG",
+    "lat": 42.699644,
+    "lon": 23.322888,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947881/cityguesser/ez1KCblQ6iM_8.mp4"
+  },
+  {
+    "city_name": "Amsterdam",
+    "admin1": "North Holland",
+    "country_code": "NL",
+    "lat": 52.363717,
+    "lon": 4.881663,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947882/cityguesser/E07rTPgIvn0_1.mp4"
+  },
+  {
+    "city_name": "Stockholm",
+    "admin1": "Stockholm",
+    "country_code": "SE",
+    "lat": 59.335524,
+    "lon": 18.063378,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947893/cityguesser/OHMk5ah8xfU_14.mp4"
+  },
+  {
+    "city_name": "Kilkenny",
+    "admin1": "Leinster",
+    "country_code": "IE",
+    "lat": 52.65018,
+    "lon": -7.249856,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947896/cityguesser/Qu6GBZTWJEs_51.mp4"
+  },
+  {
+    "city_name": "Padova",
+    "admin1": "Veneto",
+    "country_code": "IT",
+    "lat": 45.398387,
+    "lon": 11.874765,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947905/cityguesser/ncIVCU5M6cc_18.mp4"
+  },
+  {
+    "city_name": "Padova",
+    "admin1": "Veneto",
+    "country_code": "IT",
+    "lat": 45.417013,
+    "lon": 11.880054,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947905/cityguesser/X4CY6EVQ_1E_30.mp4"
+  },
+  {
+    "city_name": "Uppsala",
+    "admin1": "Uppsala",
+    "country_code": "SE",
+    "lat": 59.858378,
+    "lon": 17.645178,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947911/cityguesser/aVh_jTIP2cE_18.mp4"
+  },
+  {
+    "city_name": "Freiburg",
+    "admin1": "Baden-Wuerttemberg",
+    "country_code": "DE",
+    "lat": 47.991402,
+    "lon": 7.854445,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947919/cityguesser/GS9eri4tYx8_48.mp4"
+  },
+  {
+    "city_name": "Munich",
+    "admin1": "Bavaria",
+    "country_code": "DE",
+    "lat": 48.139027,
+    "lon": 11.566799,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947921/cityguesser/4lOzYUlhJEw_31.mp4"
+  },
+  {
+    "city_name": "Brugge",
+    "admin1": "Flanders",
+    "country_code": "BE",
+    "lat": 51.207409,
+    "lon": 3.228069,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947927/cityguesser/DT6g6VPvQ6Q_24.mp4"
+  },
+  {
+    "city_name": "City of London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.505879,
+    "lon": -0.088814,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947928/cityguesser/DZ_4CiyHUpY_20.mp4"
+  },
+  {
+    "city_name": "Dublin",
+    "admin1": "Leinster",
+    "country_code": "IE",
+    "lat": 53.350416,
+    "lon": -6.260831,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947937/cityguesser/z1S3pHGjhpg_115.mp4"
+  },
+  {
+    "city_name": "Edirne",
+    "admin1": "Edirne",
+    "country_code": "TR",
+    "lat": 41.677903,
+    "lon": 26.558588,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947940/cityguesser/6eqRZzs8SKQ_80.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.514223,
+    "lon": -0.151348,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947943/cityguesser/f7oUEEI4_6I_30.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.515256,
+    "lon": -0.141923,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947948/cityguesser/EAV0Gl6vJsw_113.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.512714,
+    "lon": -0.123622,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947950/cityguesser/FSIbzC6qGyU_10.mp4"
+  },
+  {
+    "city_name": "Manchester",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.48189,
+    "lon": -2.246513,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947958/cityguesser/zIqAI8WJhi0_1.mp4"
+  },
+  {
+    "city_name": "Manchester",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.481121,
+    "lon": -2.237945,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947962/cityguesser/CJyhMaH5WRs_36.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.510125,
+    "lon": -0.13459,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947966/cityguesser/DAVd95WXCoA_4.mp4"
+  },
+  {
+    "city_name": "Liverpool",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.406509,
+    "lon": -2.983006,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947971/cityguesser/jKJ2zDSYns8_16.mp4"
+  },
+  {
+    "city_name": "York",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.961462,
+    "lon": -1.082405,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947972/cityguesser/G0fWvIxy88A_589.mp4"
+  },
+  {
+    "city_name": "Hull",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.744167,
+    "lon": -0.339499,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947981/cityguesser/p-Ld8dhWKxA_57.mp4"
+  },
+  {
+    "city_name": "Birmingham",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 52.477067,
+    "lon": -1.892532,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947985/cityguesser/rvoQ9fLXf-Y_8.mp4"
+  },
+  {
+    "city_name": "Bristol",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.458471,
+    "lon": -2.593007,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947986/cityguesser/aX3solS4LIc_16.mp4"
+  },
+  {
+    "city_name": "Cambridge",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 52.205088,
+    "lon": 0.118993,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947995/cityguesser/klGjMHwCbs4_8.mp4"
+  },
+  {
+    "city_name": "Cardiff",
+    "admin1": "Wales",
+    "country_code": "GB",
+    "lat": 51.481007,
+    "lon": -3.185849,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777947993/cityguesser/E5AnaDiy2C8_15.mp4"
+  },
+  {
+    "city_name": "Brighton",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 50.823676,
+    "lon": -0.143565,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948004/cityguesser/abIHlI083CU_8.mp4"
+  },
+  {
+    "city_name": "Leeds",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.798282,
+    "lon": -1.538016,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948008/cityguesser/Ok9KlSp7ouo_17.mp4"
+  },
+  {
+    "city_name": "Chester",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.191376,
+    "lon": -2.885437,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948006/cityguesser/_xqSPG7xFJA_1.mp4"
+  },
+  {
+    "city_name": "Leek",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.125761,
+    "lon": -2.075282,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948017/cityguesser/s14Q7cT5_KI_7.mp4"
+  },
+  {
+    "city_name": "Leek",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.111095,
+    "lon": -2.021443,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948016/cityguesser/mlG5mZueln8_10.mp4"
+  },
+  {
+    "city_name": "Navenby",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.0261,
+    "lon": -0.597654,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948024/cityguesser/lYSsP5WgVWI_1.mp4"
+  },
+  {
+    "city_name": "Navenby",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.022445,
+    "lon": -0.583874,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948028/cityguesser/u_KU5B3JS2A_1.mp4"
+  },
+  {
+    "city_name": "Cromford",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.109786,
+    "lon": -1.564628,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948028/cityguesser/S0S17xIEqD8_1.mp4"
+  },
+  {
+    "city_name": "Buxton",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.200954,
+    "lon": -1.869341,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948038/cityguesser/2fRYpyDZ-Ck_1.mp4"
+  },
+  {
+    "city_name": "Newark on Trent",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.078287,
+    "lon": -0.813248,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948037/cityguesser/cfbgfL8ShHU_1.mp4"
+  },
+  {
+    "city_name": "Toulouse",
+    "admin1": "Midi-Pyrenees",
+    "country_code": "FR",
+    "lat": 43.60653,
+    "lon": 1.446398,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948050/cityguesser/YUhyiKAQCZ4_548.mp4"
+  },
+  {
+    "city_name": "Paris",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.844962,
+    "lon": 2.372113,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948051/cityguesser/CXgfscXlEC0_65.mp4"
+  },
+  {
+    "city_name": "Paris",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.844466,
+    "lon": 2.373969,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948050/cityguesser/ZhY5DaVE4jc_492.mp4"
+  },
+  {
+    "city_name": "Lille",
+    "admin1": "Nord-Pas-de-Calais",
+    "country_code": "FR",
+    "lat": 50.636349,
+    "lon": 3.068642,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948059/cityguesser/us5Red50s_Q_393.mp4"
+  },
+  {
+    "city_name": "Amsterdam",
+    "admin1": "North Holland",
+    "country_code": "NL",
+    "lat": 52.36856,
+    "lon": 4.89237,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948060/cityguesser/fosm2yp_aJA_845.mp4"
+  },
+  {
+    "city_name": "Quebec",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 46.812456,
+    "lon": -71.214226,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948070/cityguesser/6ntswWEhVLg_1.mp4"
+  },
+  {
+    "city_name": "Granada",
+    "admin1": "Andalusia",
+    "country_code": "ES",
+    "lat": 37.173647,
+    "lon": -3.598236,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948079/cityguesser/67cvBK9haa8_643.mp4"
+  },
+  {
+    "city_name": "Reykjavik",
+    "admin1": "Capital Region",
+    "country_code": "IS",
+    "lat": 64.144875,
+    "lon": -21.925058,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948074/cityguesser/rlGAuh3tNlY_20.mp4"
+  },
+  {
+    "city_name": "Bergen",
+    "admin1": "Hordaland",
+    "country_code": "NO",
+    "lat": 60.395087,
+    "lon": 5.320227,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948082/cityguesser/Cdb46yUYSWE_205.mp4"
+  },
+  {
+    "city_name": "Centro Habana",
+    "admin1": "La Habana",
+    "country_code": "CU",
+    "lat": 23.13527,
+    "lon": -82.358601,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948081/cityguesser/63ARQhtaUPs_45.mp4"
+  },
+  {
+    "city_name": "Arles",
+    "admin1": "Provence-Alpes-Cote d'Azur",
+    "country_code": "FR",
+    "lat": 43.68104,
+    "lon": 4.631309,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948093/cityguesser/u3ayPmL2KN4_17.mp4"
+  },
+  {
+    "city_name": "Helsinki",
+    "admin1": "Uusimaa",
+    "country_code": "FI",
+    "lat": 60.170591,
+    "lon": 24.9405,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948096/cityguesser/hRu9tCDVEXQ_6.mp4"
+  },
+  {
+    "city_name": "Belize City",
+    "admin1": "Belize",
+    "country_code": "BZ",
+    "lat": 17.49482,
+    "lon": -88.188845,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948105/cityguesser/0WWbsRg7FBw_4.mp4"
+  },
+  {
+    "city_name": "Medellin",
+    "admin1": "Antioquia",
+    "country_code": "CO",
+    "lat": 6.247718,
+    "lon": -75.569594,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948104/cityguesser/JTXO-6spfQg_1.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.769874,
+    "lon": -122.466132,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948107/cityguesser/dk8dU1BSp6Q_2.mp4"
+  },
+  {
+    "city_name": "Bezirk Kreuzberg",
+    "admin1": "Berlin",
+    "country_code": "DE",
+    "lat": 52.508044,
+    "lon": 13.390196,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948115/cityguesser/1ToDl0_20lw_70.mp4"
+  },
+  {
+    "city_name": "Lisbon",
+    "admin1": "Lisbon",
+    "country_code": "PT",
+    "lat": 38.712658,
+    "lon": -9.137146,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948118/cityguesser/b4_K4sO8Jx4_350.mp4"
+  },
+  {
+    "city_name": "Iver",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.471337,
+    "lon": -0.488455,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948123/cityguesser/LvY6DkRQhBg_170.mp4"
+  },
+  {
+    "city_name": "Etretat",
+    "admin1": "Haute-Normandie",
+    "country_code": "FR",
+    "lat": 49.709725,
+    "lon": 0.203599,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948127/cityguesser/GhpG7oFqguI_25.mp4"
+  },
+  {
+    "city_name": "Jakarta",
+    "admin1": "Jakarta Raya",
+    "country_code": "ID",
+    "lat": -6.191873,
+    "lon": 106.82298,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948129/cityguesser/9qN2afIuFs8_1.mp4"
+  },
+  {
+    "city_name": "Singapore",
+    "admin1": "",
+    "country_code": "SG",
+    "lat": 1.284562,
+    "lon": 103.843794,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948135/cityguesser/aUJl46bEWYo_23.mp4"
+  },
+  {
+    "city_name": "Kuala Lumpur",
+    "admin1": "Kuala Lumpur",
+    "country_code": "MY",
+    "lat": 3.156572,
+    "lon": 101.713561,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948138/cityguesser/yLTycPjm0nk_22.mp4"
+  },
+  {
+    "city_name": "George Town",
+    "admin1": "Penang",
+    "country_code": "MY",
+    "lat": 5.419358,
+    "lon": 100.336874,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948147/cityguesser/Drk63kz4dLs_7.mp4"
+  },
+  {
+    "city_name": "Chiang Mai",
+    "admin1": "Chiang Mai",
+    "country_code": "TH",
+    "lat": 18.787783,
+    "lon": 98.993187,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948147/cityguesser/82EpisOdQYQ_1.mp4"
+  },
+  {
+    "city_name": "Budapest",
+    "admin1": "Budapest",
+    "country_code": "HU",
+    "lat": 47.498961,
+    "lon": 19.043594,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948149/cityguesser/5ZRotN7rNUQ_80.mp4"
+  },
+  {
+    "city_name": "Verona",
+    "admin1": "Veneto",
+    "country_code": "IT",
+    "lat": 45.438247,
+    "lon": 10.992151,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948159/cityguesser/8CIkhCwu7U4_44.mp4"
+  },
+  {
+    "city_name": "Chisinau",
+    "admin1": "Chisinau",
+    "country_code": "MD",
+    "lat": 47.025497,
+    "lon": 28.836446,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948162/cityguesser/CISUVZ8siGA_228.mp4"
+  },
+  {
+    "city_name": "Bluefield",
+    "admin1": "West Virginia",
+    "country_code": "US",
+    "lat": 37.270683,
+    "lon": -81.219403,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948170/cityguesser/C1Zyz1KZhBM_225.mp4"
+  },
+  {
+    "city_name": "Minneapolis",
+    "admin1": "Minnesota",
+    "country_code": "US",
+    "lat": 44.972618,
+    "lon": -93.274619,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948168/cityguesser/j3YvPb38uqI_4.mp4"
+  },
+  {
+    "city_name": "Eminoenue",
+    "admin1": "Istanbul",
+    "country_code": "TR",
+    "lat": 41.016578,
+    "lon": 28.976842,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948169/cityguesser/mA9lYWyXMYU_1.mp4"
+  },
+  {
+    "city_name": "Wytheville",
+    "admin1": "Virginia",
+    "country_code": "US",
+    "lat": 36.953192,
+    "lon": -81.07912,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948179/cityguesser/-22fZhqIRQc_1.mp4"
+  },
+  {
+    "city_name": "Covington",
+    "admin1": "Virginia",
+    "country_code": "US",
+    "lat": 37.794018,
+    "lon": -79.995344,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948186/cityguesser/BU4uRJccNAI_5.mp4"
+  },
+  {
+    "city_name": "Tazewell",
+    "admin1": "Virginia",
+    "country_code": "US",
+    "lat": 37.1154,
+    "lon": -81.523029,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948189/cityguesser/2Q3DPbEZXCQ_10.mp4"
+  },
+  {
+    "city_name": "Valletta",
+    "admin1": "Il-Belt Valletta",
+    "country_code": "MT",
+    "lat": 35.898955,
+    "lon": 14.513137,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948200/cityguesser/hCFT2HkBRnI_1645.mp4"
+  },
+  {
+    "city_name": "San Giljan",
+    "admin1": "Saint Julian",
+    "country_code": "MT",
+    "lat": 35.925592,
+    "lon": 14.489313,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948210/cityguesser/P26yiJwSZh4_20.mp4"
+  },
+  {
+    "city_name": "Cork",
+    "admin1": "Munster",
+    "country_code": "IE",
+    "lat": 51.899644,
+    "lon": -8.470792,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948201/cityguesser/pmAATS8P5wU_20.mp4"
+  },
+  {
+    "city_name": "Antwerpen",
+    "admin1": "Flanders",
+    "country_code": "BE",
+    "lat": 51.220674,
+    "lon": 4.402755,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948211/cityguesser/rg2ydsx1ML0_388.mp4"
+  },
+  {
+    "city_name": "Eminoenue",
+    "admin1": "Istanbul",
+    "country_code": "TR",
+    "lat": 41.012069,
+    "lon": 28.968174,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948209/cityguesser/jcnu9Q5Dm2A_1440.mp4"
+  },
+  {
+    "city_name": "Murcia",
+    "admin1": "Murcia",
+    "country_code": "ES",
+    "lat": 37.983842,
+    "lon": -1.129522,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948219/cityguesser/9m3fojdkPjM_10.mp4"
+  },
+  {
+    "city_name": "Alicante",
+    "admin1": "Valencia",
+    "country_code": "ES",
+    "lat": 38.345889,
+    "lon": -0.490583,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948226/cityguesser/ObW7tOqbPzc_10.mp4"
+  },
+  {
+    "city_name": "Almeria",
+    "admin1": "Andalusia",
+    "country_code": "ES",
+    "lat": 36.838493,
+    "lon": -2.467233,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948232/cityguesser/CI0aq-lFEOI_18.mp4"
+  },
+  {
+    "city_name": "Trier",
+    "admin1": "Rheinland-Pfalz",
+    "country_code": "DE",
+    "lat": 49.759811,
+    "lon": 6.644294,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948234/cityguesser/-PAoZ6fFoUs_15.mp4"
+  },
+  {
+    "city_name": "Sants-Montjuic",
+    "admin1": "Catalonia",
+    "country_code": "ES",
+    "lat": 41.369042,
+    "lon": 2.153185,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948231/cityguesser/V_Yl5Fwujqs_10.mp4"
+  },
+  {
+    "city_name": "Rotterdam",
+    "admin1": "South Holland",
+    "country_code": "NL",
+    "lat": 51.920557,
+    "lon": 4.471521,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948239/cityguesser/ZiIa1wLuABY_10.mp4"
+  },
+  {
+    "city_name": "Nicosia",
+    "admin1": "Lefkosia",
+    "country_code": "CY",
+    "lat": 35.169757,
+    "lon": 33.361321,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948249/cityguesser/cFb-MpZa5OI_18.mp4"
+  },
+  {
+    "city_name": "Utrecht",
+    "admin1": "Utrecht",
+    "country_code": "NL",
+    "lat": 52.093374,
+    "lon": 5.119547,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948254/cityguesser/eK00Pt_HAOo_852.mp4"
+  },
+  {
+    "city_name": "Glasgow",
+    "admin1": "Scotland",
+    "country_code": "GB",
+    "lat": 55.858354,
+    "lon": -4.256789,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948258/cityguesser/WXYW_cjDT-4_8.mp4"
+  },
+  {
+    "city_name": "Vilnius",
+    "admin1": "Vilnius County",
+    "country_code": "LT",
+    "lat": 54.678085,
+    "lon": 25.287539,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948256/cityguesser/k9yu6MIyONc_330.mp4"
+  },
+  {
+    "city_name": "Altstadt",
+    "admin1": "Hamburg",
+    "country_code": "DE",
+    "lat": 53.551526,
+    "lon": 10.003662,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948261/cityguesser/dLmeq6hU-5E_6.mp4"
+  },
+  {
+    "city_name": "Matlock",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 53.126425,
+    "lon": -1.550322,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948269/cityguesser/PgXUyeqkkt0_1.mp4"
+  },
+  {
+    "city_name": "Hat Yai",
+    "admin1": "Songkhla",
+    "country_code": "TH",
+    "lat": 7.003946,
+    "lon": 100.470811,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948275/cityguesser/eQML6bnNk7w_5.mp4"
+  },
+  {
+    "city_name": "Stare Mesto",
+    "admin1": "Praha",
+    "country_code": "CZ",
+    "lat": 50.084407,
+    "lon": 14.418807,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948276/cityguesser/J7HIfklyF9w_600.mp4"
+  },
+  {
+    "city_name": "Princeton",
+    "admin1": "New Jersey",
+    "country_code": "US",
+    "lat": 40.345607,
+    "lon": -74.657282,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948281/cityguesser/c72TJGMNwjs_145.mp4"
+  },
+  {
+    "city_name": "Montevideo",
+    "admin1": "Montevideo",
+    "country_code": "UY",
+    "lat": -34.91553,
+    "lon": -56.149826,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948283/cityguesser/dXJYg3Qx6e4_226.mp4"
+  },
+  {
+    "city_name": "Guadalajara",
+    "admin1": "Jalisco",
+    "country_code": "MX",
+    "lat": 20.677334,
+    "lon": -103.348535,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948288/cityguesser/RqKtcCuGmX0_180.mp4"
+  },
+  {
+    "city_name": "San Isidro",
+    "admin1": "Lima",
+    "country_code": "PE",
+    "lat": -12.086597,
+    "lon": -77.054911,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948299/cityguesser/AM91mhKFKbM_915.mp4"
+  },
+  {
+    "city_name": "San Isidro",
+    "admin1": "Lima",
+    "country_code": "PE",
+    "lat": -12.12562,
+    "lon": -77.037381,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948296/cityguesser/cHrpLgl0jbo_1340.mp4"
+  },
+  {
+    "city_name": "Bankfoot",
+    "admin1": "Scotland",
+    "country_code": "GB",
+    "lat": 56.56502,
+    "lon": -3.584648,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948303/cityguesser/Vqu9-5fvhHU_16.mp4"
+  },
+  {
+    "city_name": "Presnenskiy",
+    "admin1": "Moskovskaya",
+    "country_code": "RU",
+    "lat": 55.748717,
+    "lon": 37.539316,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948307/cityguesser/W52KiKLMds4_8.mp4"
+  },
+  {
+    "city_name": "Frankfurt am Main",
+    "admin1": "Hesse",
+    "country_code": "DE",
+    "lat": 50.107259,
+    "lon": 8.664136,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948311/cityguesser/sr5htKv9vso_8.mp4"
+  },
+  {
+    "city_name": "Mainz",
+    "admin1": "Rheinland-Pfalz",
+    "country_code": "DE",
+    "lat": 50.0017,
+    "lon": 8.259649,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948319/cityguesser/scjLxGh17rA_6.mp4"
+  },
+  {
+    "city_name": "San Isidro",
+    "admin1": "Lima",
+    "country_code": "PE",
+    "lat": -12.10194,
+    "lon": -77.035284,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948320/cityguesser/EfewkJ2xdfM_730.mp4"
+  },
+  {
+    "city_name": "Kaunas",
+    "admin1": "Kauno apskritis",
+    "country_code": "LT",
+    "lat": 54.899319,
+    "lon": 23.886286,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948323/cityguesser/ba_zL0p2H7U_1.mp4"
+  },
+  {
+    "city_name": "Santa Barbara",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.410277,
+    "lon": -119.691353,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948329/cityguesser/8KY7HicoV0M_46.mp4"
+  },
+  {
+    "city_name": "Kansas City",
+    "admin1": "Missouri",
+    "country_code": "US",
+    "lat": 39.109783,
+    "lon": -94.581958,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948331/cityguesser/Y_D2I1BYxrA_919.mp4"
+  },
+  {
+    "city_name": "Toronto",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 43.675812,
+    "lon": -79.402544,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948342/cityguesser/1CdEpsdBq_Y_934.mp4"
+  },
+  {
+    "city_name": "Detroit",
+    "admin1": "Michigan",
+    "country_code": "US",
+    "lat": 42.330976,
+    "lon": -83.046791,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948343/cityguesser/vUsm31Ow_8E_21.mp4"
+  },
+  {
+    "city_name": "New Haven",
+    "admin1": "Connecticut",
+    "country_code": "US",
+    "lat": 41.310377,
+    "lon": -72.930226,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948344/cityguesser/6PHApdWRjEY_93.mp4"
+  },
+  {
+    "city_name": "Passaic",
+    "admin1": "New Jersey",
+    "country_code": "US",
+    "lat": 40.880165,
+    "lon": -74.144593,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948349/cityguesser/s3axkCaYil8_1.mp4"
+  },
+  {
+    "city_name": "Eureka",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 40.79181,
+    "lon": -124.161308,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948351/cityguesser/yhCEDrCwkN8_11.mp4"
+  },
+  {
+    "city_name": "Orange",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.793065,
+    "lon": -117.850917,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948364/cityguesser/73BUYy05JRY_330.mp4"
+  },
+  {
+    "city_name": "Laguna Woods",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 33.65055,
+    "lon": -117.743442,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948364/cityguesser/_SvX-1DVKuQ_210.mp4"
+  },
+  {
+    "city_name": "Newcastle upon Tyne",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 54.972331,
+    "lon": -1.612211,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948365/cityguesser/Rbk7is1NqWc_20.mp4"
+  },
+  {
+    "city_name": "Manhattan",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.755863,
+    "lon": -73.987061,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948370/cityguesser/c3TPWWLJfRc_1.mp4"
+  },
+  {
+    "city_name": "Dresden",
+    "admin1": "Saxony",
+    "country_code": "DE",
+    "lat": 51.053093,
+    "lon": 13.743622,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948372/cityguesser/3gU8FCkcIEI_1981.mp4"
+  },
+  {
+    "city_name": "Sisli",
+    "admin1": "Istanbul",
+    "country_code": "TR",
+    "lat": 41.043493,
+    "lon": 29.005523,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948388/cityguesser/2BnFnZwsVP0_215.mp4"
+  },
+  {
+    "city_name": "Izmir",
+    "admin1": "Izmir",
+    "country_code": "TR",
+    "lat": 38.435716,
+    "lon": 27.142725,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948388/cityguesser/uheHx6BnBJ0_390.mp4"
+  },
+  {
+    "city_name": "Ankara",
+    "admin1": "Ankara",
+    "country_code": "TR",
+    "lat": 39.926486,
+    "lon": 32.851705,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948386/cityguesser/ploEnK1nDTk_40.mp4"
+  },
+  {
+    "city_name": "Warsaw",
+    "admin1": "Masovian Voivodeship",
+    "country_code": "PL",
+    "lat": 52.230147,
+    "lon": 21.007235,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948391/cityguesser/UKyT_a-raW4_13.mp4"
+  },
+  {
+    "city_name": "Lodz",
+    "admin1": "Lodz Voivodeship",
+    "country_code": "PL",
+    "lat": 51.778657,
+    "lon": 19.451581,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948393/cityguesser/ZAHhdymOl6Y_3.mp4"
+  },
+  {
+    "city_name": "Malacca",
+    "admin1": "Melaka",
+    "country_code": "MY",
+    "lat": 2.194362,
+    "lon": 102.248778,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948409/cityguesser/Ehx9eAxqkMM_375.mp4"
+  },
+  {
+    "city_name": "Kusadasi",
+    "admin1": "Aydin",
+    "country_code": "TR",
+    "lat": 37.859435,
+    "lon": 27.258773,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948411/cityguesser/cf0mP0f5EgM_223.mp4"
+  },
+  {
+    "city_name": "Kiel",
+    "admin1": "Schleswig-Holstein",
+    "country_code": "DE",
+    "lat": 54.319587,
+    "lon": 10.133598,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948411/cityguesser/HRK6cfhoInw_419.mp4"
+  },
+  {
+    "city_name": "Szczecin",
+    "admin1": "West Pomeranian Voivodeship",
+    "country_code": "PL",
+    "lat": 53.425096,
+    "lon": 14.551013,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948412/cityguesser/nF_Hpha2cUs_1.mp4"
+  },
+  {
+    "city_name": "Gdansk",
+    "admin1": "Pomeranian Voivodeship",
+    "country_code": "PL",
+    "lat": 54.355755,
+    "lon": 18.645106,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948419/cityguesser/qkCiR1olRgc_8.mp4"
+  },
+  {
+    "city_name": "Paradise",
+    "admin1": "Nevada",
+    "country_code": "US",
+    "lat": 36.102504,
+    "lon": -115.172784,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948438/cityguesser/l-ImSdlZ77o_70.mp4"
+  },
+  {
+    "city_name": "Akureyri",
+    "admin1": "Northeast",
+    "country_code": "IS",
+    "lat": 65.680938,
+    "lon": -18.089497,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948436/cityguesser/r85DZ9EX1Ho_745.mp4"
+  },
+  {
+    "city_name": "Wroclaw",
+    "admin1": "Lower Silesian Voivodeship",
+    "country_code": "PL",
+    "lat": 51.110222,
+    "lon": 17.031119,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948432/cityguesser/MCSU8kzRO1Y_300.mp4"
+  },
+  {
+    "city_name": "Verona",
+    "admin1": "Veneto",
+    "country_code": "IT",
+    "lat": 45.447824,
+    "lon": 11.00287,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948434/cityguesser/oHFwUWGN2-w_1.mp4"
+  },
+  {
+    "city_name": "Siena",
+    "admin1": "Tuscany",
+    "country_code": "IT",
+    "lat": 43.32083,
+    "lon": 11.330731,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948445/cityguesser/d_i1Wre23R4_1759.mp4"
+  },
+  {
+    "city_name": "Gibraltar",
+    "admin1": "",
+    "country_code": "GI",
+    "lat": 36.143011,
+    "lon": -5.353948,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948455/cityguesser/WSNrXnt_4ws_177.mp4"
+  },
+  {
+    "city_name": "Marrakesh",
+    "admin1": "Marrakech-Tensift-Al Haouz",
+    "country_code": "MA",
+    "lat": 31.633354,
+    "lon": -8.009764,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948453/cityguesser/OsnRSr7LxII_142.mp4"
+  },
+  {
+    "city_name": "Boston",
+    "admin1": "Massachusetts",
+    "country_code": "US",
+    "lat": 42.356524,
+    "lon": -71.062007,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948461/cityguesser/J1nObYmCezo_6.mp4"
+  },
+  {
+    "city_name": "Boston",
+    "admin1": "Massachusetts",
+    "country_code": "US",
+    "lat": 42.359906,
+    "lon": -71.055522,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948457/cityguesser/SwT01Uh75n8_0.mp4"
+  },
+  {
+    "city_name": "Beverly Hills",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.072439,
+    "lon": -118.403137,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948463/cityguesser/-mKF83BndXY_0.mp4"
+  },
+  {
+    "city_name": "Long Island City",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.746902,
+    "lon": -73.890967,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948475/cityguesser/ygRbKJ0Zlho_6.mp4"
+  },
+  {
+    "city_name": "Celebration",
+    "admin1": "Florida",
+    "country_code": "US",
+    "lat": 28.375802,
+    "lon": -81.549401,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948475/cityguesser/IcATDi7Mrq4_1.mp4"
+  },
+  {
+    "city_name": "San Diego",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 32.708577,
+    "lon": -117.170485,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948478/cityguesser/rAO37L0XkB0_330.mp4"
+  },
+  {
+    "city_name": "Hollywood",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.101615,
+    "lon": -118.342204,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948484/cityguesser/I4NQVvXEQ-o_14.mp4"
+  },
+  {
+    "city_name": "Brooklyn",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.665236,
+    "lon": -73.923154,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948483/cityguesser/UZ7Segqferk_12.mp4"
+  },
+  {
+    "city_name": "Sacramento",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 38.582107,
+    "lon": -121.509237,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948499/cityguesser/ap7ZGs6NEuU_278.mp4"
+  },
+  {
+    "city_name": "Quebec",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 46.811844,
+    "lon": -71.205451,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948498/cityguesser/i_-LCP3q0cA_315.mp4"
+  },
+  {
+    "city_name": "Vientiane",
+    "admin1": "Vientiane",
+    "country_code": "LA",
+    "lat": 17.96554252941993,
+    "lon": 102.60683501040172,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948499/cityguesser/Donphue7pbw_5.mp4"
+  },
+  {
+    "city_name": "Nha Trang",
+    "admin1": "Khanh Hoa",
+    "country_code": "VN",
+    "lat": 12.252612909908226,
+    "lon": 109.18885835266065,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948511/cityguesser/_v2w7RxI6S4_1.mp4"
+  },
+  {
+    "city_name": "Anyang-si",
+    "admin1": "Gyeonggi-do",
+    "country_code": "KR",
+    "lat": 37.476938714015624,
+    "lon": 126.95854224547355,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948506/cityguesser/EDTwW05bE8c_35.mp4"
+  },
+  {
+    "city_name": "Kiev",
+    "admin1": "Kyiv City",
+    "country_code": "UA",
+    "lat": 50.450681929920265,
+    "lon": 30.52327756253499,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948521/cityguesser/3PAFFM1m4_o_5.mp4"
+  },
+  {
+    "city_name": "Odessa",
+    "admin1": "Odessa",
+    "country_code": "UA",
+    "lat": 46.48577672822887,
+    "lon": 30.7443349274159,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948523/cityguesser/dek89ZTZCUY_9.mp4"
+  },
+  {
+    "city_name": "L'viv",
+    "admin1": "Lviv",
+    "country_code": "UA",
+    "lat": 49.8413789796881,
+    "lon": 24.031815495250036,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948521/cityguesser/ydyOKIzOp5I_170.mp4"
+  },
+  {
+    "city_name": "Ramat Gan",
+    "admin1": "Tel Aviv",
+    "country_code": "IL",
+    "lat": 32.08507369067499,
+    "lon": 34.804097142167166,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948524/cityguesser/M_uegBh85Ss_40.mp4"
+  },
+  {
+    "city_name": "Tabriz",
+    "admin1": "East Azerbaijan",
+    "country_code": "IR",
+    "lat": 38.07267438388335,
+    "lon": 46.28820250501314,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948533/cityguesser/Yh7SYAeBZAY_155.mp4"
+  },
+  {
+    "city_name": "Zagreb - Centar",
+    "admin1": "Grad Zagreb",
+    "country_code": "HR",
+    "lat": 45.81484840690876,
+    "lon": 15.973673738369643,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948544/cityguesser/nGSX798Zrd8_1050.mp4"
+  },
+  {
+    "city_name": "Zagreb - Centar",
+    "admin1": "Grad Zagreb",
+    "country_code": "HR",
+    "lat": 45.8089783094493,
+    "lon": 15.969216140614282,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948547/cityguesser/gN0LSvZbqzs_327.mp4"
+  },
+  {
+    "city_name": "Vienna",
+    "admin1": "Vienna",
+    "country_code": "AT",
+    "lat": 48.200711593039095,
+    "lon": 16.366639424103962,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948548/cityguesser/fk8wrPYr3uU_155.mp4"
+  },
+  {
+    "city_name": "Malia",
+    "admin1": "Crete",
+    "country_code": "GR",
+    "lat": 35.28781098411247,
+    "lon": 25.461794372340922,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948549/cityguesser/h-9KveQB7Fg_417.mp4"
+  },
+  {
+    "city_name": "Athens",
+    "admin1": "Attica",
+    "country_code": "GR",
+    "lat": 37.984862366453974,
+    "lon": 23.729605397605557,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948557/cityguesser/ErHr_4FNs74_172.mp4"
+  },
+  {
+    "city_name": "Quan Bon",
+    "admin1": "Ho Chi Minh City",
+    "country_code": "VN",
+    "lat": 10.768067046571304,
+    "lon": 106.69526509998005,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948567/cityguesser/-iWzz9rStkU_61.mp4"
+  },
+  {
+    "city_name": "Quan Ba",
+    "admin1": "Ho Chi Minh City",
+    "country_code": "VN",
+    "lat": 10.771541211251654,
+    "lon": 106.68569158406115,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948570/cityguesser/weUhCksnvL8_7.mp4"
+  },
+  {
+    "city_name": "Zuerich (Kreis 1) / Lindenhof",
+    "admin1": "Zurich",
+    "country_code": "CH",
+    "lat": 47.36948584891571,
+    "lon": 8.539388575401194,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948573/cityguesser/fGxbtg1ytJo_464.mp4"
+  },
+  {
+    "city_name": "Bern",
+    "admin1": "Bern",
+    "country_code": "CH",
+    "lat": 46.9485374206548,
+    "lon": 7.455154643210594,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948569/cityguesser/A2Wn3WHeVDw_0.mp4"
+  },
+  {
+    "city_name": "Gyumri",
+    "admin1": "Shirak",
+    "country_code": "AM",
+    "lat": 40.78525513808946,
+    "lon": 43.84227456856112,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948578/cityguesser/gnJzjrMrQ7Q_111.mp4"
+  },
+  {
+    "city_name": "Yerevan",
+    "admin1": "Yerevan",
+    "country_code": "AM",
+    "lat": 40.18155348361342,
+    "lon": 44.51635622700623,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948591/cityguesser/DlRFjag9G5U_897.mp4"
+  },
+  {
+    "city_name": "Madrid",
+    "admin1": "Madrid",
+    "country_code": "ES",
+    "lat": 40.415388748308516,
+    "lon": -3.7073717433299636,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948589/cityguesser/hbEAJ0Bw7nQ_1.mp4"
+  },
+  {
+    "city_name": "Shanghai",
+    "admin1": "Shanghai Shi",
+    "country_code": "CN",
+    "lat": 31.234441307789684,
+    "lon": 121.47361825271445,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948591/cityguesser/L8TUTEha4GU_1.mp4"
+  },
+  {
+    "city_name": "Jinan",
+    "admin1": "Shandong Sheng",
+    "country_code": "CN",
+    "lat": 36.669156691687185,
+    "lon": 117.01882547883685,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948597/cityguesser/jEGPEUR7UTc_45.mp4"
+  },
+  {
+    "city_name": "Makati City",
+    "admin1": "Metro Manila",
+    "country_code": "PH",
+    "lat": 14.550134986223945,
+    "lon": 121.05284531011861,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948602/cityguesser/Kb5iHXmZj2o_8.mp4"
+  },
+  {
+    "city_name": "Seoul",
+    "admin1": "Seoul",
+    "country_code": "KR",
+    "lat": 37.55687395472009,
+    "lon": 126.92367477418183,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948610/cityguesser/LWp1pVFkMyY_24.mp4"
+  },
+  {
+    "city_name": "Miguel Hidalgo",
+    "admin1": "Mexico City",
+    "country_code": "MX",
+    "lat": 19.43709452551656,
+    "lon": -99.17599311754455,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948615/cityguesser/fteutg-y1No_98.mp4"
+  },
+  {
+    "city_name": "Coyoacan",
+    "admin1": "Mexico City",
+    "country_code": "MX",
+    "lat": 19.3608659257223,
+    "lon": -99.17109873844099,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948614/cityguesser/00Tbymx-obU_50.mp4"
+  },
+  {
+    "city_name": "Stockholm",
+    "admin1": "Stockholm",
+    "country_code": "SE",
+    "lat": 59.33696827722974,
+    "lon": 18.062120534407423,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948622/cityguesser/EjZ-lZ5fHUE_278.mp4"
+  },
+  {
+    "city_name": "Ulaanbaatar",
+    "admin1": "Ulaanbaatar",
+    "country_code": "MN",
+    "lat": 47.9195116385045,
+    "lon": 106.91599327690152,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948622/cityguesser/jM0bspKHgHg_120.mp4"
+  },
+  {
+    "city_name": "Muko",
+    "admin1": "Kyoto",
+    "country_code": "JP",
+    "lat": 34.990621664472414,
+    "lon": 135.69571944755427,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948633/cityguesser/Ilu5G-bWhpg_7.mp4"
+  },
+  {
+    "city_name": "Muko",
+    "admin1": "Kyoto",
+    "country_code": "JP",
+    "lat": 34.979298802530664,
+    "lon": 135.70248634919335,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948638/cityguesser/4ktuTsk67Jg_18.mp4"
+  },
+  {
+    "city_name": "Jakarta",
+    "admin1": "Jakarta Raya",
+    "country_code": "ID",
+    "lat": -6.215940186485246,
+    "lon": 106.81702411638781,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948638/cityguesser/VbUPmc-co8E_198.mp4"
+  },
+  {
+    "city_name": "Bandung",
+    "admin1": "West Java",
+    "country_code": "ID",
+    "lat": -6.921511014137589,
+    "lon": 107.61012660469349,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948645/cityguesser/LweIN024RMU_34.mp4"
+  },
+  {
+    "city_name": "Queenstown",
+    "admin1": "Otago",
+    "country_code": "NZ",
+    "lat": -45.02845308778988,
+    "lon": 168.65584442638811,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948649/cityguesser/slZSmw53_pI_445.mp4"
+  },
+  {
+    "city_name": "Tbilisi",
+    "admin1": "T'bilisi",
+    "country_code": "GE",
+    "lat": 41.69417568732338,
+    "lon": 44.8013245832969,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948654/cityguesser/HHYTovRc0kM_2131.mp4"
+  },
+  {
+    "city_name": "Zuerich (Kreis 1) / Lindenhof",
+    "admin1": "Zurich",
+    "country_code": "CH",
+    "lat": 47.376458692340535,
+    "lon": 8.539644688477553,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948656/cityguesser/Va1eX2DjkZk_0.mp4"
+  },
+  {
+    "city_name": "Ruemlang / Ruemlang (Dorfkern)",
+    "admin1": "Zurich",
+    "country_code": "CH",
+    "lat": 47.46130942904263,
+    "lon": 8.553100161509526,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948659/cityguesser/vl_BfAZf4LY_1.mp4"
+  },
+  {
+    "city_name": "Ko Pha-Ngan",
+    "admin1": "Surat Thani",
+    "country_code": "TH",
+    "lat": 9.709667485013528,
+    "lon": 99.98737007154854,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948672/cityguesser/Dd4NIhP-N_E_217.mp4"
+  },
+  {
+    "city_name": "Luimneach",
+    "admin1": "Munster",
+    "country_code": "IE",
+    "lat": 52.65918011957732,
+    "lon": -8.625697827101193,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948669/cityguesser/urUQX83ysJQ_72.mp4"
+  },
+  {
+    "city_name": "Montevideo",
+    "admin1": "Montevideo",
+    "country_code": "UY",
+    "lat": -34.90520471425017,
+    "lon": -56.20366813313698,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948676/cityguesser/DJmH7qXkT4c_54.mp4"
+  },
+  {
+    "city_name": "Frankfurt am Main",
+    "admin1": "Hesse",
+    "country_code": "DE",
+    "lat": 50.10899392067607,
+    "lon": 8.67308939904165,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948677/cityguesser/5COC4WMheH0_23.mp4"
+  },
+  {
+    "city_name": "Bremen",
+    "admin1": "Bremen",
+    "country_code": "DE",
+    "lat": 53.05250489108137,
+    "lon": 8.786606513919914,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948685/cityguesser/vDZ2PutnKeM_30.mp4"
+  },
+  {
+    "city_name": "Strasbourg",
+    "admin1": "Alsace",
+    "country_code": "FR",
+    "lat": 48.58201890194733,
+    "lon": 7.749374970005849,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948692/cityguesser/N_ilI3jhKBY_95.mp4"
+  },
+  {
+    "city_name": "Strasbourg",
+    "admin1": "Alsace",
+    "country_code": "FR",
+    "lat": 48.58267081686527,
+    "lon": 7.741679559943774,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948693/cityguesser/cLnoiaG4O8A_1403.mp4"
+  },
+  {
+    "city_name": "Kobe",
+    "admin1": "Hyogo",
+    "country_code": "JP",
+    "lat": 34.6899703864253,
+    "lon": 135.18875244418123,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948695/cityguesser/mVTw26RZpB0_1.mp4"
+  },
+  {
+    "city_name": "Londonderry County Borough",
+    "admin1": "Northern Ireland",
+    "country_code": "GB",
+    "lat": 54.994793924464986,
+    "lon": -7.323218813493047,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948697/cityguesser/wb3zxvKBm_I_300.mp4"
+  },
+  {
+    "city_name": "Munich",
+    "admin1": "Bavaria",
+    "country_code": "DE",
+    "lat": 48.140377052399444,
+    "lon": 11.577455520710638,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948706/cityguesser/w-kxsOc3Ors_1831.mp4"
+  },
+  {
+    "city_name": "Budapest VI. keruelet",
+    "admin1": "Budapest",
+    "country_code": "HU",
+    "lat": 47.50214184005197,
+    "lon": 19.063036651236928,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948724/cityguesser/FyjGmsTMM7U_923.mp4"
+  },
+  {
+    "city_name": "Salzburg",
+    "admin1": "Salzburg",
+    "country_code": "AT",
+    "lat": 47.799054266362404,
+    "lon": 13.046022224696866,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948717/cityguesser/CJ9af3RtfLg_805.mp4"
+  },
+  {
+    "city_name": "Lille",
+    "admin1": "Nord-Pas-de-Calais",
+    "country_code": "FR",
+    "lat": 50.627684414785676,
+    "lon": 3.0576062896020866,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948717/cityguesser/QDhiq1Y9vUE_1100.mp4"
+  },
+  {
+    "city_name": "Kiev",
+    "admin1": "Kyiv City",
+    "country_code": "UA",
+    "lat": 50.45134481477858,
+    "lon": 30.52142791372315,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948729/cityguesser/B8a7BCLVVpo_281.mp4"
+  },
+  {
+    "city_name": "Kuala Lumpur",
+    "admin1": "Kuala Lumpur",
+    "country_code": "MY",
+    "lat": 3.142505090460262,
+    "lon": 101.69788416723452,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948728/cityguesser/qNIpB8HZo1c_760.mp4"
+  },
+  {
+    "city_name": "Plovdiv",
+    "admin1": "Plovdiv",
+    "country_code": "BG",
+    "lat": 42.15238043389909,
+    "lon": 24.745784766733426,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948740/cityguesser/VQ8O4pkRiCE_60.mp4"
+  },
+  {
+    "city_name": "Paris",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.87398517555292,
+    "lon": 2.355155439425478,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948744/cityguesser/jj4ieqgyQJU_11.mp4"
+  },
+  {
+    "city_name": "Sharjah",
+    "admin1": "Ash Shariqah",
+    "country_code": "AE",
+    "lat": 25.245924978031702,
+    "lon": 55.359361761462644,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948745/cityguesser/20j6Hd9-hpk_1510.mp4"
+  },
+  {
+    "city_name": "Ulaanbaatar",
+    "admin1": "Ulaanbaatar",
+    "country_code": "MN",
+    "lat": 47.852829552770835,
+    "lon": 106.76251507669122,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948749/cityguesser/F9NwDBL8zmE_91.mp4"
+  },
+  {
+    "city_name": "Makati City",
+    "admin1": "Metro Manila",
+    "country_code": "PH",
+    "lat": 14.552831393422922,
+    "lon": 121.02200558903702,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777948750/cityguesser/vQvtTm4AMsg_280.mp4"
+  },
+  {
+    "city_name": "Makati City",
+    "admin1": "Metro Manila",
+    "country_code": "PH",
+    "lat": 14.555348882226296,
+    "lon": 121.04760726260567,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949559/cityguesser/5jOgkcgJT1Q_50.mp4"
+  },
+  {
+    "city_name": "Calumpang",
+    "admin1": "Metro Manila",
+    "country_code": "PH",
+    "lat": 14.610133544138716,
+    "lon": 121.07969704330146,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949557/cityguesser/IBPDSua7x1Y_203.mp4"
+  },
+  {
+    "city_name": "Kuta",
+    "admin1": "Bali",
+    "country_code": "ID",
+    "lat": -8.70993602050667,
+    "lon": 115.17231675673584,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949558/cityguesser/2Zs2r06xnlM_15.mp4"
+  },
+  {
+    "city_name": "Milano",
+    "admin1": "Lombardy",
+    "country_code": "IT",
+    "lat": 45.466827773555416,
+    "lon": 9.197760834456426,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949569/cityguesser/w4VwhxaaY8o_1408.mp4"
+  },
+  {
+    "city_name": "Pskov",
+    "admin1": "Pskov",
+    "country_code": "RU",
+    "lat": 57.820235799047445,
+    "lon": 28.331286778563094,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949572/cityguesser/1pQfNy8Ou5A_764.mp4"
+  },
+  {
+    "city_name": "Yafo",
+    "admin1": "Tel Aviv",
+    "country_code": "IL",
+    "lat": 32.052911507456216,
+    "lon": 34.756246967734654,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949570/cityguesser/kovxU4X8nf8_262.mp4"
+  },
+  {
+    "city_name": "Phnom Penh",
+    "admin1": "Phnom Penh",
+    "country_code": "KH",
+    "lat": 11.553781527048464,
+    "lon": 104.92743754013121,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949579/cityguesser/cumZmx89FQ4_650.mp4"
+  },
+  {
+    "city_name": "Phnom Penh",
+    "admin1": "Phnom Penh",
+    "country_code": "KH",
+    "lat": 11.570446504666716,
+    "lon": 104.92797416471686,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949581/cityguesser/IemnHA6Kgls_1424.mp4"
+  },
+  {
+    "city_name": "Dubai",
+    "admin1": "Dubai",
+    "country_code": "AE",
+    "lat": 25.07644285595189,
+    "lon": 55.13201440030798,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949581/cityguesser/1kZk5LRs_lI_633.mp4"
+  },
+  {
+    "city_name": "Mitte",
+    "admin1": "Berlin",
+    "country_code": "DE",
+    "lat": 52.517141548913976,
+    "lon": 13.38836285679969,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949588/cityguesser/K1MaFt8CMlw_396.mp4"
+  },
+  {
+    "city_name": "Boise",
+    "admin1": "Idaho",
+    "country_code": "US",
+    "lat": 43.61704282017843,
+    "lon": -116.19955827025062,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949591/cityguesser/QGbieu9OfGo_685.mp4"
+  },
+  {
+    "city_name": "Nuwara Eliya",
+    "admin1": "Central",
+    "country_code": "LK",
+    "lat": 6.973604322149485,
+    "lon": 80.76586839765713,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949590/cityguesser/dSfs8JzjUjc_165.mp4"
+  },
+  {
+    "city_name": "Ljubljana",
+    "admin1": "Ljubljana",
+    "country_code": "SI",
+    "lat": 46.05043171856984,
+    "lon": 14.50468538173911,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949595/cityguesser/PuPMREvT7Es_690.mp4"
+  },
+  {
+    "city_name": "Aalsmeer",
+    "admin1": "North Holland",
+    "country_code": "NL",
+    "lat": 52.30997219279892,
+    "lon": 4.764410173911521,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949602/cityguesser/blXien2Jh_o_948.mp4"
+  },
+  {
+    "city_name": "Amsterdam",
+    "admin1": "North Holland",
+    "country_code": "NL",
+    "lat": 52.37462957225848,
+    "lon": 4.897073861075142,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949599/cityguesser/XcSzjSCIWV8_55.mp4"
+  },
+  {
+    "city_name": "Phra Nakhon Si Ayutthaya",
+    "admin1": "Phra Nakhon Si Ayutthaya",
+    "country_code": "TH",
+    "lat": 14.364633214956877,
+    "lon": 100.57746461545538,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949602/cityguesser/R81igPL7U7o_1630.mp4"
+  },
+  {
+    "city_name": "San Isidro",
+    "admin1": "Lima",
+    "country_code": "PE",
+    "lat": -12.127787340366163,
+    "lon": -77.02966911684891,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949607/cityguesser/auoI8MJN5JI_640.mp4"
+  },
+  {
+    "city_name": "Murano",
+    "admin1": "Veneto",
+    "country_code": "IT",
+    "lat": 45.45631727080399,
+    "lon": 12.352341833058764,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949609/cityguesser/sScS7mkVIkc_1437.mp4"
+  },
+  {
+    "city_name": "Dublin",
+    "admin1": "Leinster",
+    "country_code": "IE",
+    "lat": 53.343416390411,
+    "lon": -6.2644165710968105,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949612/cityguesser/kFZQT7obIeU_1202.mp4"
+  },
+  {
+    "city_name": "Kuala Lumpur",
+    "admin1": "Kuala Lumpur",
+    "country_code": "MY",
+    "lat": 3.145715258283626,
+    "lon": 101.69659626468942,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949617/cityguesser/hydz8tf7d7s_30.mp4"
+  },
+  {
+    "city_name": "Ciutat Vella",
+    "admin1": "Catalonia",
+    "country_code": "ES",
+    "lat": 41.38428420437139,
+    "lon": 2.1753258143983674,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949618/cityguesser/QQ2jhTG5sds_1415.mp4"
+  },
+  {
+    "city_name": "Porto",
+    "admin1": "Porto",
+    "country_code": "PT",
+    "lat": 41.14601999841861,
+    "lon": -8.612357594173831,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949620/cityguesser/IRHIQ2LCb1k_500.mp4"
+  },
+  {
+    "city_name": "Vienna",
+    "admin1": "Vienna",
+    "country_code": "AT",
+    "lat": 48.187078153813246,
+    "lon": 16.401772776306817,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949626/cityguesser/f925yvNeJnM_681.mp4"
+  },
+  {
+    "city_name": "Vienna",
+    "admin1": "Vienna",
+    "country_code": "AT",
+    "lat": 48.21125706786761,
+    "lon": 16.38267892172116,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949627/cityguesser/w28fIL-83Jw_173.mp4"
+  },
+  {
+    "city_name": "Baku",
+    "admin1": "Baki",
+    "country_code": "AZ",
+    "lat": 40.37331980892658,
+    "lon": 49.84211304047007,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949629/cityguesser/Qdq__PK5B0w_16.mp4"
+  },
+  {
+    "city_name": "Yerevan",
+    "admin1": "Yerevan",
+    "country_code": "AM",
+    "lat": 40.17940578383266,
+    "lon": 44.51573512884713,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949634/cityguesser/5UWX3yGPqss_955.mp4"
+  },
+  {
+    "city_name": "Gyumri",
+    "admin1": "Shirak",
+    "country_code": "AM",
+    "lat": 40.792013706577535,
+    "lon": 43.84632103895556,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949638/cityguesser/5W3SjD5GMCY_667.mp4"
+  },
+  {
+    "city_name": "Pernik",
+    "admin1": "Pernik",
+    "country_code": "BG",
+    "lat": 42.60114390271676,
+    "lon": 23.030709989078705,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949636/cityguesser/94bTYKxaTaU_1.mp4"
+  },
+  {
+    "city_name": "Izmir",
+    "admin1": "Izmir",
+    "country_code": "TR",
+    "lat": 38.428712019399164,
+    "lon": 27.13491449230733,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949641/cityguesser/m-IA0KJ8xF8_70.mp4"
+  },
+  {
+    "city_name": "Eminoenue",
+    "admin1": "Istanbul",
+    "country_code": "TR",
+    "lat": 41.02563409481808,
+    "lon": 28.974133875431964,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949646/cityguesser/SNkdN97hXzw_93.mp4"
+  },
+  {
+    "city_name": "Polanco",
+    "admin1": "Mexico City",
+    "country_code": "MX",
+    "lat": 19.422845038094426,
+    "lon": -99.17544742971312,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949648/cityguesser/It8fVyH3nZQ_244.mp4"
+  },
+  {
+    "city_name": "Mecca",
+    "admin1": "Makkah",
+    "country_code": "SA",
+    "lat": 21.42154915145064,
+    "lon": 39.8234149234536,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949650/cityguesser/TmkJKL4YTcU_189.mp4"
+  },
+  {
+    "city_name": "Clichy",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.86731690177637,
+    "lon": 2.313170794815632,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949654/cityguesser/BUgmz30gCVA_1060.mp4"
+  },
+  {
+    "city_name": "Mitte",
+    "admin1": "Berlin",
+    "country_code": "DE",
+    "lat": 52.523541044160275,
+    "lon": 13.40260671387339,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949656/cityguesser/hyNG-vAtu3U_163.mp4"
+  },
+  {
+    "city_name": "Khlong Toei",
+    "admin1": "Bangkok",
+    "country_code": "TH",
+    "lat": 13.737378956197148,
+    "lon": 100.56046514815662,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949662/cityguesser/V8e78zOVdTs_55.mp4"
+  },
+  {
+    "city_name": "Ottawa",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 45.42814037671812,
+    "lon": -75.69275703580594,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949666/cityguesser/1QwJuqWjV6k_238.mp4"
+  },
+  {
+    "city_name": "Felling",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 54.976918411928594,
+    "lon": -1.5782998423279397,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949669/cityguesser/ZFQz-zjj3BA_117.mp4"
+  },
+  {
+    "city_name": "Linz",
+    "admin1": "Upper Austria",
+    "country_code": "AT",
+    "lat": 48.29620649307692,
+    "lon": 14.292041087436198,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949670/cityguesser/-ZqW5Iotdzw_360.mp4"
+  },
+  {
+    "city_name": "Colegiales",
+    "admin1": "Buenos Aires F.D.",
+    "country_code": "AR",
+    "lat": -34.5585852493013,
+    "lon": -58.449412350561914,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949673/cityguesser/hpNeEP-3PgQ_25.mp4"
+  },
+  {
+    "city_name": "Delft",
+    "admin1": "South Holland",
+    "country_code": "NL",
+    "lat": 52.01268398629133,
+    "lon": 4.357001060223558,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949679/cityguesser/nK25LmMk_Wk_519.mp4"
+  },
+  {
+    "city_name": "Neustadt",
+    "admin1": "Hamburg",
+    "country_code": "DE",
+    "lat": 53.54733484559054,
+    "lon": 9.98893105652282,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949682/cityguesser/l5Y76IJOY9k_20.mp4"
+  },
+  {
+    "city_name": "Moscow",
+    "admin1": "Moscow",
+    "country_code": "RU",
+    "lat": 55.74983806924105,
+    "lon": 37.62915944902466,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949681/cityguesser/b0RVfAFap68_480.mp4"
+  },
+  {
+    "city_name": "Dorogomilovo",
+    "admin1": "Moskovskaya",
+    "country_code": "RU",
+    "lat": 55.74726302549024,
+    "lon": 37.58194459790947,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949688/cityguesser/I4lZZZHsBVI_20.mp4"
+  },
+  {
+    "city_name": "Centralniy",
+    "admin1": "St.-Petersburg",
+    "country_code": "RU",
+    "lat": 59.943530683492284,
+    "lon": 30.360786864943904,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949689/cityguesser/zDmwKMr7K5s_2859.mp4"
+  },
+  {
+    "city_name": "Odessa",
+    "admin1": "Odessa",
+    "country_code": "UA",
+    "lat": 46.48796520515584,
+    "lon": 30.740833617717698,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949691/cityguesser/RcUHNvSj9qc_326.mp4"
+  },
+  {
+    "city_name": "City Center",
+    "admin1": "Madrid",
+    "country_code": "ES",
+    "lat": 40.420249610756095,
+    "lon": -3.7034970302613206,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949701/cityguesser/idx41AgnL6U_728.mp4"
+  },
+  {
+    "city_name": "Florence",
+    "admin1": "Tuscany",
+    "country_code": "IT",
+    "lat": 43.772425020951225,
+    "lon": 11.24910577991382,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949700/cityguesser/z2hxcLlKmRs_360.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.949994781366655,
+    "lon": -43.19088856473871,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949699/cityguesser/-oK1cMqBzfU_653.mp4"
+  },
+  {
+    "city_name": "Seoul",
+    "admin1": "Seoul",
+    "country_code": "KR",
+    "lat": 37.57024430261804,
+    "lon": 126.98608555626828,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949707/cityguesser/Ra0iQcSKnlA_1.mp4"
+  },
+  {
+    "city_name": "Kuta",
+    "admin1": "Bali",
+    "country_code": "ID",
+    "lat": -8.694334190533072,
+    "lon": 115.16817012230347,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949709/cityguesser/UBdl77etWOQ_255.mp4"
+  },
+  {
+    "city_name": "Eilat",
+    "admin1": "Southern District",
+    "country_code": "IL",
+    "lat": 29.548720143250698,
+    "lon": 34.96761584474161,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949711/cityguesser/9w0Xzje5XBs_1689.mp4"
+  },
+  {
+    "city_name": "Gwangju",
+    "admin1": "Gwangju",
+    "country_code": "KR",
+    "lat": 35.14769800799226,
+    "lon": 126.91823442492013,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949714/cityguesser/PWWygjlAsG0_57.mp4"
+  },
+  {
+    "city_name": "Daejeon",
+    "admin1": "Daejeon",
+    "country_code": "KR",
+    "lat": 36.329111385992775,
+    "lon": 127.42784594310673,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949718/cityguesser/Cv1PZ8JeMvc_165.mp4"
+  },
+  {
+    "city_name": "Incheon",
+    "admin1": "Incheon",
+    "country_code": "KR",
+    "lat": 37.449690263285774,
+    "lon": 126.4500343553156,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949720/cityguesser/s6VSZuSt3z0_180.mp4"
+  },
+  {
+    "city_name": "Quanyechang",
+    "admin1": "Tianjin Shi",
+    "country_code": "CN",
+    "lat": 39.12703980807984,
+    "lon": 117.19829420282458,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949723/cityguesser/v6t_tG_RWhg_240.mp4"
+  },
+  {
+    "city_name": "Suita",
+    "admin1": "Osaka",
+    "country_code": "JP",
+    "lat": 34.759983976396406,
+    "lon": 135.5473260267193,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949726/cityguesser/16abSRr5SFg_1.mp4"
+  },
+  {
+    "city_name": "Machida",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.566335103522,
+    "lon": 139.5105234965832,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949729/cityguesser/qArFQa6UYQI_790.mp4"
+  },
+  {
+    "city_name": "Kawagoe",
+    "admin1": "Saitama",
+    "country_code": "JP",
+    "lat": 35.92475135924447,
+    "lon": 139.48105219763474,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949730/cityguesser/VYiCcH3eXnM_15.mp4"
+  },
+  {
+    "city_name": "Amman",
+    "admin1": "Amman",
+    "country_code": "JO",
+    "lat": 31.955046130364696,
+    "lon": 35.93016955303127,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949735/cityguesser/JpL4JqoH-FY_239.mp4"
+  },
+  {
+    "city_name": "Bang Rak",
+    "admin1": "Bangkok",
+    "country_code": "TH",
+    "lat": 13.722810466383411,
+    "lon": 100.51849703051644,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949737/cityguesser/Tdhc024I7qI_16.mp4"
+  },
+  {
+    "city_name": "Ban Talat Nua",
+    "admin1": "Phuket",
+    "country_code": "TH",
+    "lat": 7.884952793354068,
+    "lon": 98.38672155859184,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949739/cityguesser/wM83864m1W8_0.mp4"
+  },
+  {
+    "city_name": "Phnom Penh",
+    "admin1": "Phnom Penh",
+    "country_code": "KH",
+    "lat": 11.559393547094782,
+    "lon": 104.92000939823654,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949744/cityguesser/MS1fty2j02s_1127.mp4"
+  },
+  {
+    "city_name": "Del Monte",
+    "admin1": "Calabarzon",
+    "country_code": "PH",
+    "lat": 14.62981345401885,
+    "lon": 120.99559990158704,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949745/cityguesser/89N22ZqA1po_430.mp4"
+  },
+  {
+    "city_name": "Kuala Lumpur",
+    "admin1": "Kuala Lumpur",
+    "country_code": "MY",
+    "lat": 3.150125129274719,
+    "lon": 101.70981220576263,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949748/cityguesser/4yadiyCpbIg_0.mp4"
+  },
+  {
+    "city_name": "Makati City",
+    "admin1": "Metro Manila",
+    "country_code": "PH",
+    "lat": 14.5571713845781,
+    "lon": 121.01807000154754,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949754/cityguesser/E2nssuq1P3U_285.mp4"
+  },
+  {
+    "city_name": "Phatthaya",
+    "admin1": "Chon Buri",
+    "country_code": "TH",
+    "lat": 12.925640763368376,
+    "lon": 100.86754623635423,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949754/cityguesser/BRgDPVJz5qY_45.mp4"
+  },
+  {
+    "city_name": "Rotterdam",
+    "admin1": "South Holland",
+    "country_code": "NL",
+    "lat": 51.91959255348422,
+    "lon": 4.476584048697727,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949757/cityguesser/WoMiTingrq8_513.mp4"
+  },
+  {
+    "city_name": "Vienna",
+    "admin1": "Vienna",
+    "country_code": "AT",
+    "lat": 48.211258574504924,
+    "lon": 16.368293088293857,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949764/cityguesser/VD-jgk6HKOg_1580.mp4"
+  },
+  {
+    "city_name": "Granada",
+    "admin1": "Andalusia",
+    "country_code": "ES",
+    "lat": 37.17382513089518,
+    "lon": -3.5931229143510244,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949763/cityguesser/vthv2GQF9Ec_504.mp4"
+  },
+  {
+    "city_name": "Toronto",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 43.67938906857117,
+    "lon": -79.34253292061058,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949768/cityguesser/qxbQwIfLzm8_664.mp4"
+  },
+  {
+    "city_name": "West Hollywood",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.09197358643018,
+    "lon": -118.38036429015096,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949770/cityguesser/hU2EMneLbno_3128.mp4"
+  },
+  {
+    "city_name": "Newark",
+    "admin1": "New Jersey",
+    "country_code": "US",
+    "lat": 40.73408083239446,
+    "lon": -74.16554406568844,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949777/cityguesser/aYGJG6D8rVs_60.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.904790057892637,
+    "lon": -43.17410595953644,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949776/cityguesser/1OHfSncIWIQ_642.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.90547544929364,
+    "lon": -43.176983780498155,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949781/cityguesser/B84O_mCYhNA_625.mp4"
+  },
+  {
+    "city_name": "Malacca",
+    "admin1": "Melaka",
+    "country_code": "MY",
+    "lat": 2.199277079713519,
+    "lon": 102.24823206686297,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949783/cityguesser/9NXxQ5vdr4Y_1836.mp4"
+  },
+  {
+    "city_name": "Kirribilli",
+    "admin1": "New South Wales",
+    "country_code": "AU",
+    "lat": -33.85903,
+    "lon": 151.21643,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949791/cityguesser/7aCP4-uDIXA_1406.mp4"
+  },
+  {
+    "city_name": "Old City",
+    "admin1": "West Bank",
+    "country_code": "PS",
+    "lat": 31.77839,
+    "lon": 35.23531,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949790/cityguesser/rYNewcAVUb4_2035.mp4"
+  },
+  {
+    "city_name": "Siem Reap",
+    "admin1": "Siem Reap",
+    "country_code": "KH",
+    "lat": 13.41249,
+    "lon": 103.86559,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949790/cityguesser/ZbV2N0Nitgw_546.mp4"
+  },
+  {
+    "city_name": "Agra",
+    "admin1": "Uttar Pradesh",
+    "country_code": "IN",
+    "lat": 27.1732,
+    "lon": 78.0421,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949797/cityguesser/UxwMSvgIt70_376.mp4"
+  },
+  {
+    "city_name": "Hollywood",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.1278,
+    "lon": -118.3244,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949801/cityguesser/kUfcxMb6Ix4_2245.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.5013,
+    "lon": -0.1415,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949802/cityguesser/14KzPBFTM20_894.mp4"
+  },
+  {
+    "city_name": "Moscow",
+    "admin1": "Moscow",
+    "country_code": "RU",
+    "lat": 55.7546,
+    "lon": 37.6197,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949804/cityguesser/4INuAH7aZj4_3785.mp4"
+  },
+  {
+    "city_name": "Rio de Janeiro",
+    "admin1": "Rio de Janeiro",
+    "country_code": "BR",
+    "lat": -22.9518,
+    "lon": -43.2101,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949810/cityguesser/MvRsUIRmV7o_1825.mp4"
+  },
+  {
+    "city_name": "Quebec",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 46.813469,
+    "lon": -71.205233,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949812/cityguesser/dSV6rD7i9t0_1497.mp4"
+  },
+  {
+    "city_name": "Victoria",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 48.426588,
+    "lon": -123.374546,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949817/cityguesser/MEZfA_zMM3s_1748.mp4"
+  },
+  {
+    "city_name": "Banff",
+    "admin1": "Alberta",
+    "country_code": "CA",
+    "lat": 51.1731,
+    "lon": -115.571205,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949817/cityguesser/Wep1Qmc1fbE_60.mp4"
+  },
+  {
+    "city_name": "Montreal",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 45.494646,
+    "lon": -73.578227,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949820/cityguesser/EfFC3I3no-A_667.mp4"
+  },
+  {
+    "city_name": "Winnipeg",
+    "admin1": "Manitoba",
+    "country_code": "CA",
+    "lat": 49.888175,
+    "lon": -97.138846,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949826/cityguesser/GmAPAO46AV4_455.mp4"
+  },
+  {
+    "city_name": "Canmore",
+    "admin1": "Alberta",
+    "country_code": "CA",
+    "lat": 51.08924,
+    "lon": -115.360912,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949825/cityguesser/MSxP25kSLek_375.mp4"
+  },
+  {
+    "city_name": "Halifax",
+    "admin1": "Nova Scotia",
+    "country_code": "CA",
+    "lat": 44.642364,
+    "lon": -63.579559,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949829/cityguesser/w6e6KRzV6ZM_154.mp4"
+  },
+  {
+    "city_name": "Calgary",
+    "admin1": "Alberta",
+    "country_code": "CA",
+    "lat": 51.049259,
+    "lon": -114.06221,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949834/cityguesser/evK8gnFs7i8_419.mp4"
+  },
+  {
+    "city_name": "Saskatoon",
+    "admin1": "Saskatchewan",
+    "country_code": "CA",
+    "lat": 52.127367,
+    "lon": -106.65788,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949835/cityguesser/0UtyyAdIGcM_240.mp4"
+  },
+  {
+    "city_name": "Halifax",
+    "admin1": "Nova Scotia",
+    "country_code": "CA",
+    "lat": 44.646774,
+    "lon": -63.569263,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949838/cityguesser/9fzXZ_2GL_U_135.mp4"
+  },
+  {
+    "city_name": "North Saanich",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 48.648848,
+    "lon": -123.395962,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949842/cityguesser/2Q7FlcGXysg_275.mp4"
+  },
+  {
+    "city_name": "New Westminster",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.201556,
+    "lon": -122.913607,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949843/cityguesser/-mlQzMBp4Zc_75.mp4"
+  },
+  {
+    "city_name": "Ottawa",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 45.427498,
+    "lon": -75.688746,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949845/cityguesser/OrcTQToj7Sw_751.mp4"
+  },
+  {
+    "city_name": "Richmond",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.123891,
+    "lon": -123.184259,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949849/cityguesser/IdOp2o2jMv8_200.mp4"
+  },
+  {
+    "city_name": "Toronto",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 43.702448,
+    "lon": -79.397364,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949851/cityguesser/Eoc36yWlaGw_467.mp4"
+  },
+  {
+    "city_name": "Vladivostok",
+    "admin1": "Primorskiy",
+    "country_code": "RU",
+    "lat": 43.113093,
+    "lon": 131.891087,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949855/cityguesser/bB6DGkrIVZk_157.mp4"
+  },
+  {
+    "city_name": "Krasnoslobodsk",
+    "admin1": "Volgograd",
+    "country_code": "RU",
+    "lat": 48.739431,
+    "lon": 44.545812,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949861/cityguesser/_GDXJisM99I_15.mp4"
+  },
+  {
+    "city_name": "Koptevo",
+    "admin1": "Moskovskaya",
+    "country_code": "RU",
+    "lat": 55.815534,
+    "lon": 37.488784,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949862/cityguesser/GsTx4Gfac5Q_46.mp4"
+  },
+  {
+    "city_name": "New York City",
+    "admin1": "New York",
+    "country_code": "US",
+    "lat": 40.710984,
+    "lon": -74.005342,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949862/cityguesser/9KBx0keOg5s_60.mp4"
+  },
+  {
+    "city_name": "North Atlanta",
+    "admin1": "Georgia",
+    "country_code": "US",
+    "lat": 33.848173,
+    "lon": -84.359893,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949868/cityguesser/UZn1MrjL4pE_17.mp4"
+  },
+  {
+    "city_name": "Los Angeles",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.050574,
+    "lon": -118.259088,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949872/cityguesser/FiVoaD1tdVw_21.mp4"
+  },
+  {
+    "city_name": "Kawasaki",
+    "admin1": "Kanagawa",
+    "country_code": "JP",
+    "lat": 35.545296,
+    "lon": 139.767977,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949869/cityguesser/ILBDMisz5K8_9.mp4"
+  },
+  {
+    "city_name": "Los Angeles",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 34.048267,
+    "lon": -118.251388,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949876/cityguesser/M9cJMXmQ_ZU_19.mp4"
+  },
+  {
+    "city_name": "Seoul",
+    "admin1": "Seoul",
+    "country_code": "KR",
+    "lat": 37.514228,
+    "lon": 126.955201,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949876/cityguesser/Ll1xRGhd3YU_141.mp4"
+  },
+  {
+    "city_name": "Seoul",
+    "admin1": "Seoul",
+    "country_code": "KR",
+    "lat": 37.56304,
+    "lon": 126.982019,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949882/cityguesser/4lYfSW5Pr-U_9.mp4"
+  },
+  {
+    "city_name": "Seattle",
+    "admin1": "Washington",
+    "country_code": "US",
+    "lat": 47.593699,
+    "lon": -122.318519,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949885/cityguesser/fz5H7ObqXj4_60.mp4"
+  },
+  {
+    "city_name": "Stalis",
+    "admin1": "Crete",
+    "country_code": "GR",
+    "lat": 35.292078,
+    "lon": 25.441844,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949883/cityguesser/-SG5kkMqPNE_18.mp4"
+  },
+  {
+    "city_name": "San Francisco",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.761562,
+    "lon": -122.434956,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949889/cityguesser/yr2vLq0B-vs_29.mp4"
+  },
+  {
+    "city_name": "Vanves",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.844106,
+    "lon": 2.291601,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949892/cityguesser/BE1A-kb0X2o_49.mp4"
+  },
+  {
+    "city_name": "London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.510053,
+    "lon": -0.134973,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949895/cityguesser/jSQHDY5D7Tc_151.mp4"
+  },
+  {
+    "city_name": "Dubai",
+    "admin1": "Dubai",
+    "country_code": "AE",
+    "lat": 25.197331,
+    "lon": 55.274294,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949895/cityguesser/NpTLbHu8m08_1.mp4"
+  },
+  {
+    "city_name": "Sausalito",
+    "admin1": "California",
+    "country_code": "US",
+    "lat": 37.808868,
+    "lon": -122.471736,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949899/cityguesser/4Yg9QUiPAHg_10.mp4"
+  },
+  {
+    "city_name": "Seattle",
+    "admin1": "Washington",
+    "country_code": "US",
+    "lat": 47.611365,
+    "lon": -122.349986,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949906/cityguesser/ZpoyRpZ70m4_3780.mp4"
+  },
+  {
+    "city_name": "Toronto",
+    "admin1": "Ontario",
+    "country_code": "CA",
+    "lat": 43.707152,
+    "lon": -79.39785,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949905/cityguesser/O2WBotXOIZs_60.mp4"
+  },
+  {
+    "city_name": "Sanya",
+    "admin1": "Hainan",
+    "country_code": "CN",
+    "lat": 18.273143,
+    "lon": 109.479341,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949911/cityguesser/O7XsXDUp9Ko_59.mp4"
+  },
+  {
+    "city_name": "Krakow",
+    "admin1": "Lesser Poland Voivodeship",
+    "country_code": "PL",
+    "lat": 50.070693,
+    "lon": 19.921358,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949911/cityguesser/he-VxB01QKw_4.mp4"
+  },
+  {
+    "city_name": "Weehawken",
+    "admin1": "New Jersey",
+    "country_code": "US",
+    "lat": 40.771134,
+    "lon": -74.01614,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949913/cityguesser/qVi2Otx28Kc_10.mp4"
+  },
+  {
+    "city_name": "Musashino",
+    "admin1": "Tokyo",
+    "country_code": "JP",
+    "lat": 35.697511,
+    "lon": 139.610369,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949920/cityguesser/6cmEWXJuBTk_54.mp4"
+  },
+  {
+    "city_name": "Levallois-Perret",
+    "admin1": "Ile-de-France",
+    "country_code": "FR",
+    "lat": 48.863344,
+    "lon": 2.293766,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949919/cityguesser/Ls1UZ_8dG44_18.mp4"
+  },
+  {
+    "city_name": "Amsterdam",
+    "admin1": "North Holland",
+    "country_code": "NL",
+    "lat": 52.362285,
+    "lon": 4.898789,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949919/cityguesser/PB6qyS63_e8_4.mp4"
+  },
+  {
+    "city_name": "Seoul",
+    "admin1": "Seoul",
+    "country_code": "KR",
+    "lat": 37.587041,
+    "lon": 127.004241,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949927/cityguesser/uVwb9psE_9o_60.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.278982,
+    "lon": -123.147815,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949927/cityguesser/L0yOgsmElpg_60.mp4"
+  },
+  {
+    "city_name": "West End",
+    "admin1": "British Columbia",
+    "country_code": "CA",
+    "lat": 49.27792,
+    "lon": -123.142815,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949928/cityguesser/9x_qosfdo9Q_60.mp4"
+  },
+  {
+    "city_name": "Dollard-Des Ormeaux",
+    "admin1": "Quebec",
+    "country_code": "CA",
+    "lat": 45.485842,
+    "lon": -73.816819,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949937/cityguesser/5hjAf57y1P4_840.mp4"
+  },
+  {
+    "city_name": "Monnickendam",
+    "admin1": "North Holland",
+    "country_code": "NL",
+    "lat": 52.457897,
+    "lon": 5.033325,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949934/cityguesser/S8DH9QqVvqo_20.mp4"
+  },
+  {
+    "city_name": "Hongkou",
+    "admin1": "Shanghai Shi",
+    "country_code": "CN",
+    "lat": 31.242849,
+    "lon": 121.48206,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949938/cityguesser/cR3MEbdyFwU_60.mp4"
+  },
+  {
+    "city_name": "Honolulu",
+    "admin1": "Hawaii",
+    "country_code": "US",
+    "lat": 21.277214,
+    "lon": -157.825723,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949941/cityguesser/8u6DXanmX_8_60.mp4"
+  },
+  {
+    "city_name": "Honolulu",
+    "admin1": "Hawaii",
+    "country_code": "US",
+    "lat": 21.277349,
+    "lon": -157.830905,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949945/cityguesser/jJ2uuHcHCjA_60.mp4"
+  },
+  {
+    "city_name": "City of London",
+    "admin1": "England",
+    "country_code": "GB",
+    "lat": 51.503435,
+    "lon": -0.072609,
+    "url": "https://res.cloudinary.com/di8kd8gnf/video/upload/v1777949947/cityguesser/8AZ24XEbV_8_1020.mp4"
+  }
+]
