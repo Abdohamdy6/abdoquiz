@@ -24671,7 +24671,7 @@ let _globeGeoJson = null;
 
 async function globleLoadGeo() {
   if (_globeGeoJson) return _globeGeoJson;
-  const res = await fetch('https://unpkg.com/world-atlas@2/countries-50m.json');
+  const res = await fetch('/static/countries-50m.json');
   const topo = await res.json();
   _globeGeoJson = topojson.feature(topo, topo.objects.countries);
   return _globeGeoJson;
