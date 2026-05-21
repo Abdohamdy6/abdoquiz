@@ -1,0 +1,28 @@
+name: Rename Chrono Explorer Files
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rename files with spaces to underscores
+        run: |
+          cd static/chrono_explorer
+          for f in *\ *.geojson; do
+            [ -f "$f" ] || continue
+            new="${f// /_}"
+            mv "$f" "$new"
+            echo "✓ $f → $new"
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add static/chrono_explorer/
+          git diff --staged --quiet && echo "Nothing to rename" || git commit -m "rename: replace spaces with underscores in chrono_explorer files"
+          git push
