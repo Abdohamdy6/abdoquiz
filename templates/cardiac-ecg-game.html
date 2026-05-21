@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECG Mastery — Cardiac Monitor Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000a00;--scr:#000f02;--mon:#000e02;
+  --ecg:#39ff14;--ecg-g:rgba(57,255,20,.65);--ecg-d:rgba(57,255,20,.12);
+  --gm:rgba(57,255,20,.06);--GM:rgba(57,255,20,.11);
+  --bdr:#0c2a0e;
+  --hr:#ff4757;--bp:#ffa502;--o2:#2ed573;--rr:#eccc68;--tmp:#ff6b81;
+  --lbl:#3a6a3a;--txt:#7ab880;--bright:#c0e8cc;
+  --qbg:#000610;--bbg:#03080f;--bb:#082c28;
+  --gold:#ffd700;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:'Rajdhani',sans-serif;user-select:none}
+#app{display:flex;flex-direction:column;height:100vh}
+/* Progress */
+#prog{height:3px;background:var(--ecg-d);flex-shrink:0}
+#pf{height:100%;background:linear-gradient(90deg,var(--ecg),#00ff88);box-shadow:0 0 8px var(--ecg-g);width:0%;transition:width .6s}
+/* Header */
+#hdr{height:50px;min-height:50px;background:linear-gradient(180deg,#001d03 0%,#000b01 100%);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;gap:10px}
+.logo{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--ecg);text-shadow:0 0 14px var(--ecg-g);letter-spacing:2px;white-space:nowrap}
+.logo i{color:var(--hr);font-style:normal;margin-right:5px}
+.sep{color:#0d2a10;font-size:20px}
+.pti{font-size:10px;color:var(--lbl);letter-spacing:1px;white-space:nowrap}
+.pti b{color:var(--bright)}
+.sbox{text-align:center;min-width:52px}
+.slbl{font-size:8px;letter-spacing:2px;color:var(--lbl);text-transform:uppercase;display:block}
+.sval{font-family:'Orbitron',monospace;font-weight:700;font-size:18px;line-height:1.1}
+.sg{color:var(--gold);text-shadow:0 0 8px rgba(255,215,0,.5)}
+.se{color:var(--ecg);text-shadow:0 0 8px var(--ecg-g)}
+.sr{color:var(--hr)}
+.cbadge{padding:2px 10px;border:1px solid var(--bb);border-radius:20px;font-size:9px;color:var(--o2);letter-spacing:1px;white-space:nowrap}
+.dbadge{padding:2px 10px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
+.de{background:rgba(46,213,115,.12);color:#2ed573;border:1px solid #2ed573}
+.dm{background:rgba(255,165,2,.12);color:#ffa502;border:1px solid #ffa502}
+.dh{background:rgba(255,71,87,.12);color:#ff4757;border:1px solid #ff4757}
+/* Monitor */
+#mon{display:flex;flex:1;min-height:0;border-bottom:1px solid var(--bdr)}
+#ecgw{flex:1;position:relative;background:var(--scr);overflow:hidden;border-right:1px solid var(--bdr)}
+#ecgc{position:absolute;inset:0;width:100%;height:100%}
+.ann{position:absolute;font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(57,255,20,.30);z-index:2;pointer-events:none;letter-spacing:1px}
+.al{top:8px;left:12px}
+.as{bottom:8px;left:12px}
+.ag{bottom:8px;right:12px}
+/* Vitals */
+#vit{width:200px;min-width:200px;flex-shrink:0;display:flex;flex-direction:column;background:var(--mon)}
+.vc{flex:1;padding:8px 14px;border-bottom:1px solid rgba(57,255,20,.045);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.vc::before{content:'';position:absolute;left:0;top:12%;bottom:12%;width:2px;border-radius:2px}
+.vc-hr::before{background:var(--hr);box-shadow:0 0 8px var(--hr)}
+.vc-bp::before{background:var(--bp);box-shadow:0 0 8px var(--bp)}
+.vc-o2::before{background:var(--o2);box-shadow:0 0 8px var(--o2)}
+.vc-rr::before{background:var(--rr);box-shadow:0 0 8px var(--rr)}
+.vc-tm::before{background:var(--tmp);box-shadow:0 0 8px var(--tmp)}
+.vn{font-size:8px;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.vv{font-family:'Orbitron',monospace;font-weight:700;line-height:1}
+.vu{font-size:9px;opacity:.5;font-family:'Share Tech Mono',monospace;margin-left:3px}
+.vc-hr .vn{color:var(--hr)}.vc-hr .vv{font-size:29px;color:var(--hr);text-shadow:0 0 14px rgba(255,71,87,.45)}
+.vc-bp .vn{color:var(--bp)}.vc-bp .vv{font-size:19px;color:var(--bp);text-shadow:0 0 10px rgba(255,165,2,.4)}
+.vc-o2 .vn{color:var(--o2)}.vc-o2 .vv{font-size:27px;color:var(--o2);text-shadow:0 0 12px rgba(46,213,115,.45)}
+.vc-rr .vn{color:var(--rr)}.vc-rr .vv{font-size:24px;color:var(--rr)}
+.vc-tm .vn{color:var(--tmp)}.vc-tm .vv{font-size:21px;color:var(--tmp)}
+/* Question */
+#qs{background:var(--qbg);border-top:1px solid var(--bdr);padding:10px 16px 12px;flex-shrink:0;height:clamp(215px,38vh,250px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#qhdr{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#qtlbl{font-size:9px;letter-spacing:3px;color:var(--lbl);text-transform:uppercase;white-space:nowrap}
+#tw{flex:1;height:3px;background:rgba(57,255,20,.07);border-radius:2px;overflow:hidden}
+#tb{height:100%;width:100%;background:var(--ecg);border-radius:2px;box-shadow:0 0 6px var(--ecg-g);transition:width .1s linear,background .3s}
+#tn{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--ecg);min-width:24px;text-align:right}
+#qt{font-size:14px;font-weight:600;color:var(--bright);margin-bottom:7px;line-height:1.35}
+#og{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ob{background:var(--bbg);border:1px solid var(--bb);border-radius:6px;padding:7px 11px;color:#70a880;font-family:'Rajdhani',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;text-align:left;display:flex;align-items:flex-start;gap:7px;transition:all .14s;line-height:1.3}
+@media(min-width:768px){
+  #mon{max-height:54vh}
+  #qs{height:clamp(240px,34vh,290px);padding:12px 20px 14px}
+  #og{gap:9px}
+  .ob{padding:10px 15px;font-size:14.5px;min-height:50px;border-radius:8px}
+  .ol{font-size:11px}
+  #qt{font-size:16px;margin-bottom:10px}
+}
+@media(min-width:1200px){
+  #mon{max-height:50vh}
+  #qs{height:clamp(260px,32vh,310px)}
+  .ob{padding:11px 16px;font-size:15px;min-height:54px}
+}
+.ob:hover:not(:disabled){background:#051220;border-color:rgba(57,255,20,.22);color:var(--bright);transform:translateY(-1px);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.ob:disabled{cursor:default}
+.ol{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;color:rgba(57,255,20,.35);flex-shrink:0;padding-top:1px}
+.ob.ok{background:rgba(46,213,115,.11);border-color:#2ed573;color:#80ffb0}
+.ob.ng{background:rgba(255,71,87,.09);border-color:#ff4757;color:#ff9090}
+/* Feedback */
+#fbo{position:fixed;inset:0;background:rgba(0,8,0,.87);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:100}
+#fbc{background:linear-gradient(135deg,#010e04,#010d16);border:1px solid var(--bdr);border-radius:12px;padding:22px 30px;max-width:560px;width:92%;box-shadow:0 0 60px rgba(0,0,0,.9);animation:fin .22s ease-out}
+@keyframes fin{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.fr{font-family:'Orbitron',monospace;font-size:19px;font-weight:900;letter-spacing:3px;text-align:center;margin-bottom:4px}
+.fr.ok{color:var(--ecg);text-shadow:0 0 20px var(--ecg-g)}
+.fr.ng{color:var(--hr);text-shadow:0 0 14px rgba(255,71,87,.5)}
+.fdiag{font-size:13px;font-weight:600;color:var(--bright);text-align:center;margin-bottom:12px}
+.fexp{border-top:1px solid rgba(57,255,20,.07);padding-top:11px;margin-bottom:12px;display:flex;flex-direction:column;gap:7px}
+.frow{border-radius:6px;padding:7px 10px;transition:filter 0.6s ease,opacity 0.6s ease;position:relative}
+.frow-blur{filter:blur(5px);opacity:0.28;pointer-events:none;user-select:none}
+.frow-reveal{filter:blur(0px);opacity:1}
+.frow-icon{font-size:11px;margin-right:5px}
+.frow-lbl{font-size:8px;letter-spacing:2px;color:rgba(57,255,20,.45);text-transform:uppercase;font-family:'Orbitron',monospace;display:block;margin-bottom:3px}
+.frow-val{font-size:11px;color:#4e7a5e;line-height:1.6}
+.frow-active{border:1px solid rgba(57,255,20,.22);background:rgba(57,255,20,.05)}
+.frow-active .frow-lbl{color:var(--ecg)}
+.frow-active .frow-val{color:#80ffb0}
+.frow-done{border:1px solid rgba(46,213,115,.10);background:rgba(0,0,0,.2)}
+.frow-hidden{border:1px solid rgba(57,255,20,.06);background:rgba(0,0,0,.15)}
+#fnb{width:100%;padding:9px;background:rgba(57,255,20,.07);border:1px solid rgba(57,255,20,.22);border-radius:6px;color:var(--ecg);font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:3px;cursor:pointer;transition:all .2s}
+#fnb:hover{background:rgba(57,255,20,.15);box-shadow:0 0 12px var(--ecg-g)}
+/* Case progress dots */
+#csprog{margin-bottom:5px}
+/* Question label color transition */
+#qtlbl{transition:color .3s}
+/* Start screen */
+#ss{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;overflow:hidden}
+#ssc{position:absolute;inset:0;width:100%;height:100%;opacity:.15;pointer-events:none}
+.si{position:relative;z-index:1;text-align:center}
+.st{font-family:'Orbitron',monospace;font-size:38px;font-weight:900;color:var(--ecg);text-shadow:0 0 30px var(--ecg-g),0 0 80px rgba(57,255,20,.2);letter-spacing:5px;animation:tp 3s ease-in-out infinite}
+@keyframes tp{0%,100%{opacity:1}50%{opacity:.88;text-shadow:0 0 50px var(--ecg-g),0 0 120px rgba(57,255,20,.3)}}
+.ssub{font-size:13px;color:var(--lbl);letter-spacing:5px;text-transform:uppercase;margin:8px 0 32px}
+.sst{display:flex;gap:28px;justify-content:center;margin-bottom:32px}
+.ssb{text-align:center;border:1px solid var(--bdr);border-radius:8px;padding:13px 22px;background:rgba(0,20,5,.4)}
+.ssn{font-family:'Orbitron',monospace;font-size:24px;font-weight:700;color:var(--ecg)}
+.ssl{font-size:9px;letter-spacing:2px;color:var(--lbl);text-transform:uppercase;margin-top:4px}
+#sb{padding:12px 44px;background:transparent;border:2px solid var(--ecg);border-radius:8px;color:var(--ecg);font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:5px;cursor:pointer;transition:all .3s;animation:bg 2.5s ease-in-out infinite}
+@keyframes bg{0%,100%{box-shadow:0 0 10px var(--ecg-g)}50%{box-shadow:0 0 25px var(--ecg-g),inset 0 0 10px rgba(57,255,20,.07)}}
+#sb:hover{background:rgba(57,255,20,.09);box-shadow:0 0 35px var(--ecg-g);transform:scale(1.03)}
+.sp{position:fixed;font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,.6);pointer-events:none;z-index:500;animation:pf 1.1s ease-out forwards}
+@keyframes pf{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-55px) scale(.85)}}
+</style>
+</head>
+<body>
+
+<div id="ss">
+  <canvas id="ssc"></canvas>
+  <div class="si">
+    <div class="st">♥ ECG MASTERY</div>
+    <div class="ssub">Cardiac Monitor Training System</div>
+    <div class="sst">
+      <div class="ssb"><div class="ssn">105</div><div class="ssl">Conditions</div></div>
+      <div class="ssb"><div class="ssn">6</div><div class="ssl">Question Types</div></div>
+      <div class="ssb"><div class="ssn">∞</div><div class="ssl">Practice Rounds</div></div>
+    </div>
+    <button id="sb" onclick="startGame()">► BEGIN TRAINING</button>
+  </div>
+</div>
+
+<div id="app">
+  <div id="prog"><div id="pf"></div></div>
+  <div id="hdr">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div class="logo"><i>♥</i>ECG MASTERY</div>
+      <div class="sep">|</div>
+      <div class="pti">CASE <b id="cno">001</b> &nbsp;·&nbsp; WARD <b>CCU-04</b></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px">
+      <div class="sbox"><span class="slbl">Score</span><span class="sval sg" id="scr">0</span></div>
+      <div class="sbox"><span class="slbl">Streak</span><span class="sval sr" id="stk">0</span></div>
+      <div class="sbox"><span class="slbl">Accuracy</span><span class="sval se" id="acc">--</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:7px">
+      <div class="cbadge" id="cb">LOADING</div>
+      <div class="dbadge de" id="db">EASY</div>
+    </div>
+  </div>
+  <div id="mon">
+    <div id="ecgw">
+      <div class="ann al" id="ll">LEAD II</div>
+      <div class="ann as">25 mm/s</div>
+      <div class="ann ag">10 mm/mV</div>
+      <canvas id="ecgc"></canvas>
+    </div>
+    <div id="vit">
+      <div class="vc vc-hr"><div class="vn">Heart Rate</div><div><span class="vv" id="vh">--</span><span class="vu">bpm</span></div></div>
+      <div class="vc vc-bp"><div class="vn">Blood Pressure</div><div><span class="vv" id="vb">--/--</span><span class="vu">mmHg</span></div></div>
+      <div class="vc vc-o2"><div class="vn">SpO₂</div><div><span class="vv" id="vo">--</span><span class="vu">%</span></div></div>
+      <div class="vc vc-rr"><div class="vn">Resp Rate</div><div><span class="vv" id="vr">--</span><span class="vu">br/min</span></div></div>
+      <div class="vc vc-tm"><div class="vn">Temperature</div><div><span class="vv" id="vt">--</span><span class="vu">°C</span></div></div>
+    </div>
+  </div>
+  <div id="qs">
+    <div id="qhdr">
+      <div style="display:flex;flex-direction:column;gap:2px;flex-shrink:0">
+        <div id="qtlbl" style="font-size:9px;letter-spacing:3px;color:var(--lbl);text-transform:uppercase;white-space:nowrap">ASSESSMENT</div>
+        <div id="qprog" style="font-family:'Orbitron',monospace;font-size:9px;color:rgba(57,255,20,.4);letter-spacing:1px">Q 1 / 6</div>
+      </div>
+      <div id="tw" style="flex:1;height:3px;background:rgba(57,255,20,.07);border-radius:2px;overflow:hidden"><div id="tb"></div></div>
+      <div id="tn">60</div>
+    </div>
+    <div id="csprog" style="display:flex;gap:3px;margin-bottom:6px;padding:0 1px"></div>
+    <div id="qt">Analyzing rhythm...</div>
+    <div id="og">
+      <button class="ob" id="o0" onclick="pick(0)"><span class="ol">A</span><span id="t0"></span></button>
+      <button class="ob" id="o1" onclick="pick(1)"><span class="ol">B</span><span id="t1"></span></button>
+      <button class="ob" id="o2" onclick="pick(2)"><span class="ol">C</span><span id="t2"></span></button>
+      <button class="ob" id="o3" onclick="pick(3)"><span class="ol">D</span><span id="t3"></span></button>
+    </div>
+  </div>
+</div>
+
+<div id="fbo">
+  <div id="fbc">
+    <div id="fr" class="fr"></div>
+    <div id="fd" class="fdiag"></div>
+    <div id="fe" class="fexp"></div>
+    <button id="fnb" onclick="G.fnbMode==='newcase'?startNewCase():nextQ()">CONTINUE ▶</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// ECG ENGINE
+// ═══════════════════════════════════════════════════════════
+
+function gauss(t,c,s,a){return a*Math.exp(-(t-c)*(t-c)/(2*s*s))}
+
+function ecgSample(t, p) {
+  if (!p) return 0;
+  if (p.type==='asystole') return (Math.random()-.5)*0.006;
+  if (p.type==='vfib')     return Math.sin(t*97.3+Math.random()*.4)*.44+Math.sin(t*41.7)*.34+Math.sin(t*23.1)*.24+(Math.random()-.5)*.36;
+  if (p.type==='torsades') { const e=Math.sin(t*Math.PI)*.9+.1; return (Math.sin(t*31.4)*.9+Math.sin(t*15.7)*.4)*e; }
+  if (p.type==='agonal')   return gauss(t,.30,.09,.34+(Math.random()-.5)*.06);
+
+  let y=0;
+  if (p.fib)     { y+=Math.sin(t*43.7)*p.fib*.5+Math.sin(t*71.1+1.3)*p.fib*.4+(Math.random()-.5)*p.fib*.25; }
+  if (p.flutter) { for(let i=0;i<p.flutter;i++){const fp=(t*p.flutter-i+p.flutter*99)%1;y+=(1-fp*2)*(p.fA||.10);} }
+
+  const pa=p.pA!==undefined?p.pA:.15;
+  if (pa!==0) {
+    const pp=p.pP||.10, ps=p.pS||.025;
+    y+=gauss(t,pp,ps,pa);
+    if (p.pbifid)   y+=gauss(t,pp+.04,ps,pa*.65);
+    if (p.ppeaked)  y+=gauss(t,pp,ps*.65,pa*.44);
+    if (p.pbiphasic)y-=gauss(t,pp+.030,.015,pa*.40);
+  }
+  if (p.pOnly) return y;
+
+  const off=p.off||0;
+  if (p.delta) y+=gauss(t,(p.pP||.10)+.07+off,.025,p.delta);
+
+  const qp=(p.qP||.225)+off, rp=(p.rP||.245)+off, sp=(p.sP||.265)+off;
+  const qA=p.qA!==undefined?p.qA:.05, sA=p.sA!==undefined?p.sA:.15;
+
+  if (p.type==='lbbb') {
+    y+=gauss(t,rp,.022,.76)+gauss(t,rp+.040,.022,.76)-gauss(t,rp+.074,.016,.38);
+  } else if (p.type==='rbbb') {
+    y+=gauss(t,rp,.010,.70)-gauss(t,sp,.009,.28)+gauss(t,rp+.048,.012,.46);
+  } else if (p.type==='pvc'||p.type==='wide') {
+    y-=gauss(t,qp-.010,.015,.27); y+=gauss(t,rp+.020,.032,p.rA||1.10); y-=gauss(t,sp+.040,.025,.50);
+  } else if (p.type==='junc') {
+    y-=gauss(t,qp,.008,qA); y+=gauss(t,rp,.012,p.rA||.88); y-=gauss(t,sp,.010,sA);
+  } else {
+    y-=gauss(t,qp,.008,qA); y+=gauss(t,rp,p.rS||.012,p.rA||1.0); y-=gauss(t,sp,.010,sA);
+  }
+
+  if (p.pacer && t>=qp-.028 && t<=qp-.018) y+=1.80;
+  if (p.jwave)   y+=gauss(t,sp+.020,.016,p.jwave);
+  if (p.eps)     y+=gauss(t,sp+.035,.008,p.eps);
+
+  const stC=(p.stC||.33)+off, stA=p.stA||0;
+  if (stA!==0) y+=gauss(t,stC,.042,stA*1.6);
+  if (p.dig) { const jp=sp+.01; if(t>jp&&t<(p.tP||.45)+off-.06) y-=Math.sin(((t-jp)/.13)*Math.PI)*p.dig; }
+
+  const tp2=(p.tP||.45)+off, tA2=p.tA!==undefined?p.tA:.30;
+  y+=gauss(t,tp2,p.tS||.055,tA2);
+  if (p.tbip) y+=gauss(t,tp2+.038,.022,-tA2*.75);
+  if (p.uwave) y+=gauss(t,tp2+.115,.025,p.uwave);
+
+  return y;
+}
+
+class ECGGen {
+  constructor(c) {
+    this.p=c.ep||c.ecgParams||{}; this.hr=c.hr||70;
+    this.ph=0; this.bn=0; this.bd=this._nb();
+    this.wbs=0; this.wbmax=3;
+    this.aph=0; this.abd=60/(this.p.aR||72);
+    this.vph=0; this.vbd=60/(this.p.eR||38);
+    this.af=false; this.nxt=3+Math.floor(Math.random()*5);
+    this.inP=false;
+  }
+  _nb() {
+    const b=60/this.hr, v=this.p.rrV||0;
+    if (this.p.rhy==='pause'&&this.bn%7===0&&this.bn>0){this.inP=true;return b*3.2;}
+    this.inP=false;
+    return b*(1+(Math.random()-.5)*v*2);
+  }
+  advance(dt) {
+    const p=this.p;
+    if (p.rhy==='chb') {
+      this.aph+=dt; this.vph+=dt;
+      if(this.aph>=this.abd)this.aph-=this.abd;
+      if(this.vph>=this.vbd)this.vph-=this.vbd;
+      const tA=this.aph/this.abd, tV=this.vph/this.vbd;
+      const pc=gauss(tA,.50,.09,.15);
+      const escT=p.eR&&p.eR<42?'pvc':'junc';
+      const vc=ecgSample(tV,{...p,pA:0,rhy:null,type:escT});
+      return pc+vc;
+    }
+    this.ph+=dt;
+    if(this.ph>=this.bd){
+      this.ph-=this.bd; this.bn++;
+      if(p.rhy==='wenckebach')this.wbs=(this.wbs+1)%(this.wbmax+1);
+      if(p.rhy==='alternans')this.af=!this.af;
+      this.bd=this._nb();
+    }
+    const t=this.ph/this.bd;
+    if(p.rhy==='pause'&&this.inP) return (Math.random()-.5)*0.004;
+    if(p.rhy==='wenckebach') {
+      if(this.wbs>=this.wbmax) return ecgSample(t,{pA:.14,pP:.50,pS:.08,pOnly:true});
+      return ecgSample(t,{...p,off:this.wbs*.08,rhy:null});
+    }
+    if(p.rhy==='mobitz2') {
+      const r=p.cr||2;
+      if(this.bn%r!==0) return ecgSample(t,{pA:.14,pP:.50,pS:.08,pOnly:true});
+      return ecgSample(t,{...p,rhy:null});
+    }
+    if(p.rhy==='bige')  { if(this.bn%2===1)return ecgSample(t,{type:'pvc'}); return ecgSample(t,{...p,rhy:null}); }
+    if(p.rhy==='trige') { if(this.bn%3===2)return ecgSample(t,{type:'pvc'}); return ecgSample(t,{...p,rhy:null}); }
+    if(p.rhy==='coup')  { if(this.bn%7>=5) return ecgSample(t,{type:'pvc'}); return ecgSample(t,{...p,rhy:null}); }
+    if(p.rhy==='pvcrnd') {
+      if(this.bn===this.nxt){this.nxt=this.bn+3+Math.floor(Math.random()*5);return ecgSample(t,{type:'pvc'});}
+      return ecgSample(t,{...p,rhy:null});
+    }
+    if(p.rhy==='alternans') {
+      const ap={...p,rhy:null};
+      if(this.af){ap.rA=(ap.rA||1.0)*.44;ap.tA=(ap.tA||.3)*.44;}
+      return ecgSample(t,ap);
+    }
+    if(p.rhy==='pac') {
+      if(this.bn===this.nxt){this.nxt=this.bn+3+Math.floor(Math.random()*5);return ecgSample(t,{...p,pA:.10,pP:.08,rhy:null});}
+      return ecgSample(t,{...p,rhy:null});
+    }
+    if(p.rhy==='maf') {
+      const pVars=[{pA:.14,pP:.09},{pA:.11,pP:.11,pS:.020},{pA:.16,pP:.08,pS:.020}];
+      return ecgSample(t,{...p,rhy:null,...pVars[this.bn%3]});
+    }
+    return ecgSample(t,p);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// CONDITION DATABASE — 105 CONDITIONS
+// ═══════════════════════════════════════════════════════════
+const C = [
+// ── NORMAL (1) ─────────────────────────────────────────────
+{id:1,name:"Normal Sinus Rhythm",cat:"Normal",hr:72,bp:"120/80",o2:99,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.30},
+ dx:"Normal Sinus Rhythm",tx:"No treatment required",
+ mech:"Normal SA node automaticity with sequential AV conduction",
+ find:"Regular P waves before each QRS; PR 120–200ms; narrow QRS <120ms; rate 60–100",
+ comp:"None — normal finding",rate:"60–100 bpm, regular",diff:'easy'},
+
+// ── SINUS ARRHYTHMIAS (5) ───────────────────────────────────
+{id:2,name:"Sinus Tachycardia",cat:"Sinus Arrhythmias",hr:128,bp:"130/85",o2:97,rr:22,tmp:38.2,
+ ep:{pA:.18,rA:.92,tA:.24},
+ dx:"Sinus Tachycardia",tx:"Treat underlying cause — fever, pain, hypovolemia, anxiety, PE",
+ mech:"Increased SA node firing from sympathetic stimulation or vagal withdrawal",
+ find:"P waves precede each QRS, normal morphology, rate >100 bpm",
+ comp:"Hemodynamic compromise if sustained; tachycardia-induced cardiomyopathy",rate:">100 bpm, regular",diff:'easy'},
+{id:3,name:"Sinus Bradycardia",cat:"Sinus Arrhythmias",hr:44,bp:"110/70",o2:98,rr:12,tmp:36.5,
+ ep:{pA:.15,rA:1.0,tA:.32},
+ dx:"Sinus Bradycardia",tx:"Atropine 0.5mg IV if symptomatic; transcutaneous pacing if refractory",
+ mech:"Decreased SA node automaticity — vagal excess, hypothyroidism, athlete's heart, medications",
+ find:"Normal P-QRS-T morphology, rate <60 bpm, may see long RR intervals",
+ comp:"Syncope; progression to sinus arrest; hemodynamic compromise",rate:"<60 bpm, regular",diff:'easy'},
+{id:4,name:"Sinus Arrhythmia",cat:"Sinus Arrhythmias",hr:68,bp:"115/75",o2:99,rr:15,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.30,rrV:.25},
+ dx:"Sinus Arrhythmia",tx:"No treatment — benign normal variant",
+ mech:"Cyclic RR variation with respiration; vagal tone increases with expiration",
+ find:"Irregular RR intervals varying with breathing; normal P-QRS morphology; not pathological",
+ comp:"None — physiological finding",rate:"Irregular with respiration, 55–90 bpm",diff:'easy'},
+{id:5,name:"Sick Sinus Syndrome",cat:"Sinus Arrhythmias",hr:42,bp:"105/65",o2:96,rr:14,tmp:36.8,
+ ep:{pA:.08,rA:.80,tA:.24,rrV:.32},
+ dx:"Sick Sinus Syndrome",tx:"Permanent pacemaker implantation (definitive); anticoagulation for tachy-brady variant",
+ mech:"SA node fibrosis/dysfunction causing bradycardia, pauses, and/or tachycardia-bradycardia syndrome",
+ find:"Inappropriate sinus bradycardia; sinus pauses >2s; alternating tachycardia-bradycardia",
+ comp:"Syncope; thromboembolism; sudden cardiac death",rate:"Inappropriate bradycardia ±pauses, <50 bpm",diff:'medium'},
+{id:6,name:"Sinus Pause/Arrest",cat:"Sinus Arrhythmias",hr:55,bp:"108/68",o2:97,rr:13,tmp:36.9,
+ ep:{pA:.14,rA:.95,tA:.28,rhy:'pause'},
+ dx:"Sinus Pause",tx:"Atropine if symptomatic; pacemaker for pauses >3 seconds or recurrent episodes",
+ mech:"SA node fails to fire; pause not equal to multiple of baseline PP interval (vs sinoatrial block)",
+ find:"Absent P wave(s) with isoelectric pause; escape beat may follow; compensatory pattern",
+ comp:"Syncope; Adams-Stokes attacks if prolonged",rate:"Normal then abrupt pause >2s",diff:'medium'},
+
+// ── ATRIAL ARRHYTHMIAS (10) ─────────────────────────────────
+{id:7,name:"Atrial Fibrillation (Slow Ventricular Response)",cat:"Atrial Arrhythmias",hr:68,bp:"125/80",o2:97,rr:16,tmp:37.1,
+ ep:{pA:0,fib:.07,rrV:.45,rA:.85,tA:.22},
+ dx:"Atrial Fibrillation",tx:"Rate control (beta-blocker/CCB) + anticoagulation (DOAC); consider cardioversion",
+ mech:"Multiple reentrant micro-circuits in atria; chaotic, disorganized atrial depolarization",
+ find:"Absent P waves; fibrillatory baseline (f-waves); irregularly irregular QRS; rate 60–100",
+ comp:"Stroke (5× increased risk); heart failure; tachycardia-induced cardiomyopathy",rate:"Irregularly irregular, 60–100 bpm",diff:'easy'},
+{id:8,name:"Atrial Fibrillation (Rapid Ventricular Response)",cat:"Atrial Arrhythmias",hr:142,bp:"105/68",o2:94,rr:24,tmp:37.3,
+ ep:{pA:0,fib:.08,rrV:.45,rA:.80,tA:.20},
+ dx:"Atrial Fibrillation with Rapid Ventricular Response",tx:"IV diltiazem or metoprolol for acute rate control; DC cardioversion if hemodynamically unstable",
+ mech:"AF with rapid AV node conduction; increased ventricular rate compromising cardiac output",
+ find:"Fibrillatory baseline; irregularly irregular rapid QRS >100 bpm; no P waves",
+ comp:"Hemodynamic instability; tachycardia-induced cardiomyopathy; ACS precipitation",rate:"Irregularly irregular >100 bpm",diff:'easy'},
+{id:9,name:"Atrial Flutter (2:1 Block)",cat:"Atrial Arrhythmias",hr:150,bp:"118/78",o2:97,rr:18,tmp:37.0,
+ ep:{pA:0,flutter:2,fA:.12,rA:.85,tA:.14},
+ dx:"Atrial Flutter with 2:1 AV Block",tx:"Rate control (IV diltiazem); DC cardioversion; anticoagulation; catheter ablation (cavotricuspid isthmus)",
+ mech:"Macroreentrant circuit in right atrium at ~300 bpm; 2 flutter waves transmitted per QRS",
+ find:"Sawtooth flutter waves 300 bpm (negative in II,III,aVF); regular QRS at ~150 bpm; flutter waves visible between QRS",
+ comp:"Stroke; hemodynamic compromise; cardiomyopathy",rate:"Atrial 300, ventricular 150 bpm, regular",diff:'medium'},
+{id:10,name:"Atrial Flutter (4:1 Block)",cat:"Atrial Arrhythmias",hr:75,bp:"120/80",o2:98,rr:15,tmp:37.0,
+ ep:{pA:0,flutter:4,fA:.11,rA:.85,tA:.14},
+ dx:"Atrial Flutter with 4:1 AV Block",tx:"Rate/rhythm control strategy; anticoagulation; catheter ablation",
+ mech:"Atrial flutter at 300 bpm with 4:1 AV conduction ratio producing slow ventricular rate",
+ find:"4 flutter waves visible per QRS complex; ventricular rate ~75 bpm; regular QRS",
+ comp:"Conversion to 2:1 ratio dramatically increases rate; thromboembolism",rate:"Atrial 300, ventricular 75 bpm, regular",diff:'medium'},
+{id:11,name:"Multifocal Atrial Tachycardia",cat:"Atrial Arrhythmias",hr:118,bp:"112/72",o2:91,rr:30,tmp:37.5,
+ ep:{pA:.13,pS:.030,rrV:.30,rA:.80,rhy:'maf'},
+ dx:"Multifocal Atrial Tachycardia (MAT)",tx:"Treat underlying COPD/hypoxia; IV verapamil or metoprolol; correct hypomagnesemia",
+ mech:"≥3 ectopic atrial foci firing irregularly; seen in COPD, hypomagnesemia, hypoxia",
+ find:"≥3 distinct P wave morphologies; varying PR intervals; irregular rhythm; rate >100 bpm",
+ comp:"Hemodynamic compromise; poor prognosis reflecting severe underlying illness",rate:"Irregular 100–180 bpm; ≥3 P morphologies",diff:'hard'},
+{id:12,name:"Premature Atrial Contractions (PACs)",cat:"Atrial Arrhythmias",hr:72,bp:"120/78",o2:99,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.30,rhy:'pac'},
+ dx:"Premature Atrial Contractions",tx:"Usually benign; avoid caffeine/alcohol/stimulants; beta-blockers if very symptomatic",
+ mech:"Ectopic atrial impulse fires before next expected sinus beat; abnormal P wave morphology",
+ find:"Early P wave with different morphology; normal (or aberrant) QRS; incomplete compensatory pause",
+ comp:"May trigger AF/atrial flutter in susceptible patients",rate:"Normal with occasional early narrow beats",diff:'easy'},
+{id:13,name:"AVNRT (SVT)",cat:"Atrial Arrhythmias",hr:178,bp:"100/65",o2:96,rr:22,tmp:37.0,
+ ep:{pA:-.07,pP:.38,rA:.90,tA:.16},
+ dx:"AVNRT (AV Nodal Reentrant Tachycardia)",tx:"Vagal maneuvers; Adenosine 6mg IV bolus; Verapamil if adenosine fails; cardioversion if unstable",
+ mech:"Reentrant circuit within AV node using fast and slow pathways; most common SVT",
+ find:"Regular narrow complex tachycardia 150–250 bpm; retrograde P waves in ST/T segment or pseudo-R' in V1",
+ comp:"Hemodynamic compromise; rarely induces VF; recurs without ablation",rate:"Regular 150–250 bpm, narrow QRS",diff:'medium'},
+{id:14,name:"Atrial Tachycardia",cat:"Atrial Arrhythmias",hr:158,bp:"118/76",o2:97,rr:20,tmp:37.1,
+ ep:{pA:.12,pP:.08,pS:.020,rA:.85,tA:.22},
+ dx:"Focal Atrial Tachycardia",tx:"Adenosine (diagnostic/sometimes therapeutic); beta-blockers; CCB; catheter ablation",
+ mech:"Rapid firing from single ectopic atrial focus outside SA node; may be automatic or triggered",
+ find:"Abnormal P wave morphology preceding each QRS; rate 150–250 bpm; warm-up/cool-down pattern",
+ comp:"Tachycardia-induced cardiomyopathy if incessant",rate:"Regular 150–250 bpm, abnormal P waves",diff:'medium'},
+{id:15,name:"Wandering Atrial Pacemaker",cat:"Atrial Arrhythmias",hr:64,bp:"115/75",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.12,pS:.030,rrV:.20,rA:.90,tA:.28,rhy:'maf'},
+ dx:"Wandering Atrial Pacemaker",tx:"Treat underlying cause; no specific treatment if rate <100 bpm; benign",
+ mech:"Pacemaker site shifts between SA node, atria, and AV junction; ≥3 P morphologies",
+ find:"≥3 different P wave morphologies; varying PR intervals; slightly irregular rate <100 bpm",
+ comp:"May be precursor to MAT; generally benign",rate:"Slightly irregular <100 bpm; varying P waves",diff:'medium'},
+{id:16,name:"Paroxysmal Atrial Tachycardia with Block",cat:"Atrial Arrhythmias",hr:95,bp:"118/75",o2:96,rr:16,tmp:37.0,
+ ep:{pA:.13,pP:.08,rA:.85,tA:.15,rhy:'mobitz2',cr:2,dig:.18},
+ dx:"PAT with Block (Digoxin Toxicity Pattern)",tx:"Digoxin-specific antibody fragments (DigiFab) immediately; correct K⁺/Mg²⁺; avoid cardioversion",
+ mech:"Digitalis toxicity causes enhanced atrial automaticity (tachycardia) + AV node depression (block)",
+ find:"Atrial tachycardia with AV block — pathognomonic of digitalis toxicity; often 2:1 conduction",
+ comp:"Any arrhythmia including VF; requires urgent reversal with DigiFab",rate:"Atrial 150–200, ventricular 75–100 bpm with block",diff:'hard'},
+
+// ── JUNCTIONAL (3) ──────────────────────────────────────────
+{id:17,name:"Junctional Rhythm",cat:"Junctional Rhythms",hr:45,bp:"105/68",o2:97,rr:14,tmp:36.8,
+ ep:{type:'junc',pA:0,rA:.85,tA:.25},
+ dx:"Junctional Rhythm",tx:"Atropine if symptomatic; transcutaneous pacing; treat underlying cause",
+ mech:"AV junction becomes dominant pacemaker at 40–60 bpm; SA node suppressed or blocked",
+ find:"Narrow QRS at 40–60 bpm; absent, inverted, or retrograde P waves before/during/after QRS",
+ comp:"Hemodynamic compromise if rate too slow; may indicate inferior MI or drug toxicity",rate:"40–60 bpm, narrow QRS, no/inverted P waves",diff:'medium'},
+{id:18,name:"Accelerated Junctional Rhythm",cat:"Junctional Rhythms",hr:78,bp:"115/72",o2:98,rr:14,tmp:37.0,
+ ep:{type:'junc',pA:0,rA:.88,tA:.27},
+ dx:"Accelerated Junctional Rhythm",tx:"Treat underlying cause (inferior MI, digoxin); usually benign; no direct treatment needed",
+ mech:"Enhanced junctional automaticity 60–100 bpm; classic reperfusion arrhythmia post-PCI/thrombolysis",
+ find:"Regular narrow QRS at 60–100 bpm; absent or retrograde P waves; AV dissociation",
+ comp:"May indicate digoxin toxicity; rarely hemodynamically significant",rate:"60–100 bpm, narrow QRS, retrograde P waves",diff:'medium'},
+{id:19,name:"Junctional Tachycardia",cat:"Junctional Rhythms",hr:112,bp:"108/70",o2:97,rr:18,tmp:37.0,
+ ep:{type:'junc',pA:0,rA:.85,tA:.22},
+ dx:"Junctional Tachycardia",tx:"Treat digoxin toxicity if present; beta-blockers; amiodarone; cardioversion if unstable",
+ mech:"Enhanced junctional automaticity >100 bpm; post-cardiac surgery, digoxin toxicity",
+ find:"Regular narrow complex tachycardia >100 bpm; retrograde or absent P waves; AV dissociation",
+ comp:"Hemodynamic compromise; association with structural heart disease",rate:">100 bpm, narrow QRS, retrograde P waves",diff:'hard'},
+
+// ── AV BLOCKS (7) ───────────────────────────────────────────
+{id:20,name:"First Degree AV Block",cat:"AV Blocks",hr:68,bp:"118/76",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,off:.10,rA:.95,tA:.30},
+ dx:"First Degree AV Block",tx:"No treatment required; investigate underlying cause (inferior MI, Lyme disease, drugs)",
+ mech:"Delayed conduction through AV node; every P wave still conducts; PR >200ms",
+ find:"Prolonged PR interval >200ms (>1 large square); every P wave followed by QRS",
+ comp:"May progress to higher degree block; increases pacemaker risk in bifascicular block",rate:"Normal rate; prolonged PR >200ms",diff:'easy'},
+{id:21,name:"Second Degree AV Block — Wenckebach (Mobitz I)",cat:"AV Blocks",hr:58,bp:"112/72",o2:97,rr:14,tmp:36.9,
+ ep:{pA:.15,rA:.90,tA:.28,rhy:'wenckebach'},
+ dx:"Mobitz I (Wenckebach) AV Block",tx:"Usually no treatment if asymptomatic; atropine if symptomatic; pacemaker rarely needed",
+ mech:"Progressive AV nodal fatigue with each conducted beat until one impulse is blocked; then cycle repeats",
+ find:"Progressive PR lengthening; then dropped QRS (P without QRS); shorter PR after the pause; grouped beating",
+ comp:"Generally benign; rarely progresses to complete block; may indicate inferior MI",rate:"Irregular; grouped beating; dropped QRS",diff:'medium'},
+{id:22,name:"Second Degree AV Block — Mobitz II",cat:"AV Blocks",hr:52,bp:"108/70",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.90,tA:.28,rhy:'mobitz2',cr:3},
+ dx:"Mobitz II Second Degree AV Block",tx:"Permanent pacemaker required; transcutaneous pacing as bridge; does NOT respond to atropine reliably",
+ mech:"All-or-nothing block below AV node (infranodal); unpredictable QRS dropped without PR prolongation",
+ find:"Fixed PR interval with sudden non-conducted P waves; often wide QRS (infranodal location)",
+ comp:"High risk of progression to complete heart block and asystole — insert pacemaker",rate:"Fixed PR then dropped QRS; often wide QRS",diff:'medium'},
+{id:23,name:"2:1 AV Block",cat:"AV Blocks",hr:45,bp:"105/68",o2:97,rr:14,tmp:36.8,
+ ep:{pA:.15,rA:.85,tA:.28,rhy:'mobitz2',cr:2},
+ dx:"2:1 AV Block",tx:"Permanent pacemaker; atropine as bridge; evaluate for Mobitz type with longer rhythm strips",
+ mech:"Every other P wave blocked; cannot distinguish Mobitz I vs II with only 2:1 conduction",
+ find:"2 P waves for every 1 QRS; alternate P waves not conducted; regular overall pattern",
+ comp:"Syncope; hemodynamic compromise; may progress to complete heart block",rate:"2 P waves per QRS; ventricular rate = ½ atrial rate",diff:'medium'},
+{id:24,name:"Complete Heart Block — Junctional Escape",cat:"AV Blocks",hr:45,bp:"90/58",o2:95,rr:18,tmp:37.0,
+ ep:{rhy:'chb',aR:75,eR:45,type:'junc'},
+ dx:"Complete (Third Degree) AV Block with Junctional Escape",tx:"Emergency transcutaneous pacing immediately; permanent pacemaker; admit to CCU",
+ mech:"Complete AV dissociation; junctional pacemaker (40–60 bpm) rescues rhythm as SA impulses cannot conduct",
+ find:"P waves and QRS complexes completely dissociated; narrow QRS escape at 40–60 bpm; independent rates",
+ comp:"Adams-Stokes attacks; syncope; hemodynamic compromise; sudden cardiac death",rate:"P rate ~75, QRS ~45 bpm, completely dissociated",diff:'hard'},
+{id:25,name:"Complete Heart Block — Ventricular Escape",cat:"AV Blocks",hr:30,bp:"82/50",o2:92,rr:20,tmp:36.5,
+ ep:{rhy:'chb',aR:80,eR:30,type:'pvc'},
+ dx:"Complete AV Block with Ventricular Escape Rhythm",tx:"Emergency transcutaneous pacing IMMEDIATELY; IV epinephrine/atropine as temporizing; permanent pacemaker",
+ mech:"Complete block with ventricular escape; most dangerous form; wide QRS at 20–40 bpm",
+ find:"P-QRS dissociation; wide bizarre QRS at 20–40 bpm; extreme bradycardia; hemodynamic compromise",
+ comp:"Imminent cardiac arrest; Stokes-Adams attacks; requires emergency intervention",rate:"P ~80, QRS 20–40 bpm, wide, fully dissociated",diff:'hard'},
+{id:26,name:"High-Degree AV Block",cat:"AV Blocks",hr:32,bp:"90/60",o2:94,rr:16,tmp:37.0,
+ ep:{pA:.14,rA:.75,tA:.25,rhy:'mobitz2',cr:4},
+ dx:"High-Degree (Advanced) AV Block",tx:"Emergency pacemaker insertion (transcutaneous then permanent)",
+ mech:"3+ consecutive P waves blocked; only occasional impulse conducted; infranodal location",
+ find:"Multiple consecutive non-conducted P waves (3:1, 4:1 or higher); very slow ventricular rate",
+ comp:"Hemodynamic shock; syncope; asystole; cardiac arrest",rate:"Very slow <40 bpm; multiple P waves per QRS",diff:'hard'},
+
+// ── BUNDLE BRANCH BLOCKS (6) ────────────────────────────────
+{id:27,name:"Left Bundle Branch Block (LBBB)",cat:"Bundle Branch Blocks",hr:68,bp:"140/90",o2:97,rr:14,tmp:37.0,
+ ep:{type:'lbbb',pA:.15,tA:-.26},
+ dx:"Left Bundle Branch Block (LBBB)",tx:"Identify and treat underlying cause; CRT-D for LBBB + HF with EF <35%",
+ mech:"Conduction block in left bundle; delayed left ventricular activation via transseptal conduction",
+ find:"Wide QRS >120ms; broad notched R in I/aVL/V5/V6; absent septal Q; discordant T waves; no initial q in lateral leads",
+ comp:"Masks STEMI (Sgarbossa criteria needed); associated with cardiomyopathy; need pacemaker evaluation",rate:"Normal rate; wide QRS >120ms LBBB morphology",diff:'medium'},
+{id:28,name:"Right Bundle Branch Block (RBBB)",cat:"Bundle Branch Blocks",hr:72,bp:"122/82",o2:98,rr:14,tmp:37.0,
+ ep:{type:'rbbb',pA:.15,tA:-.16},
+ dx:"Right Bundle Branch Block (RBBB)",tx:"Isolated RBBB: no treatment; investigate for PE, RV strain, ASD, anterior MI (new RBBB)",
+ mech:"Conduction block in right bundle; delayed right ventricular activation produces RSR' pattern",
+ find:"Wide QRS >120ms; RSR' pattern in V1-V2 ('rabbit ears'); wide deep S wave in I/V5/V6; T inversion V1",
+ comp:"New RBBB in PE; Brugada pattern; right heart disease indicator",rate:"Normal rate; wide QRS RSR' in V1",diff:'medium'},
+{id:29,name:"Left Anterior Fascicular Block",cat:"Bundle Branch Blocks",hr:70,bp:"125/82",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.90,sA:.32,tA:-.10},
+ dx:"Left Anterior Fascicular Block (LAFB)",tx:"No specific treatment; investigate underlying cause; monitor for progression",
+ mech:"Block of anterior-superior fascicle of left bundle; left axis deviation without QRS widening",
+ find:"Left axis deviation (−45° to −90°); small Q in I/aVL; small R in II/III/aVF; slightly widened QRS",
+ comp:"Progression to complete LBBB; bifascicular block with RBBB",rate:"Normal rate; left axis deviation",diff:'hard'},
+{id:30,name:"Right Bundle Branch Block + LAFB (Bifascicular)",cat:"Bundle Branch Blocks",hr:66,bp:"128/82",o2:97,rr:14,tmp:37.0,
+ ep:{type:'rbbb',pA:.14,sA:.35,tA:-.13},
+ dx:"Bifascicular Block (RBBB + LAFB)",tx:"Monitor for progression; consider prophylactic pacemaker if syncope or trifascicular block",
+ mech:"Block of right bundle + left anterior fascicle; only left posterior fascicle conducting",
+ find:"RBBB pattern + left axis deviation (−45° or more); PR prolongation suggests trifascicular block",
+ comp:"Risk of progression to complete AV block; syncope",rate:"Normal rate; RBBB morphology + left axis",diff:'hard'},
+{id:31,name:"Trifascicular Block",cat:"Bundle Branch Blocks",hr:62,bp:"118/78",o2:97,rr:14,tmp:37.0,
+ ep:{type:'rbbb',pA:.15,off:.10,sA:.35,tA:-.13},
+ dx:"Trifascicular Block",tx:"Permanent pacemaker indicated — high risk of complete AV block",
+ mech:"Bifascicular block + prolonged PR = delayed conduction in remaining (posterior) fascicle",
+ find:"RBBB + LAFB + first-degree AV block (prolonged PR); implies near-complete conduction system disease",
+ comp:"High risk complete AV block; syncope; sudden death",rate:"Normal rate; RBBB + long PR + left axis",diff:'hard'},
+{id:32,name:"Left Posterior Fascicular Block",cat:"Bundle Branch Blocks",hr:72,bp:"125/82",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.9,sA:.05,tA:.25},
+ dx:"Left Posterior Fascicular Block (LPFB)",tx:"Identify underlying cause; must exclude other causes of right axis deviation",
+ mech:"Block of posterior-inferior fascicle; right axis deviation without QRS widening",
+ find:"Right axis deviation (+90° to +180°); small R in I/aVL; small Q in II/III/aVF; diagnosis of exclusion",
+ comp:"Less common than LAFB; must distinguish from RVH, lateral MI",rate:"Normal rate; right axis deviation",diff:'hard'},
+
+// ── VENTRICULAR ARRHYTHMIAS (10) ────────────────────────────
+{id:33,name:"Unifocal PVCs",cat:"Ventricular Arrhythmias",hr:72,bp:"120/78",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.30,rhy:'pvcrnd'},
+ dx:"Premature Ventricular Contractions (PVCs)",tx:"Benign if no structural disease; beta-blockers if symptomatic; ablation for frequent (>10%) PVCs",
+ mech:"Ectopic ventricular focus fires prematurely; wide bizarre QRS; retrograde P may occur",
+ find:"Early wide QRS >120ms; bizarre morphology; no preceding P wave; full compensatory pause",
+ comp:"Bigeminy/trigeminy; may trigger VT in structural heart disease; R-on-T risk",rate:"Underlying normal with occasional early wide beats",diff:'easy'},
+{id:34,name:"PVC Bigeminy",cat:"Ventricular Arrhythmias",hr:70,bp:"118/76",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.28,rhy:'bige'},
+ dx:"PVC Bigeminy",tx:"Correct electrolytes (K⁺, Mg²⁺); beta-blockers; treat ischemia; ablation if refractory",
+ mech:"Every other beat is a PVC; alternating sinus beat and ectopic ventricular beat",
+ find:"Regular alternation of normal narrow QRS and wide bizarre QRS; compensatory pauses",
+ comp:"Effective heart rate halved; hemodynamic impairment; may degenerate to VT",rate:"Alternating normal/PVC, effective HR halved",diff:'easy'},
+{id:35,name:"PVC Trigeminy",cat:"Ventricular Arrhythmias",hr:72,bp:"120/76",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.28,rhy:'trige'},
+ dx:"PVC Trigeminy",tx:"Identify and treat underlying cause; beta-blockers if symptomatic",
+ mech:"Every third beat is a PVC; two normal beats followed by one ectopic ventricular beat",
+ find:"Pattern of two narrow normal QRS followed by one wide bizarre QRS; repeating triplet",
+ comp:"Triggers VT; hemodynamic impairment; R-on-T possibility",rate:"Every 3rd beat is PVC; regular triplet pattern",diff:'easy'},
+{id:36,name:"PVC Couplet",cat:"Ventricular Arrhythmias",hr:72,bp:"118/76",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.28,rhy:'coup'},
+ dx:"PVC Couplet",tx:"Evaluate for structural heart disease; treat ischemia; electrolyte correction",
+ mech:"Two consecutive PVCs; represents increased ventricular ectopy — warning for sustained VT",
+ find:"Two consecutive wide bizarre QRS complexes without intervening normal beat; compensatory pause",
+ comp:"Warning for VT storm; higher mortality in post-MI patients",rate:"Pairs of wide beats interrupting normal rhythm",diff:'medium'},
+{id:37,name:"R-on-T PVC",cat:"Ventricular Arrhythmias",hr:72,bp:"115/72",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:1.0,tA:.30,rhy:'pvcrnd'},
+ dx:"R-on-T Phenomenon",tx:"EMERGENCY if VF ensues: defibrillation; avoid QT-prolonging drugs; treat ischemia; beta-blockers",
+ mech:"PVC falls on vulnerable period (T wave apex); triggers polymorphic VT or VF via re-entry",
+ find:"PVC occurring on the peak or upstroke of the T wave of the preceding complex",
+ comp:"Triggers Ventricular Fibrillation — immediately life-threatening",rate:"PVC on T wave; normal underlying rhythm",diff:'hard'},
+{id:38,name:"Monomorphic Ventricular Tachycardia",cat:"Ventricular Arrhythmias",hr:162,bp:"82/50",o2:87,rr:28,tmp:37.0,
+ ep:{type:'pvc',pA:0,rA:1.1,rS:.030,sA:.38,tA:-.32},
+ dx:"Monomorphic Ventricular Tachycardia",tx:"Stable: amiodarone 150mg IV over 10 min; Unstable: synchronized cardioversion 200J biphasic",
+ mech:"Reentrant circuit in ventricular myocardium (scar); rapid uniform wide QRS tachycardia",
+ find:"Wide QRS >120ms; rate >100 bpm (usually 150–250); AV dissociation; capture/fusion beats; concordance",
+ comp:"Hemodynamic collapse; degeneration to VF; sudden death",rate:"150–250 bpm, regular, wide QRS",diff:'medium'},
+{id:39,name:"Torsades de Pointes",cat:"Ventricular Arrhythmias",hr:220,bp:"60/---",o2:80,rr:30,tmp:37.0,
+ ep:{type:'torsades'},
+ dx:"Torsades de Pointes",tx:"IV Magnesium 2g IV FIRST-LINE; withdraw QT-prolonging drugs; correct K⁺/Mg²⁺; overdrive pacing",
+ mech:"Polymorphic VT triggered by early afterdepolarizations (EADs) on prolonged QT baseline",
+ find:"QRS complexes that 'twist' around the isoelectric line; preceded by long QT; long-short initiating sequence",
+ comp:"Degeneration to VF and sudden death; recurrent until QT corrected",rate:">200 bpm, twisting/rotating QRS axis",diff:'medium'},
+{id:40,name:"Ventricular Fibrillation",cat:"Ventricular Arrhythmias",hr:0,bp:"Undetectable",o2:0,rr:0,tmp:37.0,
+ ep:{type:'vfib'},
+ dx:"Ventricular Fibrillation",tx:"Immediate unsynchronized defibrillation (200J biphasic); CPR; epinephrine 1mg q3-5min; amiodarone 300mg",
+ mech:"Chaotic, completely disorganized ventricular depolarization; no coordinated contraction",
+ find:"Completely chaotic irregular waveforms; no identifiable QRS, ST, or T waves; varies in amplitude",
+ comp:"Cardiac arrest — death within 4–6 minutes without defibrillation",rate:"No organized rate; chaotic rapid waveforms",diff:'easy'},
+{id:41,name:"Accelerated Idioventricular Rhythm (AIVR)",cat:"Ventricular Arrhythmias",hr:78,bp:"118/75",o2:97,rr:15,tmp:37.0,
+ ep:{type:'pvc',pA:0,rA:.95,rS:.028,tA:-.19},
+ dx:"Accelerated Idioventricular Rhythm (AIVR)",tx:"Usually no treatment needed — benign reperfusion arrhythmia; monitor; do NOT give lidocaine",
+ mech:"Enhanced ventricular automaticity at 60–100 bpm; classic marker of reperfusion post-PCI/thrombolysis",
+ find:"Wide QRS at 60–100 bpm; gradual onset and offset (warming-up); AV dissociation; no P waves",
+ comp:"Usually benign; rarely hemodynamically significant; marker of reperfusion",rate:"60–100 bpm, wide QRS, gradual onset",diff:'hard'},
+{id:42,name:"Idioventricular Rhythm",cat:"Ventricular Arrhythmias",hr:30,bp:"82/52",o2:88,rr:18,tmp:36.5,
+ ep:{type:'pvc',pA:0,rA:.80,rS:.032,tA:-.18},
+ dx:"Idioventricular (Ventricular Escape) Rhythm",tx:"Atropine; transcutaneous pacing; treat underlying cause (inferior MI, drug toxicity, hypothermia)",
+ mech:"Ventricular escape firing at 20–40 bpm when higher pacemakers fail; last resort rhythm",
+ find:"Wide bizarre QRS at 20–40 bpm; no P waves; AV dissociation; independent slow ventricular escape",
+ comp:"Hemodynamic compromise; asystole if rhythm fails; indicates severe conduction disease",rate:"20–40 bpm, wide QRS, very slow",diff:'medium'},
+
+// ── ISCHEMIA / INFARCTION (12) ──────────────────────────────
+{id:43,name:"Anterior STEMI (LAD Occlusion)",cat:"Ischemia/Infarction",hr:95,bp:"95/65",o2:92,rr:26,tmp:37.1,
+ ep:{pA:.15,rA:.60,tA:.55,stA:.38,qA:.14},
+ dx:"Anterior STEMI",tx:"Primary PCI (door-to-balloon <90 min); aspirin 325mg + P2Y12 inhibitor; anticoagulation; cath lab activation",
+ mech:"Complete LAD occlusion causing transmural anterior wall ischemia; ST elevation reflects epicardial injury current",
+ find:"ST elevation ≥2mm in V1–V4; hyperacute T waves; pathological Q waves develop; reciprocal changes in inferior leads",
+ comp:"Cardiogenic shock; VF/VT; heart failure; LV aneurysm; acute MR; VSD",rate:"Sinus tachycardia; anterior ST elevation",diff:'easy'},
+{id:44,name:"Inferior STEMI (RCA Occlusion)",cat:"Ischemia/Infarction",hr:55,bp:"88/58",o2:94,rr:20,tmp:37.0,
+ ep:{pA:.16,rA:.65,tA:.46,stA:.30,qA:.12},
+ dx:"Inferior STEMI",tx:"Primary PCI; IV fluids if RV infarction (preload-dependent); aspirin + P2Y12; AVOID nitrates in RV MI",
+ mech:"RCA or dominant LCx occlusion causing inferior wall MI; RCA also supplies AV node",
+ find:"ST elevation in II, III, aVF; reciprocal ST depression in I, aVL; evaluate for RV MI with V4R",
+ comp:"AV block; bradycardia; right ventricular failure; hypotension with nitrates in RV MI",rate:"Often bradycardia; inferior ST elevation",diff:'easy'},
+{id:45,name:"Lateral STEMI (LCx Occlusion)",cat:"Ischemia/Infarction",hr:88,bp:"100/68",o2:94,rr:22,tmp:37.0,
+ ep:{pA:.15,rA:.70,tA:.44,stA:.28,qA:.10},
+ dx:"Lateral STEMI",tx:"Primary PCI; aspirin + P2Y12; anticoagulation; often electrocardiographically subtle",
+ mech:"LCx artery occlusion causing transmural lateral wall infarction",
+ find:"ST elevation in I, aVL, V5–V6; reciprocal changes in III, aVF; may have inferior component",
+ comp:"Mitral regurgitation; heart failure; cardiogenic shock; often missed",rate:"Sinus tachycardia; lateral ST elevation",diff:'medium'},
+{id:46,name:"Posterior STEMI",cat:"Ischemia/Infarction",hr:88,bp:"102/68",o2:94,rr:20,tmp:37.0,
+ ep:{pA:.15,rA:1.65,tA:-.42,stA:-.22,qA:0},
+ dx:"Posterior STEMI",tx:"Primary PCI; confirm with posterior leads V7–V9 (>0.5mm ST elevation); treat as STEMI equivalent",
+ mech:"Posterior descending artery occlusion; posterior changes appear as mirror image in V1–V3",
+ find:"Tall R in V1/V2; ST depression (not elevation) in V1–V3; upright T waves in V1 — mirror of posterior STEMI",
+ comp:"Often missed because criteria different from anterior STEMI; worse outcomes from delayed diagnosis",rate:"Mirror pattern — ST depression V1–V3; tall R waves",diff:'hard'},
+{id:47,name:"Right Ventricular STEMI",cat:"Ischemia/Infarction",hr:52,bp:"80/55",o2:92,rr:22,tmp:37.0,
+ ep:{pA:.15,rA:.60,tA:.42,stA:.28,qA:.12},
+ dx:"Right Ventricular STEMI",tx:"Primary PCI of proximal RCA; aggressive IV fluid resuscitation (RV preload dependent); AVOID nitrates/diuretics/morphine",
+ mech:"Proximal RCA occlusion involving RV marginal branches; RV infarction",
+ find:"Inferior STEMI pattern + ST elevation in V1 and V4R; clinical triad: hypotension + JVD + clear lungs",
+ comp:"Cardiogenic shock; complete AV block; death; worst outcomes with RV involvement",rate:"Bradycardia; inferior + right-sided ST elevation",diff:'hard'},
+{id:48,name:"NSTEMI / Unstable Angina",cat:"Ischemia/Infarction",hr:92,bp:"148/92",o2:95,rr:20,tmp:37.0,
+ ep:{pA:.15,rA:.90,tA:-.26,stA:-.16},
+ dx:"NSTEMI / Unstable Angina",tx:"Aspirin + P2Y12 inhibitor; anticoagulation; statin; early invasive strategy (angiography within 24–72h) for high-risk",
+ mech:"Partial coronary occlusion or dynamic obstruction; subendocardial ischemia without full-thickness necrosis",
+ find:"ST depression (horizontal/downsloping ≥0.5mm) and/or T wave inversions; no Q waves; troponin rise in NSTEMI",
+ comp:"Progression to STEMI; VT/VF; sudden death if untreated",rate:"Sinus tachycardia; ST depression/T inversions",diff:'medium'},
+{id:49,name:"Wellens Syndrome Type A",cat:"Ischemia/Infarction",hr:68,bp:"130/85",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.85,tA:0,tbip:true,stA:.02},
+ dx:"Wellens Syndrome Type A",tx:"URGENT coronary angiography and PCI; do NOT stress test; admit to CCU; high-risk pattern",
+ mech:"Critical LAD stenosis with spontaneous reperfusion; biphasic T waves indicate reperfusion injury pattern",
+ find:"Biphasic T waves in V2–V3 (initial positive then negative deflection); pain-free at time of ECG; normal enzymes",
+ comp:"Imminent anterior STEMI without revascularization; do NOT stress test (may precipitate MI)",rate:"Normal sinus; biphasic T waves V2–V3",diff:'hard'},
+{id:50,name:"Wellens Syndrome Type B",cat:"Ischemia/Infarction",hr:68,bp:"128/83",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.80,tA:-.44,stA:0},
+ dx:"Wellens Syndrome Type B",tx:"Urgent PCI of LAD; high-risk — avoid thrombolytics; avoid exercise testing; coronary angiography",
+ mech:"Critical proximal LAD stenosis; deep symmetric T inversions from reperfusion of ischemic LAD territory",
+ find:"Deep symmetric T wave inversions >2mm in V2–V3 with minimal or no ST change; no Q waves",
+ comp:"Anterior STEMI; sudden death if untreated",rate:"Normal sinus; deep symmetric T inversions V2–V3",diff:'hard'},
+{id:51,name:"de Winter T-wave Pattern",cat:"Ischemia/Infarction",hr:90,bp:"100/68",o2:93,rr:22,tmp:37.0,
+ ep:{pA:.15,rA:.70,tA:.62,tS:.040,stA:-.10},
+ dx:"de Winter T-wave Pattern",tx:"Immediate primary PCI — STEMI equivalent! Aspirin + P2Y12; urgent cath lab activation",
+ mech:"Acute LAD occlusion with unique ECG pattern; upsloping ST depression + tall symmetric T waves",
+ find:"Upsloping ST depression ≥1mm at J-point in V1–V6 + tall symmetrically peaked T waves (STEMI equivalent)",
+ comp:"Same as anterior STEMI; anterior MI; cardiogenic shock; VF; death if missed",rate:"Sinus tachycardia; upsloping ST depression + tall T",diff:'hard'},
+{id:52,name:"Hyperacute T-waves (Early STEMI)",cat:"Ischemia/Infarction",hr:88,bp:"148/95",o2:96,rr:18,tmp:37.0,
+ ep:{pA:.16,rA:1.0,tA:.78,tS:.07,stA:.06},
+ dx:"Hyperacute T-waves (Earliest STEMI Phase)",tx:"Treat as STEMI — immediate PCI activation; serial ECGs every 5–10 minutes; this evolves to classic ST elevation",
+ mech:"Earliest ECG sign of STEMI; tall broad T waves from acute subepicardial ischemia (before ST elevation)",
+ find:"Tall, broad, asymmetric T waves larger than QRS in same lead; precede ST elevation; localized to ischemic territory",
+ comp:"Evolves to STEMI within minutes to hours; VF; cardiac arrest",rate:"Sinus tachycardia; tall broad T waves, localized",diff:'hard'},
+{id:53,name:"Diffuse Subendocardial Ischemia",cat:"Ischemia/Infarction",hr:108,bp:"162/100",o2:93,rr:26,tmp:37.0,
+ ep:{pA:.16,rA:.85,tA:-.22,stA:-.22},
+ dx:"Diffuse Subendocardial Ischemia",tx:"Treat underlying cause — tachycardia, severe anemia, hypotension, demand ischemia; urgent coronary evaluation",
+ mech:"Global subendocardial ischemia from supply-demand mismatch; not localized territory",
+ find:"Diffuse horizontal or downsloping ST depression ≥1mm in multiple leads; maximal in V4–V6, I, II; ST elevation only in aVR",
+ comp:"NSTEMI; cardiac arrest if untreated; left main or triple vessel disease indicator",rate:"Tachycardia; diffuse ST depression multiple leads",diff:'medium'},
+{id:54,name:"LBBB with STEMI (Sgarbossa Criteria)",cat:"Ischemia/Infarction",hr:90,bp:"88/60",o2:90,rr:26,tmp:37.0,
+ ep:{type:'lbbb',pA:.14,tA:.30,stA:.16},
+ dx:"STEMI in the Setting of LBBB (Sgarbossa Positive)",tx:"Treat as STEMI equivalent — immediate PCI; do NOT delay for 'expected' LBBB changes",
+ mech:"LBBB obscures ischemic changes; Sgarbossa criteria identify superimposed MI",
+ find:"Concordant ST elevation ≥1mm OR ST elevation ≥5mm discordant from QRS; in LBBB pattern background",
+ comp:"High mortality if diagnosis delayed; requires clinical correlation with symptoms",rate:"LBBB wide QRS with abnormal ST-segment concordance",diff:'hard'},
+
+// ── ELECTROLYTE ABNORMALITIES (8) ───────────────────────────
+{id:55,name:"Mild Hyperkalemia (Peaked T Waves)",cat:"Electrolyte Abnormalities",hr:65,bp:"138/88",o2:97,rr:15,tmp:37.0,
+ ep:{pA:.13,rA:.90,tA:.68,tS:.028},
+ dx:"Mild Hyperkalemia",tx:"Sodium polystyrene (kayexalate); dietary K restriction; furosemide; treat underlying cause",
+ mech:"K⁺ 5.5–6.5 mEq/L; increased extracellular K reduces resting membrane potential; first ECG sign",
+ find:"Tall narrow symmetrically peaked (tent-shaped) T waves; short QT interval; first ECG manifestation",
+ comp:"Progressive to wide QRS, sine wave pattern, VF if K+ rises further",rate:"Normal; tall narrow peaked T waves",diff:'medium'},
+{id:56,name:"Moderate Hyperkalemia (Wide QRS)",cat:"Electrolyte Abnormalities",hr:58,bp:"130/85",o2:96,rr:15,tmp:37.0,
+ ep:{pA:.05,rA:.80,rS:.022,tA:.56,stA:.05},
+ dx:"Moderate Hyperkalemia",tx:"URGENT — Calcium gluconate 10mL IV (membrane stabilization); insulin+dextrose; sodium bicarbonate; kayexalate; consider dialysis",
+ mech:"K⁺ 6.5–7.5 mEq/L; atrial standstill (flat P waves); intraventricular conduction delay (wide QRS)",
+ find:"Absent/flat P waves; wide QRS; peaked T waves; PR prolongation; SINOVENTRICULAR rhythm",
+ comp:"VT; VF; cardiac arrest — emergency treatment required",rate:"Bradycardia; flat P waves; wide QRS; peaked T",diff:'medium'},
+{id:57,name:"Severe Hyperkalemia (Sine Wave)",cat:"Electrolyte Abnormalities",hr:40,bp:"80/50",o2:90,rr:20,tmp:37.0,
+ ep:{pA:0,rA:.50,rS:.045,sA:.28,tA:.52,tS:.06},
+ dx:"Severe Hyperkalemia — Sine Wave Pattern",tx:"EMERGENCY: IV calcium gluconate STAT; hemodialysis immediately; insulin/dextrose; bicarbonate; CPR ready",
+ mech:"K⁺ >7.5 mEq/L; wide QRS merges with T wave producing sinusoidal pattern; pre-arrest",
+ find:"Sinusoidal ECG waveform — no distinct P, QRS, or T waves; merging complexes; pre-arrest pattern",
+ comp:"Imminent VF/asystole — treat as emergency",rate:"Very slow; sine wave morphology; no distinct P/QRS/T",diff:'hard'},
+{id:58,name:"Hypokalemia",cat:"Electrolyte Abnormalities",hr:82,bp:"128/82",o2:98,rr:16,tmp:37.0,
+ ep:{pA:.16,rA:.88,tA:.10,uwave:.24},
+ dx:"Hypokalemia",tx:"Oral or IV potassium replacement; correct hypomagnesemia simultaneously (otherwise refractory)",
+ mech:"K⁺ <3.5 mEq/L; delayed ventricular repolarization; prolonged phase 3; U waves appear",
+ find:"Flattened T waves; prominent U waves (taller than T in same lead); ST depression; prolonged QU interval",
+ comp:"Torsades de Pointes (especially with QT-prolonging drugs); VF; fatal arrhythmias",rate:"Normal; T flattening; prominent U waves",diff:'medium'},
+{id:59,name:"Hypercalcemia",cat:"Electrolyte Abnormalities",hr:68,bp:"148/92",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.90,tA:.28,tP:.38,stA:0},
+ dx:"Hypercalcemia",tx:"IV normal saline (volume expansion); furosemide; bisphosphonates; treat underlying cause (malignancy, PTH)",
+ mech:"Ca²⁺ >10.5 mg/dL; shortens ventricular action potential phase 2 (plateau) → short QT interval",
+ find:"Short QT interval (QTc <350ms); shortened ST segment; J waves at extreme levels",
+ comp:"Severe: VT; VF; cardiac arrest",rate:"Normal; short QT interval",diff:'medium'},
+{id:60,name:"Hypocalcemia",cat:"Electrolyte Abnormalities",hr:72,bp:"120/78",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.90,tA:.28,tP:.58,stA:0},
+ dx:"Hypocalcemia",tx:"IV calcium gluconate; correct vitamin D and magnesium; treat underlying cause",
+ mech:"Ca²⁺ <8.5 mg/dL; prolongs ventricular action potential phase 2 → prolonged QT (ST elongation)",
+ find:"Prolonged QT interval due to prolonged ST segment (T wave itself normal width); tetany signs",
+ comp:"Torsades de Pointes; tetany; seizures",rate:"Normal; prolonged QT (ST segment lengthening)",diff:'medium'},
+{id:61,name:"Hypomagnesemia",cat:"Electrolyte Abnormalities",hr:88,bp:"130/85",o2:97,rr:16,tmp:37.0,
+ ep:{pA:.15,rA:.85,tA:.11,uwave:.21,stA:-.08},
+ dx:"Hypomagnesemia",tx:"IV magnesium sulfate 2g over 15–30 min; oral magnesium supplementation",
+ mech:"Mg²⁺ <1.7 mg/dL; similar to hypokalemia; potentiates QT prolongation; often coexists with hypokalemia",
+ find:"Prolonged QT; prominent U waves; T wave flattening; coexisting hypokalemia; PVCs/atrial ectopy",
+ comp:"Torsades de Pointes; refractory hypokalemia (cannot correct K without Mg)",rate:"Normal; prolonged QT; U waves",diff:'hard'},
+{id:62,name:"Hypermagnesemia",cat:"Electrolyte Abnormalities",hr:42,bp:"85/55",o2:93,rr:10,tmp:36.5,
+ ep:{pA:.08,off:.07,rA:.75,rS:.020,tA:.35},
+ dx:"Hypermagnesemia",tx:"IV calcium gluconate (antagonizes Mg effect); IV saline; dialysis in severe cases",
+ mech:"Mg²⁺ >2.5 mg/dL; depresses SA/AV nodes; blocks calcium channels; similar to CCB overdose",
+ find:"Bradycardia; prolonged PR interval; wide QRS; at high levels complete AV block; cardiac arrest",
+ comp:"Respiratory paralysis; complete AV block; asystole",rate:"Bradycardia; prolonged PR; wide QRS",diff:'hard'},
+
+// ── STRUCTURAL CONDITIONS (14) ──────────────────────────────
+{id:63,name:"Left Ventricular Hypertrophy",cat:"Structural Conditions",hr:70,bp:"168/100",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.18,pbifid:true,rA:1.82,tA:-.32,stA:-.13},
+ dx:"Left Ventricular Hypertrophy (LVH)",tx:"Treat hypertension (ACE inhibitors/ARBs preferred); lifestyle modification; regression with treatment",
+ mech:"Increased LV muscle mass from sustained pressure/volume overload; increases depolarization voltage",
+ find:"High-voltage QRS (Sokolow-Lyon: S in V1 + R in V5/V6 >35mm); strain pattern (ST depression/T inversion laterally)",
+ comp:"Heart failure; arrhythmia; sudden death; concentric vs eccentric patterns",rate:"Normal rate; high voltage; lateral strain pattern",diff:'medium'},
+{id:64,name:"Right Ventricular Hypertrophy",cat:"Structural Conditions",hr:88,bp:"125/82",o2:92,rr:22,tmp:37.0,
+ ep:{pA:.22,ppeaked:true,rA:1.62,tA:-.27,sA:.08},
+ dx:"Right Ventricular Hypertrophy (RVH)",tx:"Treat underlying cause (pulmonary hypertension, valvular disease, congenital HD)",
+ mech:"RV mass increase from pressure overload reverses normal R/S ratio in right precordial leads",
+ find:"Tall R in V1 (>7mm); right axis deviation; R/S ratio >1 in V1; deep S in V5/V6; P pulmonale in II",
+ comp:"Right heart failure; pulmonary hypertension; arrhythmias",rate:"Right axis; tall R in V1; P pulmonale",diff:'medium'},
+{id:65,name:"Acute Pericarditis",cat:"Structural Conditions",hr:96,bp:"128/82",o2:97,rr:18,tmp:38.6,
+ ep:{pA:.15,rA:.88,tA:.30,stA:.18,stC:.31},
+ dx:"Acute Pericarditis",tx:"NSAIDs (aspirin 750–1000mg TID or ibuprofen 600mg TID) + colchicine 0.5mg BID; restrict activity",
+ mech:"Pericardial inflammation causes diffuse epicardial injury current; PR depression from atrial involvement",
+ find:"Diffuse concave (saddle-shaped) ST elevation ALL leads except aVR/V1; PR depression; no reciprocal ST depression",
+ comp:"Pericardial effusion; cardiac tamponade; constrictive pericarditis; recurrent pericarditis",rate:"Sinus tachycardia; diffuse saddle-shaped ST elevation",diff:'medium'},
+{id:66,name:"Cardiac Tamponade",cat:"Structural Conditions",hr:120,bp:"88/65",o2:93,rr:26,tmp:37.2,
+ ep:{pA:.12,rA:1.0,tA:.28,rhy:'alternans'},
+ dx:"Cardiac Tamponade",tx:"Emergency pericardiocentesis; IV fluids to maintain preload; DO NOT give nitrates or diuretics",
+ mech:"Pericardial effusion compresses cardiac chambers; swinging heart motion produces electrical alternans",
+ find:"Electrical alternans (alternating QRS amplitude); sinus tachycardia; low voltage; Beck's triad: hypotension+JVD+muffled heart sounds",
+ comp:"Obstructive shock; cardiac arrest; most treatable form of cardiac arrest",rate:"Sinus tachycardia; electrical alternans QRS",diff:'hard'},
+{id:67,name:"Pulmonary Embolism (S1Q3T3)",cat:"Structural Conditions",hr:114,bp:"108/72",o2:87,rr:30,tmp:37.1,
+ ep:{type:'rbbb',pA:.17,rA:.85,tA:-.26,sA:.34},
+ dx:"Pulmonary Embolism",tx:"Anticoagulation (LMWH/NOAC); massive PE: systemic tPA; catheter-directed therapy; IVC filter if anticoagulation contraindicated",
+ mech:"Acute RV pressure overload from pulmonary arterial obstruction; right heart strain on ECG",
+ find:"Sinus tachycardia; S1Q3T3 (deep S in I, Q+T inversion in III); new RBBB; T inversions V1–V4; right axis",
+ comp:"Obstructive shock; RV failure; cardiac arrest",rate:"Sinus tachycardia; RBBB + right heart strain",diff:'medium'},
+{id:68,name:"Myocarditis",cat:"Structural Conditions",hr:108,bp:"105/70",o2:95,rr:20,tmp:38.9,
+ ep:{pA:.15,rA:.74,tA:-.22,stA:.10},
+ dx:"Myocarditis",tx:"Supportive care; rest; heart failure treatment (ACE-I, beta-blockers); IVIG in selected cases; avoid NSAIDs in severe cases",
+ mech:"Viral or immune-mediated myocardial inflammation causing conduction abnormalities and dysfunction",
+ find:"Non-specific ST-T changes; diffuse T inversions; low voltage; sinus tachycardia; may mimic STEMI",
+ comp:"Cardiogenic shock; VT/VF; dilated cardiomyopathy; sudden death in young patients",rate:"Sinus tachycardia; non-specific ST-T changes",diff:'hard'},
+{id:69,name:"Left Atrial Enlargement",cat:"Structural Conditions",hr:68,bp:"158/95",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.16,pbifid:true,pS:.035,rA:.95,tA:.28},
+ dx:"Left Atrial Enlargement (LAE)",tx:"Treat underlying cause (hypertension, mitral disease, heart failure); anticoagulation if AF develops",
+ mech:"Enlarged LA produces delayed broad bifid P waves (P mitrale); left atrial depolarization delayed",
+ find:"Broad bifid P wave in II (P mitrale >120ms); deep negative terminal P component in V1; P-wave notch >40ms",
+ comp:"Predisposes to atrial fibrillation; thrombus formation",rate:"Normal rate; broad bifid P waves",diff:'medium'},
+{id:70,name:"Right Atrial Enlargement",cat:"Structural Conditions",hr:82,bp:"128/82",o2:91,rr:22,tmp:37.0,
+ ep:{pA:.30,ppeaked:true,pS:.016,rA:.92,tA:.27},
+ dx:"Right Atrial Enlargement (RAE)",tx:"Treat underlying cause (cor pulmonale, tricuspid disease, pulmonary hypertension)",
+ mech:"Enlarged RA produces tall peaked P waves (P pulmonale); increased amplitude without duration change",
+ find:"Tall peaked P wave in II (>2.5mm); positive P in V1 (>1.5mm); P pulmonale; normal P duration",
+ comp:"Atrial arrhythmias; right heart failure; cor pulmonale",rate:"Normal rate; tall peaked P waves (P pulmonale)",diff:'medium'},
+{id:71,name:"ARVC (Epsilon Wave)",cat:"Structural Conditions",hr:78,bp:"118/78",o2:97,rr:14,tmp:37.0,
+ ep:{type:'rbbb',eps:.15,tA:-.24},
+ dx:"ARVC (Arrhythmogenic Right Ventricular Cardiomyopathy)",tx:"ICD implantation; prohibit competitive sports; beta-blockers; sotalol; catheter ablation for VT",
+ mech:"Fibrofatty replacement of RV myocardium; disrupts RV conduction producing epsilon waves and LBBB-morphology VT",
+ find:"Epsilon wave (small deflection after QRS in V1–V3); T inversions V1–V4; RBBB-like pattern; LBBB morphology VT",
+ comp:"Sudden cardiac death in young athletes; VT storms; progressive RV failure",rate:"RBBB pattern; epsilon waves; T inversions V1–V4",diff:'hard'},
+{id:72,name:"Takotsubo Cardiomyopathy",cat:"Structural Conditions",hr:96,bp:"108/70",o2:95,rr:20,tmp:37.0,
+ ep:{pA:.15,rA:.80,tA:-.36,stA:.12},
+ dx:"Takotsubo (Stress) Cardiomyopathy",tx:"Supportive; beta-blockers; ACE inhibitors; anticoagulation if apical thrombus; avoid catecholamines; usually reversible",
+ mech:"Catecholamine surge (emotional/physical stress) causes transient apical LV ballooning and base hypercontraction",
+ find:"Anterior ST elevation/T inversions; troponin elevation; no obstructive CAD on angiography; apical ballooning on echo",
+ comp:"Heart failure; LV thrombus; cardiogenic shock; QT prolongation; VT/VF (acute phase)",rate:"Sinus tachycardia; anterior ST changes + diffuse T inversions",diff:'hard'},
+{id:73,name:"Early Repolarization",cat:"Structural Conditions",hr:62,bp:"118/76",o2:99,rr:13,tmp:37.0,
+ ep:{pA:.15,rA:1.05,jwave:.13,tA:.46,stA:.10},
+ dx:"Early Repolarization Pattern",tx:"Usually benign — reassure; evaluate for channelopathy if arrhythmia; quinidine for ER-associated VF",
+ mech:"Prominent Ito current causing J point elevation; mostly benign but inferior/lateral ER associated with rare VF",
+ find:"J-point elevation (notch or slur at end of QRS); concave ST elevation; tall upright T waves; inferior/lateral leads",
+ comp:"Inferior/lateral pattern: rare association with idiopathic VF in young patients",rate:"Normal sinus; J-point elevation; concave ST elevation",diff:'medium'},
+{id:74,name:"Osborn Waves (Hypothermia)",cat:"Structural Conditions",hr:40,bp:"90/60",o2:93,rr:8,tmp:28.5,
+ ep:{pA:.10,rA:.85,jwave:.38,tA:.22,stA:.08},
+ dx:"Hypothermia — Osborn (J) Waves",tx:"Active rewarming (external + internal warming); treat arrhythmias conservatively; 'Not dead until warm and dead'",
+ mech:"Hypothermia depresses Ito current → prominent Osborn waves at QRS-ST junction; bradycardia and arrhythmias",
+ find:"Pathognomonic Osborn/J waves at QRS-ST junction; bradycardia; prolonged QT; may have AF; Afib very common",
+ comp:"VF triggered by movement or rewarming; asystole; profound coagulopathy",rate:"Bradycardia; Osborn J-waves; prolonged QT",diff:'medium'},
+{id:75,name:"Right Heart Strain",cat:"Structural Conditions",hr:102,bp:"108/70",o2:87,rr:28,tmp:37.1,
+ ep:{pA:.19,ppeaked:true,rA:.90,tA:-.30,sA:.14},
+ dx:"Acute Right Heart Strain",tx:"Treat underlying cause (PE, pulmonary HTN); supplemental O₂; vasopressors for RV failure; avoid RV afterload",
+ mech:"Acute RV pressure overload causes RV dilation, dysfunction, and characteristic ECG changes",
+ find:"Sinus tachycardia; right axis deviation; T inversions V1–V4; P pulmonale; right bundle conduction delay",
+ comp:"Right heart failure; cardiogenic shock; cardiac arrest",rate:"Sinus tachycardia; right axis; T inversions V1–V4",diff:'medium'},
+{id:76,name:"Digoxin Effect (Therapeutic)",cat:"Structural Conditions",hr:62,bp:"120/78",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.13,off:.04,rA:.90,dig:.19,tA:-.13},
+ dx:"Digoxin Effect (Therapeutic Level)",tx:"No treatment needed — expected therapeutic ECG effect; monitor digoxin levels regularly",
+ mech:"Digoxin inhibits Na/K-ATPase; shortens ventricular repolarization; vagal effects slow AV conduction",
+ find:"Scooped (reverse tick/coved) ST depression; T wave changes; prolonged PR interval; shortened QT",
+ comp:"Narrow therapeutic window; toxicity at levels only slightly above therapeutic",rate:"Bradycardia; scooped ST depression; prolonged PR",diff:'medium'},
+
+// ── CHANNELOPATHIES (5) ──────────────────────────────────────
+{id:77,name:"Brugada Syndrome Type 1",cat:"Channelopathies",hr:68,bp:"122/78",o2:98,rr:14,tmp:37.0,
+ ep:{type:'rbbb',pA:.15,rA:.90,tA:-.42,stA:.24,stC:.27},
+ dx:"Brugada Syndrome Type 1",tx:"ICD implantation for symptomatic; quinidine; avoid sodium-channel-blocking drugs, fever triggers, cocaine",
+ mech:"SCN5A loss-of-function mutation → increased Ito current → phase 2 re-entry VF predominantly in RV",
+ find:"Coved-type ST elevation ≥2mm in V1–V2 with negative T wave (Type 1 — DIAGNOSTIC); RBBB-like pattern",
+ comp:"VF and sudden cardiac death at rest or during sleep; familial sudden death history",rate:"Normal; coved ST elevation V1–V2; RBBB-like",diff:'hard'},
+{id:78,name:"Brugada Syndrome Type 2",cat:"Channelopathies",hr:68,bp:"120/78",o2:98,rr:14,tmp:37.0,
+ ep:{type:'rbbb',pA:.14,rA:.90,tA:.16,stA:.14,stC:.27},
+ dx:"Brugada Syndrome Type 2",tx:"Monitor; sodium channel blocker (flecainide) provocation to unmask Type 1; ICD if symptomatic",
+ mech:"Same SCN5A mutation but incomplete phenotypic expression; saddle-back pattern not diagnostic alone",
+ find:"Saddle-back ST elevation ≥0.5mm in V1–V2 with positive T wave; not diagnostic without provocation test",
+ comp:"May convert to diagnostic Type 1 with fever or sodium channel blockers",rate:"Normal; saddle-back ST elevation V1–V2",diff:'hard'},
+{id:79,name:"Long QT Syndrome",cat:"Channelopathies",hr:68,bp:"118/76",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.90,tA:.28,tP:.60,tS:.07},
+ dx:"Long QT Syndrome",tx:"Beta-blockers (LQTS1/2); avoid QT-prolonging drugs; ICD for high-risk; LCSD for refractory cases",
+ mech:"Delayed ventricular repolarization (congenital ion channel mutations — KCNQ1, HERG, SCN5A; or acquired — drugs)",
+ find:"QTc >470ms (women) or >450ms (men); T wave notching; broad T waves; LQT2: low amplitude notched T",
+ comp:"Torsades de Pointes; VF; syncope; sudden death; exercise or startle triggered (LQTS1)",rate:"Normal; prolonged QTc; broad T waves",diff:'medium'},
+{id:80,name:"Short QT Syndrome",cat:"Channelopathies",hr:68,bp:"118/76",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.15,rA:.90,tA:.34,tP:.33,tS:.028},
+ dx:"Short QT Syndrome",tx:"ICD for symptomatic; quinidine (prolongs QT); genetic counseling for family members",
+ mech:"Gain-of-function K⁺ channel mutations → accelerated repolarization → QTc <330ms",
+ find:"Very short QTc (<340ms); tall narrow T waves; minimal ST segment; peaked T waves; may have AF",
+ comp:"AF; VF; sudden cardiac death in young patients; familial",rate:"Normal; very short QT interval; peaked T waves",diff:'hard'},
+{id:81,name:"Wolff-Parkinson-White Syndrome",cat:"Channelopathies",hr:75,bp:"120/78",o2:98,rr:14,tmp:37.0,
+ ep:{pA:.14,delta:.23,off:-.06,rA:1.0,tA:-.19},
+ dx:"Wolff-Parkinson-White (WPW) Syndrome",tx:"Catheter ablation of accessory pathway (definitive, curative); avoid AV nodal blockers if AF develops",
+ mech:"Accessory atrioventricular pathway (Bundle of Kent) allows ventricular pre-excitation bypassing AV node",
+ find:"Short PR interval (<120ms); delta wave (slurred QRS upstroke); wide QRS; secondary ST-T changes (discordant)",
+ comp:"Orthodromic AVRT (SVT); pre-excited AF can cause VF and sudden cardiac death — most dangerous complication",rate:"Normal; short PR; delta wave; wide QRS",diff:'medium'},
+
+// ── DRUG / TOXICITY (6) ──────────────────────────────────────
+{id:82,name:"Digoxin Toxicity",cat:"Drug/Toxicity Effects",hr:48,bp:"105/70",o2:96,rr:16,tmp:37.0,
+ ep:{pA:.10,rA:.78,dig:.22,tA:-.14,rhy:'wenckebach'},
+ dx:"Digoxin Toxicity",tx:"Digoxin-specific antibody fragments (DigiFab/Digibind) IMMEDIATELY; correct K⁺/Mg²⁺; avoid electrical cardioversion",
+ mech:"Digitalis toxicity: enhanced automaticity (ectopics) + AV node depression (block); any arrhythmia possible",
+ find:"PAT with block, bidirectional VT, accelerated junctional; scooped ST with Wenckebach or AV block; nausea, xanthopsia",
+ comp:"Any life-threatening arrhythmia; VF; death; requires DigiFab",rate:"Variable; slow with block; ectopic rhythms common",diff:'hard'},
+{id:83,name:"Tricyclic Antidepressant Overdose",cat:"Drug/Toxicity Effects",hr:118,bp:"85/55",o2:92,rr:22,tmp:37.0,
+ ep:{type:'rbbb',pA:.13,rA:.85,rS:.023,tA:.14,stA:.05},
+ dx:"Tricyclic Antidepressant (TCA) Overdose",tx:"IV sodium bicarbonate 1–2 mEq/kg (narrow QRS, treat arrhythmias); intubation; lipid emulsion; avoid physostigmine",
+ mech:"TCAs block fast Na⁺ channels (widen QRS) + anticholinergic effects + α1-blockade + QT prolongation",
+ find:"Wide QRS >100ms; tall R wave in aVR (>3mm); right axis deviation; sinus tachycardia; prolonged QT",
+ comp:"Seizures; cardiac arrest; refractory VT/VF; bicarb is antidote for arrhythmias",rate:"Sinus tachycardia; wide QRS; prominent R in aVR",diff:'hard'},
+{id:84,name:"Cocaine Toxicity",cat:"Drug/Toxicity Effects",hr:122,bp:"178/112",o2:97,rr:22,tmp:38.6,
+ ep:{pA:.17,rA:.90,tA:.47,stA:.22},
+ dx:"Cocaine-Induced Cardiac Toxicity",tx:"Benzodiazepines (first-line for agitation/seizures/hypertension); aspirin; CCB for coronary spasm; AVOID beta-blockers",
+ mech:"Cocaine blocks Na⁺ channels (QRS widening) + causes coronary artery vasospasm + sympathomimetic effects",
+ find:"Sinus tachycardia; hypertension; ST elevation (vasospasm or MI in young patient); QRS widening",
+ comp:"Acute MI (young patients); VT/VF; aortic dissection; hypertensive emergency; sudden death",rate:"Sinus tachycardia; possible ST elevation; hypertensive",diff:'hard'},
+{id:85,name:"Beta-blocker Overdose",cat:"Drug/Toxicity Effects",hr:36,bp:"72/48",o2:90,rr:12,tmp:36.2,
+ ep:{pA:.10,off:.09,rA:.74,rS:.020,tA:.25},
+ dx:"Beta-blocker Overdose",tx:"High-dose insulin euglycemic therapy (HIET); glucagon; IV calcium; lipid emulsion; transvenous pacing; ECMO",
+ mech:"Beta-blockade depresses SA/AV node conduction; negative chronotropy, inotropy, and dromotropy",
+ find:"Profound bradycardia; prolonged PR interval; wide QRS at high doses; hypotension; junctional rhythm",
+ comp:"Cardiogenic shock; AV block; asystole; resistant to standard treatment",rate:"Severe bradycardia; prolonged PR; hypotension",diff:'hard'},
+{id:86,name:"Calcium Channel Blocker Overdose",cat:"Drug/Toxicity Effects",hr:32,bp:"68/45",o2:88,rr:10,tmp:36.0,
+ ep:{rhy:'chb',aR:70,eR:32,type:'junc'},
+ dx:"Calcium Channel Blocker Overdose",tx:"High-dose insulin (HIET); IV calcium; glucagon; vasopressors (norepinephrine); lipid emulsion; VA-ECMO if refractory",
+ mech:"L-type Ca²⁺ channel blockade impairs conduction (AV block) and myocardial contractility",
+ find:"Bradycardia; AV block (any degree up to complete); hypotension; normal-width QRS initially; hyperlactatemia",
+ comp:"Complete heart block; cardiogenic shock; death; hyperglycemia from insulin resistance in myocardium",rate:"Severe bradycardia; AV block; hemodynamic collapse",diff:'hard'},
+{id:87,name:"Amiodarone Effect",cat:"Drug/Toxicity Effects",hr:56,bp:"118/76",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.14,off:.05,rA:.88,tA:.20,tP:.56,uwave:.10},
+ dx:"Amiodarone ECG Effect",tx:"Monitor ECG; reduce dose if QTc >500ms; monitor thyroid/pulmonary/hepatic function regularly",
+ mech:"Amiodarone blocks K⁺, Na⁺, Ca²⁺ channels and beta-receptors; prolongs repolarization in all cardiac tissue",
+ find:"Prolonged QT; prolonged PR; sinus bradycardia; wide T waves; U waves; all intervals prolonged",
+ comp:"Torsades (rare but possible); thyroid toxicity; pulmonary toxicity; hepatotoxicity",rate:"Bradycardia; all intervals prolonged; wide T waves",diff:'medium'},
+
+// ── PACEMAKER RHYTHMS (6) ────────────────────────────────────
+{id:88,name:"VVI Pacemaker — Normal Function",cat:"Pacemaker Rhythms",hr:70,bp:"118/76",o2:97,rr:14,tmp:37.0,
+ ep:{type:'pvc',pA:0,pacer:true,rA:.90,rS:.030,tA:-.26},
+ dx:"VVI Pacemaker — Normal Function",tx:"No intervention needed; routine pacemaker follow-up; check sensing/pacing thresholds",
+ mech:"Single-chamber ventricular pacemaker senses and paces ventricle; fires if no intrinsic beat above rate limit",
+ find:"Pacemaker spike followed by wide LBBB-morphology QRS; no P waves; rate equals programmed lower limit",
+ comp:"Pacemaker syndrome (loss of AV synchrony); inadequate rate response to exercise",rate:"Paced at programmed rate; spike + wide LBBB QRS",diff:'medium'},
+{id:89,name:"DDD Pacemaker — Normal Function",cat:"Pacemaker Rhythms",hr:72,bp:"120/78",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.12,pacer:true,type:'pvc',rA:.88,tA:-.22},
+ dx:"DDD Pacemaker — Normal Function",tx:"No intervention needed; maintains AV synchrony; routine follow-up",
+ mech:"Dual-chamber pacemaker senses and paces both atria and ventricles; maintains physiological AV synchrony",
+ find:"Atrial spike then P wave; programmed AV delay; then ventricular spike + wide LBBB QRS; sequential pacing",
+ comp:"Pacemaker-mediated tachycardia; tracking atrial arrhythmias to programmed upper rate limit",rate:"Dual-chamber pacing; P then wide QRS at set rate",diff:'hard'},
+{id:90,name:"Pacemaker Failure to Capture",cat:"Pacemaker Rhythms",hr:32,bp:"85/55",o2:88,rr:18,tmp:36.8,
+ ep:{type:'asystole',pacer:true,rA:0,tA:0},
+ dx:"Pacemaker Failure to Capture",tx:"Increase pacing output (voltage/pulse width); check lead position; transcutaneous pacing as bridge; urgent cardiology review",
+ mech:"Pacemaker stimulus fires but fails to depolarize myocardium; lead dislodgement, exit block, battery failure",
+ find:"Pacemaker spikes NOT followed by P or QRS complexes; underlying slow or absent intrinsic rhythm",
+ comp:"Symptomatic bradycardia; syncope; cardiac arrest",rate:"Pacemaker spikes without subsequent cardiac complexes",diff:'hard'},
+{id:91,name:"Pacemaker Failure to Sense",cat:"Pacemaker Rhythms",hr:72,bp:"120/78",o2:97,rr:14,tmp:37.0,
+ ep:{pA:.15,pacer:true,type:'pvc',rA:1.0,rS:.025,tA:-.20},
+ dx:"Pacemaker Failure to Sense (Undersensing)",tx:"Increase sensitivity; check lead position/integrity; reprogramme device; urgent pacemaker interrogation",
+ mech:"Pacemaker does not detect intrinsic cardiac activity; fires at fixed rate regardless of native beats",
+ find:"Pacemaker spikes occurring at fixed intervals AFTER intrinsic QRS complexes (competitive pacing)",
+ comp:"Competitive pacing; R-on-T phenomenon; may trigger VF",rate:"Fixed rate pacing regardless of intrinsic rhythm",diff:'hard'},
+{id:92,name:"Pacemaker-Mediated Tachycardia",cat:"Pacemaker Rhythms",hr:122,bp:"108/70",o2:95,rr:18,tmp:37.0,
+ ep:{type:'pvc',pA:0,pacer:true,rA:.88,tA:-.22},
+ dx:"Pacemaker-Mediated Tachycardia (PMT)",tx:"Magnet application to terminate; reprogram PVARP; AV nodal ablation if refractory",
+ mech:"Endless loop tachycardia: retrograde P wave sensed by atrial lead → triggers ventricular pacing → repeat",
+ find:"Regular paced tachycardia at upper rate limit; LBBB-morphology QRS; rate fixed at programmed maximum",
+ comp:"Hemodynamic compromise; inappropriate ICD therapy; can be sustained indefinitely",rate:"At upper rate limit (e.g., 120 bpm); paced wide QRS",diff:'hard'},
+{id:93,name:"Atrial Fibrillation with Paced Ventricle",cat:"Pacemaker Rhythms",hr:70,bp:"118/75",o2:97,rr:14,tmp:37.0,
+ ep:{pA:0,fib:.07,rrV:.20,pacer:true,type:'pvc',rA:.90,tA:-.24},
+ dx:"Atrial Fibrillation with VVI Pacing",tx:"Rate control medications; anticoagulation for AF; pacemaker interrogation; consider CRT if HF present",
+ mech:"Atrial fibrillation conducted through VVI pacemaker; irregular AF → regular paced ventricular response",
+ find:"Fibrillatory baseline (no P waves); regular paced wide QRS complexes at set rate; pacemaker spikes present",
+ comp:"Pacemaker syndrome; AF thromboembolic risk; inadequate rate response",rate:"Regular paced wide QRS; fibrillatory baseline",diff:'hard'},
+
+// ── CARDIAC ARREST (4) ──────────────────────────────────────
+{id:94,name:"Asystole",cat:"Cardiac Arrest",hr:0,bp:"Undetectable",o2:0,rr:0,tmp:37.0,
+ ep:{type:'asystole'},
+ dx:"Asystole",tx:"CPR; epinephrine 1mg IV q3-5min; identify reversible causes (4 H's: Hypovolemia, Hypoxia, H⁺/acidosis, Hypo/Hyperkalemia; 4 T's: Tension PTX, Tamponade, Toxins, Thrombosis)",
+ mech:"Complete absence of cardiac electrical activity; terminal rhythm with lowest resuscitation success",
+ find:"Completely flat isoelectric line; confirm in ≥2 leads to exclude fine VF; no identifiable electrical activity",
+ comp:"Death without immediate CPR and reversal of cause",rate:"Zero electrical activity — flatline",diff:'easy'},
+{id:95,name:"Pulseless Electrical Activity (PEA)",cat:"Cardiac Arrest",hr:60,bp:"Undetectable",o2:0,rr:0,tmp:37.0,
+ ep:{pA:.14,rA:.70,tA:.22},
+ dx:"Pulseless Electrical Activity (PEA)",tx:"CPR; epinephrine; treat reversible causes: 4 H's (Hypovolemia, Hypoxia, H⁺, Hypo/Hyperkalemia) + 4 T's (Tension PTX, Tamponade, Toxins, Thrombosis)",
+ mech:"Organized electrical activity without effective mechanical cardiac output; NO palpable pulse",
+ find:"Any organized ECG rhythm (may appear near-normal or show sinus tachycardia) WITHOUT palpable pulse",
+ comp:"Death; lowest resuscitation success of cardiac arrest rhythms",rate:"Any organized rhythm; NO pulse present",diff:'medium'},
+{id:96,name:"Agonal Rhythm",cat:"Cardiac Arrest",hr:15,bp:"Undetectable",o2:0,rr:2,tmp:36.2,
+ ep:{type:'agonal'},
+ dx:"Agonal Rhythm",tx:"CPR; epinephrine; treat reversible causes; this is a pre-terminal rhythm indicating imminent death",
+ mech:"Terminal ventricular escape; dying myocardium produces slow irregular wide complexes as last electrical activity",
+ find:"Very slow (<20 bpm) irregular wide bizarre QRS; absent P waves; no organized conduction",
+ comp:"Imminent death; degrades to asystole or VF; extremely poor prognosis",rate:"<20 bpm; very slow wide bizarre complexes",diff:'medium'},
+{id:97,name:"Pre-excited AF (WPW + AF)",cat:"Cardiac Arrest",hr:198,bp:"72/48",o2:85,rr:30,tmp:37.0,
+ ep:{pA:0,fib:.06,rrV:.40,type:'wide',rA:1.1,rS:.028,tA:-.22},
+ dx:"Pre-excited Atrial Fibrillation (WPW + AF)",tx:"URGENT DC cardioversion if unstable; procainamide or ibutilide if stable; ABSOLUTELY AVOID adenosine/digoxin/verapamil/diltiazem (can cause VF)",
+ mech:"AF with conduction via accessory pathway → extremely rapid irregular ventricular rate → degeneration to VF",
+ find:"Irregularly irregular WIDE complex tachycardia; varying QRS morphology; rate often >200 bpm; 'FBI ECG' (Fast, Broad, Irregular)",
+ comp:"VF and sudden cardiac death — most dangerous WPW complication; AV nodal blockers are CONTRAINDICATED",rate:">200 bpm; irregular; wide QRS; varying morphology",diff:'hard'},
+
+// ── MISCELLANEOUS (8) ───────────────────────────────────────
+{id:98,name:"Orthodromic AVRT (WPW SVT)",cat:"Channelopathies",hr:188,bp:"100/65",o2:95,rr:24,tmp:37.0,
+ ep:{pA:-.08,pP:.40,rA:.88,tA:.15},
+ dx:"Orthodromic AVRT (Accessory Pathway SVT)",tx:"Vagal maneuvers; adenosine 6mg IV; cardioversion if unstable; ablation of accessory pathway (curative)",
+ mech:"SVT: anterograde via AV node (narrow QRS), retrograde via accessory pathway; most common WPW tachycardia",
+ find:"Regular NARROW complex tachycardia (conducted normally anterograde); retrograde P waves in ST segment",
+ comp:"Hemodynamic compromise; can convert to antidromic AVRT; rarely degenerates to VF",rate:"Regular 150–250 bpm; narrow QRS; retrograde P waves",diff:'hard'},
+{id:99,name:"Bidirectional Ventricular Tachycardia",cat:"Ventricular Arrhythmias",hr:162,bp:"75/48",o2:82,rr:28,tmp:37.0,
+ ep:{type:'pvc',pA:0,rA:1.0,rS:.030,tA:-.30,rhy:'alternans'},
+ dx:"Bidirectional Ventricular Tachycardia",tx:"IV magnesium; treat digoxin toxicity (DigiFab); correct K⁺; beta-blockers (CPVT); avoid Class IA/III antiarrhythmics",
+ mech:"Alternating QRS axis (180° alternation); hallmark of catecholaminergic PMVT (CPVT) and digoxin toxicity",
+ find:"VT with alternating QRS axis; each beat has OPPOSITE deflection direction; triggered activity mechanism",
+ comp:"Degeneration to VF; sudden death; hallmark of CPVT and severe digoxin toxicity",rate:"120–180 bpm; VT with alternating QRS axis",diff:'hard'},
+{id:100,name:"Atrial Standstill (Severe Hyperkalemia)",cat:"Electrolyte Abnormalities",hr:40,bp:"88/58",o2:91,rr:16,tmp:36.8,
+ ep:{pA:0,rA:.80,tA:.46,tS:.038},
+ dx:"Atrial Standstill (Sinoventricular Rhythm)",tx:"EMERGENCY: IV calcium gluconate; insulin + dextrose; sodium bicarbonate; hemodialysis",
+ mech:"Severe hyperkalemia (K⁺ >7 mEq/L) abolishes atrial depolarization; junctional/ventricular escape takes over",
+ find:"Absent P waves; junctional/ventricular escape rhythm; peaked T waves; wide QRS; sinoventricular conduction",
+ comp:"Imminent VF/asystole; cardiac arrest",rate:"Slow 30–50 bpm; no P waves; peaked T waves; wide QRS",diff:'hard'},
+{id:101,name:"LBBB with Atrial Fibrillation",cat:"Bundle Branch Blocks",hr:132,bp:"110/72",o2:95,rr:22,tmp:37.0,
+ ep:{pA:0,fib:.06,rrV:.35,type:'lbbb',rA:.88,tA:-.22},
+ dx:"LBBB in the Setting of Atrial Fibrillation",tx:"Rate control; anticoagulation; treat HF if present; CRT-D if EF <35% with persistent LBBB",
+ mech:"AF + LBBB: wide complex irregular tachycardia — must differentiate from VT (critical distinction)",
+ find:"Irregularly irregular WIDE LBBB-morphology QRS; no P waves; rapid ventricular rate; no organized atrial activity",
+ comp:"Commonly mistaken for VT; hemodynamic compromise",rate:"Rapid irregular; wide LBBB QRS; no P waves",diff:'hard'},
+{id:102,name:"RBBB with Inferior STEMI",cat:"Ischemia/Infarction",hr:88,bp:"90/62",o2:92,rr:22,tmp:37.0,
+ ep:{type:'rbbb',pA:.15,rA:.68,tA:.40,stA:.28,qA:.12},
+ dx:"RBBB with Concurrent Inferior STEMI",tx:"Immediate PCI — RBBB in inferior STEMI may indicate proximal RCA occlusion with RV involvement",
+ mech:"Proximal RCA occlusion causing both inferior STEMI and conduction system involvement (new RBBB)",
+ find:"RBBB pattern with superimposed inferior ST elevation (II, III, aVF); new RBBB signals proximal occlusion",
+ comp:"RV failure; complete heart block; cardiogenic shock; high mortality",rate:"Wide QRS RBBB; inferior ST elevation",diff:'hard'},
+{id:103,name:"Polymorphic Ventricular Tachycardia",cat:"Ventricular Arrhythmias",hr:205,bp:"70/40",o2:80,rr:30,tmp:37.0,
+ ep:{type:'torsades'},
+ dx:"Polymorphic Ventricular Tachycardia",tx:"Immediate defibrillation if pulseless; amiodarone; treat ischemia urgently; correct electrolytes; ICD workup",
+ mech:"Multiple shifting reentrant circuits; changing QRS morphology on every beat; acute ischemia common cause",
+ find:"Rapidly changing QRS axis and morphology; rate >200 bpm; no consistent QRS pattern; haemodynamically unstable",
+ comp:"Degeneration to VF; sudden cardiac death",rate:">200 bpm; rapidly changing QRS morphology",diff:'hard'},
+{id:104,name:"AF with Complete Heart Block",cat:"AV Blocks",hr:35,bp:"82/55",o2:90,rr:16,tmp:37.0,
+ ep:{pA:0,fib:.07,type:'junc',rA:.80,tA:.25},
+ dx:"Atrial Fibrillation with Complete Heart Block",tx:"Emergency pacemaker; evaluate for digoxin toxicity (most common cause); stop AV-nodal blocking drugs",
+ mech:"AF + complete AV block = regular escape rhythm in AF; classic digoxin toxicity pattern",
+ find:"Fibrillatory baseline (AF) with paradoxically REGULAR slow junctional or ventricular escape rhythm",
+ comp:"Hemodynamic compromise; cardiac arrest; always consider digoxin toxicity",rate:"Regular slow escape rhythm + fibrillatory baseline — paradox",diff:'hard'},
+{id:105,name:"Ventricular Flutter",cat:"Ventricular Arrhythmias",hr:240,bp:"50/---",o2:75,rr:0,tmp:37.0,
+ ep:{type:'torsades'},
+ dx:"Ventricular Flutter",tx:"Immediate unsynchronized defibrillation; CPR if pulseless; treat as VF",
+ mech:"Very rapid ventricular tachyarrhythmia (>200–300 bpm) where QRS and T wave merge; functionally like VF",
+ find:"Rapid sinusoidal-like pattern >200 bpm; QRS and T merge into continuous sine-wave; no isoelectric line",
+ comp:"Immediate degeneration to VF; cardiac arrest; death within seconds to minutes",rate:">200–300 bpm; sinusoidal; no isoelectric line",diff:'hard'},
+];
+
+
+// ═══════════════════════════════════════════════════════════
+// SUPPLEMENTARY CLINICAL DATA — pres + signs for all 105
+// ═══════════════════════════════════════════════════════════
+const EXTRA = {
+1:{pres:"Asymptomatic; incidental finding on routine ECG; no cardiac symptoms",signs:"Regular pulse 60–100 bpm; normal S1/S2; normal vital signs throughout"},
+2:{pres:"Palpitations, anxiety, dyspnoea; history of fever, pain, hypovolemia, or emotional stress; precipitant history essential",signs:"Regular tachycardic pulse; diaphoresis; warm peripheries if sepsis; signs of underlying precipitant"},
+3:{pres:"Dizziness, syncope, fatigue, reduced exercise tolerance; athletes, hypothyroid, or medication-related history",signs:"Slow regular pulse; hypothyroid stigmata possible; haemodynamic compromise if severe; normal S1/S2"},
+4:{pres:"Asymptomatic; often young healthy individuals; palpitations rarely reported; physiological normal variant",signs:"Irregular pulse varying cyclically with respiration; disappears with breath-holding; otherwise completely normal"},
+5:{pres:"Syncope, presyncope, palpitations, fatigue; alternating fast and slow episodes (tachy-brady); often elderly patients",signs:"Inappropriately slow or alternating fast/slow pulse; signs of cardiomyopathy possible; irregular rhythm"},
+6:{pres:"Syncope, near-syncope, dizziness, sudden unexplained falls; brief seconds of blackout; intermittent symptoms",signs:"Intermittently absent pulse; post-pause compensatory beat; otherwise normal cardiac examination"},
+7:{pres:"Palpitations, dyspnoea, fatigue; or completely asymptomatic; thromboembolic risk elevated regardless of symptoms",signs:"Irregularly irregular pulse; pulse deficit; absent a-waves in JVP; variable S1 intensity beat-to-beat"},
+8:{pres:"Severe palpitations, dyspnoea, fatigue; haemodynamically compromised; reduced exercise tolerance markedly",signs:"Rapid irregularly irregular pulse; signs of heart failure; peripheral oedema; raised JVP; reduced BP"},
+9:{pres:"Palpitations, dyspnoea, chest tightness; often poorly tolerated; may be first presentation of structural disease",signs:"Regular pulse ~150 bpm; jugular flutter waves may be visible; 4:1 sawtooth on ECG with vagal manoeuvres"},
+10:{pres:"Palpitations, fatigue; often well tolerated; rate may suddenly double if block changes; thromboembolic risk",signs:"Regular pulse ~75 bpm; flutter waves clearly visible on ECG; may convert to 2:1 suddenly doubling rate"},
+11:{pres:"Dyspnoea, palpitations; critically ill patient; COPD exacerbation; metabolic disturbance; multiple inotropes",signs:"Irregular pulse; signs of underlying COPD/respiratory failure; ≥3 P-wave morphologies on ECG"},
+12:{pres:"Skipped heartbeats, chest flutter, palpitations; triggers include caffeine, stress, stimulants; benign finding",signs:"Occasional irregular beats on palpation; otherwise normal exam; premature beat followed by compensatory pause"},
+13:{pres:"Sudden-onset palpitations with abrupt start and stop; neck pounding sensation; post-termination polyuria",signs:"Regular tachycardia 150–220 bpm; cannon A-waves visible in neck; terminates with Valsalva or adenosine"},
+14:{pres:"Palpitations, dyspnoea; may be incessant or paroxysmal; ectopic P-wave morphology differs from sinus",signs:"Regular tachycardia; abnormal P-wave morphology; warm-up/cool-down on onset/offset; may persist if incessant"},
+15:{pres:"Usually asymptomatic; mildly irregular palpitations; benign normal variant; often in athletes or vagotonic individuals",signs:"Slightly irregular pulse; ≥3 P-wave morphologies on ECG at rate <100; otherwise entirely normal"},
+16:{pres:"Palpitations, nausea, visual disturbances (yellow-green xanthopsia); on digoxin; narrow therapeutic window",signs:"Bradycardia with atrial ectopy; AV block present; yellow-green visual disturbance; nausea; PAT with block pattern"},
+17:{pres:"Dizziness, fatigue, bradycardia; inferior MI context or AV nodal blocking drug effect; usually mild symptoms",signs:"Slow regular narrow complex pulse; absent or retrograde P waves on ECG; possible cannon A-waves"},
+18:{pres:"Usually asymptomatic; post-PCI or thrombolysis reperfusion marker; or digoxin toxicity; often incidental",signs:"Regular narrow complex rhythm 60–100 bpm; retrograde P waves; haemodynamically stable; reperfusion context"},
+19:{pres:"Palpitations, haemodynamic compromise; post-cardiac surgery or digoxin toxicity; may be poorly tolerated",signs:"Regular narrow tachycardia >100 bpm; retrograde or absent P waves; AV dissociation visible on ECG"},
+20:{pres:"Usually completely asymptomatic; incidental finding; inferior MI, Lyme disease, or drug-related aetiology",signs:"Normal pulse rate and rhythm; prolonged PR only evident on ECG; associated inferior MI signs if relevant"},
+21:{pres:"Dizziness, near-syncope; often inferior MI or vagotonic state; usually well tolerated; grouped beating felt",signs:"Grouped beating pulse pattern; gradually lengthening PR then dropped beat; improves with atropine and exercise"},
+22:{pres:"Syncope, presyncope, dizziness occurring suddenly without warning; high-risk block requiring urgent pacemaker",signs:"Regular pulse with sudden dropped beats; no preceding PR prolongation; wide QRS possible; urgent pacemaker"},
+23:{pres:"Bradycardia symptoms; fatigue, dizziness, syncope; inferior or anterior MI association; electrolyte cause possible",signs:"Regular pulse at half the atrial rate; 2 P waves per QRS on ECG; haemodynamic compromise possible"},
+24:{pres:"Stokes-Adams attacks (syncope), severe bradycardia, haemodynamic collapse, dyspnoea; emergency presentation",signs:"Slow regular pulse ~40–60 bpm; cannon A-waves in JVP; variable S1 intensity; wide pulse pressure"},
+25:{pres:"Cardiac arrest or near-arrest; very slow wide complex rhythm; emergency requiring immediate pacing",signs:"Very slow wide complex pulse 20–40 bpm; haemodynamic collapse; cannon A-waves; emergency pacing required"},
+26:{pres:"Syncope, near-syncope, severe bradycardia; multiple consecutive P waves blocked; urgent intervention needed",signs:"Very slow pulse; haemodynamic compromise; low cardiac output signs; cannon A-waves in JVP"},
+27:{pres:"Often asymptomatic; associated with LV dysfunction, hypertension; new LBBB with chest pain = STEMI equivalent",signs:"Paradoxical splitting of S2 (splits on expiration); signs of underlying heart disease; wide notched QRS"},
+28:{pres:"Usually asymptomatic; may indicate PE, ASD, anterior MI; new RBBB is a red flag for right heart pathology",signs:"Wide fixed splitting of S2; signs of right heart disease; RSR' in V1 on ECG (rabbit ears)"},
+29:{pres:"Asymptomatic; incidental ECG finding; associated with LV disease, hypertension, anterior MI; no symptoms",signs:"Normal pulse; marked left axis deviation (−45° to −90°) on ECG; no specific clinical signs"},
+30:{pres:"May have syncope; risk of CHB progression; often asymptomatic; close monitoring and pacemaker surveillance needed",signs:"Normal or borderline pulse; RBBB + left axis deviation on ECG; monitor closely for high-degree AV block"},
+31:{pres:"Syncope, near-syncope; high risk of sudden complete AV block; pacemaker urgently indicated regardless of symptoms",signs:"May have prolonged PR; RBBB + LAFB pattern; urgent pacemaker referral; all three fascicles involved"},
+32:{pres:"Asymptomatic; rare finding; strict diagnosis of exclusion after ruling out RVH and lateral MI carefully",signs:"Right axis deviation on ECG only; entirely normal cardiac examination; must exclude all other causes"},
+33:{pres:"Skipped beats, chest thumping, palpitations, neck pounding sensation; triggers: caffeine, stress, stimulants",signs:"Irregular pulse with compensatory pauses; palpable premature beat then pause; otherwise normal cardiac exam"},
+34:{pres:"Palpitations, fatigue; effective HR halved; dyspnoea on exertion; every other beat is a wide PVC",signs:"Bigeminal pulse pattern; alternating strong and weak beats; significantly reduced peripheral perfusion"},
+35:{pres:"Irregular palpitations, fatigue; triplet pattern felt as irregular; generally well tolerated; every 3rd beat PVC",signs:"Trigeminal pulse rhythm; occasional dropped beat sensation; otherwise normal examination findings"},
+36:{pres:"Palpitations, chest fluttering; paired ectopics; warning sign for sustained VT in structural heart disease",signs:"Pairs of irregular beats on palpation; post-couplet compensatory pause; urgent evaluation in structural disease"},
+37:{pres:"Palpitations suddenly degenerating to VF or cardiac arrest; catastrophic onset; requires continuous monitoring",signs:"May precipitate immediate cardiac arrest; PVC falls on T wave of preceding complex; very high-risk pattern"},
+38:{pres:"Palpitations, haemodynamic compromise, syncope, chest pain, dyspnoea; may present as stable or in shock",signs:"Regular tachycardia; hypotension; AV dissociation detectable clinically; cannon A-waves in neck veins"},
+39:{pres:"Syncope, recurrent palpitations, cardiac arrest on prolonged QT background; may be triggered by drug or electrolyte",signs:"Haemodynamic collapse; preceding QT prolongation on ECG; electrolyte deficiency; drug history essential"},
+40:{pres:"Cardiac arrest; sudden loss of consciousness; pulseless; no respiratory effort; requires immediate CPR/defibrillation",signs:"No palpable pulse; no cardiac output; completely chaotic ECG; CPR and immediate defibrillation required"},
+41:{pres:"Usually completely asymptomatic; occurs during reperfusion after PCI or thrombolysis; benign reperfusion marker",signs:"Wide complex rhythm at 60–100 bpm; haemodynamically stable; gradual onset and offset; reperfusion context"},
+42:{pres:"Haemodynamic compromise; very slow bradycardia; syncope; indicates failure of all higher pacemakers; emergency",signs:"Very slow wide complex rhythm 20–40 bpm; severe hypotension; reduced GCS; last resort rhythm; emergency"},
+43:{pres:"Crushing central chest pain, diaphoresis, nausea, dyspnoea; radiation to arm or jaw; sudden onset; severe distress",signs:"Diaphoresis, pallor, hypotension; S3 gallop; signs of cardiogenic shock; new MR murmur may develop"},
+44:{pres:"Central or epigastric chest pain, nausea, vomiting, vagal symptoms; bradycardia common; inferior territory",signs:"Bradycardia; hypotension; elevated JVP with clear lungs if RV involvement; Kussmaul's sign possible"},
+45:{pres:"Chest pain often milder; may be silent; left arm pain prominent; dyspnoea; often underrecognised clinically",signs:"May have MR murmur from papillary muscle dysfunction; haemodynamic compromise; lateral wall motion abnormality"},
+46:{pres:"Chest pain; often unrecognised because ST changes are subtle; requires posterior leads V7–V9 for diagnosis",signs:"Anterior ST depression V1–V3 (mirror image); tall R waves in V1–V2; posterior leads confirm diagnosis"},
+47:{pres:"Hypotension, jugular venous distension, chest pain; haemodynamically compromised; nitrates CONTRAINDICATED here",signs:"Beck's RV triad: hypotension + elevated JVP + clear lungs; Kussmaul's sign; right-sided S3; shock"},
+48:{pres:"Chest tightness or pain at rest or minimal exertion; diaphoresis; crescendo angina pattern; may radiate",signs:"May appear deceptively well; diaphoresis; mild hypotension; troponin rise distinguishes NSTEMI from UA"},
+49:{pres:"Chest pain that has recently resolved; pain-free at time of ECG; recent ischaemia episode; high-risk pattern",signs:"Clinically may appear well; pain-free interval; biphasic T waves V2–V3; do NOT stress test or send home"},
+50:{pres:"Resolved chest pain; pain-free at time of ECG; critical LAD stenosis; imminent anterior STEMI without PCI",signs:"Deep symmetric T inversions V2–V3; clinically well-appearing; urgent angiography required; no stress testing"},
+51:{pres:"Acute chest pain; haemodynamically compromised; STEMI equivalent — must activate cath lab immediately",signs:"Signs of acute anterior MI; shock if large territory; upsloping ST depression + tall T waves = STEMI equivalent"},
+52:{pres:"Very early MI presentation; chest pain within minutes to hours of onset; evolving ECG pattern; serial ECGs needed",signs:"Tall broad asymmetric T waves; earliest phase of MI; still haemodynamically stable; serial ECGs mandatory"},
+53:{pres:"Chest pain, dyspnoea; tachycardia; demand ischaemia context: sepsis, severe anaemia, tachyarrhythmia, hypotension",signs:"Tachycardia; signs of underlying precipitant; diffuse horizontal ST depression; possible global LV dysfunction"},
+54:{pres:"Chest pain with pre-existing LBBB; new LBBB = STEMI equivalent; often elderly; Sgarbossa criteria essential",signs:"Signs of acute MI; LBBB obscures ischaemic changes; concordant ST elevation or discordant >5mm is diagnostic"},
+55:{pres:"Weakness, fatigue, palpitations; chronic renal failure history; ACE inhibitor or potassium-sparing diuretic use",signs:"Muscle weakness; ECG peaked T waves are earliest reliable sign; often subtle clinically until severe"},
+56:{pres:"Progressive weakness, palpitations, dizziness; AKI or CKD; emergency; absent/flat P waves on ECG",signs:"Muscle weakness progressing to paralysis; hyporeflexia; flat P waves; wide QRS; haemodynamic compromise"},
+57:{pres:"Pre-arrest weakness; extreme muscle weakness; dialysis patient or severe AKI; imminent cardiac arrest",signs:"Haemodynamic collapse; profound weakness; sine wave ECG pattern; emergency — treat before arrest occurs"},
+58:{pres:"Muscle cramps, weakness, constipation, palpitations; diuretic or laxative use; vomiting or diarrhoea history",signs:"Muscle weakness; decreased reflexes; ileus; prominent U waves on ECG; flattened T waves; prolonged QU interval"},
+59:{pres:"Bones, stones, groans, moans — bone pain, renal colic, abdominal pain, psychiatric symptoms; malignancy or PTH",signs:"Short QT on ECG; dehydration; confusion; hypotonia; Chvostek and Trousseau signs absent; corneal calcification"},
+60:{pres:"Perioral numbness, tetany, carpopedal spasm, seizures; post-thyroidectomy or hypoparathyroidism context",signs:"Chvostek's sign (tap cheek → facial twitch); Trousseau's sign (BP cuff spasm); prolonged QT on ECG"},
+61:{pres:"Muscle cramps, tremors, palpitations, seizures; alcoholism, refeeding syndrome, loop diuretics, poor nutrition",signs:"Hyperreflexia; Chvostek and Trousseau possible; coexisting hypokalaemia refractory to K replacement alone"},
+62:{pres:"Nausea, flushing, lethargy, respiratory depression; Mg overdose, renal failure, or eclampsia treatment",signs:"Hyporeflexia (early sign); respiratory paralysis; bradycardia; AV block; absent deep tendon reflexes"},
+63:{pres:"Hypertension history; often asymptomatic; may have dyspnoea, angina, palpitations; long-standing hypertension",signs:"Sustained heaving apical impulse; S4 gallop; hypertensive retinopathy; high-voltage QRS on ECG"},
+64:{pres:"Dyspnoea, fatigue, peripheral oedema; pulmonary hypertension history; congenital heart disease aetiology",signs:"Parasternal heave; loud P2; right-sided S3/S4; elevated JVP; tricuspid regurgitation murmur; P pulmonale"},
+65:{pres:"Sharp pleuritic chest pain; worse lying flat; markedly better leaning forward (Dressler position); fever; viral illness",signs:"Pericardial friction rub (pathognomonic — scratchy 3-component rub); fever; diffuse saddle-shaped ST elevation"},
+66:{pres:"Dyspnoea, dizziness, fatigue; progressive deterioration; history of malignancy, pericarditis, or cardiac surgery",signs:"Beck's triad: hypotension + JVD + muffled heart sounds; pulsus paradoxus >10 mmHg; electrical alternans on ECG"},
+67:{pres:"Sudden dyspnoea, pleuritic chest pain, haemoptysis; leg swelling; risk factors: immobility, cancer, recent surgery",signs:"Tachycardia; hypoxia; DVT signs in legs; S1Q3T3 on ECG; right heart strain; accentuated pulmonary component of S2"},
+68:{pres:"Chest pain mimicking MI, dyspnoea, palpitations; recent viral illness 1–2 weeks prior; young patient; fever",signs:"Fever; tachycardia; signs of heart failure; pericardial rub if peri-myocarditis; non-specific ST-T changes on ECG"},
+69:{pres:"Often asymptomatic; associated with hypertension, mitral valve disease, heart failure; predisposes to AF",signs:"Signs of mitral valve disease; irregular pulse if AF develops; broad bifid P wave in II (P mitrale on ECG)"},
+70:{pres:"Dyspnoea, peripheral oedema; cor pulmonale; tricuspid disease; congenital heart disease background",signs:"Elevated JVP; tricuspid regurgitation murmur; right ventricular heave; P pulmonale on ECG; peripheral oedema"},
+71:{pres:"Palpitations, syncope during exercise; young male athlete; LBBB-morphology VT; family history of sudden death",signs:"Epsilon waves on ECG; T inversions V1–V4; right ventricular dilatation on echo; young athletic male patient"},
+72:{pres:"Acute chest pain after emotional or physical stress; post-menopausal women predominantly; mimics acute MI",signs:"ST elevation mimicking STEMI; troponin rise; normal coronary arteries on angiography; apical ballooning on echo"},
+73:{pres:"Usually asymptomatic; young athletic male; incidental ECG finding; rarely associated with idiopathic VF",signs:"J-point elevation with notch or slur; concave upward ST elevation; tall T waves; entirely normal cardiac exam"},
+74:{pres:"Found collapsed in cold environment; confusion, altered consciousness, shivering initially; elderly or outdoor exposure",signs:"Core temperature <35°C; cold peripheries; Osborn J-waves pathognomonic; bradycardia; muscular rigidity"},
+75:{pres:"Acute dyspnoea, pleuritic chest pain, hypoxia; acute pulmonary hypertension context; massive PE presentation",signs:"Tachycardia; right ventricular heave; raised JVP; hypoxia; right heart strain on ECG; S1Q3T3 pattern"},
+76:{pres:"Usually asymptomatic from ECG changes alone; known digoxin use; routine monitoring; therapeutic level confirmed",signs:"Bradycardia; prolonged PR interval; scooped ST depression (Salvador Dalí moustache sign); therapeutic digoxin"},
+77:{pres:"Syncope or cardiac arrest typically at rest or during sleep; young male; fever unmasks pattern; familial sudden death",signs:"Coved ST elevation ≥2mm V1–V2 with negative T wave; otherwise normal cardiac exam; Na-channel disease"},
+78:{pres:"Asymptomatic or syncope; saddle-back ST pattern; sodium channel blocker provocation needed to confirm diagnosis",signs:"Saddle-back ST pattern V1–V2; fever or flecainide converts to Type 1 diagnostic pattern; family history important"},
+79:{pres:"Syncope triggered by exercise (LQTS1), sudden sound or startle (LQTS2), or sleep (LQTS3); family history of sudden death",signs:"QTc >470ms women/>450ms men; T-wave notching or broadening; Torsades on monitoring; exercise-triggered in LQTS1"},
+80:{pres:"Palpitations, AF, syncope, cardiac arrest; familial channelopathy; young patient; very rare but fatal",signs:"Very short QTc (<340ms); tall narrow peaked T waves; concurrent AF possible; familial sudden death history"},
+81:{pres:"Paroxysmal regular palpitations; may have syncope; pre-excited AF is most dangerous manifestation of WPW",signs:"Delta wave + short PR + wide QRS on resting ECG; regular SVT episodes; pre-excited AF is a true emergency"},
+82:{pres:"Nausea, vomiting, xanthopsia (yellow-green vision), palpitations; on digoxin; renal failure precipitates toxicity",signs:"Bradycardia; Wenckebach AV block; PAT with block; yellow-green visual disturbance; very narrow therapeutic window"},
+83:{pres:"Altered consciousness, seizures, anticholinergic syndrome features; intentional overdose; psychiatric history",signs:"Wide QRS >100ms; tall R wave in aVR >3mm; tachycardia; hypotension; mydriasis; dry flushed skin; urinary retention"},
+84:{pres:"Chest pain in young patient; agitation, diaphoresis, hypertension; recreational cocaine use; young MI presentation",signs:"Tachycardia; severe hypertension; diaphoresis; mydriasis; possible ST elevation from coronary vasospasm"},
+85:{pres:"Bradycardia, hypotension, syncope; intentional or accidental overdose; cardiogenic shock; resistant to standard Rx",signs:"Profound bradycardia; haemodynamic collapse; bronchospasm; resistant to standard treatment; requires HIET"},
+86:{pres:"Bradycardia, hypotension, cardiogenic shock; intentional overdose; verapamil and diltiazem are most dangerous",signs:"AV block; severe hypotension; paradoxical hyperglycaemia; resistant to standard treatment; may require VA-ECMO"},
+87:{pres:"Usually asymptomatic ECG changes; on chronic amiodarone therapy; routine monitoring required; systemic side effects",signs:"Bradycardia; prolonged QT and PR intervals; blue-grey skin discolouration; thyroid dysfunction; corneal microdeposits"},
+88:{pres:"Pacemaker-dependent patient; programmed lower rate maintained; routine pacemaker clinic follow-up; no symptoms",signs:"Pacemaker spike + LBBB-morphology wide QRS; regular paced rate; pacemaker ID card; normal haemodynamics"},
+89:{pres:"Maintained AV synchrony; often post-cardiac surgery or complete heart block background; physiological pacing",signs:"Atrial spike then ventricular spike on ECG; AV synchrony maintained; physiological rate response; good haemodynamics"},
+90:{pres:"Syncope, near-syncope, severe bradycardia; pacemaker-dependent patient; emergency presentation to hospital",signs:"Pacemaker spikes without subsequent QRS complexes; underlying slow escape rhythm; haemodynamic compromise"},
+91:{pres:"Palpitations; competitive pacing felt as irregular beats; R-on-T risk present; pacemaker interrogation urgently needed",signs:"Pacemaker spikes occurring after intrinsic QRS complexes on ECG; competitive pacing pattern; risk of VF"},
+92:{pres:"Regular rapid palpitations at upper programmed rate limit; follows PVC or AV dissociation event; pacemaker patient",signs:"Regular paced tachycardia at upper programmed rate limit on ECG; responds to magnet application; retrograde P waves"},
+93:{pres:"AF in pacemaker patient; irregular atrial activity; pacemaker maintains ventricular rate; dual pathology present",signs:"Fibrillatory baseline + regular paced wide QRS complexes; pacemaker spikes present; anticoagulation required"},
+94:{pres:"Cardiac arrest; pulseless; completely flat ECG; reversible causes must be sought immediately (4Hs and 4Ts)",signs:"No pulse; no cardiac output; flat or nearly flat ECG in ≥2 leads; CPR and adrenaline required immediately"},
+95:{pres:"Cardiac arrest with organised electrical activity but no palpable pulse; reversible causes absolutely critical to find",signs:"No pulse despite QRS complexes on monitor; organised rhythm present; CPR and adrenaline; identify reversible cause"},
+96:{pres:"Pre-terminal rhythm; dying patient; grossly abnormal slow irregular wide complexes; cardiac arrest imminent now",signs:"Near-absent cardiac output; very slow irregular wide bizarre complexes; terminal arrhythmia; CPR required urgently"},
+97:{pres:"Haemodynamic collapse; rapidly deteriorating; rapid irregular palpitations; WPW history; most dangerous WPW complication",signs:"Rapidly irregular wide complex tachycardia >200 bpm; polymorphic wide QRS morphology; shock; AVOID AV nodal blockers"},
+98:{pres:"Paroxysmal regular palpitations with abrupt onset and offset; retrograde P waves; responds to vagal manoeuvres",signs:"Regular narrow complex SVT 150–250 bpm; retrograde P waves in ST segment visible; terminates with adenosine"},
+99:{pres:"Syncope, palpitations, cardiac arrest; digoxin toxicity or catecholaminergic PMVT; alternating QRS axis",signs:"VT with alternating QRS axis 180° on ECG; 120–180 bpm; haemodynamic compromise; digoxin toxicity history"},
+100:{pres:"Dialysis patient or severe AKI; progressive weakness approaching arrest; no P waves; emergency presentation",signs:"Absent P waves; wide QRS; peaked T waves; haemodynamic compromise; critically elevated potassium level"},
+101:{pres:"Rapid irregular palpitations; wide complex irregular tachycardia; critical distinction from VT required urgently",signs:"Irregularly irregular wide LBBB-morphology QRS; no P waves; compare with baseline ECG; Ashman phenomenon"},
+102:{pres:"Acute chest pain with wide QRS; new RBBB in inferior MI indicates proximal RCA occlusion and poor prognosis",signs:"RBBB pattern + inferior ST elevation; signs of RV failure; haemodynamic compromise; very high-risk combination"},
+103:{pres:"Haemodynamic collapse; rapidly changing palpitations; acute ischaemia is most common cause; defibrillation needed",signs:"Rapidly changing QRS morphology beat-to-beat; >200 bpm; haemodynamic instability; immediate defibrillation"},
+104:{pres:"Slow regular pulse with AF baseline; digoxin toxicity most common cause; paradoxical regularity in AF",signs:"Regular slow escape rhythm + fibrillatory AF baseline (paradox); digoxin toxicity likely; AV nodal blockers history"},
+105:{pres:"Haemodynamic collapse; functionally equivalent to VF; very rapid sinusoidal ECG; immediate defibrillation required",signs:"Sinusoidal rapid ECG >200 bpm; no isoelectric line; QRS and T wave merge completely; defibrillation immediately"}
+};
+
+// Merge EXTRA into each condition at startup
+C.forEach(c => { if(EXTRA[c.id]) Object.assign(c, EXTRA[c.id]); });
+
+// ═══════════════════════════════════════════════════════════
+// QUESTION SYSTEM — COMPREHENSIVE CASE-BASED
+// ═══════════════════════════════════════════════════════════
+const QTYPES = {
+  pres:  {lbl:'PRESENTATION',   icon:'👤', col:'#2ed573', q:'What is the typical clinical presentation of this condition?'},
+  signs: {lbl:'CLINICAL SIGNS', icon:'🩺', col:'#eccc68', q:'What clinical signs and examination findings are associated with this condition?'},
+  dx:    {lbl:'DIAGNOSIS',      icon:'🔬', col:'#39ff14', q:'What is the most likely diagnosis based on this cardiac monitor reading?'},
+  find:  {lbl:'ECG FINDINGS',   icon:'📈', col:'#39ff14', q:'What is the hallmark ECG finding in this rhythm?'},
+  mech:  {lbl:'MECHANISM',      icon:'⚙️',  col:'#a29bfe', q:'What is the underlying pathophysiological mechanism?'},
+  tx:    {lbl:'MANAGEMENT',     icon:'💊', col:'#ffa502', q:'What is the first-line treatment for this condition?'},
+  comp:  {lbl:'COMPLICATION',   icon:'⚠️',  col:'#ff4757', q:'What is the most dangerous or most important complication?'},
+};
+
+const CASE_SEQ = {
+  easy:   ['pres','dx','find','tx','comp'],
+  medium: ['pres','signs','dx','find','tx','comp'],
+  hard:   ['pres','signs','dx','find','mech','tx','comp'],
+};
+
+const MAX_CASES = 1; // كل زرار = case واحدة مستقلة
+
+// قراءة params من URL
+const _ecgParams  = new URLSearchParams(location.search);
+const _ecgTeam    = _ecgParams.get('team') || '1';
+// IDs المحظورة (cases اتلعبت قبل كده في أزرار تانية)
+const _ecgExclude = new Set(
+  (_ecgParams.get('exclude') || '').split(',').filter(Boolean).map(Number)
+);
+
+let G = {
+  score:0, streak:0, tot:0, correct:0,
+  cond:null, qt:null, opts:[], ans:-1,
+  timer:null, timeLeft:20,
+  gen:null, started:false,
+  seen:new Set(), caseN:0,
+  raf:null, buf:[], wpos:0,
+  // case state
+  caseQs:[], caseQi:0, caseTot:0, caseCorrect:0, caseScore:0,
+};
+
+function randCond() {
+  // استبعاد الـ cases المحظورة من URL (اتلعبت في أزرار تانية)
+  // + اللي اتلعبت في نفس الـ session دي
+  let pool = C.filter(c => !_ecgExclude.has(c.id) && !G.seen.has(c.id));
+  // لو خلصت الخيارات المتاحة (بعد الاستبعاد) → استخدم فقط غير المحظورة
+  if (pool.length === 0) pool = C.filter(c => !_ecgExclude.has(c.id));
+  // لو كل حاجة محظورة (مش المفروض يحصل) → فول فول باك
+  if (pool.length === 0) pool = [...C];
+  const c = pool[Math.floor(Math.random() * pool.length)];
+  G.seen.add(c.id);
+  return c;
+}
+
+function mkOptions(cond, k) {
+  const correct = cond[k];
+  const same = C.filter(c=>c.id!==cond.id&&c.cat===cond.cat&&c[k]&&c[k]!==correct);
+  const other= C.filter(c=>c.id!==cond.id&&c.cat!==cond.cat&&c[k]&&c[k]!==correct);
+  const pool = [...same.sort(()=>Math.random()-.5),...other.sort(()=>Math.random()-.5)];
+  const distractors=[];
+  for(const c of pool){if(!distractors.includes(c[k])&&distractors.length<3)distractors.push(c[k]);}
+  while(distractors.length<3){
+    // Fallback: pick from same category with any value
+    const fallback=C.filter(c=>c[k]&&c[k]!==correct&&!distractors.includes(c[k]));
+    if(!fallback.length) break;
+    distractors.push(fallback[Math.floor(Math.random()*fallback.length)][k]);
+  }
+  const all=[correct,...distractors].sort(()=>Math.random()-.5);
+  return {opts:all, ci:all.indexOf(correct)};
+}
+
+function newCase() {
+  const cond=randCond();
+  G.cond=cond;
+  G.gen=new ECGGen(cond);
+  setVitals(cond);
+  const seq=CASE_SEQ[cond.diff]||CASE_SEQ.medium;
+  G.caseQs=seq.filter(k=>cond[k]&&cond[k].length>4);
+  G.caseQi=0;
+  G.caseTot=G.caseQs.length;
+  G.caseCorrect=0; G.caseScore=0;
+  G.caseN++;
+  document.getElementById('cno').textContent=String(G.caseN).padStart(3,'0');
+  updateCaseDots();
+  loadCaseQuestion();
+}
+
+function loadCaseQuestion() {
+  const k=G.caseQs[G.caseQi];
+  const qt=QTYPES[k];
+  const {opts,ci}=mkOptions(G.cond,k);
+  G.qt={k,...qt}; G.opts=opts; G.ans=ci;
+  setQUI(qt,opts,G.cond,k);
+  startTimer();
+}
+
+function updateCaseDots() {
+  const prog=document.getElementById('csprog');
+  if(!prog) return;
+  prog.innerHTML='';
+  const n=G.caseQs.length;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    const k=G.caseQs[i];
+    const col=QTYPES[k]?QTYPES[k].col:'#39ff14';
+    d.style.cssText=`flex:1;height:3px;border-radius:2px;background:${i<G.caseQi?col:i===G.caseQi?col+'aa':'rgba(57,255,20,.12)'};transition:background .4s`;
+    prog.appendChild(d);
+  }
+}
+
+
+
+function setVitals(c) {
+  function flash(id,v){
+    const el=document.getElementById(id);
+    el.style.opacity='0';
+    setTimeout(()=>{el.textContent=v;el.style.opacity='1';el.style.transition='opacity .3s';},160);
+  }
+  flash('vh', c.hr===0?'---':(c.hr+((c.ep||{}).rrV?'±':'')));
+  flash('vb', c.bp);
+  flash('vo', c.o2===0?'---':c.o2);
+  flash('vr', c.rr===0?'---':c.rr);
+  flash('vt', c.tmp);
+
+  document.getElementById('cb').textContent = c.cat.toUpperCase();
+  const db=document.getElementById('db');
+  db.textContent=c.diff.toUpperCase();
+  db.className='dbadge '+{easy:'de',medium:'dm',hard:'dh'}[c.diff];
+}
+
+function setQUI(qt, opts, cond, k) {
+  const lbl=document.getElementById('qtlbl');
+  const col=qt.col||'var(--ecg)';
+  lbl.textContent=(qt.icon?' ':'')+qt.lbl;
+  lbl.style.color=col;
+  document.getElementById('qprog').textContent='Q '+(G.caseQi+1)+' / '+G.caseTot;
+  document.getElementById('qt').textContent=qt.q;
+  for(let i=0;i<4;i++){
+    const btn=document.getElementById('o'+i);
+    btn.className='ob'; btn.disabled=false;
+    document.getElementById('t'+i).textContent=opts[i]||'';
+  }
+  document.getElementById('tb').style.background=col;
+  document.getElementById('tn').style.color=col;
+  updateCaseDots();
+}
+
+function startTimer() {
+  clearInterval(G.timer);
+  G.timeLeft=60;
+  const bar=document.getElementById('tb'), num=document.getElementById('tn');
+  bar.style.width='100%'; bar.style.background='var(--ecg)';
+  num.style.color='var(--ecg)';
+  G.timer=setInterval(()=>{
+    G.timeLeft-=0.1;
+    const pct=Math.max(0,G.timeLeft/60*100);
+    bar.style.width=pct+'%';
+    num.textContent=Math.ceil(G.timeLeft);
+    if(G.timeLeft<=15)  {bar.style.background='#ff4757';num.style.color='#ff4757';}
+    else if(G.timeLeft<=30){bar.style.background='#ffa502';}
+    if(G.timeLeft<=0) { clearInterval(G.timer); onTimeout(); }
+  },100);
+}
+
+function onTimeout() {
+  G.streak=0; G.tot++;
+  document.getElementById('stk').textContent=0;
+  document.getElementById('acc').textContent=Math.round(G.correct/G.tot*100)+'%';
+  for(let i=0;i<4;i++){
+    const btn=document.getElementById('o'+i); btn.disabled=true;
+    if(i===G.ans) btn.classList.add('ok');
+  }
+  showFeedback(false,null,true); // caseCorrect not incremented on timeout
+}
+
+function pick(i) {
+  clearInterval(G.timer);
+  const ok = i===G.ans;
+  G.tot++;
+  for(let j=0;j<4;j++){
+    const btn=document.getElementById('o'+j); btn.disabled=true;
+    if(j===G.ans) btn.classList.add('ok');
+    else if(j===i&&!ok) btn.classList.add('ng');
+  }
+  if(ok) {
+    G.correct++; G.streak++; G.caseCorrect++;
+    const pts=100;
+    G.score+=pts; G.caseScore+=pts;
+    document.getElementById('scr').textContent=G.score;
+    document.getElementById('stk').textContent=G.streak;
+    scorePopup('+'+pts);
+  } else G.streak=0, document.getElementById('stk').textContent=0;
+  document.getElementById('acc').textContent=Math.round(G.correct/G.tot*100)+'%';
+  document.getElementById('pf').style.width=Math.round(G.correct/G.tot*100)+'%';
+  showFeedback(ok, i);
+}
+
+function buildFeedbackRows() {
+  const fe=document.getElementById('fe');
+  const c=G.cond;
+  const seq=G.caseQs; // ordered list of keys for this case
+  const currentKey=G.qt?G.qt.k:null;
+  const doneKeys=new Set(seq.slice(0,G.caseQi)); // already answered (before this one)
+
+  // All keys we show: the ones in this case's sequence
+  fe.innerHTML='';
+  seq.forEach(k=>{
+    const qt=QTYPES[k];
+    if(!qt||!c[k]) return;
+    const isDone=doneKeys.has(k);
+    const isCurrent=(k===currentKey);
+    const isHidden=!isDone&&!isCurrent;
+
+    const row=document.createElement('div');
+    row.className='frow'+(isCurrent?' frow-active':isDone?' frow-done':' frow-hidden');
+    row.id='frow-'+k;
+    row.innerHTML=`<span class="frow-lbl">${qt.icon||''} ${qt.lbl}</span><div class="frow-val">${c[k]}</div>`;
+
+    if(isHidden){
+      row.classList.add('frow-blur');
+    } else {
+      row.classList.add('frow-reveal');
+    }
+    fe.appendChild(row);
+  });
+}
+
+function showFeedback(ok, sel, timeout=false) {
+  const fr=document.getElementById('fr'), fd=document.getElementById('fd');
+  const c=G.cond;
+  if(timeout) { fr.textContent='⏱ TIME UP'; fr.className='fr ng'; }
+  else { fr.textContent=ok?'✓ CORRECT':'✗ INCORRECT'; fr.className='fr '+(ok?'ok':'ng'); }
+  const qLabel=G.qt?QTYPES[G.qt.k]?.lbl:'';
+  fd.textContent=(qLabel?'['+qLabel+'] — ':'')+' Q'+(G.caseQi+1)+' / '+G.caseTot;
+  buildFeedbackRows();
+  document.getElementById('fbo').style.display='flex';
+}
+
+function nextQ() {
+  document.getElementById('fbo').style.display='none';
+  G.caseQi++;
+  if(G.caseQi>=G.caseTot){
+    showCaseEnd();
+  } else {
+    loadCaseQuestion();
+  }
+}
+
+function showCaseEnd() {
+  // ─── تحقق إذا خلصنا الـ MAX_CASES ───
+  if (G.caseN >= MAX_CASES) {
+    showFinalResult();
+    return;
+  }
+  // Brief case-end celebration then auto-advance to next case
+  const fr=document.getElementById('fr'),fd=document.getElementById('fd');
+  const maxScore=G.caseTot*100;
+  const pct=Math.round(G.caseCorrect/G.caseTot*100);
+  const perfect=G.caseScore===maxScore;
+  const medal=perfect?'🏆 PERFECT CASE':pct>=80?'✓ CASE COMPLETE':pct>=60?'◆ CASE COMPLETE':'◇ CASE COMPLETE';
+  fr.textContent=medal;
+  fr.className='fr ok';
+  fr.style.color=perfect?'var(--gold)':'var(--ecg)';
+  fr.style.textShadow=perfect?'0 0 20px rgba(255,215,0,.7)':'0 0 20px var(--ecg-g)';
+  fd.textContent=G.cond.name+' — '+G.caseScore+' / '+maxScore+' pts';
+  // Rebuild rows fully revealed (case complete)
+  const fe=document.getElementById('fe');
+  const c=G.cond;
+  fe.innerHTML='';
+  G.caseQs.forEach(k=>{
+    const qt=QTYPES[k];
+    if(!qt||!c[k]) return;
+    const row=document.createElement('div');
+    row.className='frow frow-done frow-reveal';
+    row.innerHTML=`<span class="frow-lbl">${qt.icon||''} ${qt.lbl}</span><div class="frow-val">${c[k]}</div>`;
+    fe.appendChild(row);
+  });
+  document.getElementById('fnb').textContent='NEXT CASE ▶';
+  document.getElementById('fbo').style.display='flex';
+  G.fnbMode='newcase';
+}
+
+function startNewCase() {
+  document.getElementById('fbo').style.display='none';
+  document.getElementById('fnb').textContent='CONTINUE ▶';
+  G.fnbMode=null;
+  newCase();
+}
+
+function scorePopup(txt) {
+  const el=document.createElement('div'); el.className='sp'; el.textContent=txt;
+  el.style.left=(20+Math.random()*60)+'%'; el.style.top='35%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1200);
+}
+
+// ═══════════════════════════════════════════════════════════
+// CANVAS ECG RENDERER
+// ═══════════════════════════════════════════════════════════
+const DT = 1/120; // seconds per pixel (120px/s)
+let ecgCtx, ecgW, ecgH;
+
+function initCanvas() {
+  const cv=document.getElementById('ecgc');
+  ecgCtx=cv.getContext('2d');
+  function resize(){
+    ecgW=cv.width=cv.offsetWidth;
+    ecgH=cv.height=cv.offsetHeight;
+    G.buf=new Float32Array(ecgW);
+    G.wpos=Math.floor(ecgW*.8);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+}
+
+function drawFrame(ts) {
+  G.raf=requestAnimationFrame(drawFrame);
+  if(!G.started||!G.gen){return;}
+
+  const W=ecgW, H=ecgH, ctx=ecgCtx;
+  const BL=H*.50, AMP=H*.32;
+
+  // Advance ECG — 1 pixel per frame
+  for(let i=0;i<1;i++){
+    const s=G.gen.advance(DT);
+    G.buf[G.wpos%W]=s;
+    G.wpos++;
+  }
+
+  // Clear
+  ctx.fillStyle='#000f02';
+  ctx.fillRect(0,0,W,H);
+
+  // Grid minor
+  ctx.strokeStyle='rgba(57,255,20,.055)';
+  ctx.lineWidth=.7;
+  for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // Grid major
+  ctx.strokeStyle='rgba(57,255,20,.10)';
+  ctx.lineWidth=1;
+  for(let x=0;x<W;x+=150){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=150){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  const wh=G.wpos%W, eraseW=Math.ceil(W*.06);
+  // Draw glow + line (3 passes)
+  const passes=[{a:.07,lw:8},{a:.18,lw:3.5},{a:1,lw:1.6}];
+  for(const pass of passes){
+    ctx.beginPath();
+    ctx.strokeStyle=`rgba(57,255,20,${pass.a})`;
+    ctx.lineWidth=pass.lw;
+    ctx.lineJoin='round';
+    let started=false;
+    for(let i=0;i<W-eraseW;i++){
+      const bIdx=(wh+i+eraseW)%W;
+      const x=i, y=BL-G.buf[bIdx]*AMP;
+      if(!started){ctx.moveTo(x,y);started=true;}
+      else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+
+  // Erase ahead of write head
+  ctx.fillStyle='#000f02';
+  ctx.fillRect(W-eraseW,0,eraseW,H);
+
+  // Write-head dot
+  const lastIdx=(G.wpos-1+W)%W;
+  const dotX=W-eraseW, dotY=BL-G.buf[lastIdx]*AMP;
+  ctx.beginPath();ctx.arc(dotX,dotY,3,0,Math.PI*2);
+  ctx.fillStyle='#39ff14';ctx.fill();
+  ctx.beginPath();ctx.arc(dotX,dotY,7,0,Math.PI*2);
+  ctx.fillStyle='rgba(57,255,20,.18)';ctx.fill();
+}
+
+// ═══════════════════════════════════════════════════════════
+// START SCREEN BACKGROUND ECG
+// ═══════════════════════════════════════════════════════════
+function initStartBG() {
+  const cv=document.getElementById('ssc');
+  const ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  const W=cv.width, H=cv.height;
+  const gen=new ECGGen(C[0]);
+  const buf=new Float32Array(W); let wp=0;
+  function frame(){
+    if(G.started) return;
+    for(let i=0;i<1;i++){buf[wp%W]=gen.advance(DT);wp++;}
+    ctx.clearRect(0,0,W,H);
+    for(let row=0;row<2;row++){
+      const BL=H*(row===0?.28:.72), AMP=H*.12, wh=wp%W;
+      ctx.beginPath();ctx.strokeStyle='#39ff14';ctx.lineWidth=1.5;
+      let s=false;
+      for(let i=0;i<W;i++){
+        const bx=(wh+i)%W, x=i, y=BL-buf[bx]*AMP;
+        if(!s){ctx.moveTo(x,y);s=true;}else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+function showFinalResult() {
+  // أرسل النتيجة النهائية للـ parent window (مع condId عشان يتجنبه في الأزرار الجاية)
+  const payload = { type: 'ecg_done', score: G.score, correct: G.correct, tot: G.tot,
+                    condId: G.cond ? G.cond.id : null };
+  try { window.parent.postMessage(payload, '*'); } catch(e) {}
+
+  // اعرض شاشة النهاية
+  const fr=document.getElementById('fr'), fd=document.getElementById('fd');
+  const pct = G.tot > 0 ? Math.round(G.correct/G.tot*100) : 0;
+  const medal = pct===100 ? '🏆 PERFECT!' : pct>=80 ? '✓ EXCELLENT' : pct>=60 ? '◆ GOOD JOB' : '◇ KEEP PRACTICING';
+  fr.textContent = medal;
+  fr.className = 'fr ok';
+  fr.style.color = pct===100 ? 'var(--gold)' : 'var(--ecg)';
+  fr.style.textShadow = pct===100 ? '0 0 20px rgba(255,215,0,.7)' : '0 0 20px var(--ecg-g)';
+  fd.textContent = `${G.cond ? G.cond.name : 'Case'} — ${G.score} pts (${G.correct}/${G.tot} correct)`;
+  const fe = document.getElementById('fe');
+  fe.innerHTML = `<div style="text-align:center;padding:18px 0;font-size:2.2rem;font-family:'Orbitron',monospace;color:var(--gold);text-shadow:0 0 20px rgba(255,215,0,.6);">${G.score}<span style="font-size:.9rem;opacity:.6;margin-left:6px;">PTS</span></div>`;
+  document.getElementById('fnb').textContent = '✓ DONE';
+  document.getElementById('fnb').onclick = () => { try { window.parent.postMessage(payload, '*'); } catch(e) {} };
+  document.getElementById('fbo').style.display = 'flex';
+  G.fnbMode = 'done';
+}
+
+function startGame() {
+  document.getElementById('ss').style.display='none';
+  G.started=true;
+  initCanvas();
+  newCase();
+  requestAnimationFrame(drawFrame);
+}
+
+document.addEventListener('keydown',e=>{
+  if(!G.started) return;
+  if(document.getElementById('fbo').style.display==='flex'){
+    if(e.key==='Enter'||e.key===' ') nextQ();
+    return;
+  }
+  const map={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3};
+  if(map[e.key.toLowerCase()]!==undefined){
+    const btn=document.querySelectorAll('.ob')[map[e.key.toLowerCase()]];
+    if(btn&&!btn.disabled) pick(map[e.key.toLowerCase()]);
+  }
+});
+
+initStartBG();
+// ─── Auto-start بدون شاشة البداية ───
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(startGame, 300);
+});
+</script>
+</body>
+</html>
