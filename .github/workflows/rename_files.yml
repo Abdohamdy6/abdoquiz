@@ -9,14 +9,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rename files with spaces to underscores
+      - name: Rename files to sequential numbers
         run: |
           cd static/chrono_explorer
-          for f in *\ *.geojson; do
+          i=1
+          for f in *.geojson; do
             [ -f "$f" ] || continue
-            new="${f// /_}"
+            new="${i}.geojson"
             mv "$f" "$new"
             echo "✓ $f → $new"
+            i=$((i + 1))
           done
 
       - name: Commit and push
@@ -24,5 +26,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add static/chrono_explorer/
-          git diff --staged --quiet && echo "Nothing to rename" || git commit -m "rename: replace spaces with underscores in chrono_explorer files"
+          git diff --staged --quiet && echo "Nothing to rename" || git commit -m "rename: sequential numbering for chrono_explorer files"
           git push
