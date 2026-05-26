@@ -562,27 +562,6 @@ def get_categories_structure(user_id):
                     })
                     continue
 
-                # ── GUESS THE NUMBER: guess_number_data.json ─────────────────────────
-                if json_file.stem == "guess_number_data":
-                    file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
-                    try:
-                        raw_gn = smart_load_json(json_file)
-                        gn_used_doc = used_q_col.find_one({"user_id": user_id})
-                        gn_used = gn_used_doc.get("used", {}) if gn_used_doc else {}
-                        gn_used_set = set(gn_used.get(file_key, []))
-                        gn_available = [i for i in range(len(raw_gn)) if i not in gn_used_set]
-                        possible_games = max(len(gn_available) // 4, 0)
-                    except Exception:
-                        possible_games = 999
-                    structure[group_name].append({
-                        "name": "🔢 Guess Number",
-                        "file": file_key,
-                        "possible_games": possible_games,
-                        "is_guess_number": True,
-                        "questions": [{"type": "guess_number", "points": 500}] * 4
-                    })
-                    continue
-
                 # ── XO-GEOGRAPHY: xo_geography.json ──────────────────────────────────
                 if json_file.stem == "xo_geography":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
@@ -1233,44 +1212,6 @@ def pick_questions_for_category(file_rel_path, user_id):
             "category": "🧭🔥 Travle - Special",
             "questions": questions
         }
-
-    # ── GUESS THE NUMBER: guess_number_data.json ─────────────────────────
-    if Path(file_rel_path).stem == "guess_number_data":
-        full_path = BASE_DIR / file_rel_path
-        all_q = smart_load_json(full_path)
-
-        used_doc = used_q_col.find_one({"user_id": user_id})
-        used = used_doc.get("used", {}) if used_doc else {}
-        file_key = file_rel_path.replace("\\", "/")
-        used_set = set(used.get(file_key, []))
-
-        available = [i for i in range(len(all_q)) if i not in used_set]
-        if len(available) < 4:
-            available = list(range(len(all_q)))
-            used[file_key] = []
-
-        chosen = random.sample(available, 4)
-        used.setdefault(file_key, [])
-        used[file_key].extend(chosen)
-        used_q_col.update_one({"user_id": user_id}, {"$set": {"used": used}}, upsert=True)
-
-        questions = []
-        for idx in chosen:
-            q = all_q[idx]
-            questions.append({
-                "type": "guess_number",
-                "points": 500,
-                "index": idx,
-                "id": q.get("id"),
-                "title": q.get("title"),
-                "question": q.get("question"),
-                "unit": q.get("unit"),
-                "answer_exact": q.get("answer", {}).get("answer_exact"),
-                "answer_explanation": q.get("answer", {}).get("answer_explanation", ""),
-                "learn_more": q.get("answer", {}).get("learn_more", []),
-                "images": q.get("images", [])
-            })
-        return {"category": "🔢 Guess Number", "questions": questions}
 
     # ── RACE GUESSER: race_guesser.json ──────────────────────────────────────
     if Path(file_rel_path).stem == "race_guesser":
@@ -2163,7 +2104,7 @@ def start_game():
     for ci, cat in enumerate(game_categories):
         for qi, q in enumerate(cat["questions"]):
             # استبعاد أسئلة MCQ من الـ double points
-            if q.get("type") not in ("mcq", "crime", "time_guesser", "geo_guesser", "race_guesser", "city_guesser", "chrono_explorer", "ecg_game", "abdomen_game", "travle", "travle_special", "guess_number"):
+            if q.get("type") not in ("mcq", "crime", "time_guesser", "geo_guesser", "race_guesser", "city_guesser", "chrono_explorer", "ecg_game", "abdomen_game", "travle", "travle_special"):
                 all_q_flat.append((ci, qi))
 
     double_index = random.choice(all_q_flat) if all_q_flat else (0, 0)
