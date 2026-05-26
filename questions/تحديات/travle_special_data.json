@@ -1,0 +1,835 @@
+[
+  {
+    "start": "NLD",
+    "target": "DNK",
+    "avoid": [
+      "DEU"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "GUF",
+    "target": "URY",
+    "avoid": [
+      "BRA"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "GAB",
+    "target": "AGO",
+    "avoid": [
+      "COD"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "MNG",
+    "target": "VNM",
+    "avoid": [
+      "CHN"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "SYR",
+    "target": "GRC",
+    "avoid": [
+      "TUR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "NOR",
+    "target": "KOR",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 13
+  },
+  {
+    "start": "ERI",
+    "target": "TUR",
+    "avoid": [
+      "SDN"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "TUN",
+    "target": "MAR",
+    "avoid": [
+      "DZA"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "KOR",
+    "target": "VNM",
+    "avoid": [
+      "CHN",
+      "IRN"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "DNK",
+    "target": "LIE",
+    "avoid": [
+      "AUT",
+      "DEU"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "SVK",
+    "target": "LTU",
+    "avoid": [
+      "POL",
+      "UKR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "TUN",
+    "target": "MAR",
+    "avoid": [
+      "DZA",
+      "MLI"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "VNM",
+    "target": "ALB",
+    "avoid": [
+      "CHN",
+      "TUR"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "ERI",
+    "target": "SWE",
+    "avoid": [
+      "SDN",
+      "SDS"
+    ],
+    "dist": 15
+  },
+  {
+    "start": "GRC",
+    "target": "SAU",
+    "avoid": [
+      "TUR",
+      "UKR"
+    ],
+    "dist": 11
+  },
+  {
+    "start": "SWE",
+    "target": "ERI",
+    "avoid": [
+      "SDN",
+      "SDS"
+    ],
+    "dist": 15
+  },
+  {
+    "start": "BHR",
+    "target": "VNM",
+    "avoid": [
+      "CHN",
+      "IRN"
+    ],
+    "dist": 15
+  },
+  {
+    "start": "KOR",
+    "target": "NOR",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 13
+  },
+  {
+    "start": "GRC",
+    "target": "SYR",
+    "avoid": [
+      "TUR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "DEU",
+    "target": "RUS",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "DNK",
+    "target": "NLD",
+    "avoid": [
+      "DEU"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "MAR",
+    "target": "TUN",
+    "avoid": [
+      "DZA"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "RUS",
+    "target": "DEU",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "ERI",
+    "target": "EGY",
+    "avoid": [
+      "SDN"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "PRK",
+    "target": "VNM",
+    "avoid": [
+      "CHN"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "BEL",
+    "target": "DNK",
+    "avoid": [
+      "DEU"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "GNB",
+    "target": "SLE",
+    "avoid": [
+      "GIN",
+      "MLI"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "NOR",
+    "target": "PRK",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "AGO",
+    "target": "AGO",
+    "avoid": [
+      "CAF",
+      "COD"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "EGY",
+    "target": "ERI",
+    "avoid": [
+      "SDN"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "ERI",
+    "target": "EGY",
+    "avoid": [
+      "ETH",
+      "SDN"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "AZE",
+    "target": "VNM",
+    "avoid": [
+      "CHN",
+      "IRN"
+    ],
+    "dist": 11
+  },
+  {
+    "start": "TUN",
+    "target": "MAR",
+    "avoid": [
+      "DZA",
+      "NER"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "AGO",
+    "target": "AGO",
+    "avoid": [
+      "COD"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "URY",
+    "target": "GUF",
+    "avoid": [
+      "BRA"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "LIE",
+    "target": "DNK",
+    "avoid": [
+      "AUT",
+      "DEU"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "PRK",
+    "target": "EST",
+    "avoid": [
+      "RUS",
+      "UKR"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "NOR",
+    "target": "MNG",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "FIN",
+    "target": "VNM",
+    "avoid": [
+      "CHN"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "DEU",
+    "target": "TKM",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "OMN",
+    "target": "TJK",
+    "avoid": [
+      "AFG"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "GAB",
+    "target": "SWE",
+    "avoid": [
+      "CMR",
+      "SYR"
+    ],
+    "dist": 13
+  },
+  {
+    "start": "POL",
+    "target": "SWE",
+    "avoid": [
+      "DNK"
+    ],
+    "dist": 5
+  },
+  {
+    "start": "DNK",
+    "target": "SYR",
+    "avoid": [
+      "FIN",
+      "TUR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "LTU",
+    "target": "UGA",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "BHR",
+    "target": "MDA",
+    "avoid": [
+      "IRQ"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "EGY",
+    "target": "BWA",
+    "avoid": [
+      "COD"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "NOR",
+    "target": "LBY",
+    "avoid": [
+      "SYR"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "NER",
+    "target": "FXX",
+    "avoid": [
+      "LBY"
+    ],
+    "dist": 13
+  },
+  {
+    "start": "EGY",
+    "target": "ZWE",
+    "avoid": [
+      "COD"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "AZE",
+    "target": "VAT",
+    "avoid": [
+      "UKR",
+      "HUN"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "HUN",
+    "target": "RUS",
+    "avoid": [
+      "UKR"
+    ],
+    "dist": 4
+  },
+  {
+    "start": "SEN",
+    "target": "GRC",
+    "avoid": [
+      "SYR",
+      "MLI"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "GIN",
+    "target": "MOZ",
+    "avoid": [
+      "NER",
+      "TZA"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "DZA",
+    "target": "ZWE",
+    "avoid": [
+      "ZMB",
+      "CAF"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "TKM",
+    "target": "HUN",
+    "avoid": [
+      "KAZ"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "MCO",
+    "target": "BTN",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "BDI",
+    "target": "BFA",
+    "avoid": [
+      "CAF"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "SYR",
+    "target": "MLI",
+    "avoid": [
+      "ISR",
+      "LBY"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "CHN",
+    "target": "ALB",
+    "avoid": [
+      "GRC"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "NER",
+    "target": "GRC",
+    "avoid": [
+      "SYR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "LTU",
+    "target": "ESP",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "SOM",
+    "target": "TGO",
+    "avoid": [
+      "ETH",
+      "NER"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "BIH",
+    "target": "AGO",
+    "avoid": [
+      "SRB"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "BLR",
+    "target": "NPL",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "MDA",
+    "target": "TKM",
+    "avoid": [
+      "KAZ"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "SVN",
+    "target": "AGO",
+    "avoid": [
+      "TUR"
+    ],
+    "dist": 14
+  },
+  {
+    "start": "LSO",
+    "target": "COG",
+    "avoid": [
+      "COD"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "ETH",
+    "target": "LBY",
+    "avoid": [
+      "SDN"
+    ],
+    "dist": 5
+  },
+  {
+    "start": "ETH",
+    "target": "MWI",
+    "avoid": [
+      "TZA"
+    ],
+    "dist": 5
+  },
+  {
+    "start": "VNM",
+    "target": "EST",
+    "avoid": [
+      "RUS",
+      "CHN"
+    ],
+    "dist": 13
+  },
+  {
+    "start": "HKG",
+    "target": "BLR",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "LVA",
+    "target": "MDA",
+    "avoid": [
+      "BLR",
+      "UKR"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "RWA",
+    "target": "ROU",
+    "avoid": [
+      "SYR"
+    ],
+    "dist": 11
+  },
+  {
+    "start": "HKG",
+    "target": "CHE",
+    "avoid": [
+      "RUS",
+      "BLR"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "MDA",
+    "target": "BTN",
+    "avoid": [
+      "UKR",
+      "CHN"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "BTN",
+    "target": "AUT",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "SDS",
+    "target": "LBY",
+    "avoid": [
+      "SDN"
+    ],
+    "dist": 4
+  },
+  {
+    "start": "MAR",
+    "target": "BDI",
+    "avoid": [
+      "CAF",
+      "SDN"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "SVK",
+    "target": "MAC",
+    "avoid": [
+      "RUS"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "AND",
+    "target": "EST",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "QAT",
+    "target": "KHM",
+    "avoid": [
+      "IRN"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "KAZ",
+    "target": "IRQ",
+    "avoid": [
+      "IRN"
+    ],
+    "dist": 5
+  },
+  {
+    "start": "SEN",
+    "target": "QAT",
+    "avoid": [
+      "JOR"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "MYS",
+    "target": "GEO",
+    "avoid": [
+      "RUS",
+      "CHN"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "THA",
+    "target": "PRX",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 11
+  },
+  {
+    "start": "MLI",
+    "target": "BGD",
+    "avoid": [
+      "IND"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "SYR",
+    "target": "SOM",
+    "avoid": [
+      "ISR"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "ZMB",
+    "target": "CIV",
+    "avoid": [
+      "NER",
+      "COD"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "TKM",
+    "target": "CIV",
+    "avoid": [
+      "IRN",
+      "ISR"
+    ],
+    "dist": 13
+  },
+  {
+    "start": "NOR",
+    "target": "ZMB",
+    "avoid": [
+      "SDN"
+    ],
+    "dist": 12
+  },
+  {
+    "start": "HRV",
+    "target": "DNK",
+    "avoid": [
+      "DEU"
+    ],
+    "dist": 7
+  },
+  {
+    "start": "GIN",
+    "target": "ZAF",
+    "avoid": [
+      "COD"
+    ],
+    "dist": 10
+  },
+  {
+    "start": "CMR",
+    "target": "SAH",
+    "avoid": [
+      "DZA"
+    ],
+    "dist": 6
+  },
+  {
+    "start": "ROU",
+    "target": "BHR",
+    "avoid": [
+      "BGR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "COG",
+    "target": "EGY",
+    "avoid": [
+      "CAF",
+      "SDN"
+    ],
+    "dist": 5
+  },
+  {
+    "start": "CAF",
+    "target": "ARM",
+    "avoid": [
+      "SYR"
+    ],
+    "dist": 8
+  },
+  {
+    "start": "CZE",
+    "target": "BLR",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 4
+  },
+  {
+    "start": "LTU",
+    "target": "PRX",
+    "avoid": [
+      "POL"
+    ],
+    "dist": 9
+  },
+  {
+    "start": "CIV",
+    "target": "YEM",
+    "avoid": [
+      "JOR"
+    ],
+    "dist": 10
+  }
+]
