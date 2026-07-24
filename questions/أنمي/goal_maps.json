@@ -258,7 +258,7 @@
       ]
     },
     {
-      "points": 200,
+      "points": 400,
       "type": "goal_map",
       "question_type": "scorer",
       "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "points": 200,
+      "points": 400,
       "type": "goal_map",
       "question_type": "scorer",
       "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "points": 200,
+      "points": 600,
       "type": "goal_map",
       "question_type": "scorer",
       "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
@@ -594,7 +594,7 @@
       ]
     },
     {
-      "points": 200,
+      "points": 600,
       "type": "goal_map",
       "question_type": "scorer",
       "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
