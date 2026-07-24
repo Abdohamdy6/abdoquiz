@@ -1,0 +1,2717 @@
+{
+  "category": "خريطة الأهداف",
+  "questions": [
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Joshua Zirkzee",
+      "match_info": {
+        "title": "Manchester United ضد Fulham",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 0",
+        "goal_number": 1
+      },
+      "goal_info": {
+        "team": "Man Utd",
+        "scorer": "Joshua Zirkzee",
+        "assister": "Alejandro Garnacho"
+      },
+      "chain": [
+        {
+          "type": "Carry",
+          "player": "Alex Iwobi",
+          "start": [
+            70.8,
+            87.4
+          ],
+          "end": [
+            70.8,
+            87.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Diogo Dalot",
+          "start": [
+            11.4,
+            4.4
+          ],
+          "end": [
+            4.3,
+            46.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "André Onana",
+          "start": [
+            8.4,
+            53.9
+          ],
+          "end": [
+            14.4,
+            79.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Lisandro Martínez",
+          "start": [
+            13.6,
+            84.8
+          ],
+          "end": [
+            41.5,
+            96.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Bruno Fernandes",
+          "start": [
+            56.2,
+            80.6
+          ],
+          "end": [
+            64.8,
+            52.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Joshua Zirkzee",
+          "start": [
+            69.1,
+            42.8
+          ],
+          "end": [
+            71.9,
+            26.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Casemiro",
+          "start": [
+            80.2,
+            22.1
+          ],
+          "end": [
+            88.1,
+            17.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Alejandro Garnacho",
+          "start": [
+            89.6,
+            15.4
+          ],
+          "end": [
+            91.2,
+            44.6
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Joshua Zirkzee",
+          "start": [
+            90.7,
+            43.9
+          ],
+          "end": [
+            90.7,
+            43.9
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Kai Havertz",
+      "match_info": {
+        "title": "Arsenal ضد Wolves",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "2 - 0",
+        "goal_number": 2
+      },
+      "goal_info": {
+        "team": "Arsenal",
+        "scorer": "Kai Havertz",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Martin Ødegaard",
+          "start": [
+            66.7,
+            91.8
+          ],
+          "end": [
+            87.9,
+            94.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Gabriel Martinelli",
+          "start": [
+            87.8,
+            89.3
+          ],
+          "end": [
+            76.7,
+            82.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Martin Ødegaard",
+          "start": [
+            78.3,
+            78.9
+          ],
+          "end": [
+            96.2,
+            76.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Gabriel Martinelli",
+          "start": [
+            96.2,
+            72.1
+          ],
+          "end": [
+            96.0,
+            63.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Matt Doherty",
+          "start": [
+            7.9,
+            28.2
+          ],
+          "end": [
+            7.9,
+            28.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Martin Ødegaard",
+          "start": [
+            70.5,
+            96.2
+          ],
+          "end": [
+            60.4,
+            65.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Oleksandr Zinchenko",
+          "start": [
+            63.8,
+            57.0
+          ],
+          "end": [
+            73.6,
+            12.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Bukayo Saka",
+          "start": [
+            78.8,
+            17.3
+          ],
+          "end": [
+            92.0,
+            50.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Kai Havertz",
+          "start": [
+            92.3,
+            49.6
+          ],
+          "end": [
+            92.3,
+            49.6
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Bukayo Saka",
+      "match_info": {
+        "title": "Arsenal ضد Wolves",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "2 - 0",
+        "goal_number": 3
+      },
+      "goal_info": {
+        "team": "Arsenal",
+        "scorer": "Bukayo Saka",
+        "assister": "Kai Havertz"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Thomas Partey",
+          "start": [
+            38.4,
+            33.8
+          ],
+          "end": [
+            40.9,
+            20.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Declan Rice",
+          "start": [
+            36.1,
+            42.0
+          ],
+          "end": [
+            57.1,
+            31.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Thomas Partey",
+          "start": [
+            54.4,
+            45.1
+          ],
+          "end": [
+            64.8,
+            28.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Kai Havertz",
+          "start": [
+            76.1,
+            26.1
+          ],
+          "end": [
+            89.0,
+            19.9
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Bukayo Saka",
+          "start": [
+            86.9,
+            29.6
+          ],
+          "end": [
+            86.9,
+            29.6
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Kaoru Mitoma",
+      "match_info": {
+        "title": "Everton ضد Brighton",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 3",
+        "goal_number": 4
+      },
+      "goal_info": {
+        "team": "Brighton",
+        "scorer": "Kaoru Mitoma",
+        "assister": "Yankuba Minteh"
+      },
+      "chain": [
+        {
+          "type": "Carry",
+          "player": "Jack Harrison",
+          "start": [
+            79.0,
+            15.8
+          ],
+          "end": [
+            79.0,
+            15.8
+          ]
+        },
+        {
+          "type": "Carry",
+          "player": "Jack Harrison",
+          "start": [
+            79.1,
+            21.8
+          ],
+          "end": [
+            79.1,
+            21.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mats Wieffer",
+          "start": [
+            8.7,
+            68.2
+          ],
+          "end": [
+            23.5,
+            68.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Kaoru Mitoma",
+          "start": [
+            54.6,
+            62.6
+          ],
+          "end": [
+            57.4,
+            50.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Danny Welbeck",
+          "start": [
+            65.5,
+            45.5
+          ],
+          "end": [
+            74.3,
+            21.2
+          ]
+        },
+        {
+          "type": "Carry",
+          "player": "Yankuba Minteh",
+          "start": [
+            87.5,
+            29.5
+          ],
+          "end": [
+            87.5,
+            29.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Yankuba Minteh",
+          "start": [
+            92.6,
+            28.8
+          ],
+          "end": [
+            96.6,
+            54.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Kaoru Mitoma",
+          "start": [
+            96.4,
+            54.5
+          ],
+          "end": [
+            96.4,
+            54.5
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Danny Welbeck",
+      "match_info": {
+        "title": "Everton ضد Brighton",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 3",
+        "goal_number": 5
+      },
+      "goal_info": {
+        "team": "Brighton",
+        "scorer": "Danny Welbeck",
+        "assister": "Mats Wieffer"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Lewis Dunk",
+          "start": [
+            4.8,
+            60.9
+          ],
+          "end": [
+            7.4,
+            50.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jason Steele",
+          "start": [
+            7.4,
+            50.7
+          ],
+          "end": [
+            10.6,
+            71.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Lewis Dunk",
+          "start": [
+            22.1,
+            85.3
+          ],
+          "end": [
+            38.1,
+            83.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Kaoru Mitoma",
+          "start": [
+            38.1,
+            83.9
+          ],
+          "end": [
+            40.0,
+            95.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ashley Young",
+          "start": [
+            51.7,
+            0.0
+          ],
+          "end": [
+            32.3,
+            9.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "James Tarkowski",
+          "start": [
+            32.3,
+            9.2
+          ],
+          "end": [
+            14.6,
+            36.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jordan Pickford",
+          "start": [
+            20.5,
+            40.1
+          ],
+          "end": [
+            26.9,
+            41.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Idrissa Gueye",
+          "start": [
+            40.9,
+            46.9
+          ],
+          "end": [
+            43.8,
+            38.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mats Wieffer",
+          "start": [
+            54.7,
+            54.8
+          ],
+          "end": [
+            62.4,
+            40.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Danny Welbeck",
+          "start": [
+            84.5,
+            50.7
+          ],
+          "end": [
+            84.5,
+            50.7
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Simon Adingra",
+      "match_info": {
+        "title": "Everton ضد Brighton",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 3",
+        "goal_number": 6
+      },
+      "goal_info": {
+        "team": "Brighton",
+        "scorer": "Simon Adingra",
+        "assister": "Danny Welbeck"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Mats Wieffer",
+          "start": [
+            43.9,
+            30.7
+          ],
+          "end": [
+            46.8,
+            14.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Joël Veltman",
+          "start": [
+            46.8,
+            14.4
+          ],
+          "end": [
+            38.8,
+            26.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jan Paul van Hecke",
+          "start": [
+            40.1,
+            25.0
+          ],
+          "end": [
+            45.3,
+            6.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Joël Veltman",
+          "start": [
+            45.7,
+            7.4
+          ],
+          "end": [
+            53.4,
+            11.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mats Wieffer",
+          "start": [
+            49.2,
+            10.6
+          ],
+          "end": [
+            40.6,
+            6.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Joël Veltman",
+          "start": [
+            38.6,
+            27.9
+          ],
+          "end": [
+            14.2,
+            53.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jason Steele",
+          "start": [
+            14.1,
+            53.4
+          ],
+          "end": [
+            28.3,
+            56.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jack Hinshelwood",
+          "start": [
+            26.3,
+            57.5
+          ],
+          "end": [
+            27.6,
+            85.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jack Hinshelwood",
+          "start": [
+            46.1,
+            73.5
+          ],
+          "end": [
+            57.5,
+            77.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Danny Welbeck",
+          "start": [
+            60.9,
+            75.1
+          ],
+          "end": [
+            76.3,
+            33.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Simon Adingra",
+          "start": [
+            84.9,
+            54.2
+          ],
+          "end": [
+            84.9,
+            54.2
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Diogo Jota",
+      "match_info": {
+        "title": "Ipswich ضد Liverpool",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 2",
+        "goal_number": 7
+      },
+      "goal_info": {
+        "team": "Liverpool",
+        "scorer": "Diogo Jota",
+        "assister": "Mohamed Salah"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Andy Robertson",
+          "start": [
+            35.8,
+            96.0
+          ],
+          "end": [
+            30.2,
+            85.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Virgil van Dijk",
+          "start": [
+            28.3,
+            76.3
+          ],
+          "end": [
+            23.7,
+            31.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ibrahima Konaté",
+          "start": [
+            24.6,
+            27.9
+          ],
+          "end": [
+            12.8,
+            51.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Alisson Becker",
+          "start": [
+            13.2,
+            51.5
+          ],
+          "end": [
+            20.5,
+            77.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Virgil van Dijk",
+          "start": [
+            18.3,
+            74.5
+          ],
+          "end": [
+            8.0,
+            61.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Alisson Becker",
+          "start": [
+            6.8,
+            59.4
+          ],
+          "end": [
+            12.6,
+            16.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ibrahima Konaté",
+          "start": [
+            15.2,
+            11.7
+          ],
+          "end": [
+            32.1,
+            31.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ryan Gravenberch",
+          "start": [
+            34.7,
+            28.5
+          ],
+          "end": [
+            54.6,
+            13.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mohamed Salah",
+          "start": [
+            55.0,
+            13.1
+          ],
+          "end": [
+            43.6,
+            9.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Trent Alexander-Arnold",
+          "start": [
+            54.6,
+            7.9
+          ],
+          "end": [
+            80.8,
+            28.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mohamed Salah",
+          "start": [
+            85.2,
+            29.5
+          ],
+          "end": [
+            89.1,
+            47.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Diogo Jota",
+          "start": [
+            90.2,
+            52.4
+          ],
+          "end": [
+            90.2,
+            52.4
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Mohamed Salah",
+      "match_info": {
+        "title": "Ipswich ضد Liverpool",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 2",
+        "goal_number": 8
+      },
+      "goal_info": {
+        "team": "Liverpool",
+        "scorer": "Mohamed Salah",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Andy Robertson",
+          "start": [
+            57.1,
+            100.0
+          ],
+          "end": [
+            42.4,
+            91.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Luis Díaz",
+          "start": [
+            42.4,
+            91.2
+          ],
+          "end": [
+            32.0,
+            77.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Virgil van Dijk",
+          "start": [
+            32.0,
+            77.5
+          ],
+          "end": [
+            41.7,
+            73.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ryan Gravenberch",
+          "start": [
+            41.8,
+            72.9
+          ],
+          "end": [
+            33.6,
+            74.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Virgil van Dijk",
+          "start": [
+            33.9,
+            69.7
+          ],
+          "end": [
+            78.7,
+            24.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mohamed Salah",
+          "start": [
+            86.0,
+            26.2
+          ],
+          "end": [
+            82.9,
+            34.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Dominik Szoboszlai",
+          "start": [
+            84.5,
+            37.8
+          ],
+          "end": [
+            90.9,
+            36.4
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Mohamed Salah",
+          "start": [
+            93.7,
+            44.9
+          ],
+          "end": [
+            93.7,
+            44.9
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Joelinton",
+      "match_info": {
+        "title": "Newcastle ضد Southampton",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 0",
+        "goal_number": 9
+      },
+      "goal_info": {
+        "team": "Newcastle",
+        "scorer": "Joelinton",
+        "assister": "Alexander Isak"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Kyle Walker-Peters",
+          "start": [
+            33.4,
+            98.7
+          ],
+          "end": [
+            39.6,
+            86.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Bruno Guimarães",
+          "start": [
+            65.2,
+            13.6
+          ],
+          "end": [
+            68.9,
+            21.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Anthony Gordon",
+          "start": [
+            68.9,
+            21.7
+          ],
+          "end": [
+            90.6,
+            15.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jack Stephens",
+          "start": [
+            9.1,
+            87.3
+          ],
+          "end": [
+            4.0,
+            63.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Alex McCarthy",
+          "start": [
+            4.6,
+            63.6
+          ],
+          "end": [
+            6.0,
+            77.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Alexander Isak",
+          "start": [
+            90.7,
+            25.2
+          ],
+          "end": [
+            86.7,
+            49.6
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Joelinton",
+          "start": [
+            87.0,
+            53.0
+          ],
+          "end": [
+            87.0,
+            53.0
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Chris Wood",
+      "match_info": {
+        "title": "Nottingham Forest ضد Bournemouth",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 1",
+        "goal_number": 10
+      },
+      "goal_info": {
+        "team": "Nottingham Forest",
+        "scorer": "Chris Wood",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Carry",
+          "player": "Ryan Yates",
+          "start": [
+            61.1,
+            85.9
+          ],
+          "end": [
+            61.1,
+            85.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ryan Yates",
+          "start": [
+            62.5,
+            72.6
+          ],
+          "end": [
+            70.9,
+            77.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Anthony Elanga",
+          "start": [
+            72.7,
+            75.4
+          ],
+          "end": [
+            77.4,
+            66.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Chris Wood",
+          "start": [
+            74.4,
+            62.4
+          ],
+          "end": [
+            77.9,
+            70.7
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Ryan Yates",
+          "start": [
+            85.3,
+            52.1
+          ],
+          "end": [
+            85.3,
+            52.1
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Chris Wood",
+          "start": [
+            93.2,
+            52.4
+          ],
+          "end": [
+            93.2,
+            52.4
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Antoine Semenyo",
+      "match_info": {
+        "title": "Nottingham Forest ضد Bournemouth",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 1",
+        "goal_number": 11
+      },
+      "goal_info": {
+        "team": "Bournemouth",
+        "scorer": "Antoine Semenyo",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Illia Zabarnyi",
+          "start": [
+            34.5,
+            34.1
+          ],
+          "end": [
+            61.2,
+            10.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Antoine Semenyo",
+          "start": [
+            63.7,
+            11.2
+          ],
+          "end": [
+            79.1,
+            9.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Julián Araujo",
+          "start": [
+            77.5,
+            8.6
+          ],
+          "end": [
+            78.7,
+            23.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Antoine Semenyo",
+          "start": [
+            78.7,
+            23.1
+          ],
+          "end": [
+            73.8,
+            14.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Julián Araujo",
+          "start": [
+            72.7,
+            15.7
+          ],
+          "end": [
+            67.4,
+            30.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Marcus Tavernier",
+          "start": [
+            65.9,
+            37.2
+          ],
+          "end": [
+            65.7,
+            81.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Milos Kerkez",
+          "start": [
+            66.1,
+            83.2
+          ],
+          "end": [
+            79.1,
+            89.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Justin Kluivert",
+          "start": [
+            84.0,
+            84.6
+          ],
+          "end": [
+            95.1,
+            81.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ryan Christie",
+          "start": [
+            95.1,
+            81.2
+          ],
+          "end": [
+            96.0,
+            49.5
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Antoine Semenyo",
+          "start": [
+            96.2,
+            49.2
+          ],
+          "end": [
+            96.2,
+            49.2
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Amadou Onana",
+      "match_info": {
+        "title": "West Ham ضد Aston Villa",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 2",
+        "goal_number": 12
+      },
+      "goal_info": {
+        "team": "Aston Villa",
+        "scorer": "Amadou Onana",
+        "assister": "Youri Tielemans"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Matty Cash",
+          "start": [
+            42.8,
+            21.6
+          ],
+          "end": [
+            36.3,
+            41.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ezri Konsa",
+          "start": [
+            36.9,
+            44.0
+          ],
+          "end": [
+            38.7,
+            66.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Pau Torres",
+          "start": [
+            57.7,
+            77.0
+          ],
+          "end": [
+            75.1,
+            94.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Lucas Digne",
+          "start": [
+            81.8,
+            92.2
+          ],
+          "end": [
+            92.3,
+            58.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Tomás Soucek",
+          "start": [
+            14.7,
+            34.6
+          ],
+          "end": [
+            0.0,
+            17.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Youri Tielemans",
+          "start": [
+            99.7,
+            99.3
+          ],
+          "end": [
+            97.5,
+            54.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Amadou Onana",
+          "start": [
+            97.3,
+            54.3
+          ],
+          "end": [
+            97.3,
+            54.3
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Lucas Paquetá",
+      "match_info": {
+        "title": "West Ham ضد Aston Villa",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 2",
+        "goal_number": 13
+      },
+      "goal_info": {
+        "team": "West Ham",
+        "scorer": "Lucas Paquetá",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Lucas Paquetá",
+          "start": [
+            47.8,
+            30.8
+          ],
+          "end": [
+            60.8,
+            29.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jarrod Bowen",
+          "start": [
+            61.2,
+            27.9
+          ],
+          "end": [
+            53.3,
+            10.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Vladimír Coufal",
+          "start": [
+            53.3,
+            10.7
+          ],
+          "end": [
+            47.6,
+            16.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Lucas Paquetá",
+          "start": [
+            51.7,
+            12.5
+          ],
+          "end": [
+            38.1,
+            27.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Konstantinos Mavropanos",
+          "start": [
+            43.6,
+            35.3
+          ],
+          "end": [
+            44.6,
+            66.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Maximilian Kilman",
+          "start": [
+            47.4,
+            70.1
+          ],
+          "end": [
+            62.2,
+            95.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Emerson",
+          "start": [
+            65.3,
+            65.1
+          ],
+          "end": [
+            65.5,
+            40.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jarrod Bowen",
+          "start": [
+            65.5,
+            40.9
+          ],
+          "end": [
+            60.4,
+            35.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Lucas Paquetá",
+          "start": [
+            68.7,
+            32.0
+          ],
+          "end": [
+            87.5,
+            69.8
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Lucas Paquetá",
+          "start": [
+            88.5,
+            50.0
+          ],
+          "end": [
+            88.5,
+            50.0
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Jhon Durán",
+      "match_info": {
+        "title": "West Ham ضد Aston Villa",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 2",
+        "goal_number": 14
+      },
+      "goal_info": {
+        "team": "Aston Villa",
+        "scorer": "Jhon Durán",
+        "assister": "Jacob Ramsey"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Jaden Philogene",
+          "start": [
+            43.3,
+            7.3
+          ],
+          "end": [
+            43.0,
+            19.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Amadou Onana",
+          "start": [
+            43.0,
+            19.4
+          ],
+          "end": [
+            59.4,
+            21.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jhon Durán",
+          "start": [
+            58.2,
+            27.3
+          ],
+          "end": [
+            52.6,
+            38.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Youri Tielemans",
+          "start": [
+            56.2,
+            33.9
+          ],
+          "end": [
+            62.0,
+            13.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jhon Durán",
+          "start": [
+            63.5,
+            11.3
+          ],
+          "end": [
+            68.6,
+            6.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jaden Philogene",
+          "start": [
+            68.7,
+            6.1
+          ],
+          "end": [
+            62.4,
+            9.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jhon Durán",
+          "start": [
+            62.3,
+            9.7
+          ],
+          "end": [
+            47.9,
+            41.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ezri Konsa",
+          "start": [
+            51.8,
+            53.4
+          ],
+          "end": [
+            56.3,
+            75.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Pau Torres",
+          "start": [
+            56.4,
+            76.1
+          ],
+          "end": [
+            81.0,
+            86.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ian Maatsen",
+          "start": [
+            81.0,
+            86.9
+          ],
+          "end": [
+            88.5,
+            67.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jacob Ramsey",
+          "start": [
+            88.2,
+            67.3
+          ],
+          "end": [
+            89.0,
+            54.2
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Jhon Durán",
+          "start": [
+            88.1,
+            53.0
+          ],
+          "end": [
+            88.1,
+            53.0
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Bryan Mbeumo",
+      "match_info": {
+        "title": "Brentford ضد Crystal Palace",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "2 - 1",
+        "goal_number": 15
+      },
+      "goal_info": {
+        "team": "Brentford",
+        "scorer": "Bryan Mbeumo",
+        "assister": "Yoane Wissa"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Vitaly Janelt",
+          "start": [
+            34.0,
+            45.5
+          ],
+          "end": [
+            12.6,
+            37.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mark Flekken",
+          "start": [
+            13.4,
+            36.3
+          ],
+          "end": [
+            20.1,
+            18.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Nathan Collins",
+          "start": [
+            21.3,
+            23.1
+          ],
+          "end": [
+            12.1,
+            47.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mark Flekken",
+          "start": [
+            15.9,
+            49.9
+          ],
+          "end": [
+            14.8,
+            25.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Nathan Collins",
+          "start": [
+            14.3,
+            24.9
+          ],
+          "end": [
+            20.8,
+            4.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mads Roerslev",
+          "start": [
+            20.4,
+            4.9
+          ],
+          "end": [
+            27.3,
+            18.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Yoane Wissa",
+          "start": [
+            28.0,
+            18.8
+          ],
+          "end": [
+            24.6,
+            13.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Christian Nørgaard",
+          "start": [
+            24.6,
+            13.1
+          ],
+          "end": [
+            23.6,
+            28.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Vitaly Janelt",
+          "start": [
+            27.3,
+            24.4
+          ],
+          "end": [
+            37.7,
+            19.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Christian Nørgaard",
+          "start": [
+            40.5,
+            19.7
+          ],
+          "end": [
+            59.0,
+            23.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Yoane Wissa",
+          "start": [
+            60.3,
+            22.8
+          ],
+          "end": [
+            84.8,
+            18.0
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Bryan Mbeumo",
+          "start": [
+            90.9,
+            34.8
+          ],
+          "end": [
+            90.9,
+            34.8
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Ethan Pinnock",
+      "match_info": {
+        "title": "Brentford ضد Crystal Palace",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "2 - 1",
+        "goal_number": 16
+      },
+      "goal_info": {
+        "team": "Brentford",
+        "scorer": "Ethan Pinnock",
+        "assister": "Daniel Muñoz"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Joachim Andersen",
+          "start": [
+            42.4,
+            46.7
+          ],
+          "end": [
+            71.3,
+            4.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Daniel Muñoz",
+          "start": [
+            71.1,
+            5.6
+          ],
+          "end": [
+            63.1,
+            7.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Chris Richards",
+          "start": [
+            62.7,
+            9.8
+          ],
+          "end": [
+            55.1,
+            31.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Joachim Andersen",
+          "start": [
+            55.3,
+            32.2
+          ],
+          "end": [
+            56.1,
+            66.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Marc Guéhi",
+          "start": [
+            57.1,
+            66.9
+          ],
+          "end": [
+            66.1,
+            91.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Tyrick Mitchell",
+          "start": [
+            65.2,
+            81.3
+          ],
+          "end": [
+            70.4,
+            88.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Eberechi Eze",
+          "start": [
+            70.0,
+            86.1
+          ],
+          "end": [
+            84.4,
+            89.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Tyrick Mitchell",
+          "start": [
+            86.6,
+            93.0
+          ],
+          "end": [
+            94.2,
+            34.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Daniel Muñoz",
+          "start": [
+            97.7,
+            38.9
+          ],
+          "end": [
+            96.9,
+            47.7
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Ethan Pinnock",
+          "start": [
+            2.7,
+            51.5
+          ],
+          "end": [
+            2.7,
+            51.5
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Yoane Wissa",
+      "match_info": {
+        "title": "Brentford ضد Crystal Palace",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "2 - 1",
+        "goal_number": 17
+      },
+      "goal_info": {
+        "team": "Brentford",
+        "scorer": "Yoane Wissa",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Mikkel Damsgaard",
+          "start": [
+            66.5,
+            13.3
+          ],
+          "end": [
+            66.2,
+            5.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mathias Jensen",
+          "start": [
+            71.2,
+            3.5
+          ],
+          "end": [
+            74.8,
+            5.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Bryan Mbeumo",
+          "start": [
+            73.0,
+            6.8
+          ],
+          "end": [
+            70.3,
+            2.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mathias Jensen",
+          "start": [
+            74.4,
+            6.8
+          ],
+          "end": [
+            73.4,
+            2.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Bryan Mbeumo",
+          "start": [
+            75.7,
+            4.4
+          ],
+          "end": [
+            72.8,
+            13.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Mikkel Damsgaard",
+          "start": [
+            66.5,
+            15.6
+          ],
+          "end": [
+            84.7,
+            42.2
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Nathan Collins",
+          "start": [
+            89.3,
+            53.0
+          ],
+          "end": [
+            89.3,
+            53.0
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Yoane Wissa",
+          "start": [
+            97.3,
+            48.1
+          ],
+          "end": [
+            97.3,
+            48.1
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Erling Haaland",
+      "match_info": {
+        "title": "Chelsea ضد Manchester City",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 2",
+        "goal_number": 18
+      },
+      "goal_info": {
+        "team": "Man City",
+        "scorer": "Erling Haaland",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Bernardo Silva",
+          "start": [
+            73.7,
+            87.6
+          ],
+          "end": [
+            74.8,
+            80.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Kevin De Bruyne",
+          "start": [
+            75.1,
+            82.9
+          ],
+          "end": [
+            85.9,
+            73.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Manuel Akanji",
+          "start": [
+            43.2,
+            50.3
+          ],
+          "end": [
+            22.8,
+            55.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Ederson",
+          "start": [
+            25.6,
+            57.9
+          ],
+          "end": [
+            32.6,
+            71.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Rúben Dias",
+          "start": [
+            35.3,
+            73.5
+          ],
+          "end": [
+            39.7,
+            89.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Josko Gvardiol",
+          "start": [
+            39.7,
+            89.7
+          ],
+          "end": [
+            61.8,
+            95.1
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jérémy Doku",
+          "start": [
+            74.7,
+            83.8
+          ],
+          "end": [
+            87.3,
+            59.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Bernardo Silva",
+          "start": [
+            84.5,
+            60.1
+          ],
+          "end": [
+            86.5,
+            45.0
+          ]
+        },
+        {
+          "type": "Carry",
+          "player": "Erling Haaland",
+          "start": [
+            88.8,
+            48.3
+          ],
+          "end": [
+            88.8,
+            48.3
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Erling Haaland",
+          "start": [
+            92.6,
+            53.6
+          ],
+          "end": [
+            92.6,
+            53.6
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Mateo Kovacic",
+      "match_info": {
+        "title": "Chelsea ضد Manchester City",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "0 - 2",
+        "goal_number": 19
+      },
+      "goal_info": {
+        "team": "Man City",
+        "scorer": "Mateo Kovacic",
+        "assister": "بدون صناعة"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Bernardo Silva",
+          "start": [
+            64.0,
+            40.0
+          ],
+          "end": [
+            47.9,
+            55.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Rúben Dias",
+          "start": [
+            54.1,
+            57.8
+          ],
+          "end": [
+            65.8,
+            94.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jérémy Doku",
+          "start": [
+            92.2,
+            77.9
+          ],
+          "end": [
+            95.2,
+            52.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Robert Sánchez",
+          "start": [
+            14.0,
+            42.5
+          ],
+          "end": [
+            19.9,
+            25.2
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Malo Gusto",
+          "start": [
+            21.2,
+            27.8
+          ],
+          "end": [
+            7.6,
+            41.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Robert Sánchez",
+          "start": [
+            5.1,
+            38.5
+          ],
+          "end": [
+            4.1,
+            16.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Wesley Fofana",
+          "start": [
+            8.4,
+            5.6
+          ],
+          "end": [
+            34.3,
+            25.2
+          ]
+        },
+        {
+          "type": "Carry",
+          "player": "Mateo Kovacic",
+          "start": [
+            65.9,
+            73.2
+          ],
+          "end": [
+            65.9,
+            73.2
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Mateo Kovacic",
+          "start": [
+            79.6,
+            60.5
+          ],
+          "end": [
+            79.6,
+            60.5
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Pedro Porro",
+      "match_info": {
+        "title": "Leicester ضد Tottenham",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 1",
+        "goal_number": 20
+      },
+      "goal_info": {
+        "team": "Tottenham",
+        "scorer": "Pedro Porro",
+        "assister": "James Maddison"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Guglielmo Vicario",
+          "start": [
+            26.4,
+            52.5
+          ],
+          "end": [
+            30.1,
+            61.6
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Micky van de Ven",
+          "start": [
+            30.1,
+            61.6
+          ],
+          "end": [
+            42.5,
+            80.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Destiny Udogie",
+          "start": [
+            42.5,
+            80.9
+          ],
+          "end": [
+            38.0,
+            68.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "James Maddison",
+          "start": [
+            38.0,
+            68.5
+          ],
+          "end": [
+            31.5,
+            57.5
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Micky van de Ven",
+          "start": [
+            31.5,
+            57.5
+          ],
+          "end": [
+            39.3,
+            27.4
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Cristian Romero",
+          "start": [
+            40.1,
+            26.9
+          ],
+          "end": [
+            64.3,
+            45.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Pape Matar Sarr",
+          "start": [
+            64.3,
+            45.9
+          ],
+          "end": [
+            52.5,
+            44.0
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Rodrigo Bentancur",
+          "start": [
+            52.5,
+            44.0
+          ],
+          "end": [
+            59.4,
+            59.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "James Maddison",
+          "start": [
+            62.1,
+            62.6
+          ],
+          "end": [
+            78.9,
+            91.3
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Son Heung-Min",
+          "start": [
+            80.9,
+            86.1
+          ],
+          "end": [
+            77.4,
+            72.9
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "James Maddison",
+          "start": [
+            77.4,
+            72.9
+          ],
+          "end": [
+            91.9,
+            52.1
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Pedro Porro",
+          "start": [
+            91.9,
+            52.1
+          ],
+          "end": [
+            91.9,
+            52.1
+          ]
+        }
+      ]
+    },
+    {
+      "points": 200,
+      "type": "goal_map",
+      "question_type": "scorer",
+      "q": "تتبع مسار هذه الهجمة.. من هو مسجل هذا الهدف؟",
+      "answer": "Jamie Vardy",
+      "match_info": {
+        "title": "Leicester ضد Tottenham",
+        "competition": "الدوري الإنجليزي الممتاز 2425",
+        "score": "1 - 1",
+        "goal_number": 21
+      },
+      "goal_info": {
+        "team": "Leicester",
+        "scorer": "Jamie Vardy",
+        "assister": "Abdul Fatawu"
+      },
+      "chain": [
+        {
+          "type": "Pass",
+          "player": "Facundo Buonanotte",
+          "start": [
+            69.9,
+            13.1
+          ],
+          "end": [
+            89.0,
+            65.7
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Jamie Vardy",
+          "start": [
+            89.0,
+            65.7
+          ],
+          "end": [
+            80.9,
+            53.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Wilfred Ndidi",
+          "start": [
+            73.8,
+            80.4
+          ],
+          "end": [
+            91.5,
+            85.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Victor Kristiansen",
+          "start": [
+            94.1,
+            86.9
+          ],
+          "end": [
+            90.3,
+            17.8
+          ]
+        },
+        {
+          "type": "Pass",
+          "player": "Abdul Fatawu",
+          "start": [
+            89.2,
+            23.5
+          ],
+          "end": [
+            95.8,
+            54.1
+          ]
+        },
+        {
+          "type": "Shot",
+          "player": "Jamie Vardy",
+          "start": [
+            95.5,
+            54.2
+          ],
+          "end": [
+            95.5,
+            54.2
+          ]
+        }
+      ]
+    }
+  ]
+}
