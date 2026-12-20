@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    container_name: abdoquiz-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${PORT:-5000}:5000"
+    networks:
+      - abdoquiz_net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: abdoquiz-cloudflared
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      web:
+        condition: service_healthy
+    networks:
+      - abdoquiz_net
+
+networks:
+  abdoquiz_net:
+    driver: bridge

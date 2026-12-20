@@ -404,9 +404,17 @@ SHARED_HARD_NAMES = {
 }
 
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.middleware.proxy_fix import ProxyFix
 from pymongo import MongoClient
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 BASE_DIR = Path(__file__).parent
 QUESTIONS_DIR = BASE_DIR / "questions"
@@ -417,7 +425,7 @@ QUESTIONS_DIR = BASE_DIR / "questions"
 MONGO_URI = os.environ.get("MONGO_URI")
 
 if not MONGO_URI:
-    raise ValueError("CRITICAL ERROR: MONGO_URI is missing from Vercel Environment Variables!")
+    raise ValueError("CRITICAL ERROR: MONGO_URI is missing from Environment Variables (.env)!")
 
 client = MongoClient(MONGO_URI)
 db = client["hamdy_quiz_db"]
@@ -1992,6 +2000,11 @@ def serve_chrono_geojson(filename):
     # None found — return helpful debug info
     tried = [str(p) for p in candidates]
     return jsonify({"error": f"File not found: {filename}", "tried": tried}), 404
+
+@app.route("/health")
+def health():
+    return jsonify({"status": "ok"}), 200
+
 
 @app.route("/")
 def index():
@@ -4511,4 +4524,6 @@ def wmh_players():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host="0.0.0.0", port=port, debug=debug)

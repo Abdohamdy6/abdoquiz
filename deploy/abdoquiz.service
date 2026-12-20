@@ -1,0 +1,15 @@
+[Unit]
+Description=AbdoQuiz Flask App (Gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/opt/abdoquiz
+EnvironmentFile=/opt/abdoquiz/.env
+ExecStart=/opt/abdoquiz/venv/bin/gunicorn -c gunicorn.conf.py app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

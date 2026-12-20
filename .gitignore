@@ -1,0 +1,17 @@
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# OS and logs
+.DS_Store
+*.log
