@@ -1,143 +1,154 @@
-# دليل رفع AbdoQuiz على سيرفر VPS وربطه بـ Cloudflare
+# دليل تشغيل AbdoQuiz على Cloudflare Pages + VPS (بدون Tunnel)
 
-هذا الدليل مخصص لسيرفر Ubuntu VPS (`135.126.199.130`).
+هذه الطريقة تقسّم المشروع إلى جزأين متكاملين:
+- **Cloudflare Pages (مجاني):** يعرض الواجهة (`HTML`) وكل ملفات `/static/` (~109 MB) بسرعة عالمية و HTTPS مجاني على رابط `*.pages.dev` (أو دومينك الخاص)، ويمرّر طلبات `/api/*` عبر **Pages Functions** (`functions/api/[[path]].js`) إلى الـ VPS.
+- **سيرفر Ubuntu VPS (`135.126.199.130`):** يشغّل الباك-إند (`Flask + Gunicorn + MongoDB Atlas`) داخل Docker خلف Nginx.
 
----
-
-## قبل البدء: تجهيز ملف `.env` وقاعدة البيانات
-
-1. **ملف `.env` غير مرفوع على GitHub** لحماية مفاتيحك (مُدرج في `.gitignore`).
-2. تأكد من القيم التالية داخل `.env` على السيرفر:
-   - `ADMIN_USERNAME` و `ADMIN_PASSWORD`: كانتا مخفيتين في صورة Vercel — انسخ القيم الحقيقية وضَعها بدلاً من الـ placeholders.
-   - `MONGO_URI`: كان الرابط مقصوصاً في الصورة بعد `mongodb.ne` — تأكد من مطابقة نهاية الرابط مع رابط MongoDB Atlas الكامل (أو Vercel).
-   - `GROQ_API_KEY` و `GEMINI_API_KEY`: تم تجهيزهما من الصورة.
-3. **MongoDB Atlas Network Access**:
-   - من لوحة MongoDB Atlas → `Network Access` تأكد من السماح بالاتصال من عنوان السيرفر `135.126.199.130` (أو `0.0.0.0/0`).
+> **قاعدة مهمة في Cloudflare Pages Functions:**
+> Cloudflare لا تسمح لدالة `fetch()` بالاتصال بـ IP مباشر (`135.126.199.130` يرجع `Error 1003`) ولا ببورت غير قياسي (مثل `:5000`). يجب الاتصال بـ **اسم نطاق (hostname)** على بورت **`80`** أو **`443`**.
+> - للتشغيل الفوري بدون تسجيل دومين: استخدم **`http://135-126-199-130.sslip.io`** (مربوط تلقائياً بـ IP السيرفر).
+> - للتشفير الكامل (مُوصى به لاحقاً): استخدم دومين مجاني من **DuckDNS** (`yourname.duckdns.org`) مع شهادة **Certbot** على بورت `443` ثم غيّر `BACKEND_URL` إلى `https://yourname.duckdns.org`.
 
 ---
 
-## الطريقة الأولى (المُوصى بها): Docker Compose + Cloudflare Tunnel
+## الخطوة 1: تجهيز وتشغيل الباك-إند على الـ VPS (`135.126.199.130`)
 
-هذه الطريقة لا تحتاج لفتح بورتات `80` أو `443` على السيرفر، وتعطيك HTTPS تلقائي عبر Cloudflare.
-
-### 1. تثبيت Docker على الـ VPS (لو غير مثبت)
+### 1. ادخل SSH وثبّت Docker و Nginx و Git
 ```bash
+ssh root@135.126.199.130
 sudo apt-get update
-sudo apt-get install -y docker.io docker-compose-plugin git
+sudo apt-get install -y docker.io docker-compose-plugin nginx git
 sudo systemctl enable --now docker
 ```
 
-### 2. سحب المشروع وتجهيز ملف `.env`
+### 2. اسحب المشروع واضبط الصلاحيات
 ```bash
 sudo mkdir -p /opt/abdoquiz
 sudo chown "$USER":"$USER" /opt/abdoquiz
 git clone https://github.com/Abdohamdy6/abdoquiz.git /opt/abdoquiz
 cd /opt/abdoquiz
+sudo chown -R 1000:1000 /opt/abdoquiz/questions
+```
+*(الصلاحية `1000:1000` مطابقة للمستخدم `appuser` داخل الحاوية حتى يعمل رفع ونقل الأسئلة من لوحة الأدمن ويُحفظ على السيرفر مباشرة.)*
+
+### 3. أنشئ ملف `.env` على الـ VPS
+```bash
 cp .env.example .env
 nano .env
 ```
-*(أو ارفع ملف `.env` الجاهز من جهازك عبر `scp .env USER@135.126.199.130:/opt/abdoquiz/.env` ثم عدّل بيانات الأدمن والـ `MONGO_URI` والـ `CLOUDFLARE_TUNNEL_TOKEN`.)*
+عدّل القيم التالية:
+- `MONGO_URI`: ضع رابطك الكامل مع كلمة المرور الحقيقية مكان `<db_password>`:
+  ```env
+  MONGO_URI=mongodb+srv://hamdyquiz_db:<db_password>@cluster0.hygxdbx.mongodb.net/
+  ```
+- `GROQ_API_KEY` و `GEMINI_API_KEY`: ضع قيم مفاتيحك.
+- `ADMIN_USERNAME` و `ADMIN_PASSWORD`: ضع بيانات الأدمن الحقيقية من Vercel.
+- اترك `BIND_HOST=127.0.0.1` و `HOST_PORT=5000` و `PORT=5000` كما هي (لأن Nginx يستقبل على بورت `80` ويوجه للـ container داخلياً).
 
-### 3. إنشاء Cloudflare Tunnel
-1. افتح [Cloudflare Zero Trust Dashboard](https://one.dash.cloudflare.com/) → **Networks** → **Tunnels**.
-2. اضغط **Create a tunnel** → اختر **Cloudflared** → سمِّ النفق (مثلاً `abdoquiz`).
-3. انسخ الـ **Tunnel Token** وضعه في ملف `.env`:
-   ```env
-   CLOUDFLARE_TUNNEL_TOKEN=eyJ...
-   ```
-4. من تبويب **Published application routes** (أو **Public Hostname**) أضف رابط موقعك:
-   - **Subdomain / Domain**: الدومين الخاص بك (مثلاً `quiz.yourdomain.com` أو الدومين الرئيسي).
-   - **Service Type**: `HTTP`
-   - **URL**: `web:5000`
-   - اضغط **Save**.
+*(أو ارفع ملف `.env` المحلي الجاهز مباشرة من جهازك عبر `scp .env root@135.126.199.130:/opt/abdoquiz/.env` ثم عدّل `ADMIN_USERNAME` و `ADMIN_PASSWORD` فقط.)*
 
-> **ملاحظة:** اترك `PORT=5000` كما هو داخل `.env` عند استخدام Docker Compose؛ لو غيّرته حدّث الـ `ports` والـ `HEALTHCHECK` في `docker-compose.yml` و `Dockerfile`.
+### 4. تأكد من صلاحية MongoDB Atlas
+من لوحة **MongoDB Atlas → Network Access** تأكد من إضافة IP السيرفر `135.126.199.130` (أو `0.0.0.0/0`).
 
-### 4. تشغيل المشروع
-```bash
-cd /opt/abdoquiz
-docker compose --profile tunnel up -d --build
-```
-
-### 5. التحقق من التشغيل
-```bash
-docker compose --profile tunnel ps
-docker compose logs -f cloudflared
-curl http://127.0.0.1:5000/health
-```
-يجب أن يرجع `{"status":"ok"}` وأن يظهر النفق **Healthy** في لوحة Cloudflare.
-
----
-
-## الطريقة الثانية (بديلة): Cloudflare DNS Proxy + Nginx
-
-لو كنت تفضل ربط الدومين مباشرة بالـ IP عبر Nginx:
-
-### 1. إعداد DNS و SSL في Cloudflare
-- أضف سجل **A**:
-  - **Name**: `@` (أو الـ subdomain)
-  - **IPv4 address**: `135.126.199.130`
-  - **Proxy status**: **Proxied** (السحابة البرتقالية)
-- من **SSL/TLS → Overview** اختر **Full (strict)**.
-
-### 2. إعداد Nginx
-```bash
-sudo apt-get update && sudo apt-get install -y nginx
-sudo cp /opt/abdoquiz/deploy/nginx-cloudflare.conf /etc/nginx/sites-available/abdoquiz
-sudo nano /etc/nginx/sites-available/abdoquiz   # استبدل yourdomain.com بدومينك
-sudo ln -s /etc/nginx/sites-available/abdoquiz /etc/nginx/sites-enabled/abdoquiz
-sudo nginx -t && sudo systemctl reload nginx
-```
-فعّل HTTPS على Nginx باستخدام **Cloudflare Origin Certificate** أو `sudo certbot --nginx -d yourdomain.com`.
-
-### 3. تشغيل التطبيق (اختر واحداً)
-
-#### أ) باستخدام Docker (بدون Tunnel):
+### 5. شغّل الباك-إند بـ Docker Compose
 ```bash
 cd /opt/abdoquiz
 docker compose up -d --build
+docker compose ps
 ```
 
-#### ب) مباشرة باستخدام Python venv + `systemd`:
+### 6. فعّل Nginx على بورت 80
 ```bash
-cd /opt/abdoquiz
-sudo apt-get install -y python3-venv
-python3 -m venv venv
-./venv/bin/pip install --upgrade pip
-./venv/bin/pip install -r requirements.txt
+sudo cp /opt/abdoquiz/deploy/nginx-cloudflare.conf /etc/nginx/sites-available/abdoquiz
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo ln -sf /etc/nginx/sites-available/abdoquiz /etc/nginx/sites-enabled/abdoquiz
+sudo nginx -t && sudo systemctl reload nginx
+```
 
-sudo cp /opt/abdoquiz/deploy/abdoquiz.service /etc/systemd/system/abdoquiz.service
-sudo nano /etc/systemd/system/abdoquiz.service   # تأكد من قيمة User= إذا لم تكن ubuntu
-sudo systemctl daemon-reload
-sudo systemctl enable --now abdoquiz
-sudo systemctl status abdoquiz
+### 7. افتح بورتات 80 و 443 في الجدار الناري (لو `ufw` مفعّل)
+```bash
+sudo ufw status
+# لو الحالة active شغّل:
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+```
+
+### 8. اختبر الباك-إند
+```bash
+curl http://135-126-199-130.sslip.io/health
+```
+المفروض يرجع:
+```json
+{"status":"ok"}
 ```
 
 ---
 
-## تحديث الموقع بعد رفع تعديلات جديدة على GitHub
+## الخطوة 2: رفع الواجهة على Cloudflare Pages وربطها بالـ VPS
 
-- **Docker + Tunnel:**
-  ```bash
-  cd /opt/abdoquiz
-  git pull origin main
-  docker compose --profile tunnel up -d --build
-  ```
-- **Docker فقط:**
+1. افتح لوحة Cloudflare → **Workers & Pages** → **Create** → تبويب **Pages** → **Connect to Git**.
+2. اختر مستودع **`Abdohamdy6/abdoquiz`** وفرع **`main`**.
+3. في إعدادات البناء (**Build configuration**):
+   - **Framework preset:** `None`
+   - **Build command:** `python3 scripts/build_pages.py`
+   - **Build output directory:** `dist_pages`
+4. قبل الحفظ، أضف متغيرات البيئة (**Environment variables**):
+   - `SKIP_DEPENDENCY_INSTALL` = `true`  *(مهم حتى لا يحاول Pages تثبيت مكتبات الباك-إند Python أثناء بناء الواجهة)*
+   - `BACKEND_URL` = `http://135-126-199-130.sslip.io`
+5. اضغط **Save and Deploy**.
+6. بعد انتهاء الرفع:
+   - افتح `https://<اسم-مشروعك>.pages.dev/health` — يجب أن يرجع:
+     ```json
+     {"pages":"ok","backend_configured":true,"backend_status":200,"backend_ok":true}
+     ```
+   - افتح `https://<اسم-مشروعك>.pages.dev` وجرّب تسجيل الدخول والألعاب ولوحة `/admin`.
+
+*(ملاحظة: لو أضفت `BACKEND_URL` بعد أول deploy، اعمل **Retry deployment** من لوحة Deployments لتفعيله.)*
+
+---
+
+## الخطوة 3 (اختيارية ومُوصى بها): تفعيل HTTPS كامل للـ VPS مجاناً بـ DuckDNS
+
+الزائر يتصل بـ Cloudflare Pages عبر HTTPS بالفعل، لكن الاتصال بين Cloudflare Pages والـ VPS في الخطوة 1 يكون HTTP على بورت 80. لتشفير الاتصال بالكامل بينهما مجاناً:
+
+1. سجّل في [DuckDNS](https://www.duckdns.org/) وأنشئ دومين فرعي مجاني (مثلاً `abdoquiz.duckdns.org`) موجّه إلى IP السيرفر `135.126.199.130`.
+2. على الـ VPS عدّل `server_name` داخل `/etc/nginx/sites-available/abdoquiz`:
+   ```nginx
+   server_name abdoquiz.duckdns.org;
+   ```
+   ثم شغّل:
+   ```bash
+   sudo apt-get install -y certbot python3-certbot-nginx
+   sudo nginx -t && sudo systemctl reload nginx
+   sudo certbot --nginx -d abdoquiz.duckdns.org
+   ```
+3. في لوحة **Cloudflare Pages → Settings → Environment variables** غيّر:
+   ```text
+   BACKEND_URL = https://abdoquiz.duckdns.org
+   ```
+   ثم أعد نشر المشروع (**Retry deployment**).
+
+---
+
+## الخطوة 4: تحديث الموقع مستقبلاً
+
+- **الواجهة (`/templates`, `/static`, `/functions`):** بمجرد ما ترفع `git push` على `main` في GitHub، **Cloudflare Pages** يعيد البناء والنشر تلقائياً.
+- **الباك-إند (`app.py`, `requirements.txt`, `questions/`):** على الـ VPS شغّل:
   ```bash
   cd /opt/abdoquiz
   git pull origin main
   docker compose up -d --build
   ```
-- **`systemd`:**
-  ```bash
-  cd /opt/abdoquiz
-  git pull origin main
-  ./venv/bin/pip install -r requirements.txt
-  sudo systemctl restart abdoquiz
-  ```
 
 ---
 
-## ملاحظة عن `preload_app = False`
-تم ضبط `preload_app = False` داخل `gunicorn.conf.py` لأن `PyMongo` (`MongoClient`) غير آمن مع الـ fork؛ كل worker يفتح اتصاله الخاص بعد التشغيل لتجنب أخطاء أو تجمّد قاعدة البيانات.
+## بديل بدون Nginx (لو مش حابب تثبّت Nginx)
+في `.env` على الـ VPS اجعل:
+```env
+BIND_HOST=0.0.0.0
+HOST_PORT=80
+```
+ثم شغّل `docker compose up -d --build`. (لكن Nginx أفضل وأكثر استقراراً ويدعم Certbot HTTPS بسهولة.)
+
+## بديل بدون Docker (`systemd`)
+يمكنك استخدام ملف `deploy/abdoquiz.service` مع Python venv وتغيير `ExecStart` حسب مسارك كما هو معتاد، ثم `sudo systemctl enable --now abdoquiz`.
