@@ -7,6 +7,7 @@ import uuid
 import urllib.request as urllib_req
 import urllib.error
 import time
+import threading
 from pathlib import Path
 
 # ==========================================
@@ -433,6 +434,68 @@ users_col = db["users"]
 used_q_col = db["used_questions"]
 
 
+def _ensure_indexes():
+    """Ensure B-tree indexes exist on hot query fields without blocking startup."""
+    try:
+        users_col.create_index("token")
+        users_col.create_index("username")
+        used_q_col.create_index("user_id")
+        db["match_history"].create_index([("user_id", 1), ("played_at", -1)])
+        db["player_aliases"].create_index("user_id")
+    except Exception as e:
+        print(f"[indexes] skipped or failed: {e}")
+
+
+threading.Thread(target=_ensure_indexes, daemon=True).start()
+
+
+# Thread-safe lightweight metadata cache keyed by resolved file path.
+# Entries store ((mtime_ns, size), metadata) and auto-invalidate on file change.
+_FILE_META_CACHE = {}
+_META_CACHE_LOCK = threading.Lock()
+_CHRONO_IDS_CACHE = {"sig": None, "ids": []}
+
+
+def _file_sig(filepath):
+    st = os.stat(filepath)
+    return (st.st_mtime_ns, st.st_size)
+
+
+def _get_cached_meta(filepath, builder):
+    key = str(filepath)
+    sig = _file_sig(filepath)
+    with _META_CACHE_LOCK:
+        entry = _FILE_META_CACHE.get(key)
+        if entry is not None and entry[0] == sig:
+            return entry[1]
+    meta = builder(filepath)
+    with _META_CACHE_LOCK:
+        _FILE_META_CACHE[key] = (sig, meta)
+    return meta
+
+
+def _get_chrono_ids(ce_folder):
+    if not ce_folder.exists():
+        return []
+    ce_files = list(ce_folder.glob("*.geojson"))
+    sig = tuple(sorted((cf.name, _file_sig(cf)) for cf in ce_files))
+    with _META_CACHE_LOCK:
+        if _CHRONO_IDS_CACHE["sig"] == sig:
+            return _CHRONO_IDS_CACHE["ids"]
+    ce_ids = []
+    for cf in ce_files:
+        try:
+            raw_cf = smart_load_json(cf)
+            fid = raw_cf.get("id") or (raw_cf.get("properties") or {}).get("id") or cf.stem
+            ce_ids.append(fid)
+        except Exception:
+            ce_ids.append(cf.stem)
+    with _META_CACHE_LOCK:
+        _CHRONO_IDS_CACHE["sig"] = sig
+        _CHRONO_IDS_CACHE["ids"] = ce_ids
+    return ce_ids
+
+
 def smart_load_json(filepath):
     encodings = ['utf-8-sig', 'utf-8', 'cp1256', 'iso-8859-6']
     content = None
@@ -446,10 +509,15 @@ def smart_load_json(filepath):
     if content is None:
         raise ValueError(f"Could not read file: {filepath}")
 
+    content = content.lstrip('\ufeff')
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError:
+        pass
+
     content = re.sub(r'("(?:\\.|[^"\\])*")|//[^\n]*', lambda m: m.group(1) if m.group(1) else '', content)
     content = re.sub(r'("(?:\\.|[^"\\])*")|/\*.*?\*/', lambda m: m.group(1) if m.group(1) else '', content, flags=re.DOTALL)
     content = re.sub(r',\s*([}\]])', r'\1', content)
-    content = content.lstrip('\ufeff')
 
     return json.loads(content)
 
@@ -503,21 +571,53 @@ def login():
 # ==========================================
 # Routes: Game Logic
 # ==========================================
-def get_categories_structure(user_id):
+def get_categories_structure(user_id, user_doc=None):
     structure = {}
     if not QUESTIONS_DIR.exists():
         return structure
 
     used_doc = used_q_col.find_one({"user_id": user_id})
     used = used_doc.get("used", {}) if used_doc else {}
+    used_km = used_doc.get("used_km", {}) if used_doc else {}
+    used_geo_boards = used_doc.get("used_geo_boards", []) if used_doc else []
+    used_race = used_doc.get("used_race", []) if used_doc else []
+    used_contextinho_set = set(used_doc.get("used_contextinho", []) if used_doc else [])
+    used_chrono_set = set(used_doc.get("used_chrono_explorer", []) if used_doc else [])
+
+    _user_doc_loaded = user_doc is not None
+    _cached_user_doc = user_doc
+
+    def _get_user_doc():
+        nonlocal _user_doc_loaded, _cached_user_doc
+        if not _user_doc_loaded:
+            _cached_user_doc = (
+                users_col.find_one({"_id": user_id}, {"ecg_used_ids": 1, "abdomen_used_ids": 1})
+                if user_id else None
+            )
+            _user_doc_loaded = True
+        return _cached_user_doc
+
+    def _len_list(fp):
+        raw = smart_load_json(fp)
+        return len(raw)
+
+    def _len_json_file(fp):
+        with open(fp, encoding="utf-8") as _f:
+            return len(json.load(_f))
+
+    def _len_list_or_questions(fp):
+        raw = smart_load_json(fp)
+        data = raw if isinstance(raw, list) else raw.get("questions", [])
+        return len(data)
 
     for folder in sorted(QUESTIONS_DIR.iterdir()):
         if folder.is_dir():
             group_name = folder.name
             structure[group_name] = []
             for json_file in sorted(folder.glob("*.json")):
+                stem = json_file.stem
 
-                if json_file.stem == "tiki_data":
+                if stem == "tiki_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
                         "name": "XO - Football ⚽",
@@ -529,15 +629,13 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── TRAVLE: travle_data.json ──────────────────────────────────
-                if json_file.stem == "travle_data":
+                if stem == "travle_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_tr = smart_load_json(json_file)
-                        tr_used_doc = used_q_col.find_one({"user_id": user_id})
-                        tr_used = tr_used_doc.get("used", {}) if tr_used_doc else {}
-                        tr_used_set = set(tr_used.get(file_key, []))
-                        tr_available = [i for i in range(len(raw_tr)) if i not in tr_used_set]
-                        possible_games = max(len(tr_available) // 4, 0)
+                        total = _get_cached_meta(json_file, _len_list)
+                        tr_used_set = set(used.get(file_key, []))
+                        tr_available = sum(1 for i in range(total) if i not in tr_used_set)
+                        possible_games = max(tr_available // 4, 0)
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
@@ -550,15 +648,13 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── TRAVLE-SPECIAL: travle_special_data.json ─────────────────────────
-                if json_file.stem == "travle_special_data":
+                if stem == "travle_special_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_trs = smart_load_json(json_file)
-                        trs_used_doc = used_q_col.find_one({"user_id": user_id})
-                        trs_used = trs_used_doc.get("used", {}) if trs_used_doc else {}
-                        trs_used_set = set(trs_used.get(file_key, []))
-                        trs_available = [i for i in range(len(raw_trs)) if i not in trs_used_set]
-                        possible_games = max(len(trs_available) // 4, 0)
+                        total = _get_cached_meta(json_file, _len_list)
+                        trs_used_set = set(used.get(file_key, []))
+                        trs_available = sum(1 for i in range(total) if i not in trs_used_set)
+                        possible_games = max(trs_available // 4, 0)
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
@@ -571,23 +667,21 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── XO-GEOGRAPHY: xo_geography.json ──────────────────────────────────
-                if json_file.stem == "xo_geography":
+                if stem == "xo_geography":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_geo     = smart_load_json(json_file)
-                        cat_display = raw_geo.get("category", "🌍 XO-Geography") if isinstance(raw_geo, dict) else "🌍 XO-Geography"
-                        num_rounds  = len(raw_geo.get("questions", [{}])) if isinstance(raw_geo, dict) else 1
-                        num_rounds  = max(num_rounds, 1)
+                        def _meta_geo(fp):
+                            raw_geo = smart_load_json(fp)
+                            cd = raw_geo.get("category", "🌍 XO-Geography") if isinstance(raw_geo, dict) else "🌍 XO-Geography"
+                            nr = max(len(raw_geo.get("questions", [{}])) if isinstance(raw_geo, dict) else 1, 1)
+                            return (cd, nr)
+                        cat_display, num_rounds = _get_cached_meta(json_file, _meta_geo)
                     except Exception:
                         cat_display = "🌍 XO-Geography"
-                        num_rounds  = 1
-                    # Remaining boards = total - used
+                        num_rounds = 1
                     try:
-                        with open(GEOGRID_BOARDS_PATH, encoding="utf-8") as _f:
-                            all_boards = json.load(_f)
-                        geo_used_doc = used_q_col.find_one({"user_id": user_id})
-                        geo_used     = geo_used_doc.get("used_geo_boards", []) if geo_used_doc else []
-                        possible_games = max(len(all_boards) - len(geo_used), 0)
+                        total_boards = _get_cached_meta(GEOGRID_BOARDS_PATH, _len_json_file)
+                        possible_games = max(total_boards - len(used_geo_boards), 0)
                     except Exception:
                         possible_games = 776  # fallback = total boards in file
                     structure[group_name].append({
@@ -600,25 +694,22 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── RACE GUESSER: race_guesser.json ──────────────────────────────────
-                if json_file.stem == "race_guesser":
+                if stem == "race_guesser":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_rg      = smart_load_json(json_file)
-                        rg_qs       = raw_rg.get("questions", []) if isinstance(raw_rg, dict) else raw_rg
-                        # possible_games = how many 6-race rounds remain from race_guess_final.json
+                        def _meta_rg(fp):
+                            raw_rg = smart_load_json(fp)
+                            return raw_rg.get("category", "🧬 خمّن العرق") if isinstance(raw_rg, dict) else "🧬 خمّن العرق"
+                        cat_display = _get_cached_meta(json_file, _meta_rg)
                         try:
-                            with open(RACE_DATA_PATH, encoding="utf-8") as _f:
-                                all_races   = json.load(_f)
-                            rg_used_doc = used_q_col.find_one({"user_id": user_id})
-                            rg_used     = rg_used_doc.get("used_race", []) if rg_used_doc else []
-                            available   = len(all_races) - len(rg_used)
+                            total_races = _get_cached_meta(RACE_DATA_PATH, _len_json_file)
+                            available = total_races - len(used_race)
                             possible_games = max(available // 6, 0)
                         except Exception:
                             possible_games = 30  # fallback
-                        cat_display = raw_rg.get("category", "🧬 خمّن العرق") if isinstance(raw_rg, dict) else "🧬 خمّن العرق"
                     except Exception:
                         possible_games = 30
-                        cat_display    = "🧬 خمّن العرق"
+                        cat_display = "🧬 خمّن العرق"
                     structure[group_name].append({
                         "name": cat_display,
                         "file": file_key,
@@ -629,16 +720,16 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── GEO GUESSER: final_merged_locations.json ──────────────────────────
-                if json_file.stem == "final_merged_locations":
+                if stem == "final_merged_locations":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_gg = smart_load_json(json_file)
-                        total = len(raw_gg) if isinstance(raw_gg, list) else 0
-                        gg_used_doc = used_q_col.find_one({"user_id": user_id})
-                        gg_used = gg_used_doc.get("used", {}) if gg_used_doc else {}
-                        gg_used_set = set(gg_used.get(file_key, []))
-                        gg_available = [i for i in range(total) if i not in gg_used_set]
-                        possible_games = max(len(gg_available) // 6, 1)  # reset-safe
+                        total = _get_cached_meta(
+                            json_file,
+                            lambda fp: len(raw) if isinstance((raw := smart_load_json(fp)), list) else 0
+                        )
+                        gg_used_set = set(used.get(file_key, []))
+                        gg_available = sum(1 for i in range(total) if i not in gg_used_set)
+                        possible_games = max(gg_available // 6, 1)  # reset-safe
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
@@ -651,15 +742,13 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── SQUAD PHOTO: squads_cloudinary.json ──────────────────────────
-                if json_file.stem == "squads_cloudinary":
+                if stem == "squads_cloudinary":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_sq = smart_load_json(json_file)
-                        sq_used_doc = used_q_col.find_one({"user_id": user_id})
-                        sq_used = sq_used_doc.get("used", {}) if sq_used_doc else {}
-                        sq_used_set = set(sq_used.get(file_key, []))
-                        sq_available = [i for i in range(len(raw_sq)) if i not in sq_used_set]
-                        possible_games = len(sq_available) // 2
+                        total = _get_cached_meta(json_file, _len_list)
+                        sq_used_set = set(used.get(file_key, []))
+                        sq_available = sum(1 for i in range(total) if i not in sq_used_set)
+                        possible_games = sq_available // 2
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
@@ -672,49 +761,42 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── GUESS WORK: movie_questions.json / show_questions.json ──────────
-                if json_file.stem in ("movie_questions", "show_questions"):
-                    subtype  = "movie" if json_file.stem == "movie_questions" else "show"
+                if stem in ("movie_questions", "show_questions"):
+                    subtype = "movie" if stem == "movie_questions" else "show"
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_gw      = smart_load_json(json_file)
-                        gw_data     = raw_gw if isinstance(raw_gw, list) else raw_gw.get("questions", [])
-                        gw_used_doc = used_q_col.find_one({"user_id": user_id})
-                        gw_used     = gw_used_doc.get("used", {}) if gw_used_doc else {}
-                        gw_used_set = set(gw_used.get(file_key, []))
-                        gw_avail    = [i for i in range(len(gw_data)) if i not in gw_used_set]
-                        possible_games = len(gw_avail) // 4
+                        total = _get_cached_meta(json_file, _len_list_or_questions)
+                        gw_used_set = set(used.get(file_key, []))
+                        gw_avail = sum(1 for i in range(total) if i not in gw_used_set)
+                        possible_games = gw_avail // 4
                     except Exception:
                         possible_games = 999
-                    emoji    = "🎬" if subtype == "movie" else "📺"
+                    emoji = "🎬" if subtype == "movie" else "📺"
                     cat_name = f"خمن الفيلم {emoji}" if subtype == "movie" else f"خمن المسلسل {emoji}"
                     structure[group_name].append({
-                        "name":              cat_name,
-                        "file":              file_key,
-                        "possible_games":    possible_games,
-                        "is_guess_work":     True,
+                        "name": cat_name,
+                        "file": file_key,
+                        "possible_games": possible_games,
+                        "is_guess_work": True,
                         "guess_work_subtype": subtype,
-                        "questions":         [{"type": "guess_work"}]
+                        "questions": [{"type": "guess_work"}]
                     })
                     continue
 
                 # Dynamic: أي فايل اسمه topten*_data.json يتعامل معاه كـ topten category
-                if json_file.stem.startswith("topten") and json_file.stem.endswith("_data"):
+                if stem.startswith("topten") and stem.endswith("_data"):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_tt = smart_load_json(json_file)
-                        # بيدعم format قديم (array) أو جديد (dict فيه "name" و "questions")
-                        if isinstance(raw_tt, dict):
-                            tt_display_name = raw_tt.get("name", "Top Ten 🔢")
-                            tt_data = raw_tt.get("questions", [])
-                        else:
-                            tt_display_name = "Football Top Ten ⚽🔢"
-                            tt_data = raw_tt
-                        tt_used_doc = used_q_col.find_one({"user_id": user_id})
-                        tt_used = tt_used_doc.get("used", {}) if tt_used_doc else {}
-                        tt_used_set = set(tt_used.get(file_key, []))
-                        tt_available = [i for i in range(len(tt_data)) if i not in tt_used_set]
-                        possible_games = len(tt_available) // 3
-                    except:
+                        def _meta_tt(fp):
+                            raw_tt = smart_load_json(fp)
+                            if isinstance(raw_tt, dict):
+                                return (raw_tt.get("name", "Top Ten 🔢"), len(raw_tt.get("questions", [])))
+                            return ("Football Top Ten ⚽🔢", len(raw_tt))
+                        tt_display_name, total = _get_cached_meta(json_file, _meta_tt)
+                        tt_used_set = set(used.get(file_key, []))
+                        tt_available = sum(1 for i in range(total) if i not in tt_used_set)
+                        possible_games = tt_available // 3
+                    except Exception:
                         tt_display_name = "Top Ten 🔢"
                         possible_games = 999
                     structure[group_name].append({
@@ -727,30 +809,30 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── KNOW ME: أي فايل اسمه know_me*.json أو deeerby_score_it*.json ────────────────
-                if json_file.stem.startswith("know_me") or json_file.stem.startswith("deeerby_score_it"):
+                if stem.startswith("know_me") or stem.startswith("deeerby_score_it"):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_km = smart_load_json(json_file)
-                        # دعم format جديد (dict فيه "name" و "questions") أو قديم (array)
-                        if isinstance(raw_km, dict):
-                            km_display_name = raw_km.get("name", "تعرفني ولا لا؟ 🧠")
-                            km_data = raw_km.get("questions", [])
-                        else:
-                            km_display_name = "تعرفني ولا لا؟ 🧠"
-                            km_data = raw_km
-                        subjects = {}
-                        for item in km_data:
-                            key = f"{item['subject_name']}||{item.get('date_fetched', '')}||{item['level']}"
-                            if key not in subjects:
-                                subjects[key] = item["level"]
-                        level1_keys = [k for k, v in subjects.items() if v == 1]
-                        level2_keys = [k for k, v in subjects.items() if v == 2]
-                        km_used_doc = used_q_col.find_one({"user_id": user_id})
-                        km_used = km_used_doc.get("used_km", {}) if km_used_doc else {}
-                        used_km_set = set(km_used.get(file_key, []))
-                        avail_l1 = [k for k in level1_keys if k not in used_km_set]
-                        avail_l2 = [k for k in level2_keys if k not in used_km_set]
-                        possible_games = min(len(avail_l1) // 2, len(avail_l2) // 2) if (len(avail_l1) >= 2 and len(avail_l2) >= 2) else 0
+                        def _meta_km(fp):
+                            raw_km = smart_load_json(fp)
+                            if isinstance(raw_km, dict):
+                                name = raw_km.get("name", "تعرفني ولا لا؟ 🧠")
+                                km_data = raw_km.get("questions", [])
+                            else:
+                                name = "تعرفني ولا لا؟ 🧠"
+                                km_data = raw_km
+                            subjects = {}
+                            for item in km_data:
+                                key = f"{item['subject_name']}||{item.get('date_fetched', '')}||{item['level']}"
+                                if key not in subjects:
+                                    subjects[key] = item["level"]
+                            l1 = tuple(k for k, v in subjects.items() if v == 1)
+                            l2 = tuple(k for k, v in subjects.items() if v == 2)
+                            return (name, l1, l2)
+                        km_display_name, level1_keys, level2_keys = _get_cached_meta(json_file, _meta_km)
+                        used_km_set = set(used_km.get(file_key, []))
+                        avail_l1 = sum(1 for k in level1_keys if k not in used_km_set)
+                        avail_l2 = sum(1 for k in level2_keys if k not in used_km_set)
+                        possible_games = min(avail_l1 // 2, avail_l2 // 2) if (avail_l1 >= 2 and avail_l2 >= 2) else 0
                     except Exception as km_e:
                         print(f"know_me load error: {km_e}")
                         km_display_name = "تعرفني ولا لا؟ 🧠"
@@ -765,21 +847,18 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── MCQ: أي فايل اسمه mcq*.json ─────────────────────────────────
-                if json_file.stem.startswith("mcq"):
+                if stem.startswith("mcq"):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_mcq = smart_load_json(json_file)
-                        if isinstance(raw_mcq, dict):
-                            mcq_display_name = raw_mcq.get("name", "MCQ ⚡")
-                            mcq_data = raw_mcq.get("questions", [])
-                        else:
-                            mcq_display_name = "MCQ ⚡"
-                            mcq_data = raw_mcq
-                        mcq_used_doc = used_q_col.find_one({"user_id": user_id})
-                        mcq_used = mcq_used_doc.get("used", {}) if mcq_used_doc else {}
-                        mcq_used_set = set(mcq_used.get(file_key, []))
-                        mcq_available = [i for i in range(len(mcq_data)) if i not in mcq_used_set]
-                        possible_games = len(mcq_available) // 40
+                        def _meta_mcq(fp):
+                            raw_mcq = smart_load_json(fp)
+                            if isinstance(raw_mcq, dict):
+                                return (raw_mcq.get("name", "MCQ ⚡"), len(raw_mcq.get("questions", [])))
+                            return ("MCQ ⚡", len(raw_mcq))
+                        mcq_display_name, total = _get_cached_meta(json_file, _meta_mcq)
+                        mcq_used_set = set(used.get(file_key, []))
+                        mcq_available = sum(1 for i in range(total) if i not in mcq_used_set)
+                        possible_games = mcq_available // 40
                     except Exception as mcq_e:
                         print(f"mcq load error: {mcq_e}")
                         mcq_display_name = "MCQ ⚡"
@@ -794,16 +873,13 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── CRIME GUESS: crime_guess.json ────────────────────────────────
-                if json_file.stem.startswith("crime_guess"):
+                if stem.startswith("crime_guess"):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_cg = smart_load_json(json_file)
-                        cg_data = raw_cg if isinstance(raw_cg, list) else raw_cg.get("questions", [])
-                        cg_used_doc = used_q_col.find_one({"user_id": user_id})
-                        cg_used = cg_used_doc.get("used", {}) if cg_used_doc else {}
-                        cg_used_set = set(cg_used.get(file_key, []))
-                        cg_available = [i for i in range(len(cg_data)) if i not in cg_used_set]
-                        possible_games = len(cg_available) // 20
+                        total = _get_cached_meta(json_file, _len_list_or_questions)
+                        cg_used_set = set(used.get(file_key, []))
+                        cg_available = sum(1 for i in range(total) if i not in cg_used_set)
+                        possible_games = cg_available // 20
                     except Exception as cg_e:
                         print(f"crime_guess load error: {cg_e}")
                         possible_games = 999
@@ -817,18 +893,22 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── TAMTHEEL: أي فايل اسمه tamtheel*.json ─────────────────────────
-                if json_file.stem.startswith("tamtheel"):
+                if stem.startswith("tamtheel"):
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_tm = smart_load_json(json_file)
-                        all_tm = raw_tm.get("questions", []) if isinstance(raw_tm, dict) else []
-                        tm_used_doc = used_q_col.find_one({"user_id": user_id})
-                        tm_used = tm_used_doc.get("used", {}) if tm_used_doc else {}
-                        tm_used_set = set(tm_used.get(file_key, []))
-                        av200 = [i for i, q in enumerate(all_tm) if q.get("points") == 200 and i not in tm_used_set]
-                        av400 = [i for i, q in enumerate(all_tm) if q.get("points") == 400 and i not in tm_used_set]
-                        av600 = [i for i, q in enumerate(all_tm) if q.get("points") == 600 and i not in tm_used_set]
-                        possible_games = min(len(av200) // 2, len(av400) // 2, len(av600) // 2)
+                        def _meta_tm(fp):
+                            raw_tm = smart_load_json(fp)
+                            all_tm = raw_tm.get("questions", []) if isinstance(raw_tm, dict) else []
+                            p200 = tuple(i for i, q in enumerate(all_tm) if q.get("points") == 200)
+                            p400 = tuple(i for i, q in enumerate(all_tm) if q.get("points") == 400)
+                            p600 = tuple(i for i, q in enumerate(all_tm) if q.get("points") == 600)
+                            return (p200, p400, p600)
+                        p200, p400, p600 = _get_cached_meta(json_file, _meta_tm)
+                        tm_used_set = set(used.get(file_key, []))
+                        av200 = sum(1 for i in p200 if i not in tm_used_set)
+                        av400 = sum(1 for i in p400 if i not in tm_used_set)
+                        av600 = sum(1 for i in p600 if i not in tm_used_set)
+                        possible_games = min(av200 // 2, av400 // 2, av600 // 2)
                     except Exception as tm_e:
                         print(f"tamtheel load error: {tm_e}")
                         possible_games = 999
@@ -842,56 +922,52 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── CITY GUESSER: cityguesser_data.json ──────────────────────
-                if json_file.stem == "cityguesser_data":
+                if stem == "cityguesser_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_cg = smart_load_json(json_file)
-                        total  = len(raw_cg) if isinstance(raw_cg, list) else 0
-                        cg_used_doc = used_q_col.find_one({"user_id": user_id})
-                        cg_used     = cg_used_doc.get("used", {}) if cg_used_doc else {}
-                        cg_used_set = set(cg_used.get(file_key, []))
-                        cg_available = [i for i in range(total) if i not in cg_used_set]
-                        possible_games = max(len(cg_available) // 6, 1)
+                        total = _get_cached_meta(
+                            json_file,
+                            lambda fp: len(raw) if isinstance((raw := smart_load_json(fp)), list) else 0
+                        )
+                        cg_used_set = set(used.get(file_key, []))
+                        cg_available = sum(1 for i in range(total) if i not in cg_used_set)
+                        possible_games = max(cg_available // 6, 1)
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
-                        "name":            "🏙️ City Guesser",
-                        "file":            file_key,
-                        "possible_games":  possible_games,
+                        "name": "🏙️ City Guesser",
+                        "file": file_key,
+                        "possible_games": possible_games,
                         "is_city_guesser": True,
-                        "questions":       [{"type": "city_guesser"}]
+                        "questions": [{"type": "city_guesser"}]
                     })
                     continue
 
                 # ── TIMEGUSSER: timeguessr_data.json ─────────────────────────
-                if json_file.stem == "timeguessr_data":
+                if stem == "timeguessr_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_tg      = smart_load_json(json_file)
-                        tg_used_doc = used_q_col.find_one({"user_id": user_id})
-                        tg_used     = tg_used_doc.get("used", {}) if tg_used_doc else {}
-                        tg_used_set = set(tg_used.get(file_key, []))
-                        tg_available = [i for i in range(len(raw_tg)) if i not in tg_used_set]
-                        possible_games = max(len(tg_available) // 6, 0)
+                        total = _get_cached_meta(json_file, _len_list)
+                        tg_used_set = set(used.get(file_key, []))
+                        tg_available = sum(1 for i in range(total) if i not in tg_used_set)
+                        possible_games = max(tg_available // 6, 0)
                     except Exception:
                         possible_games = 136  # 820 entries / 6
                     structure[group_name].append({
-                        "name":            "⏳ TimeGusser",
-                        "file":            file_key,
-                        "possible_games":  possible_games,
+                        "name": "⏳ TimeGusser",
+                        "file": file_key,
+                        "possible_games": possible_games,
                         "is_time_guesser": True,
-                        "questions":       [{"type": "time_guesser"}]
+                        "questions": [{"type": "time_guesser"}]
                     })
                     continue
 
                 # ── CONTEXTINHO: contextinho_data.json ────────────────────
-                if json_file.stem == "contextinho_data":
+                if stem == "contextinho_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
                         ctxi_index = _ctxi_load_index()
-                        ctxi_used_doc = used_q_col.find_one({"user_id": user_id})
-                        ctxi_used_set = set(ctxi_used_doc.get("used_contextinho", []) if ctxi_used_doc else [])
-                        ctxi_available = len([e for e in ctxi_index if e["puzzle"] not in ctxi_used_set])
+                        ctxi_available = sum(1 for e in ctxi_index if e["puzzle"] not in used_contextinho_set)
                         possible_games = ctxi_available // 4
                     except Exception:
                         possible_games = 999
@@ -904,9 +980,8 @@ def get_categories_structure(user_id):
                     })
                     continue
 
-
                 # ── POSSESSION PLAY: possession_data.json ─────────────────────
-                if json_file.stem == "possession_data":
+                if stem == "possession_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
                         "name": "⚽ Possession Play",
@@ -918,7 +993,7 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── BINGO: bingo_data.json ──────────────────────────────────
-                if json_file.stem == "bingo_data":
+                if stem == "bingo_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
                         "name": "🎯 بينجو كرة القدم",
@@ -930,7 +1005,7 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── GEO BINGO: geo_bingo_data.json ──────────────────────────
-                if json_file.stem == "geo_bingo_data":
+                if stem == "geo_bingo_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
                         "name": "🌍 بينجو الجغرافيا",
@@ -942,19 +1017,21 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── GLOBLE: globle_data.json ────────────────────────────────
-                if json_file.stem == "globle_data":
+                if stem == "globle_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_gl = smart_load_json(json_file)
-                        gl_data = raw_gl.get("questions", []) if isinstance(raw_gl, dict) else raw_gl
-                        gl_used_doc = used_q_col.find_one({"user_id": user_id})
-                        gl_used = gl_used_doc.get("used", {}) if gl_used_doc else {}
-                        gl_used_set = set(gl_used.get(file_key, []))
-                        gl_available = [i for i in range(len(gl_data)) if i not in gl_used_set]
-                        possible_games = len(gl_available) // 4
+                        def _meta_gl(fp):
+                            raw_gl = smart_load_json(fp)
+                            if isinstance(raw_gl, dict):
+                                return (raw_gl.get("name", "🌍 Globle"), len(raw_gl.get("questions", [])))
+                            return ("🌍 Globle", len(raw_gl))
+                        gl_display, total = _get_cached_meta(json_file, _meta_gl)
+                        gl_used_set = set(used.get(file_key, []))
+                        gl_available = sum(1 for i in range(total) if i not in gl_used_set)
+                        possible_games = gl_available // 4
                     except Exception:
+                        gl_display = "🌍 Globle"
                         possible_games = 999
-                    gl_display = raw_gl.get("name", "🌍 Globle") if isinstance(raw_gl, dict) else "🌍 Globle"
                     structure[group_name].append({
                         "name": gl_display,
                         "file": file_key,
@@ -965,43 +1042,32 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── CHRONO EXPLORER: chrono_explorer_data.json ──────────────────────
-                if json_file.stem == "chrono_explorer_data":
+                if stem == "chrono_explorer_data":
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        ce_folder = BASE_DIR / "static" / "chrono_explorer"
-                        ce_files  = list(ce_folder.glob("*.geojson")) if ce_folder.exists() else []
-                        ce_ids    = []
-                        for cf in ce_files:
-                            try:
-                                raw_cf = smart_load_json(cf)
-                                fid = raw_cf.get("id") or (raw_cf.get("properties") or {}).get("id") or cf.stem
-                                ce_ids.append(fid)
-                            except Exception:
-                                ce_ids.append(cf.stem)
-                        ce_used_doc  = used_q_col.find_one({"user_id": user_id})
-                        ce_used_set  = set(ce_used_doc.get("used_chrono_explorer", []) if ce_used_doc else [])
-                        ce_available = [fid for fid in ce_ids if fid not in ce_used_set]
-                        possible_games = len(ce_available) // 4
+                        ce_ids = _get_chrono_ids(BASE_DIR / "static" / "chrono_explorer")
+                        ce_available = sum(1 for fid in ce_ids if fid not in used_chrono_set)
+                        possible_games = ce_available // 4
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
-                        "name":                 "⏰ Chrono Explorer",
-                        "file":                 file_key,
-                        "possible_games":       possible_games,
-                        "is_chrono_explorer":   True,
-                        "questions":            [{"type": "chrono_explorer", "points": 0}] * 4
+                        "name": "⏰ Chrono Explorer",
+                        "file": file_key,
+                        "possible_games": possible_games,
+                        "is_chrono_explorer": True,
+                        "questions": [{"type": "chrono_explorer", "points": 0}] * 4
                     })
                     continue
 
                 # ── ECG MASTERY: ecg_game.json ────────────────────────────────────
                 # البيانات (105 حالة) embedded في cardiac-ecg-game.html.
                 # الـ JSON هو trigger بس — نتتبع الـ used IDs في ecg_used_ids بالـ user doc.
-                if json_file.stem == "ecg_game":
-                    ECG_TOTAL_CONDITIONS  = 105
-                    ECG_BUTTONS_PER_GAME  = 4
+                if stem == "ecg_game":
+                    ECG_TOTAL_CONDITIONS = 105
+                    ECG_BUTTONS_PER_GAME = 4
                     try:
-                        ecg_user_doc  = users_col.find_one({"_id": user_id}) if user_id else None
-                        ecg_used_cnt  = len(ecg_user_doc.get("ecg_used_ids", []) if ecg_user_doc else [])
+                        ecg_user_doc = _get_user_doc()
+                        ecg_used_cnt = len(ecg_user_doc.get("ecg_used_ids", []) if ecg_user_doc else [])
                         ecg_remaining = ECG_TOTAL_CONDITIONS - ecg_used_cnt
                         if ecg_remaining < ECG_BUTTONS_PER_GAME:
                             ecg_remaining = ECG_TOTAL_CONDITIONS   # reset لما يخلص الـ pool
@@ -1010,23 +1076,23 @@ def get_categories_structure(user_id):
                         possible_games = ECG_TOTAL_CONDITIONS // ECG_BUTTONS_PER_GAME  # 26
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
-                        "name":           "❤️ ECG Mastery",
-                        "file":           file_key,
+                        "name": "❤️ ECG Mastery",
+                        "file": file_key,
                         "possible_games": possible_games,
-                        "is_ecg_game":    True,
-                        "questions":      [{"type": "ecg_game", "points": 0}] * ECG_BUTTONS_PER_GAME
+                        "is_ecg_game": True,
+                        "questions": [{"type": "ecg_game", "points": 0}] * ECG_BUTTONS_PER_GAME
                     })
                     continue
 
                 # ── ACUTE ABDOMEN: abdomen_game.json ─────────────────────────────
                 # البيانات (100 حالة) embedded في Acute_abdomen.html.
                 # الـ JSON هو trigger بس — نتتبع الـ used IDs في abdomen_used_ids.
-                if json_file.stem == "abdomen_game":
-                    ABD_TOTAL_CASES      = 190
+                if stem == "abdomen_game":
+                    ABD_TOTAL_CASES = 190
                     ABD_BUTTONS_PER_GAME = 2
                     try:
-                        abd_user_doc  = users_col.find_one({"_id": user_id}) if user_id else None
-                        abd_used_cnt  = len(abd_user_doc.get("abdomen_used_ids", []) if abd_user_doc else [])
+                        abd_user_doc = _get_user_doc()
+                        abd_used_cnt = len(abd_user_doc.get("abdomen_used_ids", []) if abd_user_doc else [])
                         abd_remaining = ABD_TOTAL_CASES - abd_used_cnt
                         if abd_remaining < ABD_BUTTONS_PER_GAME:
                             abd_remaining = ABD_TOTAL_CASES   # reset لما يخلص الـ pool
@@ -1035,24 +1101,22 @@ def get_categories_structure(user_id):
                         possible_games = ABD_TOTAL_CASES // ABD_BUTTONS_PER_GAME  # 50
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     structure[group_name].append({
-                        "name":             "🫁 Medicine Simulator",
-                        "file":             file_key,
-                        "possible_games":   possible_games,
-                        "is_abdomen_game":  True,
-                        "questions":        [{"type": "abdomen_game", "points": 0}] * ABD_BUTTONS_PER_GAME
+                        "name": "🫁 Medicine Simulator",
+                        "file": file_key,
+                        "possible_games": possible_games,
+                        "is_abdomen_game": True,
+                        "questions": [{"type": "abdomen_game", "points": 0}] * ABD_BUTTONS_PER_GAME
                     })
                     continue
 
                 # ── MAPGAME: mapgame_data.json ─────────────────────────────────────
                 # Quiz data (1000 quizzes) is embedded in index.html, NOT in the JSON file.
                 # The JSON file is just a trigger. Track usage in MongoDB with a fixed key.
-                if json_file.stem == "mapgame_data":
+                if stem == "mapgame_data":
                     MG_TOTAL_QUIZZES = 1000
                     MG_QUIZZES_PER_GAME = 4
                     try:
-                        mg_used_doc = used_q_col.find_one({"user_id": user_id})
-                        mg_used     = mg_used_doc.get("used", {}) if mg_used_doc else {}
-                        mg_used_cnt = len(mg_used.get("mapgame_embedded", []))
+                        mg_used_cnt = len(used.get("mapgame_embedded", []))
                         mg_remaining = MG_TOTAL_QUIZZES - mg_used_cnt
                         if mg_remaining < MG_QUIZZES_PER_GAME:
                             mg_remaining = MG_TOTAL_QUIZZES  # pool reset
@@ -1070,42 +1134,48 @@ def get_categories_structure(user_id):
                     continue
 
                 # ── WHAT'S MY VALUE: value_*.json ─────────────────────────────────
-                if json_file.stem.startswith("value_"):
-                    league_raw     = json_file.stem[len("value_"):]
+                if stem.startswith("value_"):
+                    league_raw = stem[len("value_"):]
                     league_display = league_raw.replace("_", " ").title()
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_wmv  = smart_load_json(json_file)
-                        players  = raw_wmv if isinstance(raw_wmv, list) else raw_wmv.get("players", [])
-                        possible_games = max(len(players) // 10, 1) if players else 999
+                        def _meta_players(fp):
+                            raw = smart_load_json(fp)
+                            players = raw if isinstance(raw, list) else raw.get("players", [])
+                            return len(players)
+                        count = _get_cached_meta(json_file, _meta_players)
+                        possible_games = max(count // 10, 1) if count else 999
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
-                        "name"           : f"💰 {league_display}",
-                        "file"           : file_key,
-                        "possible_games" : possible_games,
-                        "is_wmv"         : True,
-                        "questions"      : [{"type": "wmv", "points": 0}] * 4
+                        "name": f"💰 {league_display}",
+                        "file": file_key,
+                        "possible_games": possible_games,
+                        "is_wmv": True,
+                        "questions": [{"type": "wmv", "points": 0}] * 4
                     })
                     continue
 
                 # ── WHAT'S MY HEIGHT: height_*.json ───────────────────────────────
-                if json_file.stem.startswith("height_"):
-                    league_raw     = json_file.stem[len("height_"):]
+                if stem.startswith("height_"):
+                    league_raw = stem[len("height_"):]
                     league_display = league_raw.replace("_", " ").title()
                     file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     try:
-                        raw_wmh  = smart_load_json(json_file)
-                        players  = raw_wmh if isinstance(raw_wmh, list) else raw_wmh.get("players", [])
-                        possible_games = max(len(players) // 10, 1) if players else 999
+                        def _meta_players_h(fp):
+                            raw = smart_load_json(fp)
+                            players = raw if isinstance(raw, list) else raw.get("players", [])
+                            return len(players)
+                        count = _get_cached_meta(json_file, _meta_players_h)
+                        possible_games = max(count // 10, 1) if count else 999
                     except Exception:
                         possible_games = 999
                     structure[group_name].append({
-                        "name"           : f"📏 {league_display}",
-                        "file"           : file_key,
-                        "possible_games" : possible_games,
-                        "is_wmh"         : True,
-                        "questions"      : [{"type": "wmh", "points": 0}] * 4
+                        "name": f"📏 {league_display}",
+                        "file": file_key,
+                        "possible_games": possible_games,
+                        "is_wmh": True,
+                        "questions": [{"type": "wmh", "points": 0}] * 4
                     })
                     continue
 
@@ -1113,30 +1183,34 @@ def get_categories_structure(user_id):
                     continue
 
                 try:
-                    data = smart_load_json(json_file)
-                    if "questions" not in data:
-                        continue
-                    category_name = data.get("category", json_file.stem)
-                    all_q = data.get("questions", [])
+                    def _meta_standard(fp):
+                        data = smart_load_json(fp)
+                        if "questions" not in data:
+                            return None
+                        all_q = data.get("questions", [])
+                        cat_name = data.get("category", fp.stem)
+                        is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
+                        p200 = tuple(i for i, q in enumerate(all_q) if q.get("points") == 200)
+                        p400 = tuple(i for i, q in enumerate(all_q) if q.get("points") == 400)
+                        p600 = tuple(i for i, q in enumerate(all_q) if q.get("points") == 600)
+                        return (cat_name, is_lineup, len(all_q), p200, p400, p600)
 
-                    file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/") 
+                    meta = _get_cached_meta(json_file, _meta_standard)
+                    if meta is None:
+                        continue
+                    category_name, is_lineup, total_q, p200, p400, p600 = meta
+
+                    file_key = str(json_file.relative_to(BASE_DIR)).replace("\\", "/")
                     used_indices = set(used.get(file_key, []))
 
-                    is_lineup = any(q.get("type") == "lineup" for q in all_q[:3])
-                    is_diagnosis = any(q.get("type") == "diagnosis_clues" for q in all_q[:3])
                     if is_lineup:
-                        available_lineups = [i for i, q in enumerate(all_q) if i not in used_indices]
-                        possible_games = len(available_lineups) // 2
-                    elif is_diagnosis:
-                        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
-                        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
-                        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
-                        possible_games = min(len(available_200) // 2, len(available_400) // 2, len(available_600) // 2)
+                        available_lineups = sum(1 for i in range(total_q) if i not in used_indices)
+                        possible_games = available_lineups // 2
                     else:
-                        available_200 = [i for i, q in enumerate(all_q) if q.get("points") == 200 and i not in used_indices]
-                        available_400 = [i for i, q in enumerate(all_q) if q.get("points") == 400 and i not in used_indices]
-                        available_600 = [i for i, q in enumerate(all_q) if q.get("points") == 600 and i not in used_indices]
-                        possible_games = min(len(available_200) // 2, len(available_400) // 2, len(available_600) // 2)
+                        available_200 = sum(1 for i in p200 if i not in used_indices)
+                        available_400 = sum(1 for i in p400 if i not in used_indices)
+                        available_600 = sum(1 for i in p600 if i not in used_indices)
+                        possible_games = min(available_200 // 2, available_400 // 2, available_600 // 2)
 
                     structure[group_name].append({
                         "name": category_name,
@@ -2090,7 +2164,7 @@ def get_categories():
     if not user: 
         return jsonify({"error": "Unauthorized"}), 401
         
-    structure = get_categories_structure(user["_id"])
+    structure = get_categories_structure(user["_id"], user_doc=user)
     return jsonify(structure)
 
 
@@ -4222,10 +4296,12 @@ CONTEXTINHO_INDEX_PATH  = CONTEXTINHO_DIR / "index.json"
 CONTEXTINHO_PUZZLES_DIR = CONTEXTINHO_DIR / "puzzles"
 
 def _ctxi_load_index():
-    """يحمّل index.json الخفيف (بدون players list)."""
+    """يحمّل index.json الخفيف (بدون players list) مع كاش تلقائي بالذاكرة."""
     try:
-        with open(CONTEXTINHO_INDEX_PATH, encoding="utf-8") as f:
-            return json.load(f)
+        def _read_idx(fp):
+            with open(fp, encoding="utf-8") as f:
+                return json.load(f)
+        return _get_cached_meta(CONTEXTINHO_INDEX_PATH, _read_idx)
     except Exception:
         return []
 
