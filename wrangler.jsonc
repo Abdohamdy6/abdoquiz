@@ -1,0 +1,11 @@
+{
+  "name": "abdoquiz",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-20",
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist_pages",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/health"]
+  }
+}

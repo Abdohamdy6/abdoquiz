@@ -6,6 +6,8 @@
 .dev.vars
 dist_pages
 functions
+src
+wrangler.jsonc
 __pycache__
 *.pyc
 *.pyo
